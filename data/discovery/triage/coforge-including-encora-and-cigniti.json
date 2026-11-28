@@ -1,0 +1,45 @@
+{
+ "company": "Coforge (including Encora and Cigniti)",
+ "slug": "coforge-including-encora-and-cigniti",
+ "verdict": "ATS",
+ "platform": "Zwayam",
+ "board_token": "companyId=MTUxNzM= (base64 of 15173), domain=careers.coforge.com",
+ "jobs_url": "https://careers.coforge.com/coforge/",
+ "api": {
+  "method": "POST",
+  "url": "https://public.zwayam.com/jobs/search",
+  "body": {
+   "filterCri": "{\"paginationStartNo\":0,\"selectedCall\":\"sort\",\"sortCriteria\":{\"name\":\"modifiedDate\",\"isAscending\":false},\"anyOfTheseWords\":\"\"}",
+   "domain": "careers.coforge.com",
+   "companyId": "MTUxNzM="
+  },
+  "body_kind": "form",
+  "items_path": "$.data.data[*]._source",
+  "items_seen": 10,
+  "total": 146,
+  "paging": "increase filterCri.paginationStartNo by page size (site JS: paginationStartNo += showMoreBtnLimit)",
+  "sample_keys": [
+   "referenceNumber",
+   "newJobCode",
+   "departmentId",
+   "minYearOfExperience",
+   "careerSiteUrl",
+   "text2",
+   "text3",
+   "text7",
+   "text9",
+   "skillsToEvaluateList"
+  ],
+  "robots_ok": true
+ },
+ "html": null,
+ "jobs_seen": 10,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://www.coforge.com/careers (fetch) -> redirects to https://careers.coforge.com/coforge/ (Angular SPA shell)",
+  "render of careers.coforge.com -> net::ERR_HTTP2_PROTOCOL_ERROR (Akamai; browser blocked, plain HTTP fine)",
+  "careers.coforge.com/coforge/main-YKEDJC5G.js -> environment COMPANYID 'MTUxNzM=', APIENDPOINT 'https://public.zwayam.com/', search.v1 'jobs/search', body sent as FormData",
+  "POST public.zwayam.com/jobs/search (form, companyId=15173 plain) -> {code:500}; with companyId=MTUxNzM= -> code 200, totalCount 146, facets Country India doc_count 89"
+ ],
+ "notes": "Zwayam ATS (not adapted). companyId must be the base64 string. Site sends multipart FormData; urlencoded form also worked. Job detail URL pattern seen in JS: careers.coforge.com/coforge/jobview/<slug>-<id>. Encora/Cigniti not checked separately. Headless browser is blocked by Akamai, so use plain HTTP."
+}

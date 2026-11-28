@@ -1,0 +1,17 @@
+type: json
+verified_from: data/discovery/network/dezerv.json
+request:
+  url: https://nexus.dezerv.in/app-server/v1/job-postings?limit=500&sourceId=1
+  method: GET
+items_path: data
+fields:
+  job_id: id
+  role_title: requisitionTitle
+  department: orgUnitName
+  location: officeLocationNames
+  employment_type: employmentType
+  experience_min: yrsOfExpMin
+  experience_max: yrsOfExpMax
+  description_html: jobDescription
+  source_url: jobDetailUrl
+  apply_url: applyFormUrl

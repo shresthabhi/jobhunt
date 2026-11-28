@@ -1,0 +1,14 @@
+type: json
+verified_from: data/discovery/network/kazam.json
+request:
+  url: https://web-backend.kazam.in/api/v4/career/jobs
+  method: GET
+items_path: data.data
+fields:
+  job_id: id
+  role_title: title
+  department: department
+  location: location
+  employment_type: job_type
+  experience: experience
+  description_html: description

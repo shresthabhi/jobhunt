@@ -1,0 +1,18 @@
+{
+ "company": "Arista Networks",
+ "slug": "arista-networks",
+ "verdict": "BLOCKED_BOT_WALL",
+ "platform": "SmartRecruiters (per web search; not fetched)",
+ "board_token": "AristaNetworks",
+ "jobs_url": "https://www.arista.com/en/careers/india/current-openings-ind",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.arista.com/en/careers/india/current-openings-ind (fetch) -> 200, 'Join at Arista India' with an empty 'Job Openings' section (JS-filled)",
+  "same URL (render) -> 'Client Challenge' page with image CAPTCHA ('Enter the characters seen in the image below')",
+  "web search -> job URLs smartrecruiters.com/AristaNetworks/744000013644678, /744000018339394"
+ ],
+ "notes": "Arista's own listing is populated client-side and the browser gets a CAPTCHA challenge; stopped there. Web search results show Arista jobs on SmartRecruiters company 'AristaNetworks', which this project treats as robots-blocked. Not verified by fetch."
+}

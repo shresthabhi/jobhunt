@@ -1,0 +1,23 @@
+{
+ "company": "Chalo",
+ "slug": "chalo",
+ "verdict": "HTML_LIST",
+ "platform": "Custom (static HTML)",
+ "board_token": null,
+ "jobs_url": "https://chalo.com/jobs",
+ "api": null,
+ "html": {
+  "list_url": "https://chalo.com/jobs",
+  "job_link_example": null,
+  "jobs_on_list_page": 17,
+  "job_page_has_jsonld": null,
+  "paging": "none; all 17 <div class=\"job-block\" data-category data-city> blocks are in the HTML (some style=display:none, revealed client-side)"
+ },
+ "jobs_seen": 17,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://chalo.com/jobs -> 200 (1.3MB, inline fonts), 'Search for Current Opportunities' list: e.g. Sr Manager (Navi Mumbai, Finance), Android Developer - SDE 1 (Navi Mumbai, Goa, Bangalore, Tech), Product Manager, Growth (Goa/ Mumbai); 17 non-commented job-block divs",
+  "Apply is a single resume form POST https://chalo.com/web/jobs/upload; no per-job pages (the few /jobs/<slug> links are inside HTML comments)"
+ ],
+ "notes": "Parse div.job-block after stripping HTML comments (many old jobs are commented out): h4=title, h6.font--grey=location, h6=team. No job IDs/URLs; synthesize id from title+city."
+}

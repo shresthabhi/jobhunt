@@ -1,0 +1,17 @@
+{
+ "company": "Porter",
+ "slug": "porter",
+ "verdict": "BLOCKED_BOT_WALL",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://porter.in/careers",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://porter.in/careers -> 403 Akamai 'Access Denied' (errors.edgesuite.net)",
+  "web search -> no official ATS board surfaced; only aggregators"
+ ],
+ "notes": "Stopped per rules."
+}

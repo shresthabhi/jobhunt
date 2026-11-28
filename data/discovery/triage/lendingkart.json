@@ -1,0 +1,23 @@
+{
+ "company": "Lendingkart",
+ "slug": "lendingkart",
+ "verdict": "ATS",
+ "platform": "Darwinbox",
+ "board_token": "hrlendingkart.darwinbox.in",
+ "jobs_url": "https://www.lendingkart.com/job/",
+ "api": null,
+ "html": {
+  "list_url": "https://www.lendingkart.com/job/",
+  "job_link_example": "https://hrlendingkart.darwinbox.in/ms/candidatev2/main/careers/jobDetails/a6b03f520f38dd?from=all",
+  "jobs_on_list_page": 10,
+  "job_page_has_jsonld": null,
+  "paging": "https://www.lendingkart.com/job/page/2"
+ },
+ "jobs_seen": 10,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.lendingkart.com/job/ -> 200 today (earlier 403), 10 'Apply Now' links to hrlendingkart.darwinbox.in jobDetails, link to /job/page/2",
+  "https://hrlendingkart.darwinbox.in/ms/candidatev2/main/careers/allJobs -> 200 SPA shell that loads Cloudflare Turnstile"
+ ],
+ "notes": "Darwinbox adapter is Cloudflare-blocked; fallback: lendingkart.com/job/ is a server-rendered WordPress list (paged /job/page/N) that mirrors the Darwinbox jobs, with Darwinbox job ids in the links."
+}

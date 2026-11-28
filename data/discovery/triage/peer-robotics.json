@@ -1,0 +1,18 @@
+{
+ "company": "Peer Robotics",
+ "slug": "peer-robotics",
+ "verdict": "EXTERNAL_BOARD_ONLY",
+ "platform": "Techstars portfolio board (Getro) / Wellfound",
+ "board_token": null,
+ "jobs_url": "https://jobs.techstars.com/companies/peer-robotics-2",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://peerrobotics.ai -> no careers link",
+  "https://www.peerrobotics.ai/careers -> 404",
+  "web search -> postings on jobs.techstars.com/companies/peer-robotics-2 and wellfound.com/company/peer-robotics"
+ ],
+ "notes": "External boards not fetched."
+}

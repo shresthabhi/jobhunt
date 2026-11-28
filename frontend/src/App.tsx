@@ -1,0 +1,80 @@
+import { NavLink, Route, Routes } from 'react-router-dom'
+import { useQuery } from '@tanstack/react-query'
+import { api, type Health, type ScrapeStatus } from './lib/api'
+import Companies from './pages/Companies'
+import JobDetail from './pages/JobDetail'
+import LiveScrape from './pages/LiveScrape'
+import Jobs from './pages/Jobs'
+import SavedSearches from './pages/SavedSearches'
+import Tracker from './pages/Tracker'
+
+const nav = [
+  { to: '/', label: 'Jobs' },
+  { to: '/tracker', label: 'Tracker' },
+  { to: '/searches', label: 'Saved searches' },
+  { to: '/companies', label: 'Companies' },
+  { to: '/scrape', label: 'Live scrape' },
+]
+
+function BackendStatus() {
+  const { data, error, isLoading } = useQuery({
+    queryKey: ['health'],
+    queryFn: () => api<Health>('/health'),
+  })
+  if (isLoading) return <span className="text-gray-500">checking backend…</span>
+  if (error) return <span className="text-rose-600" data-testid="backend-status">backend unreachable</span>
+  return (
+    <span className="text-gray-500" data-testid="backend-status">
+      {data!.active_jobs.toLocaleString()} active jobs · {data!.companies} companies
+    </span>
+  )
+}
+
+function LiveDot() {
+  const { data } = useQuery({
+    queryKey: ['scrape-status'],
+    queryFn: () => api<ScrapeStatus>('/scrape'),
+    refetchInterval: 15000,
+  })
+  if (!data?.running) return null
+  return <span className="ml-1 inline-block h-2 w-2 animate-pulse rounded-full bg-blue-600" title="A scrape is running" />
+}
+
+function NotFound() {
+  return <p className="p-6 text-sm text-gray-600">Page not found.</p>
+}
+
+export default function App() {
+  return (
+    <div className="min-h-screen bg-gray-50 text-gray-900">
+      <header className="sticky top-0 z-10 flex flex-wrap items-center gap-x-5 gap-y-1 border-b bg-white px-4 py-2.5 text-sm">
+        <span className="font-bold tracking-tight">jobhunt</span>
+        {nav.map((n) => (
+          <NavLink
+            key={n.to}
+            to={n.to}
+            end
+            className={({ isActive }) =>
+              isActive ? 'font-semibold text-blue-700' : 'text-gray-700 hover:text-gray-900'
+            }
+          >
+            {n.label}
+            {n.to === '/scrape' && <LiveDot />}
+          </NavLink>
+        ))}
+        <span className="ml-auto text-xs">
+          <BackendStatus />
+        </span>
+      </header>
+      <Routes>
+        <Route path="/" element={<Jobs />} />
+        <Route path="/jobs/:id" element={<JobDetail />} />
+        <Route path="/tracker" element={<Tracker />} />
+        <Route path="/searches" element={<SavedSearches />} />
+        <Route path="/companies" element={<Companies />} />
+        <Route path="/scrape" element={<LiveScrape />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </div>
+  )
+}

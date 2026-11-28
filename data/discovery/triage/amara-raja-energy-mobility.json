@@ -1,0 +1,18 @@
+{
+ "company": "Amara Raja Energy & Mobility",
+ "slug": "amara-raja-energy-mobility",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://amararaja.com/careers/",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.amararaja.com/careers/career-opportunities -> 404",
+  "https://amararaja.com/careers/ (render) -> programme blurbs only (Nava Pratibha, SUKALPA, ARGMP trainee programmes), no job links, no ATS, no job JSON",
+  "web search: no official job portal found; only third-party boards (HireMee, TeamLease, Foundit, Naukri)"
+ ],
+ "notes": "Group careers page describes hiring programmes but lists no openings. Could not find an official listing. Naukri company page exists (companies.naukri.com/amararaja-jobs) - forbidden, not fetched."
+}

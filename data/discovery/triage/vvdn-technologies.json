@@ -1,0 +1,18 @@
+{
+ "company": "VVDN Technologies",
+ "slug": "vvdn-technologies",
+ "verdict": "NO_OPEN_JOBS",
+ "platform": "custom PHP",
+ "board_token": null,
+ "jobs_url": "https://www.vvdntech.com/careers/new-openings",
+ "api": null,
+ "html": null,
+ "jobs_seen": 0,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://vvdntech.com/careers/new-openings (fetch) -> 'Find Jobs' filter UI; location dropdown has only 'Choose Location'/'All' options; no job cards; 'Unable to find the job you are looking for? Apply here'",
+  "render of same page -> no job cards, no job-like XHR",
+  "https://www.vvdntech.com/js/jobs_facets_core.js -> pure client-side filter over items with job_location/job_category/experience_min/max (data source not found in page)"
+ ],
+ "notes": "List appears empty (no jobs embedded, no locations in dropdown). Search form POSTs via jobsFilter(); an autocomplete endpoint exists at https://www.vvdntech.com/newsroom/careers_and_jobs/get_data_for_autocomplete. Re-check; if jobs appear they will likely be embedded in this page."
+}

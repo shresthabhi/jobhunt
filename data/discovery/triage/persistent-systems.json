@@ -1,0 +1,38 @@
+{
+ "company": "Persistent Systems",
+ "slug": "persistent-systems",
+ "verdict": "ATS",
+ "platform": "Zwayam (Info Edge) career site",
+ "board_token": "domain=careers.persistent.com; companyId=16108",
+ "jobs_url": "https://careers.persistent.com/",
+ "api": {
+  "method": "POST",
+  "url": "https://public.zwayam.com/jobs/search",
+  "body": "filterCri={\"paginationStartNo\":0,\"selectedCall\":\"sort\",\"sortCriteria\":{\"name\":\"modifiedDate\",\"isAscending\":false},\"anyOfTheseWords\":\"\"}&domain=careers.persistent.com",
+  "body_kind": "form",
+  "items_path": "data.data[]._source",
+  "items_seen": 1,
+  "total": 1,
+  "paging": "filterCri.paginationStartNo offset; response has hasMoreData and facetedSearchConfig.paginationHowMuch=9",
+  "sample_keys": [
+   "departmentId",
+   "referenceNumber",
+   "desiredSkillList",
+   "text1 (location)",
+   "newJobCode",
+   "minYearOfExperience",
+   "_id"
+  ],
+  "robots_ok": true
+ },
+ "html": null,
+ "jobs_seen": 1,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://careers.persistent.com/ (fetch) -> 200 Angular app; main.0d6eee4a8306172e.js has APIENDPOINT 'https://public.zwayam.com/', search v1 'jobs/search' (multipart form fields from searchJobsv1Params: filterCri, domain, companyId), es 'manageESQueries/searchJob'",
+  "careers.persistent.com (render) -> ERR_HTTP2_PROTOCOL_ERROR (browser cannot load it)",
+  "POST public.zwayam.com/jobs/search (form) -> 200, totalCount 1, hasMoreData false, facetedSearchConfig.companyId 16108",
+  "POST public.zwayam.com/manageESQueries/searchJob (form + companyId) -> 400 Bad Request"
+ ],
+ "notes": "Only 1 job came back (referenceNumber 'NEWRTY', looks like a test/placeholder) — a company of Persistent's size surely has many more, so the request is probably missing a field the site sends (e.g. TenantGroupId header from localStorage, companyId, or v2/ES endpoint). Endpoint/vendor confirmed; exact working body NOT confirmed. Zwayam is an Info Edge (Naukri) product but on its own host, not a forbidden board."
+}

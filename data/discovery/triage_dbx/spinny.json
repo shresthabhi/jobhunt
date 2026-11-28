@@ -1,0 +1,34 @@
+{
+ "company": "Spinny",
+ "slug": "spinny",
+ "verdict": "BLOCKED_ROBOTS",
+ "platform": "Darwinbox",
+ "board_token": "spinzone.darwinbox.in",
+ "jobs_url": "https://www.spinny.com/careers/",
+ "api": {
+  "method": "GET",
+  "url": "https://www.spinny.com/api/careers/jobs/",
+  "body": null,
+  "items_path": "$.jobs",
+  "total_path": null,
+  "sample_keys": [
+   "department",
+   "employeeType",
+   "experience",
+   "id",
+   "isRemote",
+   "locations",
+   "summary",
+   "title"
+  ]
+ },
+ "html": null,
+ "jobs_seen": 12,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.spinny.com/careers/ -> 200; 'Current Openings' section, Darwinbox link https://spinzone.darwinbox.in/ms/candidatev2/main/auth/login",
+  "render https://www.spinny.com/careers/ -> page XHR GET https://www.spinny.com/api/careers/jobs/ returned JSON $.jobs: 12 items, keys [department, employeeType, experience, id, isRemote, locations, summary, title]; no job links in rendered DOM",
+  "json https://www.spinny.com/api/careers/jobs/ -> ROBOTS DISALLOWED (Disallow rule in https://www.spinny.com/robots.txt)"
+ ],
+ "notes": "Own-site JSON jobs API exists (12 jobs seen in browser render) but robots.txt disallows /api/careers/jobs/, so we may not read it directly. No per-job pages on own site."
+}

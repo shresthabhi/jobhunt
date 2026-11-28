@@ -1,0 +1,18 @@
+{
+ "company": "Mintifi",
+ "slug": "mintifi",
+ "verdict": "BLOCKED_BOT_WALL",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://mintifi.com -> HTTP 403 '403 Forbidden'",
+  "https://www.mintifi.com/careers -> HTTP 403 '403 Forbidden'",
+  "web search 'Mintifi careers' -> no relevant results (only Mintlify/MindFi)"
+ ],
+ "notes": "Every page returns 403 to our honest UA, so we stopped. No external ATS found by search."
+}

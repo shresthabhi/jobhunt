@@ -1,0 +1,23 @@
+{
+ "company": "Park+",
+ "slug": "park",
+ "verdict": "HTML_LIST",
+ "platform": "custom Next.js + Strapi",
+ "board_token": null,
+ "jobs_url": "https://parkplus.io/careers#see-jobs",
+ "api": null,
+ "html": {
+  "list_url": "https://parkplus.io/careers",
+  "job_link_example": null,
+  "jobs_on_list_page": 1,
+  "job_page_has_jsonld": null,
+  "paging": "none; jobs array is in __NEXT_DATA__ (props.pageProps... 'jobs': [{id, attributes:{title, department, location, experience, whatYouWillDo,...}}])"
+ },
+ "jobs_seen": 1,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://parkplus.io (earlier discovery) -> no careers link on homepage",
+  "https://parkplus.io/careers (fetch) -> 'OPEN ROLES' section with 1 job: 'Sales Manager', Apartment Sales, 'Gurugram | Chennai | Hyderabad | Kolkata | Pune | Mumbai', 2 to 6 years; same data in __NEXT_DATA__ 'jobs' array (Strapi)"
+ ],
+ "notes": "Easiest parse is the __NEXT_DATA__ JSON 'jobs' array. No per-job URLs seen."
+}

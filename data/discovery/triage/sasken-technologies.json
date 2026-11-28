@@ -1,0 +1,18 @@
+{
+ "company": "Sasken Technologies",
+ "slug": "sasken-technologies",
+ "verdict": "UNCLEAR",
+ "platform": "HireWand",
+ "board_token": null,
+ "jobs_url": "https://careers.sasken.com/tb/saskenjobs/",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://careers.sasken.com/tb/saskenjobs/ (fetch) -> title 'HireWand', 999 bytes",
+  "render -> 'CURRENT OPENINGS ... INDIA View Jobs US View Jobs FINLAND View Jobs'; 'View Jobs' targets not captured; no job JSON",
+  "POST https://apply.workable.com/api/v3/accounts/sasken/jobs -> {total: 0}"
+ ],
+ "notes": "Careers site is on HireWand (unadapted). The per-country 'View Jobs' link targets were not visible in tool output. Workable account 'sasken' exists but has 0 jobs."
+}

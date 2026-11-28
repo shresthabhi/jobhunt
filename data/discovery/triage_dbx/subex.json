@@ -1,0 +1,16 @@
+{
+ "company": "Subex",
+ "slug": "subex",
+ "verdict": "DARWINBOX_ONLY",
+ "platform": "Darwinbox",
+ "board_token": "subex.darwinbox.in",
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.subex.com/careers/ -> 200; 'Explore Open Roles' links to https://subex.darwinbox.in/ms/candidatev2/main/careers/allJobs; no JSON-LD, no own job list"
+ ],
+ "notes": "Jobs only on Darwinbox."
+}

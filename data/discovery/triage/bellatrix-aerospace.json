@@ -1,0 +1,18 @@
+{
+ "company": "Bellatrix Aerospace",
+ "slug": "bellatrix-aerospace",
+ "verdict": "NO_CAREERS_PAGE",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://bellatrix.aero -> 200, nav: Products Missions Updates Blog About Contact Us; no careers link",
+  "https://bellatrix.aero/careers -> 404",
+  "web search -> no official careers page; only third-party listings (Foundit, Weekday 'Space Mechanism Engineer')"
+ ],
+ "notes": "Framer site with no careers section."
+}

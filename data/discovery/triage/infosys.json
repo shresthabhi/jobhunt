@@ -1,0 +1,18 @@
+{
+ "company": "Infosys",
+ "slug": "infosys",
+ "verdict": "BLOCKED_BOT_WALL",
+ "platform": "Infosys in-house portal",
+ "board_token": null,
+ "jobs_url": "https://career.infosys.com/joblist",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.infosys.com/careers/apply.html -> 200 today (links to experienced-professionals, graduates, location pages)",
+  "https://career.infosys.com/joblist (fetch) -> 200 SPA shell, no content",
+  "https://career.infosys.com/joblist (render) -> 403 Akamai 'Access Denied'"
+ ],
+ "notes": "The actual job search (career.infosys.com) is behind Akamai bot blocking in a browser. Stopped per rules."
+}

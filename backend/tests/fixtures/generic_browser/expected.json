@@ -1,0 +1,42 @@
+{
+ "company": {
+  "name": "Great Learning",
+  "slug": "great-learning",
+  "platform": "Custom (HTML)",
+  "board_token": null,
+  "api_endpoint": null,
+  "careers_url": "https://www.mygreatlearning.com/careers"
+ },
+ "job_count": 3,
+ "first_job": {
+  "job_id": "he9ec84d30784933c",
+  "company_name": "Great Learning",
+  "role_title": "Assistant Manager - Performance Marketing",
+  "department": null,
+  "team": null,
+  "posted_date": null,
+  "posted_date_raw": "11/23/2026",
+  "closing_date": null,
+  "closing_date_raw": "02/23/2027",
+  "location_raw": "Bangalore, Karnataka, India",
+  "city": "Bangalore",
+  "state": "Karnataka",
+  "country": "India",
+  "workplace_type": null,
+  "employment_type": "Full-time",
+  "experience_raw": null,
+  "experience_min_years": null,
+  "experience_max_years": null,
+  "salary_raw": null,
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "description_text": "Plan, design and execute online customer acquisition campaigns\nScale and manage PPC and PPM campaigns across multiple channels like google, Facebook, LinkedIn, etc.\nPlan and manage social media and content marketing campaigns\nWork in conjunction with cross functional teams to plan and execute large scale marketing campaigns\nMeasure, analyze and understand marketing metrics to drive marketing decisions\nManage email lifecycles to nurture leads and engage with customers\nEdit / Write content for marketing collaterals such as ad copies, landing pages, etc.",
+  "description_html": "<ul><li>Plan, design and execute online customer acquisition campaigns</li><li>Scale and manage PPC and PPM campaigns across multiple channels like google, Facebook, LinkedIn, etc.</li></ul><ul><li>Plan and manage social media and content marketing campaigns</li><li>Work in conjunction with cross functional teams to plan and execute large scale marketing campaigns</li><li>Measure, analyze and understand marketing metrics to drive marketing decisions</li><li>Manage email lifecycles to nurture leads and engage with customers</li><li>Edit / Write content for marketing collaterals such as ad copies, landing pages, etc.</li></ul><ul>\r\n</ul>",
+  "apply_url": "https://www.mygreatlearning.com/careers/bangalore/assistant-manager-performance-marketing",
+  "source_platform": "Custom (HTML)",
+  "source_url": "https://www.mygreatlearning.com/careers/bangalore/assistant-manager-performance-marketing",
+  "attachments": []
+ }
+}

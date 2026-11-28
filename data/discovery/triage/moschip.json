@@ -1,0 +1,38 @@
+{
+ "company": "MosChip",
+ "slug": "moschip",
+ "verdict": "ATS",
+ "platform": "Keka",
+ "board_token": "moschip",
+ "jobs_url": "https://moschip.com/careers/current-openings/",
+ "api": {
+  "method": "GET",
+  "url": "https://moschip.keka.com/careers/api/jobs/default/active",
+  "body": null,
+  "body_kind": "none",
+  "items_path": "$",
+  "items_seen": 30,
+  "total": 30,
+  "paging": "none (full list)",
+  "sample_keys": [
+   "id",
+   "title",
+   "description",
+   "departmentName",
+   "jobLocations",
+   "jobType",
+   "experience",
+   "salaryRange",
+   "publishedOn"
+  ],
+  "robots_ok": true
+ },
+ "html": null,
+ "jobs_seen": 30,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://moschip.com/careers/current-openings/ (fetch) -> 200, embeds moschip.keka.com/careers/api/embedjobs/js/5a91f0e1-...",
+  "https://moschip.keka.com/careers/api/jobs/default/active (json) -> 200, 30 jobs"
+ ],
+ "notes": "Earlier discovery timed out on the heavy WordPress page; the Keka embed is in the plain HTML. Use Keka adapter with token 'moschip'."
+}

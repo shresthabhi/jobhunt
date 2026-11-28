@@ -1,0 +1,18 @@
+{
+ "company": "Udaan",
+ "slug": "udaan",
+ "verdict": "NO_CAREERS_PAGE",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://udaan.com/ (fetch) -> 200, nav/footer: About us, Newsroom, Contact us; no careers/jobs link",
+  "https://udaan.com/careers (fetch) -> ConnectTimeout x4",
+  "web search 'Udaan careers' -> only aggregators (Jobhai, AmbitionBox, Indeed) and 2021 articles"
+ ],
+ "notes": "No first-party careers page found. /careers timed out (could be a transient network issue, so not conclusive)."
+}

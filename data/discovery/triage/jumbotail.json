@@ -1,0 +1,23 @@
+{
+ "company": "Jumbotail",
+ "slug": "jumbotail",
+ "verdict": "HTML_LIST",
+ "platform": "Custom (WordPress)",
+ "board_token": null,
+ "jobs_url": "https://jumbotail.com/careers/",
+ "api": null,
+ "html": {
+  "list_url": "https://jumbotail.com/careers/",
+  "job_link_example": "http://jumbotail.com/decision-science-analyst/",
+  "jobs_on_list_page": 15,
+  "job_page_has_jsonld": false,
+  "paging": "none seen; single page grouped by department"
+ },
+ "jobs_seen": 15,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://jumbotail.com/careers/ -> 200, roles grouped by team ('Product, Technology & Design': Product Manager, Decision Science Analyst, SDE, ... ) each with 'View Job' link; 15 View Job links (11 distinct URLs)",
+  "https://jumbotail.com/careers/decision-science-analyst/ -> 200, job description page, JobPosting JSON-LD: False"
+ ],
+ "notes": "Job links are top-level slugs (http://jumbotail.com/<slug>/), several roles share the same link (e.g. 5 SDE levels -> /software-development-engineer/). No locations on list page. Postings may be stale (no dates)."
+}

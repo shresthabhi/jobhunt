@@ -1,0 +1,17 @@
+{
+ "company": "Tata Consultancy Services",
+ "slug": "tata-consultancy-services",
+ "verdict": "BLOCKED_BOT_WALL",
+ "platform": "TCS iBegin (in-house)",
+ "board_token": null,
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.tcs.com/careers/india (plain fetch) -> HTTP 403 'Access Denied' (Akamai)",
+  "https://ibegin.tcs.com/iBegin/ -> robots.txt unreachable (DNS: nodename nor servname not known) -> treated as disallow"
+ ],
+ "notes": "tcs.com returns an Akamai 'Access Denied' 403 to our honest UA, so we stopped. TCS's job portal is known to be iBegin (ibegin.tcs.com), but that host didn't resolve from here, so its current location is unverified."
+}

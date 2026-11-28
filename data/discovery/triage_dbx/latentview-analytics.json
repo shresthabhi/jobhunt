@@ -1,0 +1,16 @@
+{
+ "company": "LatentView Analytics",
+ "slug": "latentview-analytics",
+ "verdict": "DARWINBOX_ONLY",
+ "platform": "darwinbox",
+ "board_token": "latentview.darwinbox.in",
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://latentview.com/career/ -> 200 (final www.latentview.com/career/), 'View Open Positions'/'Apply Now' -> https://latentview.darwinbox.in/ms/candidate/careers; no JSON-LD, no job list"
+ ],
+ "notes": "Openings only on Darwinbox."
+}

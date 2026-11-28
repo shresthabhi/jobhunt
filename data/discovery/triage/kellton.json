@@ -1,0 +1,18 @@
+{
+ "company": "Kellton",
+ "slug": "kellton",
+ "verdict": "BLOCKED_BOT_WALL",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.kellton.com/job-list",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.kellton.com/job-list -> 403 CloudFront 'Request blocked'",
+  "https://www.kellton.com/life-at-kellton -> 403 CloudFront 'Request blocked'",
+  "web search -> no external ATS board found; search snippet describes a generic 'Apply Now' CV form on kellton.com"
+ ],
+ "notes": "AWS CloudFront/WAF blocks our client on kellton.com. Stopped per rules."
+}

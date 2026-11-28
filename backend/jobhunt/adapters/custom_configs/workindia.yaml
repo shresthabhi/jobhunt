@@ -1,0 +1,19 @@
+type: json
+verified_from: data/discovery/network/workindia.json
+request:
+  url: https://workindia.app.param.ai/api/career/get_job/
+  method: GET
+items_path: data
+items_are_dict_values: true
+group_items_key: jobs
+fields:
+  job_id: id
+  role_title: title
+  location: locations
+  employment_type: job_type
+  description_html: description
+  posted_date: published_on_career_page
+  apply_url: apply_url
+  department: business_unit_name
+  workplace_type: work_mode
+source_platform: Custom (JSON API, param.ai)

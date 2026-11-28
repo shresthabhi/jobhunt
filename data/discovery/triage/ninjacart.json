@@ -1,0 +1,23 @@
+{
+ "company": "Ninjacart",
+ "slug": "ninjacart",
+ "verdict": "ATS",
+ "platform": "Freshteam",
+ "board_token": "ninjacart",
+ "jobs_url": "https://ninjacart.freshteam.com/jobs",
+ "api": null,
+ "html": {
+  "list_url": "https://ninjacart.freshteam.com/jobs",
+  "job_link_example": "https://ninjacart.freshteam.com/jobs/Doy_p4CnkDuE/record-to-report-bangalore",
+  "jobs_on_list_page": 24,
+  "job_page_has_jsonld": false,
+  "paging": "none (single page)"
+ },
+ "jobs_seen": 24,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://ninjacart.com/careers (fetch) -> links to https://ninjacart.darwinbox.in/ms/candidatev2/main/careers/home ('Explore Opportunities') and https://ninjacart.freshteam.com/jobs",
+  "https://ninjacart.freshteam.com/jobs (fetch) -> ~24 distinct job links, e.g. 'Record to Report - Bangalore', 'Sales HRBP', 'Associate Zonal Head - India 1 (Ninjamandi)' Kochi"
+ ],
+ "notes": "Two ATSs linked: Freshteam (has adapter, works) and Darwinbox ninjacart.darwinbox.in (main CTA; currently Cloudflare-blocked). Earlier timeout was the browser; plain fetch works."
+}

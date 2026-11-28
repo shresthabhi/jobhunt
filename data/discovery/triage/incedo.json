@@ -1,0 +1,17 @@
+{
+ "company": "Incedo",
+ "slug": "incedo",
+ "verdict": "EXTERNAL_BOARD_ONLY",
+ "platform": "Naukri",
+ "board_token": null,
+ "jobs_url": "https://companies.naukri.com/incedo-jobs",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "fetch+render https://www.incedoinc.com/careers/ -> culture/benefits text only; no job list, links, ATS or job XHR",
+  "web search -> Incedo openings appear on companies.naukri.com/incedo-jobs (many pages); not fetched"
+ ],
+ "notes": "Official site publishes no listings; the Naukri company page is the visible board (forbidden for us). Low confidence that there isn't a hidden ATS; none seen."
+}

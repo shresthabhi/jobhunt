@@ -1,0 +1,22 @@
+# Personal filters — edit freely, no code changes needed.
+filters:
+  target_keywords: ["backend", "python", "data engineer", "machine learning"]
+  exclude_keywords: ["sales", "intern"]
+  locations: ["Bengaluru", "Bangalore", "Hyderabad", "Pune", "Remote"]
+  remote_ok: true
+  min_experience_years: 0
+  max_experience_years: null
+
+schedule:
+  daily_scrape_time: "07:00"   # local time, 24h
+  timezone: "Asia/Kolkata"
+
+scrape:
+  # Platforms that can filter server-side (Workday, Eightfold, Oracle HCM, some custom APIs) only
+  # fetch jobs in these countries. Empty list = fetch everything.
+  countries: ["India"]
+
+crawl:
+  respect_robots_txt: true     # never set false
+  per_domain_delay_seconds: 1.0
+  max_retries: 3

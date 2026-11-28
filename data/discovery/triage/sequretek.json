@@ -1,0 +1,18 @@
+{
+ "company": "Sequretek",
+ "slug": "sequretek",
+ "verdict": "NO_CAREERS_PAGE",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.sequretek.com/ -> render: React SPA nav 'Platform, Services, Why Sequretek, Partners, Resources, Company'; no careers/jobs link captured",
+  "https://www.sequretek.com/careers -> render: 'Sequretek Not-found' page",
+  "web search -> only Wellfound/BuiltIn/Vaia listings; no official careers URL or ATS"
+ ],
+ "notes": "Jobs appear only on third-party boards (Wellfound). Company menu might hide a careers item behind a hover menu, but /careers is not-found."
+}

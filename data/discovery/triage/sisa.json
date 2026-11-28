@@ -1,0 +1,18 @@
+{
+ "company": "SISA",
+ "slug": "sisa",
+ "verdict": "ATS",
+ "platform": "Keka",
+ "board_token": "sisainfosec",
+ "jobs_url": "https://sisa.ai/careers",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://sisa.com -> DNS failure (wrong domain); web search -> company is SISA Information Security",
+  "https://www.sisainfosec.com/careers/ -> 200, redirects to https://sisa.ai/careers; iframe https://sisainfosec.keka.com/careers/api/embedjobs/8740a3ea-613d-40db-9641-e5d4662a22cd (Keka signal token=sisainfosec)",
+  "embedjobs URL -> 200 Keka Hire embed (jobs loaded client-side; list not counted)"
+ ],
+ "notes": "Company website should be sisa.ai (sisainfosec.com redirects there). Keka adapter exists: token sisainfosec. Job count not verified."
+}

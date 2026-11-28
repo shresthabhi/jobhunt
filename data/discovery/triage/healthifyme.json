@@ -1,0 +1,17 @@
+{
+ "company": "HealthifyMe",
+ "slug": "healthifyme",
+ "verdict": "NO_OPEN_JOBS",
+ "platform": "Darwinbox",
+ "board_token": "healthify.darwinbox.in",
+ "jobs_url": "https://healthify.darwinbox.in/ms/candidatev2/main/careers/allJobs",
+ "api": null,
+ "html": null,
+ "jobs_seen": 0,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.healthifyme.com/careers/ (fetch) -> 200 (earlier 403 not reproduced), 'VIEW OPENINGS' -> https://healthify.darwinbox.in/ms/candidate/careers",
+  "https://healthify.darwinbox.in/ms/candidate/careers (render) -> 200, redirected to /ms/candidatev2/main/careers/home, link text 'We Have 0 Open Jobs'"
+ ],
+ "notes": "Darwinbox board loaded fine in a browser this time. Board explicitly shows 'We Have 0 Open Jobs'. Use the Darwinbox adapter with token healthify.darwinbox.in once Darwinbox is unblocked."
+}

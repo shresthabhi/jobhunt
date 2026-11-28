@@ -1,0 +1,16 @@
+type: json
+verified_from: data/discovery/network/greythr.json
+request:
+  method: POST
+  url: https://greytip.greythr.com/hire/api/career/published_jobs/
+  json: {}
+items_path: data
+fields:
+  job_id: id
+  role_title: title
+  employment_type: job_type
+  description_html: description
+  posted_date: published_on_career_page
+  apply_url: apply_url
+source_platform: Custom (JSON API, greytHR Hire)
+notes: locations are internal ids (e.g. ['4']), not names -> not mapped

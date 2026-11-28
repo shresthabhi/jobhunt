@@ -1,0 +1,28 @@
+{
+ "company": "Dassault Systèmes",
+ "slug": "dassault-systemes",
+ "verdict": "ATS",
+ "platform": "Workday",
+ "board_token": "3ds.wd3.myworkdayjobs.com|3ds|EXTERNAL_CAREER_SITE",
+ "jobs_url": "https://3ds.wd3.myworkdayjobs.com/EXTERNAL_CAREER_SITE",
+ "api": {
+  "method": "POST",
+  "url": "https://3ds.wd3.myworkdayjobs.com/wday/cxs/3ds/EXTERNAL_CAREER_SITE/jobs",
+  "body": "{\"limit\":20,\"offset\":0,\"appliedFacets\":{},\"searchText\":\"\"}",
+  "body_kind": "json",
+  "items_path": "jobPostings",
+  "items_seen": 0,
+  "total": null,
+  "paging": "offset/limit (standard Workday CXS)",
+  "sample_keys": [],
+  "robots_ok": true
+ },
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://3ds.wd3.myworkdayjobs.com/EXTERNAL_CAREER_SITE -> HTTP 500 (Workday signal detected: tenant 3ds, site EXTERNAL_CAREER_SITE)",
+  "POST .../wday/cxs/3ds/EXTERNAL_CAREER_SITE/jobs -> HTTP 422 errorCode HTTP_422"
+ ],
+ "notes": "Workday tenant/site come from the configured careers_url. Right now Workday returns 500/422, which matches the known Workday maintenance/422 issue from 2026-11-27, so no jobs were seen. Use the existing Workday adapter and retry later."
+}

@@ -1,0 +1,18 @@
+{
+ "company": "SPEL Semiconductor",
+ "slug": "spel-semiconductor",
+ "verdict": "UNREACHABLE",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.spel.com (fetch) -> DNS failure (nodename nor servname provided); robots unreachable",
+  "earlier pass: https://spel.com and www.spel.com both unresolvable",
+  "web search -> no official careers page found"
+ ],
+ "notes": "Company domain does not resolve; no alternative official site found in search."
+}

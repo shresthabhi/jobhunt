@@ -1,0 +1,42 @@
+{
+ "company": {
+  "name": "ACKO",
+  "slug": "acko",
+  "platform": "Kula",
+  "board_token": "acko",
+  "api_endpoint": null,
+  "careers_url": "https://careers.kula.ai/acko"
+ },
+ "job_count": 22,
+ "first_job": {
+  "job_id": "28858",
+  "company_name": "ACKO",
+  "role_title": "Manager- Group Health & Personal Accident",
+  "department": "Underwriting",
+  "team": "EB Underwriting",
+  "posted_date": "2026-09-24",
+  "posted_date_raw": "2026-09-24T04:53:51.000Z",
+  "closing_date": null,
+  "closing_date_raw": null,
+  "location_raw": "New Delhi (Remote)",
+  "city": "New Delhi",
+  "state": null,
+  "country": "India",
+  "workplace_type": "onsite",
+  "employment_type": "Full-time",
+  "experience_raw": "4+ years",
+  "experience_min_years": 4.0,
+  "experience_max_years": null,
+  "salary_raw": null,
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "description_text": "About Job\nJob Opportunity for Manager- Group Health & Personal Accident.\nSkills & Qualification\n4+ years of experience into Health & Accident- Group Underwriting\nAbove average educational background.\nCandidate who can collaborate with internal and external stakeholders.\nResponsibilities\nBe responsible for underwriting employer/employee health proposal( B2B2C)\nWork with a team of senior underwriters for end to end management of day to day operations.\nEnsure good TAT on quotations requests, optimize quote conversions and profitability of accounts and portfolio.\nPreparation of proposal forms and ensure the target Loss ratio are achieved.",
+  "description_html": "<h3><strong>About Job</strong></h3><p>Job Opportunity for Manager- Group Health &amp; Personal Accident.</p><p></p><h3><strong>Skills &amp; Qualification</strong></h3><ul><li><p>4+ years of experience into Health &amp; Accident- Group Underwriting</p></li><li><p>Above average educational background.</p></li><li><p>Candidate who can collaborate with internal and external stakeholders.</p><p></p></li></ul><h3><strong>Responsibilities</strong></h3><ul><li><p>Be responsible for underwriting employer/employee health proposal( B2B2C)</p></li><li><p>Work with a team of senior underwriters for end to end management of day to day operations.</p></li><li><p>Ensure good TAT on quotations requests, optimize quote conversions and profitability of accounts and portfolio.</p></li><li><p>Preparation of proposal forms and ensure the target Loss ratio are achieved.</p></li></ul>",
+  "apply_url": "https://careers.kula.ai/acko/28858-manager-group-health-personal-accident",
+  "source_platform": "Kula",
+  "source_url": "https://careers.kula.ai/acko/28858-manager-group-health-personal-accident",
+  "attachments": []
+ }
+}

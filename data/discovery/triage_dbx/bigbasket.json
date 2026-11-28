@@ -1,0 +1,16 @@
+{
+ "company": "BigBasket",
+ "slug": "bigbasket",
+ "verdict": "DARWINBOX_ONLY",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://careers.bigbasket.com/ -> 200, 'BB-Careers'; no JSON-LD; 'Explore Jobs' links to https://bigbasket.darwinbox.in/ms/candidate/careers"
+ ],
+ "notes": "Careers subdomain is a landing page; jobs on Darwinbox."
+}

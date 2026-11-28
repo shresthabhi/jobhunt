@@ -1,0 +1,19 @@
+{
+ "company": "Bharti Airtel",
+ "slug": "bharti-airtel",
+ "verdict": "UNREACHABLE",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.airtel.in/careers/ (fetch) -> ConnectTimeout x4",
+  "https://www.airtel.in/careers/ (render) -> navigation timeout after 30s",
+  "https://careers.airtel.com/ (render; named as careers site on Airtel's LinkedIn per web search) -> host unreachable: ConnectTimeout",
+  "https://www.bharti-airtel.in/careers (from a third-party FAQ) -> DNS failure"
+ ],
+ "notes": "airtel.in homepage loads (earlier pass) but every careers host times out on connect from this network (possible geo/IP filtering). Platform unknown. Retry from a different time/network before concluding anything."
+}

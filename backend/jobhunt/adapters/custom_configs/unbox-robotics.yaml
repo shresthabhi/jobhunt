@@ -1,0 +1,19 @@
+type: json
+verified_from: data/discovery/network/unbox-robotics.json
+request:
+  url: https://admin.unboxrobotics.in/api/front/jobs
+  method: GET
+items_path: jobs
+fields:
+  job_id: id
+  role_title: title
+  department: department
+  location: locations
+  employment_type: type
+  experience: experience
+  posted_date: postedAt
+  description_html: description
+  apply_url: applyUrl
+  source_url: applyUrl
+date_formats:
+  posted_date: epoch_s

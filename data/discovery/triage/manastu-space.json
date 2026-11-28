@@ -1,0 +1,22 @@
+{
+ "company": "Manastu Space",
+ "slug": "manastu-space",
+ "verdict": "HTML_LIST",
+ "platform": "Custom (Webflow CMS)",
+ "board_token": null,
+ "jobs_url": "https://manastuspace.com/careers",
+ "api": null,
+ "html": {
+  "list_url": "https://manastuspace.com/careers",
+  "job_link_example": null,
+  "jobs_on_list_page": 8,
+  "job_page_has_jsonld": null,
+  "paging": "none; Webflow collection list (.w-dyn-item) inline"
+ },
+ "jobs_seen": 8,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://manastuspace.com/careers -> 200, 'Open Roles' section with 8 .w-dyn-item entries, e.g. 'Lead Instrumentation Engineer – Propulsion Testing | Full Time | Navi Mumbai', 'Pressure Vessel Development Lead', 'QA/QC Engineer – Manufacturing'; Apply = mailto:careers@manastuspace.com"
+ ],
+ "notes": "Full description is inline in each item (expand on click); no separate job URLs. Parse .w-dyn-item: first text = title, then type, location. Original careers link redirected to /life-at-manastu in earlier pass; /careers itself returns the list."
+}

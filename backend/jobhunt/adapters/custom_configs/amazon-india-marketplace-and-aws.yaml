@@ -1,0 +1,27 @@
+type: json
+verified_from: data/discovery/network/amazon-india-marketplace-and-aws.json
+request:
+  url: https://www.amazon.jobs/en/search.json?country=IND&offset={offset}&result_limit=100&sort=recent
+  method: GET
+pagination:
+  kind: offset
+  start: 0
+  size: 100
+  max_pages: 40
+  total_path: hits
+items_path: jobs
+base_url: https://www.amazon.jobs
+fields:
+  job_id: id_icims
+  role_title: title
+  department: job_category
+  team: team.label
+  location: normalized_location
+  city: city
+  employment_type: job_schedule_type
+  posted_date: posted_date
+  description_html: description
+  source_url: job_path
+  apply_url: url_next_step
+date_formats:
+  posted_date: human

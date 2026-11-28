@@ -1,0 +1,24 @@
+{
+ "company": "SuperGaming",
+ "slug": "supergaming",
+ "verdict": "ATS",
+ "platform": "GoHire",
+ "board_token": "supergaming-zikxnf8m",
+ "jobs_url": "https://jobs.gohire.io/supergaming-zikxnf8m",
+ "api": null,
+ "html": {
+  "list_url": "https://jobs.gohire.io/supergaming-zikxnf8m",
+  "job_link_example": null,
+  "jobs_on_list_page": 1,
+  "job_page_has_jsonld": null,
+  "paging": "none"
+ },
+ "jobs_seen": 1,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://www.supergaming.com/careers.html -> no listings; per search snippet says to write to hiring@supergaming.com",
+  "web search -> jobs.gohire.io/supergaming-zikxnf8m/game-designer-250815",
+  "https://jobs.gohire.io/supergaming-zikxnf8m (render) -> 'We have 1 open job! ... Roblox Game Developer Pune, India Posted 13 June, 2026'"
+ ],
+ "notes": "GoHire (unadapted). Board is not linked from the company careers page; found via web search. List renders client-side; no job JSON XHR flagged."
+}

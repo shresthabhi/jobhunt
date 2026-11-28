@@ -1,0 +1,42 @@
+{
+ "company": {
+  "name": "Astrome",
+  "slug": "astrome",
+  "platform": "Workable",
+  "board_token": "570068",
+  "api_endpoint": "https://apply.workable.com/api/v1/widget/accounts/570068",
+  "careers_url": "https://astrome.co/career/"
+ },
+ "job_count": 8,
+ "first_job": {
+  "job_id": "763A530542",
+  "company_name": "Astrome",
+  "role_title": "C++ Software Developer",
+  "department": "Software",
+  "team": null,
+  "posted_date": "2026-09-07",
+  "posted_date_raw": "2026-09-07T00:00:00.000Z",
+  "closing_date": null,
+  "closing_date_raw": null,
+  "location_raw": "Bengaluru, Karnataka, India",
+  "city": "Bengaluru",
+  "state": "Karnataka",
+  "country": "India",
+  "workplace_type": "onsite",
+  "employment_type": "Full-time",
+  "experience_raw": null,
+  "experience_min_years": null,
+  "experience_max_years": null,
+  "salary_raw": null,
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "description_text": "Do you like tinkering and programming hardware? Do you feel that urge to see things working together as a system? We have deeply engaging embedded systems requirements which are sure to take you down the rabbit hole. Interested?\n\nExperience in abstraction and algorithmic thinking.\n\nNinja of debugging and logical reasoning.\n\nDesign, develop and implement program and process improvements.\n\nJob Requirement:\nBachelor's in ECE,/EE\nStrong knowledge and 2 years of experience in C++ programming (not just C)\nHands on experience in Linux programming.\nHands on experience in an embedded device\nDesired:\nHands-on experience with network/wireless product\nHands-on experience in Python\nHands-on experience in I2C, SPI, UART and such serial communication protocols\nHands-on experience in device drivers and board bring-up in Linux and FreeRTOS.\nExperience in memory mapped devices in Linux and RTOS environments.\nExperience in PHY/MAC layer drivers for Linux.\nExperience in automated testing.\n\nWe offer great career growth, ESOPs, Gratuity, PF and Health Insurance.",
+  "description_html": "<p>Do you like tinkering and programming hardware? Do you feel that urge to see things working together as a system? We have deeply engaging embedded systems requirements which are sure to take you down the rabbit hole. Interested?</p><p></p><ul> <li>Experience in abstraction and algorithmic thinking.</li> <li>Ninja of debugging and logical reasoning.</li> <li>Design, develop and implement program and process improvements.</li> </ul>\n<p><strong>Job Requirement:</strong></p><ul><li>Bachelor's in ECE,/EE </li><li>Strong knowledge and 2 years of experience in C++ programming (not just C) </li><li>Hands on experience in Linux programming.</li><li>Hands on experience in an embedded device</li></ul><p><strong>Desired:</strong></p><ul><li>Hands-on experience with network/wireless product</li><li>Hands-on experience in Python</li><li>Hands-on experience in I2C, SPI, UART and such serial communication protocols</li><li>Hands-on experience in device drivers and board bring-up in Linux and FreeRTOS.</li><li>Experience in memory mapped devices in Linux and RTOS environments.</li><li>Experience in PHY/MAC layer drivers for Linux.</li><li>Experience in automated testing.</li></ul>\n<p>We offer great career growth, ESOPs, Gratuity, PF and Health Insurance.</p>",
+  "apply_url": "https://apply.workable.com/j/763A530542/apply",
+  "source_platform": "Workable",
+  "source_url": "https://apply.workable.com/j/763A530542",
+  "attachments": []
+ }
+}

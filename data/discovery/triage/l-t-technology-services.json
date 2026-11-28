@@ -1,0 +1,25 @@
+{
+ "company": "L&T Technology Services",
+ "slug": "l-t-technology-services",
+ "verdict": "ATS",
+ "platform": "SenseHQ (career site)",
+ "board_token": "ltts (ltts.sensehq.com)",
+ "jobs_url": "https://ltts.sensehq.com/careers",
+ "api": null,
+ "html": {
+  "list_url": "https://ltts.sensehq.com/careers",
+  "job_link_example": null,
+  "jobs_on_list_page": 10,
+  "job_page_has_jsonld": false,
+  "paging": "Next.js page: __NEXT_DATA__ props.pageProps.jobsData = {rows:[10], count:222}; how to request later pages not seen"
+ },
+ "jobs_seen": 10,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://www.ltts.com/careers (plain fetch) -> 200 now; links /careers/india and /careers/americas",
+  "https://www.ltts.com/careers/india (plain fetch) -> embeds <script src='https://ltts.sensehq.com/careers/js/sense-career-inject.js'> with senseOnReadyStateChange('https://ltts.sensehq.com')",
+  "render of https://www.ltts.com/careers/india -> Akamai 'Access Denied' 403 (browser blocked; plain HTTP is fine)",
+  "https://ltts.sensehq.com/careers (fetch) -> 'Job openings at LTTS', __NEXT_DATA__ jobsData count=222, rows=10 (keys id,title,department,location,job_status,description_external,...); departments incl. 'LTTS India' (Vadodara, Bangalore)"
+ ],
+ "notes": "ltts.com is behind Akamai: headless browsers get 403, plain fetch gets 200. The jobs live on SenseHQ (not adapted): 222 open across the US/Canada/Mexico/India branches. The SSR page holds only the first 10 rows, so an adapter needs SenseHQ's paging/API, which wasn't seen. A render of ltts.sensehq.com should expose the XHR when scrolling or filtering."
+}

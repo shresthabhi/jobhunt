@@ -1,0 +1,18 @@
+{
+ "company": "Square Yards",
+ "slug": "square-yards",
+ "verdict": "BLOCKED_BOT_WALL",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.squareyards.com/career",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://squareyards.com -> earlier pass 403 'Access Denied'",
+  "https://www.squareyards.com/career -> plain fetch 200 but 'Open Positions' accordion (<div class=\"accordionBox\">) is empty; jobs injected by JS per department tab (Sales, Technology, Marketing, CR, HR, Interior Company)",
+  "https://www.squareyards.com/career -> render: 403 'Access Denied' (Akamai edgesuite error page)"
+ ],
+ "notes": "Static HTML has no jobs or visible API URL; the browser render that would load them is blocked by Akamai. Stopped per rules."
+}

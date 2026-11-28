@@ -1,0 +1,13 @@
+type: browser
+evidence: >-
+  careers.arm.com is a Radancy (TalentBrew) site: /search-jobs lists jobs (566 in 30 pages on
+  2026-11-28), further pages at /search-jobs?p=N; job pages /job/{city}/{title}/33099/{id} carry
+  schema.org JobPosting JSON-LD. The iCIMS links on the site are candidate logins only.
+list_url: https://careers.arm.com/search-jobs
+render_list: false
+paging:
+  url: https://careers.arm.com/search-jobs?p={page}
+  start: 2
+  max_pages: 60
+job_link_regex: ^https://careers\.arm\.com/job/[^/]+/[^/]+/33099/\d+$
+max_jobs: 1200

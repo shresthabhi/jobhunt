@@ -1,0 +1,10 @@
+type: json
+verified_from: data/discovery/network/lava-international.json
+request:
+  url: https://lavamobiles.com/api/openpositionlist
+  method: GET
+items_path: $
+fields:
+  job_id: id
+  role_title: designation
+  experience: experience_year

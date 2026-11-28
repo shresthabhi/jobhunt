@@ -1,0 +1,13 @@
+{
+ "0689fb73a9224a0d": "GET https://jobs.amdocs.com/api/pcsx/position_details?position_id=563431015280000&domain=amdocs.com&hl=en",
+ "3117704aa73df7a1": "GET https://jobs.amdocs.com/api/pcsx/position_details?position_id=563431015278928&domain=amdocs.com&hl=en",
+ "3b07548037377a97": "GET https://jobs.amdocs.com/api/pcsx/position_details?position_id=563431015280194&domain=amdocs.com&hl=en",
+ "3da68915e11a5188": "GET https://jobs.amdocs.com/api/pcsx/position_details?position_id=563431014933815&domain=amdocs.com&hl=en",
+ "43998fa4c69db390": "GET https://jobs.amdocs.com/api/pcsx/position_details?position_id=563431015280162&domain=amdocs.com&hl=en",
+ "90e09b50bfce9140": "GET https://jobs.amdocs.com/api/pcsx/position_details?position_id=563431015289580&domain=amdocs.com&hl=en",
+ "94ff0b844fe1daea": "GET https://jobs.amdocs.com/api/pcsx/position_details?position_id=563431015221080&domain=amdocs.com&hl=en",
+ "9fe06b1550f37ddc": "GET https://jobs.amdocs.com/api/pcsx/position_details?position_id=563431015280145&domain=amdocs.com&hl=en",
+ "ad334fb799836acb": "GET https://jobs.amdocs.com/api/pcsx/position_details?position_id=563431015280195&domain=amdocs.com&hl=en",
+ "bf67a5e30f802240": "GET https://jobs.amdocs.com/api/pcsx/search?domain=amdocs.com&query=&location=India&start=0&sort_by=timestamp",
+ "d80a545cf40d88db": "GET https://jobs.amdocs.com/api/pcsx/position_details?position_id=563431015329237&domain=amdocs.com&hl=en"
+}

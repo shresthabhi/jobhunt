@@ -1,0 +1,17 @@
+{
+ "company": "Systemantics",
+ "slug": "systemantics",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.systemantics.com/careers/",
+ "api": null,
+ "html": null,
+ "jobs_seen": 0,
+ "india_jobs_seen": null,
+ "evidence": [
+  "fetch https://systemantics.com/careers -> https://www.systemantics.com/careers/: culture text + 'Join Us' resume-upload form ('Basic requirement for employment as a member of the technical staff is an engineering degree'); no job list",
+  "render of the same page did not complete (also timed out in the earlier pass)"
+ ],
+ "notes": "Resume form only; no openings published."
+}

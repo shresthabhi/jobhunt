@@ -1,0 +1,16 @@
+{
+ "company": "boAt (Imagine Marketing)",
+ "slug": "boat-imagine-marketing",
+ "verdict": "EXTERNAL_BOARD_ONLY",
+ "platform": "LinkedIn",
+ "board_token": null,
+ "jobs_url": "https://www.linkedin.com/company/boat-lifestyle/jobs/",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "fetch https://www.boat-lifestyle.com/pages/boat-careers -> 'Apply on LinkedIn' -> linkedin.com/company/boat-lifestyle/jobs/ and mailto:Careers@imaginemarketingindia.com; no job list"
+ ],
+ "notes": "Careers URL is /pages/boat-careers (/pages/careers is 404). LinkedIn not fetched by policy."
+}

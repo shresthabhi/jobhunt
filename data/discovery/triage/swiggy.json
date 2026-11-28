@@ -1,0 +1,38 @@
+{
+ "company": "Swiggy",
+ "slug": "swiggy",
+ "verdict": "JSON_API",
+ "platform": "Custom site feed (postings hosted on SmartRecruiters, company SWIGGY)",
+ "board_token": "SWIGGY",
+ "jobs_url": "https://careers.swiggy.in/explore-jobs",
+ "api": {
+  "method": "GET",
+  "url": "https://careers.swiggy.in/api/jobs.json",
+  "body": null,
+  "body_kind": "none",
+  "items_path": "jobs",
+  "items_seen": 152,
+  "total": 152,
+  "paging": "none; full list in one static JSON (has generatedAt timestamp)",
+  "sample_keys": [
+   "t",
+   "c",
+   "l",
+   "b",
+   "e",
+   "r",
+   "h",
+   "d",
+   "u"
+  ],
+  "robots_ok": true
+ },
+ "html": null,
+ "jobs_seen": 152,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://careers.swiggy.in/explore-jobs -> render: SPA 'Explore Open Roles', location facets Bengaluru (29), Mumbai (22)...; XHR GET https://careers.swiggy.in/api/jobs.json",
+  "https://careers.swiggy.in/api/jobs.json -> 200 application/json, total=152, jobs[152]; item e.g. t='Growth Manager', c='Surat', l='Surat, India', b='Food Marketplace', e='Permanent', d=epoch ms, u=https://jobs.smartrecruiters.com/SWIGGY/6000000001612923-growth-manager"
+ ],
+ "notes": "Keys: t=title, c=city, l=location, b=business unit, e=employment type, d=posted (epoch ms), u=SmartRecruiters apply URL (don't fetch SR; its robots blocks us). r/h look like remote/hybrid flags (0/1) - unverified. Use the swiggy.in feed directly."
+}

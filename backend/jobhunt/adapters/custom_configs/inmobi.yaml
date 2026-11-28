@@ -1,0 +1,6 @@
+type: browser
+auto_generated: true
+list_url: https://www.inmobi.com/company/careers
+job_link_regex: ^https://www\.inmobi\.com/company/openings/[^?#]+
+max_jobs: 200
+evidence: 63 links matched on the rendered page during discovery

@@ -1,0 +1,18 @@
+{
+ "company": "Optiemus Infracom",
+ "slug": "optiemus-infracom",
+ "verdict": "NO_CAREERS_PAGE",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://optiemus.com -> 200 (www.optiemus.com), nav: Who We Are, What We Do, Brands, Investor Relations...; no careers link",
+  "https://www.optiemus.com/careers -> 404",
+  "web search -> no careers page found"
+ ],
+ "notes": "Earlier pass timed out; site loads fine now."
+}

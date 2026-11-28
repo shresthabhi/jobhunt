@@ -1,0 +1,16 @@
+{
+ "company": "Vinculum Group",
+ "slug": "vinculum-group",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.vinculumgroup.com/career/",
+ "api": null,
+ "html": null,
+ "jobs_seen": 0,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.vinculumgroup.com/career/ -> 200, 'Upload your resume and we will contact you when a suitable opening becomes available' + internship 'Apply Here' anchor (#job-Apply-now); no job list"
+ ],
+ "notes": "Resume-upload only; no openings listed."
+}

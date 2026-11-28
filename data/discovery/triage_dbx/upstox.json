@@ -1,0 +1,27 @@
+{
+ "company": "Upstox",
+ "slug": "upstox",
+ "verdict": "OWN_SITE_HTML_NO_JSONLD",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://upstox.com/careers/",
+ "api": null,
+ "html": {
+  "list_url": "https://upstox.com/careers/",
+  "job_link_regex": null,
+  "job_link_example": null,
+  "jobs_on_list_page": 12,
+  "job_page_has_jsonld": false,
+  "needs_render": false,
+  "paging": "none (all 12 on one page)",
+  "embedded_json": "\"initialJobs\":[...] inside self.__next_f.push RSC payload"
+ },
+ "jobs_seen": 12,
+ "india_jobs_seen": 12,
+ "evidence": [
+  "https://upstox.com/careers/ -> 200 (plain GET); server-rendered list '12 open positions'; Next.js RSC payload in HTML contains \"initialJobs\":[{id,title,department,location,locationType,workType,description,requirements,responsibilities,postedDate,isActive}] (12 items)",
+  "render https://upstox.com/careers/ -> 0 job-like JSON XHRs, no job links (cards are role=button)",
+  "https://upstox.com/careers/a69d777abc807b/ -> 404 (no per-job page at that path)"
+ ],
+ "notes": "All 12 jobs (Mumbai/Bangalore) are in the plain HTML of the careers page as an embedded JSON array 'initialJobs' (escaped inside self.__next_f.push RSC chunks). Fields: title, department, location, locationType, workType, short description, requirements, postedDate (ISO). IDs look like Darwinbox job ids (e.g. a69d777abc807b) but no Darwinbox link in the HTML. No individual job pages / no JobPosting JSON-LD; description is only a one-line summary. Parse by un-escaping the RSC string and extracting the initialJobs array."
+}

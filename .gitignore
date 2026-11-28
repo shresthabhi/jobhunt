@@ -1,0 +1,17 @@
+.env
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+frontend/dist/
+data/jobhunt.db*
+data/cache/
+data/jobs/
+*.log
+.DS_Store
+# generated run output (rebuilt by scrapes / discovery)
+data/scrape/
+data/discovery/raw/
+data/discovery/network/
+reports/

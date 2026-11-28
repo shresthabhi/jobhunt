@@ -1,0 +1,25 @@
+{
+ "company": "Emeritus",
+ "slug": "emeritus",
+ "verdict": "OWN_SITE_HTML_NO_JSONLD",
+ "platform": "own_site",
+ "board_token": null,
+ "jobs_url": "https://careers.emeritus.org/jobs/",
+ "api": null,
+ "html": {
+  "list_url": "https://careers.emeritus.org/jobs/",
+  "job_link_regex": "https://emeritus\\.darwinbox\\.in/ms/candidate/careers/([a-f0-9]+)",
+  "job_link_example": "https://emeritus.darwinbox.in/ms/candidate/careers/a6b07facf967d0",
+  "jobs_on_list_page": 38,
+  "job_page_has_jsonld": false,
+  "needs_render": true,
+  "paging": "none seen (single page)"
+ },
+ "jobs_seen": 38,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://careers.emeritus.org/jobs/ -> 200 (plain fetch), no jobs in visible text, no ATS signal, no JSON-LD",
+  "render https://careers.emeritus.org/jobs/ -> table 'Job Title | Sub-Department | Location | Employee Type | Job Posted On' with 38 rows linked (link list may be capped), every job link points to https://emeritus.darwinbox.in/ms/candidate/careers/<id> (e.g. a6b07facf967d0 'Lecturer- Biomedical Sciences, University of Liverpool, Bengaluru'); 0 job-like JSON XHRs"
+ ],
+ "notes": "Own WordPress page shows a JS-built table of Darwinbox jobs (data not seen as an XHR; probably inline in the 588KB HTML). Fields visible on list: title, sub-department, location (e.g. 'Bangalore, Karnataka, India (OL_10)'), employee type, posted date (DD-MM-YYYY). Job detail pages are on Darwinbox (blocked) so no description/JSON-LD available; a list-only scraper via render is possible. All visible locations are India."
+}

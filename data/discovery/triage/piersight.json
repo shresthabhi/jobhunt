@@ -1,0 +1,23 @@
+{
+ "company": "PierSight",
+ "slug": "piersight",
+ "verdict": "HTML_LIST",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://piersight.space/company/careers",
+ "api": null,
+ "html": {
+  "list_url": "https://piersight.space/company/careers",
+  "job_link_example": null,
+  "jobs_on_list_page": 8,
+  "job_page_has_jsonld": null,
+  "paging": "none"
+ },
+ "jobs_seen": 8,
+ "india_jobs_seen": true,
+ "evidence": [
+  "render https://piersight.space/company/careers -> 'Find your team' section: Sr. Embedded Hardware Engineer, AOCS Engineer, Spacecraft Technical Assistant, Lead/ Sr. Spacecraft Structures Engineer, Sr. Antenna Design Engineer, Satellite Flight Controller, Accounts Executive, Junior Associate - Finance & Accounts (all Ahmedabad)",
+  "no job JSON XHR, no ATS, no per-job links captured"
+ ],
+ "notes": "Jobs grouped by team with title, experience, location. Needs render (fetch earlier showed none); no per-job URLs seen."
+}

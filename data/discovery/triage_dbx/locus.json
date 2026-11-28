@@ -1,0 +1,12 @@
+{
+ "company": "Locus", "slug": "locus",
+ "verdict": "DARWINBOX_ONLY",
+ "platform": "darwinbox", "board_token": "locus.darwinbox.in",
+ "jobs_url": null, "api": null, "html": null,
+ "jobs_seen": null, "india_jobs_seen": null,
+ "evidence": [
+  "https://locus.sh/careers -> 200 (final https://locus.sh/careers/), landing page only; 'Explore Open Roles' and 'Browse All Roles' link to https://locus.darwinbox.in/ms/candidate/careers; no job listings, no JobPosting JSON-LD",
+  "https://locus.sh/jobs -> 200 but redirected to homepage https://locus.sh/; only links back to /careers/"
+ ],
+ "notes": "Own site lists no jobs; all roles live on Darwinbox (not fetched, per rules)."
+}

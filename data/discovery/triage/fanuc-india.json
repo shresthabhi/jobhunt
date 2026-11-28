@@ -1,0 +1,24 @@
+{
+ "company": "FANUC India",
+ "slug": "fanuc-india",
+ "verdict": "HTML_LIST",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.fanucindia.com/career/explore-opportunities",
+ "api": null,
+ "html": {
+  "list_url": "https://www.fanucindia.com/career/explore-opportunities",
+  "job_link_example": "https://www.fanucindia.com/explore-opportunities/service-engineer",
+  "jobs_on_list_page": 6,
+  "job_page_has_jsonld": false,
+  "paging": "none seen (has a Search box)"
+ },
+ "jobs_seen": 6,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.fanucindia.com/careers -> 'See Openings' link /career/explore-opportunities",
+  "https://www.fanucindia.com/career/explore-opportunities (plain fetch, server-rendered) -> 6 /explore-opportunities/<slug> links (rcrd-engineer, robot-tech-support, engineer-sr-engineer, service-engineer, customer-service-representative, assistant-manager)",
+  "https://www.fanucindia.com/explore-opportunities/service-engineer -> 200, title 'Service Engineer', no JobPosting JSON-LD"
+ ],
+ "notes": "A plain fetch works (no JS needed). Use www (apex fanucindia.com timed out). The rendered page loads a Cloudflare Turnstile widget (probably for the apply form), but the list and job pages were served fine."
+}

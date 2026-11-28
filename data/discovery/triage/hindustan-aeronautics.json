@@ -1,0 +1,36 @@
+{
+ "company": "Hindustan Aeronautics",
+ "slug": "hindustan-aeronautics",
+ "verdict": "JSON_API",
+ "platform": "in-house WordPress REST (hal/v1)",
+ "board_token": null,
+ "jobs_url": "https://hal-india.co.in/career",
+ "api": {
+  "method": "POST",
+  "url": "https://hal-india.co.in/backend/wp-json/hal/v1/career?lang=en",
+  "body": "{}",
+  "body_kind": "json",
+  "items_path": "career",
+  "items_seen": 12,
+  "total": null,
+  "paging": "none seen (all current notices returned); site also has hal/v1/division and today_career/corrigendum_count_career endpoints",
+  "sample_keys": [
+   "id",
+   "division_id",
+   "division",
+   "title",
+   "floated_date",
+   "activeupto"
+  ],
+  "robots_ok": true
+ },
+ "html": null,
+ "jobs_seen": 12,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://hal-india.co.in (render) -> top menu JSON hal/v1/topmenu has 'Careers' -> /career",
+  "https://hal-india.co.in/career (render) -> 'All recruitment notices will be published here'; table of notices by division with Floated on / Due date (e.g. Avionics Division Korwa apprentices, due 01-12-2026); XHR POST backend/wp-json/hal/v1/career?lang=en",
+  "json POST https://hal-india.co.in/backend/wp-json/hal/v1/career?lang=en body {} -> 200, career[] with 12 items"
+ ],
+ "notes": "These are PSU recruitment notices (advertisements, apprentices, visiting consultants, result lists), not normal job postings, and some are result/corrigendum notices. Notices usually link to PDFs under /backend/wp-content/uploads/career/. The browser's exact POST body wasn't captured, but '{}' works. Plain fetch of the homepage is fine (the earlier timeout was transient); the homepage also loads a Cloudflare Turnstile widget, but it didn't block anything."
+}

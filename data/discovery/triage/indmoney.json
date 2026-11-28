@@ -1,0 +1,18 @@
+{
+ "company": "INDmoney",
+ "slug": "indmoney",
+ "verdict": "BLOCKED_BOT_WALL",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.indmoney.com/careers",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://indmoney.com (earlier discovery) -> homepage has no careers link",
+  "https://www.indmoney.com/careers (fetch) -> 403 Cloudflare 'Just a moment...' managed challenge",
+  "web search -> only aggregator listings, no ATS board found"
+ ],
+ "notes": "Careers URL exists but is behind a Cloudflare challenge; stopped there."
+}

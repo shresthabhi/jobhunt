@@ -1,0 +1,23 @@
+{
+ "company": "Waaree Energies",
+ "slug": "waaree-energies",
+ "verdict": "HTML_LIST",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.waaree.com/careers/",
+ "api": null,
+ "html": {
+  "list_url": "https://www.waaree.com/careers/",
+  "job_link_example": null,
+  "jobs_on_list_page": 3,
+  "job_page_has_jsonld": null,
+  "paging": "'View More' button; full list presumably on career.waaree.com (unreachable)"
+ },
+ "jobs_seen": 3,
+ "india_jobs_seen": true,
+ "evidence": [
+  "render https://www.waaree.com/careers/ -> filters + 3 cards (Chief Operating Officer- Battery Business, Chief Financial Officer- Battery Business, Chief Executive Officer- Battery Business) with 'Apply Now', 'View More'",
+  "'Apply Now' -> https://career.waaree.com/ ; render -> ConnectError: certificate is expired"
+ ],
+ "notes": "Next.js page shows a few featured jobs; the real portal career.waaree.com has an expired TLS certificate so it could not be inspected. Re-check later; it may be the actual ATS."
+}

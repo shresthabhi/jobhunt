@@ -1,0 +1,40 @@
+{
+ "company": "Apna",
+ "slug": "apna",
+ "verdict": "ATS",
+ "platform": "Workable",
+ "board_token": "apna",
+ "jobs_url": "https://careers.apna.co/",
+ "api": {
+  "method": "POST",
+  "url": "https://apply.workable.com/api/v3/accounts/apna/jobs",
+  "body": "{\"query\":\"\",\"department\":[],\"location\":[],\"workplace\":[],\"worktype\":[]}",
+  "body_kind": "json",
+  "items_path": "$.results",
+  "items_seen": 10,
+  "total": 124,
+  "paging": "response has nextPage token; pass it as 'token' in the next POST body (standard Workable v3)",
+  "sample_keys": [
+   "id",
+   "shortcode",
+   "title",
+   "remote",
+   "location",
+   "locations",
+   "state",
+   "published",
+   "department",
+   "workplace"
+  ],
+  "robots_ok": true
+ },
+ "html": null,
+ "jobs_seen": 10,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://apna.co/careers -> redirects to https://careers.apna.co (title 'Apna - Current Openings')",
+  "render https://careers.apna.co -> POST https://careers.apna.co/api/v3/accounts/apna/jobs, 10 items, total=124; Workable signal",
+  "json POST https://apply.workable.com/api/v3/accounts/apna/jobs -> 200, results e.g. 'Quality and Training Lead' Bengaluru, nextPage token"
+ ],
+ "notes": "careers.apna.co is a Workable custom-domain board; existing Workable adapter with account 'apna' should work."
+}

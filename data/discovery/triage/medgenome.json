@@ -1,0 +1,23 @@
+{
+ "company": "MedGenome",
+ "slug": "medgenome",
+ "verdict": "HTML_LIST",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.signiosbio.com/careers/",
+ "api": null,
+ "html": {
+  "list_url": "https://www.signiosbio.com/careers/",
+  "job_link_example": "https://www.signiosbio.com/careers-ngs-research-associate/",
+  "jobs_on_list_page": 4,
+  "job_page_has_jsonld": false,
+  "paging": "none; static WordPress page"
+ },
+ "jobs_seen": 4,
+ "india_jobs_seen": false,
+ "evidence": [
+  "fetch https://www.medgenome.com/careers/ -> 403, empty body",
+  "fetch https://www.signiosbio.com/careers/ -> 'MedGenome US is now Signios Bio'; 4 'Apply now' links e.g. /careers-associate-project-manager/, /careers-ngs-research-associate/, /careers-business-development-manager-multiomics/, /careers-sales-enablement-specialist; locations Foster City, CA / Remote"
+ ],
+ "notes": "This is MedGenome's US arm (renamed Signios Bio); all visible jobs are US. MedGenome India's own careers page (medgenome.com/careers) returns 403 to us. Per-job pages are WordPress posts with slug 'careers-<title>'."
+}

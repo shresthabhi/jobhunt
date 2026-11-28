@@ -1,0 +1,6 @@
+type: browser
+auto_generated: true
+list_url: https://www.apple.com/careers/in/
+job_link_regex: ^https://www\.apple\.com/careers/[^?#]+
+max_jobs: 200
+evidence: 9 links matched on the rendered page during discovery

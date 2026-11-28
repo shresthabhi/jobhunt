@@ -1,0 +1,17 @@
+{
+ "company": "InCred",
+ "slug": "incred",
+ "verdict": "NO_OPEN_JOBS",
+ "platform": "Custom (incred.com)",
+ "board_token": null,
+ "jobs_url": "https://incred.com/Career-Page/",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://incred.com/Career-Page/ (render+fetch) -> 200, 'Check out the open positions below' with tabs InCred Finance / Capital / Wealth / Asset Management / Money, followed by 'No Current Opening'",
+  "page text: 'Drop us an email at jobs@incred.com ... tech.jobs@incred.com ... Follow us on LinkedIn for the latest job updates'"
+ ],
+ "notes": "'No Current Opening' seen for the default (InCred Finance) tab; other subsidiary tabs not individually clicked, no job XHR observed in render. Re-check later; listing would be on the same page."
+}

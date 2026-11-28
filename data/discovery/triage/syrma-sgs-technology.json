@@ -1,0 +1,24 @@
+{
+ "company": "Syrma SGS Technology",
+ "slug": "syrma-sgs-technology",
+ "verdict": "HTML_LIST",
+ "platform": "Custom WordPress (syrmasgs.com)",
+ "board_token": null,
+ "jobs_url": "https://syrmasgs.com/job-listing/",
+ "api": null,
+ "html": {
+  "list_url": "https://syrmasgs.com/job-listing/",
+  "job_link_example": "https://syrmasgs.com/jobs/quality-head/",
+  "jobs_on_list_page": 7,
+  "job_page_has_jsonld": true,
+  "paging": "none seen (7 jobs on one page)"
+ },
+ "jobs_seen": 7,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://syrmasgs.com (fetch) -> 200, nav 'Jobs' -> /job-listing/",
+  "https://syrmasgs.com/job-listing/ (fetch) -> 200, 7 job links /jobs/<slug>/ e.g. 'Quality Head', 'Power Electronics Lead / Architect', 'Asst. Manager/Senior Engineer – NPI, Full Time, Manesar'",
+  "https://syrmasgs.com/jobs/quality-head/ (fetch) -> 200, JobPosting JSON-LD present"
+ ],
+ "notes": "Earlier discovery timeout was the browser; plain fetch works. Detail pages have JobPosting JSON-LD, so list links + schema_org parsing would do."
+}

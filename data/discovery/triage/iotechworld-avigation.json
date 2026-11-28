@@ -1,0 +1,17 @@
+{
+ "company": "IoTechWorld Avigation",
+ "slug": "iotechworld-avigation",
+ "verdict": "NO_CAREERS_PAGE",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "fetch https://iotechworld.com/careers -> tiny SPA shell; render -> '404 OOPS! SOMETHING WENT WRONG' (nav has CAREER item pointing here)",
+  "web search -> only third-party boards (foundit, embedded.jobs)"
+ ],
+ "notes": "Career page link exists in nav but the page renders a 404."
+}

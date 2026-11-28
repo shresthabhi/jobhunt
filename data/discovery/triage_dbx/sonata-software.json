@@ -1,0 +1,18 @@
+{
+ "company": "Sonata Software",
+ "slug": "sonata-software",
+ "verdict": "DARWINBOX_ONLY",
+ "platform": "Darwinbox",
+ "board_token": "sonataone.darwinbox.in",
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.sonata-software.com/careers -> 200; links only to https://sonataone.darwinbox.in/ms/candidatev2/main/careers/home; no JSON-LD",
+  "https://www.sonata-software.com/careers/explore -> 404",
+  "render https://www.sonata-software.com/careers -> 0 job-like JSON, no job links"
+ ],
+ "notes": "Own page is a landing page; jobs only on Darwinbox (sonataone)."
+}

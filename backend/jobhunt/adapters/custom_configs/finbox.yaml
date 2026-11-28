@@ -1,0 +1,18 @@
+type: json
+verified_from: data/discovery/network/finbox.json
+request:
+  url: https://app.reczee.com/api/v1/requisitions/get-open-requisitions?company_slug=finbox
+  method: GET
+items_path: data.requisitions
+fields:
+  job_id: id
+  role_title: title
+  department: department.title
+  location: locations[*].city
+  country: locations[0].country
+  employment_type: job_type_display
+  experience_min: experience_range[0]
+  experience_max: experience_range[1]
+  posted_date: posted_on
+  description_html: job_description
+source_platform: Custom (JSON API, Reczee)

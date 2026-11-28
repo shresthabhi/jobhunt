@@ -1,0 +1,17 @@
+{
+ "company": "CtrlS Datacenters",
+ "slug": "ctrls-datacenters",
+ "verdict": "BLOCKED_ROBOTS",
+ "platform": "SAP SuccessFactors (legacy career44.sapsf.com)",
+ "board_token": "cloudcserv",
+ "jobs_url": "https://career44.sapsf.com/career?company=cloudcserv&site=VjQtMC1hMS1wbW5IRWROYVR3VmVZelljMXdVREtWZk1PblpGVnYzTkxOcjdmUUxjT3c%3d",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.ctrls.com/careers (fetch) -> 200, 'Explore Careers' / 'Join Our Team' link to career44.sapsf.com/career?company=cloudcserv&site=...",
+  "career44.sapsf.com (render) -> SKIPPED: robots.txt Disallow rule"
+ ],
+ "notes": "Legacy SuccessFactors-hosted career site; the project's SuccessFactors adapter docs note legacy career{N}.sapsf/successfactors hosts disallow crawling. No RMK (custom-domain) site seen."
+}

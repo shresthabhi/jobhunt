@@ -1,0 +1,23 @@
+{
+ "company": "Bharat Electronics",
+ "slug": "bharat-electronics",
+ "verdict": "HTML_LIST",
+ "platform": "Custom (WordPress, PSU recruitment notices)",
+ "board_token": null,
+ "jobs_url": "https://bel-india.in/job-notifications/",
+ "api": null,
+ "html": {
+  "list_url": "https://bel-india.in/job-notifications/",
+  "job_link_example": "https://bel-india.in/wp-content/uploads/2026/11/AdvertisementTE-I.pdf",
+  "jobs_on_list_page": 8,
+  "job_page_has_jsonld": false,
+  "paging": "none seen; location filter 'Search job / All Location' on the page"
+ },
+ "jobs_seen": 8,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://bel-india.in -> language splash; https://bel-india.in/homepage/ -> nav link 'Job Notifications'",
+  "https://bel-india.in/job-notifications/ -> 200, 8 notices (div.career-result-box > h2), e.g. 'Selection of Trainee Engineers for Panchkula Unit', 'RECRUITMENT FOR THE POST OF MEDICAL OFFICER (E-II) ON FIXED TERM BASIS FOR BEL-NAVI MUMBAI', 'WALK-IN SELECTION FOR THE POST OF TRAINEE ENGINEER-I FOR BEL KOTDWAR'; each with PDF advertisement links"
+ ],
+ "notes": "Government PSU: each notice may cover several posts; details are in PDFs. Page says 'All recruitments at Bharat Electronics Limited are advertised through this official website'. Parse h2 titles + PDF links; no per-job HTML pages."
+}

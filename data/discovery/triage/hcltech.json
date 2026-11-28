@@ -1,0 +1,24 @@
+{
+ "company": "HCLTech",
+ "slug": "hcltech",
+ "verdict": "ATS",
+ "platform": "SAP SuccessFactors (Career Site Builder)",
+ "board_token": "careers.hcltech.com",
+ "jobs_url": "https://careers.hcltech.com/go/India/9553955/",
+ "api": null,
+ "html": {
+  "list_url": "https://careers.hcltech.com/go/India/9553955/",
+  "job_link_example": "https://careers.hcltech.com/job/Senior-Technical-Lead/166987-en_US",
+  "jobs_on_list_page": 10,
+  "job_page_has_jsonld": true,
+  "paging": "CSB category page; standard ?startrow= paging not checked"
+ },
+ "jobs_seen": 10,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://www.hcltech.com/careers/careers-in-india -> redirects to https://careers.hcltech.com/go/India/9553955/",
+  "render -> rmkcdn.successfactors.com assets; job links /job/<title>/<id>-en_US (Hunter, Presales - Team Member, Senior Technical Lead, COE Lead, ...)",
+  "https://careers.hcltech.com/job/Senior-Technical-Lead/166987-en_US -> 200, JobPosting JSON-LD present"
+ ],
+ "notes": "Earlier failure was an HTTP2 error on www.hcltech.com; the polite fetch now works and redirects to the SuccessFactors CSB site. Existing SuccessFactors adapter should apply with host careers.hcltech.com."
+}

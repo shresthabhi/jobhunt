@@ -1,0 +1,17 @@
+{
+ "company": "HealthPlix",
+ "slug": "healthplix",
+ "verdict": "ATS",
+ "platform": "Zoho Recruit",
+ "board_token": "recruit.healthplix.com (custom-domain Zoho Recruit career site 'Careers', IN DC)",
+ "jobs_url": "https://recruit.healthplix.com/jobs/Careers",
+ "api": null,
+ "html": null,
+ "jobs_seen": 1,
+ "india_jobs_seen": true,
+ "evidence": [
+  "web search -> official portal recruit.healthplix.com/jobs/Careers (homepage healthplix.com has no careers link)",
+  "https://recruit.healthplix.com/jobs/Careers -> 200 'Jobs at HealthPlix Technologies', Zoho Recruit page (deployment_DC='IN'); hidden input id=\"jobs\" holds JSON array with 1 job: Associate Program Manager, Bangalore South, India"
+ ],
+ "notes": "Zoho Recruit adapter exists; jobs embedded as JSON in <input type=hidden id=jobs> on the career page. Custom domain, not *.zohorecruit.in."
+}

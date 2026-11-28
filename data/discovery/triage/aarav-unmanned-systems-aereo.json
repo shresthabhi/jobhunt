@@ -1,0 +1,23 @@
+{
+ "company": "Aarav Unmanned Systems (Aereo)",
+ "slug": "aarav-unmanned-systems-aereo",
+ "verdict": "HTML_LIST",
+ "platform": "Quikchex (recruitment module)",
+ "board_token": "hire.aereonauts.aereo.io",
+ "jobs_url": "https://hire.aereonauts.aereo.io/",
+ "api": null,
+ "html": {
+  "list_url": "https://hire.aereonauts.aereo.io/",
+  "job_link_example": "https://hire.aereonauts.aereo.io/company_career/xj4gk3fE2zbTYuVmuEZbSfxIBqE417rDOcRC14u5Gj4=",
+  "jobs_on_list_page": 10,
+  "job_page_has_jsonld": false,
+  "paging": "list page is server-rendered with full descriptions inline; a filter form POSTs to /company_career/search_jobs (data-remote, Rails); pagination CSS present but no page links seen with 10 jobs"
+ },
+ "jobs_seen": 10,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://aereo.io/careers/ -> redirects/links to hire.aereonauts.aereo.io (per earlier pass)",
+  "https://hire.aereonauts.aereo.io/ (fetch) -> 200, title 'Aereo - Current Openings', 10 'Job-title' blocks e.g. 'Motion Graphics Designer (QC09085)' Bangalore 17-Nov-2026, 'GIS Developer (QC09016)'; favicon from quikchex-recruitment.s3.amazonaws.com"
+ ],
+ "notes": "Plain HTTP GET returns all openings server-side; each job block div.Job-title with code (QCxxxxx), location, date, department, and full description inline. Apply links are relative 'company_career/<token>'. No JSON-LD on list page. Vendor Quikchex (Indian HR/payroll) inferred from asset host quikchex-recruitment.s3.amazonaws.com and Rails 'recruitment_new_theme' assets; other Quikchex customers likely use the same template."
+}

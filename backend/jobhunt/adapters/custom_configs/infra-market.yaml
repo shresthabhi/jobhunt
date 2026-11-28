@@ -1,0 +1,6 @@
+type: browser
+auto_generated: true
+list_url: https://infra.market/careers/
+job_link_regex: ^https://infra\.market/careers/[^?#]+
+max_jobs: 200
+evidence: 16 links matched on the rendered page during discovery

@@ -1,0 +1,40 @@
+{
+ "company": "Marut Dronetech",
+ "slug": "marut-dronetech",
+ "verdict": "ATS",
+ "platform": "Keka",
+ "board_token": "marut",
+ "jobs_url": "https://marut.keka.com/careers/",
+ "api": {
+  "method": "GET",
+  "url": "https://marut.keka.com/careers/api/jobs/default/active",
+  "body": null,
+  "body_kind": "none",
+  "items_path": "$",
+  "items_seen": 24,
+  "total": 24,
+  "paging": "none (full list)",
+  "sample_keys": [
+   "id",
+   "title",
+   "description",
+   "departmentName",
+   "jobLocations",
+   "jobType",
+   "experience",
+   "salaryRange",
+   "publishedOn"
+  ],
+  "robots_ok": true
+ },
+ "html": null,
+ "jobs_seen": 24,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://marutdrones.com/ (fetch) -> 200, no careers link",
+  "web search -> job URLs marut.keka.com/careers/jobdetails/<id>",
+  "https://marut.keka.com/careers/ (fetch) -> 200 'Careers at MARUT'",
+  "https://marut.keka.com/careers/api/jobs/default/active (json) -> 200, 24 jobs, e.g. 'Area Sales Manager' published 2026-11-27"
+ ],
+ "notes": "Existing Keka adapter applies with token 'marut'. Company site doesn't link the board."
+}

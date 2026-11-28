@@ -1,0 +1,12 @@
+{
+ "company": "MobiKwik", "slug": "mobikwik",
+ "verdict": "DARWINBOX_ONLY",
+ "platform": "darwinbox", "board_token": "mobikwik.darwinbox.in",
+ "jobs_url": null, "api": null, "html": null,
+ "jobs_seen": null, "india_jobs_seen": null,
+ "evidence": [
+  "https://www.mobikwik.com/careers (render) -> 200, title 'MobiKwik Careers: Join Our Team'; landing page only, single 'View Job Openings' link -> https://mobikwik.darwinbox.in/ms/candidatev2/main/careers/home; no job-like JSON XHRs, no job listings",
+  "https://mobikwik.com/ and https://www.mobikwik.com/ (plain GET) -> hung with no response; killed after 90-140s"
+ ],
+ "notes": "Own site has no job list; jobs only on Darwinbox (not fetched). Plain HTTP to mobikwik.com hangs for our client; browser render works."
+}

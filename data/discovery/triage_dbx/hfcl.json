@@ -1,0 +1,17 @@
+{
+ "company": "HFCL",
+ "slug": "hfcl",
+ "verdict": "DARWINBOX_ONLY",
+ "platform": "darwinbox",
+ "board_token": "hifi.darwinbox.in",
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.hfcl.com/company/careers -> 200, 'Browse jobs' and department links all to https://hifi.darwinbox.in/ms/candidate/604761d854807/careers; tool reports 'JobPosting JSON-LD on this page: True' on this landing page (no individual job pages found)",
+  "render https://www.hfcl.com/company/careers -> 0 job-like JSON XHRs; '#positions' anchor only, links to Darwinbox"
+ ],
+ "notes": "No own job list. The landing page carries some JobPosting JSON-LD block (content not inspected; likely a generic/SEO block since no job list is on the page) - could be checked if worth it."
+}

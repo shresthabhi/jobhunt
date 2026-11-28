@@ -1,0 +1,17 @@
+{
+ "company": "GPS Renewables",
+ "slug": "gps-renewables",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://gpsrenewables.com/careers/",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://gpsrenewables.com/careers/ (fetch+render) -> 'Join us in revolutionizing bioenergy...', 'Why join us?', reCAPTCHA form; no job links, no ATS, no job JSON",
+  "web search -> no official listing found"
+ ],
+ "notes": "Appears to be a general-application form page; could not confirm whether any openings are listed further down (tool text sample truncated)."
+}

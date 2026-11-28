@@ -1,0 +1,19 @@
+{
+ "company": "Angel One",
+ "slug": "angel-one",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.angelone.in/careers#open-positions",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.angelone.in/careers (fetch) -> 200, Next.js page; section#open-positions 'Open Positions' with an empty Departments <select>, search box and empty results div",
+  "https://www.angelone.in/careers (render) -> no job-like JSON XHR, no job links; reCAPTCHA Enterprise iframe present",
+  "https://www.angelone.in/careers/sde-3-backend-3093 (job URL from web search) -> redirects to /careers",
+  "https://careers.angelone.in -> redirects to www.angelone.in/careers"
+ ],
+ "notes": "Web search shows past per-job URLs like angelone.in/careers/<title>-<id> (e.g. chief-of-staff-5664), but the live page renders no positions in a headless browser and makes no visible job API call; old job URLs redirect to /careers. Either currently zero openings or jobs load via a call gated by reCAPTCHA Enterprise/an interaction. Not resolved within budget."
+}

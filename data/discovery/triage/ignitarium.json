@@ -1,0 +1,23 @@
+{
+ "company": "Ignitarium",
+ "slug": "ignitarium",
+ "verdict": "HTML_LIST",
+ "platform": "Neurealm site (WordPress) mirroring Darwinbox (neurealm.darwinbox.in)",
+ "board_token": "neurealm.darwinbox.in",
+ "jobs_url": "https://www.neurealm.com/about-us/openings/",
+ "api": null,
+ "html": {
+  "list_url": "https://www.neurealm.com/about-us/openings/",
+  "job_link_example": "https://www.neurealm.com/job-details/?id=a6afef3df6fbda&job_code=Job_305070",
+  "jobs_on_list_page": 32,
+  "job_page_has_jsonld": true,
+  "paging": "none seen; all 32 'View Job' links on one page, with client-side location/title filters"
+ },
+ "jobs_seen": 32,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://www.neurealm.com/about-us/openings/ -> 200, 32 'View Job' links to /job-details/?id=<darwinbox id>&job_code=Job_NNNNNN; location filter Chennai, Bangalore, Kochi, Pune",
+  "https://www.neurealm.com/job-details/?id=a6afef3df6fbda&job_code=Job_305070 -> 200 'Jr. Power Platform Developer', JobPosting JSON-LD: True, Apply Now -> https://neurealm.darwinbox.in/ms/candidate/careers/a6afef3df6fbda?apply=1"
+ ],
+ "notes": "Ignitarium is now part of Neurealm (company careers_url already points to neurealm.com). Darwinbox itself is Cloudflare-blocked for us, but neurealm.com renders the list server-side and job pages carry JobPosting JSON-LD, so a generic HTML list + JSON-LD scrape works. Note these are all Neurealm jobs, not Ignitarium-only."
+}

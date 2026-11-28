@@ -1,0 +1,17 @@
+{
+ "company": "Hinduja Global Solutions",
+ "slug": "hinduja-global-solutions",
+ "verdict": "ATS",
+ "platform": "SAP SuccessFactors",
+ "board_token": "career10.successfactors.com|hindujagloP",
+ "jobs_url": "https://www.joinhgs.com/",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "fetch https://hgs.com/ -> 'Careers' -> https://www.joinhgs.com/ (hgs.com/careers/ is 404)",
+  "render https://www.joinhgs.com/ -> redirects to /us/en; SuccessFactors signal https://career10.successfactors.com/career?company=hindujagloP (Login link); also /us/en/careers/digital-jobs"
+ ],
+ "notes": "joinhgs.com is HGS's branded careers front; its Login links point to SuccessFactors company 'hindujagloP' on career10.successfactors.com (jobPipeline=Jobs2Web). No job list loaded on the home page and job count not verified. Existing SuccessFactors adapter should take company=hindujagloP."
+}

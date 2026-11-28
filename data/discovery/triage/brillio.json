@@ -1,0 +1,24 @@
+{
+ "company": "Brillio",
+ "slug": "brillio",
+ "verdict": "HTML_LIST",
+ "platform": "Custom WordPress (careers.brillio.com)",
+ "board_token": null,
+ "jobs_url": "https://careers.brillio.com/job-listing/",
+ "api": null,
+ "html": {
+  "list_url": "https://careers.brillio.com/job-listing/",
+  "job_link_example": "https://careers.brillio.com/job-details?job-id=21341",
+  "jobs_on_list_page": 10,
+  "job_page_has_jsonld": false,
+  "paging": "/job-listing/?paged=N (pagination shows 22 pages); also a jQuery admin-ajax filter that returns HTML (country/mode filters)"
+ },
+ "jobs_seen": 10,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://careers.brillio.com/job-listing/ (fetch) -> 200, server-rendered list, 10 jobs, pagination to ?paged=22",
+  "https://careers.brillio.com/job-details/?job-id=21341 (fetch) -> 'Project Manager - R01573231 | Bangalore, India', no JobPosting JSON-LD",
+  "https://careers.brillio.com/robots.txt -> only /wp-admin/ disallowed; Crawl-delay: 10"
+ ],
+ "notes": "~220 jobs total (22 pages x 10). Titles carry requisition IDs like R01573231 (back-end ATS not visible). Country filter options: Australia, Canada, India, Mexico, Romania, UK, US. Respect Crawl-delay 10. Detail pages are plain HTML (title, location, practice, description)."
+}

@@ -1,0 +1,6 @@
+type: browser
+auto_generated: true
+list_url: https://careers.techmahindra.com/
+job_link_regex: ^https://www\.techmahindra\.com/careers/[^?#]+
+max_jobs: 200
+evidence: 3 links matched on the rendered page during discovery

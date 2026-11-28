@@ -1,0 +1,42 @@
+{
+ "company": {
+  "name": "Inventurus Knowledge Solutions",
+  "slug": "inventurus-knowledge-solutions",
+  "platform": "Oracle HCM",
+  "board_token": "eiyi.fa.ap1.oraclecloud.com|CX_3001",
+  "api_endpoint": "https://eiyi.fa.ap1.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.workLocation,requisitionList.otherWorkLocations,requisitionList.secondaryLocations,flexFieldsFacet.values,requisitionList.requisitionFlexFields&finder=findReqs;siteNumber=CX_3001,facetsList=WORK_LOCATIONS%3BWORKPLACE_TYPES%3BTITLES%3BCATEGORIES%3BORGANIZATIONS%3BPOSTING_DATES%3BFLEX_FIELDS%3BLOCATIONS,limit=25,sortBy=POSTING_DATES_DESC",
+  "careers_url": "https://ikshealth.com/careers"
+ },
+ "job_count": 13,
+ "first_job": {
+  "job_id": "8140",
+  "company_name": "Inventurus Knowledge Solutions",
+  "role_title": "Senior Analyst",
+  "department": null,
+  "team": null,
+  "posted_date": "2026-11-27",
+  "posted_date_raw": "2026-11-27T05:29:18+00:00",
+  "closing_date": "2026-12-25",
+  "closing_date_raw": "2026-12-25T05:29:00+00:00",
+  "location_raw": "Chennai, Tamil Nadu, India; Maharashtra, India; India",
+  "city": "Chennai",
+  "state": "Tamil Nadu",
+  "country": "India",
+  "workplace_type": null,
+  "employment_type": null,
+  "experience_raw": "7+ years",
+  "experience_min_years": 7.0,
+  "experience_max_years": null,
+  "salary_raw": null,
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "description_text": "Role & responsibilities\n\nTroubleshoot and resolve L2 issues related to Windows 10/11, desktop and laptop hardware, software, network connectivity, and mobile devices.\n\nProvide technical support for Active Directory, Microsoft Entra ID/Azure AD, Exchange administration, Microsoft 365, SCCM/MECM, and Intune.\n\nDiagnose and resolve identity, access, productivity application, endpoint management, and remote-access issues.\n\nTake ownership of aged and escalated tickets, monitor progress, provide timely user updates, and ensure SLA compliance.\n\nDocument troubleshooting steps, diagnostics, actions taken, and resolutions accurately in the ticketing system.\n\nAssist and coach L1 analysts in troubleshooting, ticket handling, and appropriate escalation procedures.\n\nFollow ITIL-based incident management processes and maintain ticket quality and service delivery standards.\n\nProvide professional voice-based and remote technical support to US-based end users.\n\nCollaborate with relevant technical teams to resolve complex incidents and minimize business disruption.\n\nPreferred candidate profile\n\n7+ years of experience in enterprise desktop support, IT service desk, or L2 technical support.\n\nStrong hands-on troubleshooting experience with Windows 10/11, hardware, software, and network connectivity.\n\nWorking knowledge of Active Directory, Microsoft Entra ID/Azure AD, Exchange administration, Microsoft 365, SCCM/MECM, and Intune.\n\nPrior experience providing voice-based technical support to US-based end users is required.\n\nExperience with enterprise ticketing tools, incident management, SLA tracking, and ITIL fundamentals.\n\nStrong communication, problem-solving, customer service, ticket ownership, and documentation skills.\n\nAbility to guide L1 analysts and manage escalated incidents independently.\n\nKnowledge of Citrix, Azure Virtual Desktop (AVD), RDP/VDI, and networking fundamentals, including DNS, VPN, and TCP/IP, will be an added advantage.\n\nNote:\n\nThis is a work from office in Chennai (In DLF IT Park Manapakkam). 5 days working in office\n\nThis will be rotational working hours (6am, 11am and 5:30pm)\n\nExp in Supporting US Client is Mandatory",
+  "description_html": "<p style=\"margin-left:0px\"><strong>Role &amp; responsibilities</strong></p>\n<ul>\n <li>Troubleshoot and resolve L2 issues related to Windows 10/11, desktop and laptop hardware, software, network connectivity, and mobile devices.</li>\n <li>Provide technical support for Active Directory, Microsoft Entra ID/Azure AD, Exchange administration, Microsoft 365, SCCM/MECM, and Intune.</li>\n <li>Diagnose and resolve identity, access, productivity application, endpoint management, and remote-access issues.</li>\n <li>Take ownership of aged and escalated tickets, monitor progress, provide timely user updates, and ensure SLA compliance.</li>\n <li>Document troubleshooting steps, diagnostics, actions taken, and resolutions accurately in the ticketing system.</li>\n <li>Assist and coach L1 analysts in troubleshooting, ticket handling, and appropriate escalation procedures.</li>\n <li>Follow ITIL-based incident management processes and maintain ticket quality and service delivery standards.</li>\n <li>Provide professional voice-based and remote technical support to US-based end users.</li>\n <li>Collaborate with relevant technical teams to resolve complex incidents and minimize business disruption.</li>\n</ul>\n<p><br>\n &nbsp;</p>\n<p style=\"margin-left:0px\"><strong>Preferred candidate profile</strong></p>\n<ul>\n <li>7+ years of experience in enterprise desktop support, IT service desk, or L2 technical support.</li>\n <li>Strong hands-on troubleshooting experience with Windows 10/11, hardware, software, and network connectivity.</li>\n <li>Working knowledge of Active Directory, Microsoft Entra ID/Azure AD, Exchange administration, Microsoft 365, SCCM/MECM, and Intune.</li>\n <li>Prior experience providing voice-based technical support to US-based end users is required.</li>\n <li>Experience with enterprise ticketing tools, incident management, SLA tracking, and ITIL fundamentals.</li>\n <li>Strong communication, problem-solving, customer service, ticket ownership, and documentation skills.</li>\n <li>Ability to guide L1 analysts and manage escalated incidents independently.</li>\n <li>Knowledge of Citrix, Azure Virtual Desktop (AVD), RDP/VDI, and networking fundamentals, including DNS, VPN, and TCP/IP, will be an added advantage.</li>\n</ul>\n<p style=\"margin-left:0px\"><br><strong>Note:</strong></p>\n<p style=\"margin-left:0px\"><strong>This is a work from office in Chennai (In DLF IT Park Manapakkam). 5 days working in office</strong></p>\n<p style=\"margin-left:0px\"><strong>This will be rotational working hours (6am, 11am and 5:30pm)</strong></p>\n<p style=\"margin-left:0px\"><strong>Exp in Supporting US Client is Mandatory</strong></p>",
+  "apply_url": "https://eiyi.fa.ap1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3001/job/8140",
+  "source_platform": "Oracle HCM",
+  "source_url": "https://eiyi.fa.ap1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3001/job/8140",
+  "attachments": []
+ }
+}

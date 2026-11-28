@@ -1,0 +1,22 @@
+{
+ "company": "TAC Security",
+ "slug": "tac-security",
+ "verdict": "HTML_LIST",
+ "platform": "WordPress (posts in category 'career')",
+ "board_token": null,
+ "jobs_url": "https://tacsecurity.com/careers/",
+ "api": null,
+ "html": {
+  "list_url": "https://tacsecurity.com/careers/",
+  "job_link_example": "https://tacsecurity.com/machine-learning-engineer/",
+  "jobs_on_list_page": 17,
+  "job_page_has_jsonld": null,
+  "paging": "none seen"
+ },
+ "jobs_seen": 17,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://tacsecurity.com/careers/ (plain fetch) -> 'Open Positions' with 17 <article class='... category-career ...'> cards (title in h2.cs-entry__title, location in .cs-entry__excerpt, link a.cs-overlay-link e.g. /machine-learning-engineer/ Bangalore, India; Cyber Security Engineer Chandigarh/Pune; Sales Director San Francisco)"
+ ],
+ "notes": "Server-rendered WordPress posts in category 'career'. The overlay links have no anchor text, so earlier discovery saw no job links. The WP REST API (/wp-json/wp/v2/posts?categories=<career id>) probably works too (not checked). Some postings may be old blog-style posts, so check post dates."
+}

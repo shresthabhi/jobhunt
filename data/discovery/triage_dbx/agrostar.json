@@ -1,0 +1,16 @@
+{
+ "company": "AgroStar",
+ "slug": "agrostar",
+ "verdict": "DARWINBOX_ONLY",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://corporate.agrostar.in/join-us -> 200, Wix page; no JSON-LD; 'View Open Positions' links to https://agrostar.darwinbox.in/ms/candidatev2/main/careers/allJobs"
+ ],
+ "notes": "Landing page only; jobs on Darwinbox."
+}

@@ -1,0 +1,18 @@
+{
+ "company": "Nykaa",
+ "slug": "nykaa",
+ "verdict": "NO_OPEN_JOBS",
+ "platform": "Custom (Astro, careers.nykaa.com)",
+ "board_token": null,
+ "jobs_url": "https://careers.nykaa.com/",
+ "api": null,
+ "html": null,
+ "jobs_seen": 0,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.nykaa.com/careers (fetch) -> redirects to /who_are_we#wwrcopen: 'To Apply, mail us your resume at careers@nykaa.com'",
+  "web search -> job URL careers.nykaa.com/2f7b78f1-bc70-48f8-9e01-9f7d868bdefe (Product Designer)",
+  "https://careers.nykaa.com/ (render) -> 'Search jobs Currently there are no job postings available. Please check back later.'"
+ ],
+ "notes": "Real careers portal is careers.nykaa.com (Astro front-end, job pages at /<uuid>); vendor not identified. No job XHR seen with 0 postings, so the API is unknown; re-render when postings exist to capture it."
+}

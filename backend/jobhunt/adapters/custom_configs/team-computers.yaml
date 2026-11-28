@@ -1,0 +1,6 @@
+type: browser
+auto_generated: true
+list_url: https://teamcomputers.com/career-work/
+job_link_regex: ^https://teamcomputers\.com/jobs/[^?#]+
+max_jobs: 200
+evidence: 9 links matched on the rendered page during discovery

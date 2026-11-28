@@ -1,0 +1,18 @@
+{
+ "company": "Kaynes Technology",
+ "slug": "kaynes-technology",
+ "verdict": "NO_CAREERS_PAGE",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://kaynestechnology.co.in -> nav: Home Team Investors Contact Us; no careers link",
+  "https://kaynestechnology.co.in/careers -> 404",
+  "web search -> no official careers page; one Weekday listing asks to email HR"
+ ],
+ "notes": ""
+}

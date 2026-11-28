@@ -1,0 +1,18 @@
+{
+ "company": "Nazara Technologies",
+ "slug": "nazara-technologies",
+ "verdict": "NO_CAREERS_PAGE",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://nazara.com/careers -> render: 'Page not built. The route unknown exists for navigation only. Only the home page was rebuilt in this project.'",
+  "https://nazara.com/ -> render: nav Our Story, Investors, News, Contact Us; no careers link",
+  "web search -> no official careers page; Cutshort shows 'No jobs found'"
+ ],
+ "notes": "Site appears to be a partially rebuilt placeholder; careers route is not implemented. Subsidiaries (e.g. OpenPlay on Breezy: nexthire.breezy.hr) hire separately."
+}

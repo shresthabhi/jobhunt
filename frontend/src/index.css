@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+/* Readable defaults for sanitized job-description HTML (no typography plugin needed). */
+.prose-job p, .prose-job ul, .prose-job ol, .prose-job pre, .prose-job table, .prose-job blockquote { margin: 0.6em 0; }
+.prose-job ul { list-style: disc; padding-left: 1.4em; }
+.prose-job ol { list-style: decimal; padding-left: 1.4em; }
+.prose-job h1, .prose-job h2, .prose-job h3, .prose-job h4 { font-weight: 600; margin: 1em 0 0.4em; }
+.prose-job a { color: #1d4ed8; text-decoration: underline; }
+.prose-job td, .prose-job th { border: 1px solid #e5e7eb; padding: 0.2em 0.5em; }

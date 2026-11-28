@@ -1,0 +1,42 @@
+{
+ "company": {
+  "name": "Data Patterns",
+  "slug": "data-patterns",
+  "platform": "Own site",
+  "board_token": null,
+  "api_endpoint": "https://datapatterns.darwinbox.in/ms/candidateapi/job/a6a61b84833dee?companyId=main",
+  "careers_url": "https://www.datapatternsindia.com/careers/current-openings.php"
+ },
+ "job_count": 13,
+ "first_job": {
+  "job_id": "DP_Jobs73",
+  "company_name": "Data Patterns",
+  "role_title": "Associate Manager HDD",
+  "department": "RF Group",
+  "team": null,
+  "posted_date": null,
+  "posted_date_raw": null,
+  "closing_date": null,
+  "closing_date_raw": null,
+  "location_raw": "Siruseri, Chennai, Tamil Nadu, India (CHN_001)",
+  "city": "Chennai",
+  "state": "Tamil Nadu",
+  "country": "India",
+  "workplace_type": null,
+  "employment_type": null,
+  "experience_raw": "8-15 Years",
+  "experience_min_years": 8.0,
+  "experience_max_years": 15.0,
+  "salary_raw": null,
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "description_text": null,
+  "description_html": null,
+  "apply_url": "https://datapatterns.darwinbox.in/ms/candidatev2/main/careers/jobDetails/a6a61b84833dee?from=all",
+  "source_platform": "Own site (HTML table)",
+  "source_url": "https://www.datapatternsindia.com/careers/current-openings.php",
+  "attachments": []
+ }
+}

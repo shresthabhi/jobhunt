@@ -1,0 +1,42 @@
+{
+ "company": {
+  "name": "Livspace",
+  "slug": "livspace",
+  "platform": "Zwayam",
+  "board_token": "careers.livspace.com/livspace",
+  "api_endpoint": null,
+  "careers_url": "https://careers.livspace.com/livspace/"
+ },
+ "job_count": 86,
+ "first_job": {
+  "job_id": "905520",
+  "company_name": "Livspace",
+  "role_title": "Interior Designer",
+  "department": "Residential Interior IN",
+  "team": null,
+  "posted_date": null,
+  "posted_date_raw": null,
+  "closing_date": null,
+  "closing_date_raw": null,
+  "location_raw": "Vadodara,Gujarat",
+  "city": "Vadodara",
+  "state": "Gujarat",
+  "country": "India",
+  "workplace_type": null,
+  "employment_type": null,
+  "experience_raw": "1 to 4 Years",
+  "experience_min_years": 1.0,
+  "experience_max_years": 4.0,
+  "salary_raw": null,
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "description_text": "Job Description As an Interior Designer, you should have excellent creative thinking skills and be able to create designs based on conversations with a client. You should be confident communicating regularly with clients in order to assess their needs and be able to adjust a given approach based on feedback. You should maintain familiarity with the Interior Design landscape and trends in order to provide the best idea for the client.",
+  "description_html": null,
+  "apply_url": "https://careers.livspace.com/livspace/jobview/interior-designer-design-vadodara-gujarat-202602131848152",
+  "source_platform": "Zwayam",
+  "source_url": "https://careers.livspace.com/livspace/jobview/interior-designer-design-vadodara-gujarat-202602131848152",
+  "attachments": []
+ }
+}

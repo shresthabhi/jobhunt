@@ -1,0 +1,22 @@
+{
+ "company": "Paras Defence and Space Technologies",
+ "slug": "paras-defence-and-space-technologies",
+ "verdict": "HTML_LIST",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://parasdefence.com/career",
+ "api": null,
+ "html": {
+  "list_url": "https://parasdefence.com/career",
+  "job_link_example": "https://parasdefence.com/admin-paras/view-application/59",
+  "jobs_on_list_page": 28,
+  "job_page_has_jsonld": null,
+  "paging": "none seen; all on one page"
+ },
+ "jobs_seen": 28,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://parasdefence.com/career (plain fetch, 765 KB) -> 28 'Apply' links to /admin-paras/view-application/<id>; each card has title, 'Posted 3 months ago', description, location (e.g. Nerul, Navi Mumbai), 'Experience 5+ years', and a category (Defence and Aerospace)"
+ ],
+ "notes": "Server-rendered list, so plain HTTP works. Each card carries title, description, location and experience inline. The apply URL /admin-paras/view-application/<id> serves as the job id (detail page not fetched). Earlier discovery missed it because the links don't look like job URLs."
+}

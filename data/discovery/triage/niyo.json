@@ -1,0 +1,18 @@
+{
+ "company": "Niyo",
+ "slug": "niyo",
+ "verdict": "ATS",
+ "platform": "Keka",
+ "board_token": "niyo",
+ "jobs_url": "https://niyo.keka.com/careers/",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://goniyo.com (fetch+render) -> empty SPA, no links",
+  "web search -> niyo.keka.com/careers/jobdetails/38354 (Virtual KYC Agent)",
+  "https://niyo.keka.com/careers/ -> 200, Keka token=niyo"
+ ],
+ "notes": "Keka adapter exists. Job count not checked."
+}

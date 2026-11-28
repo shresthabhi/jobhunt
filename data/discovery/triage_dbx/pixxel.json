@@ -1,0 +1,30 @@
+{
+ "company": "Pixxel", "slug": "pixxel",
+ "verdict": "OWN_SITE_JSON_API",
+ "platform": "own API (careers.pixxel.space) mirroring Darwinbox data", "board_token": null,
+ "jobs_url": "https://www.pixxel.space/careers#job-openings",
+ "api": {
+  "method": "GET",
+  "url": "https://careers.pixxel.space/jobs",
+  "body": null,
+  "items_path": "$.jobs",
+  "total_path": null,
+  "sample_keys": ["applyUrl", "businessUnit", "cities", "code", "country", "createdAt", "darwinboxUrl", "department", "designationCode", "division", "employmentType", "experienceFrom", "experienceLabel", "experienceTo", "groupCompany", "id", "isRemote", "locationLabel", "locations", "parentDepartment", "slug", "title", "updatedAt"]
+ },
+ "html": {
+  "list_url": "https://www.pixxel.space/careers",
+  "job_link_regex": null, "job_link_example": null,
+  "jobs_on_list_page": null,
+  "job_page_has_jsonld": false,
+  "needs_render": true,
+  "paging": "none; API returned all 30 in one response"
+ },
+ "jobs_seen": 30, "india_jobs_seen": null,
+ "evidence": [
+  "https://www.pixxel.space/careers (plain GET) -> 200, Webflow page, no job list in static HTML, no ATS signals, no JobPosting JSON-LD",
+  "https://www.pixxel.space/careers (render) -> 200; page XHR GET https://careers.pixxel.space/jobs returned job JSON at $.jobs: 30 items, total=30, keys incl. title, locations, locationLabel, country, department, employmentType, createdAt, updatedAt, slug, applyUrl, darwinboxUrl",
+  "https://careers.pixxel.space/jobs (direct json GET) -> 403 {\"ok\":false,\"error\":\"Forbidden\"}",
+  "https://careers.pixxel.space/ (plain GET) -> 403 same Forbidden JSON"
+ ],
+ "notes": "Pixxel's own careers API (not a darwinbox host) serves its Darwinbox jobs; it answers only inside the browser page context (presumably an Origin/Referer check), and a plain GET gets 403. We did not try header tricks. Workable path: render https://www.pixxel.space/careers in the real browser and capture the $.jobs XHR response. No per-job own-site pages seen (applyUrl/darwinboxUrl fields presumably point to Darwinbox). country breakdown not inspected (render output shows keys only), so india_jobs_seen left null; Pixxel is Bengaluru-HQ."
+}

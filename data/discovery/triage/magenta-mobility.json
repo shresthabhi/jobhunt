@@ -1,0 +1,16 @@
+{
+ "company": "Magenta Mobility",
+ "slug": "magenta-mobility",
+ "verdict": "ATS",
+ "platform": "Keka",
+ "board_token": "magentamobility",
+ "jobs_url": "https://magentamobility.keka.com/careers",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://magentamobility.com/careers (fetch) -> 200; ATS signal Keka token=magentamobility via embed script https://magentamobility.keka.com/careers/api/embedjobs/js/9acda585-a165-419a-9ccd-0c145308cb2e"
+ ],
+ "notes": "Keka already has an adapter, so use token 'magentamobility'. Job count not checked; the earlier timeout was likely a slow render."
+}

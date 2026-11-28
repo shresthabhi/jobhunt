@@ -1,0 +1,17 @@
+{
+ "company": "Affle",
+ "slug": "affle",
+ "verdict": "DARWINBOX_ONLY",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://affle.com/careers -> 404, page not found; nav links to /career",
+  "https://affle.com/career -> 200, 'Affle Career'; no JobPosting JSON-LD; 'Check Our Current Openings' links to https://affle.darwinbox.in/ms/candidate/careers; other link is LinkedIn jobs"
+ ],
+ "notes": "Own page is a landing page only; openings live on Darwinbox (affle.darwinbox.in), plus LinkedIn."
+}

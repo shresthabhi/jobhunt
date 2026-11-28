@@ -1,0 +1,12 @@
+type: json
+verified_from: data/discovery/network/garuda-aerospace.json
+request:
+  url: https://server.garudaaerospace.com/career
+  method: GET
+items_path: data
+fields:
+  job_id: _id
+  role_title: title
+  department: department
+  location: location
+  description_html: roleDescription

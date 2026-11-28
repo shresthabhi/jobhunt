@@ -1,0 +1,20 @@
+services:
+  backend:
+    build: ./backend
+    env_file: .env
+    environment:
+      JOBHUNT_DATABASE_URL: sqlite:////app/data/jobhunt.db
+      JOBHUNT_DATA_DIR: /app/data
+      JOBHUNT_INPUT_CSV: /app/data/input/companies.csv
+      JOBHUNT_CONFIG_FILE: /app/config.yaml
+    volumes:
+      - ./data:/app/data
+      - ./config.yaml:/app/config.yaml:ro
+    ports: ["8000:8000"]
+
+  frontend:
+    build: ./frontend
+    environment:
+      VITE_BACKEND_URL: http://backend:8000
+    ports: ["5180:5180"]
+    depends_on: [backend]

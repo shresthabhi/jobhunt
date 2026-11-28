@@ -1,0 +1,4 @@
+{
+ "76dc2c74368032cc": "GET https://bolt.keka.com/careers/api/organization/default/careerportalinfo",
+ "c54f1764757a7d7a": "GET https://bolt.keka.com/careers/api/jobs/default/active"
+}

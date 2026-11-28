@@ -1,0 +1,16 @@
+{
+ "company": "Ananth Technologies",
+ "slug": "ananth-technologies",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://ananthtech.com/careers/",
+ "api": null,
+ "html": null,
+ "jobs_seen": 0,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://ananthtech.com/careers/ -> 200, generic 'Join Our Team' page, no job list, no ATS; asks applicants to email jobs@ananthtech.com"
+ ],
+ "notes": "Email-only careers page: 'Send us your resume and tell us how you can contribute. jobs@ananthtech.com'. No listings to scrape; not an explicit 'no openings' statement."
+}

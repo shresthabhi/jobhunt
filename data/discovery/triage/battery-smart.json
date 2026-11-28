@@ -1,0 +1,18 @@
+{
+ "company": "Battery Smart",
+ "slug": "battery-smart",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://batterysmart.in/careers",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://batterysmart.in/careers (fetch + render) -> employer-branding page only ('Why Our Employees Prefer to Work with Us?'), no job list, no apply link, no ATS link; only mailto hello@/media@",
+  "careers page JS chunk (app/(main)/careers/page-*.js) -> no API or ATS URLs",
+  "web search -> only third-party listings (foundit) found"
+ ],
+ "notes": "No official listing location found. Not marked NO_OPEN_JOBS because the page does not say there are none; it has no job section at all."
+}

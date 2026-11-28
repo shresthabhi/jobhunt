@@ -1,0 +1,37 @@
+{
+ "company": "KUKA",
+ "slug": "kuka",
+ "verdict": "JSON_API",
+ "platform": "KUKA website (Sitecore) job API",
+ "board_token": "searchrootpath=DCB6206EA76F4CCFAAC81F77D8E1FFC2",
+ "jobs_url": "https://www.kuka.com/en-in/company/careers/vacancies",
+ "api": {
+  "method": "GET",
+  "url": "https://www.kuka.com/en-in/api/job/getjobs?searchrootpath=DCB6206EA76F4CCFAAC81F77D8E1FFC2&q=",
+  "body": null,
+  "body_kind": "none",
+  "items_path": "$.items",
+  "items_seen": 211,
+  "total": 211,
+  "paging": "none; all items in one response (filters param narrows by facet ids)",
+  "sample_keys": [
+   "date",
+   "headline",
+   "href",
+   "linkTarget",
+   "facets",
+   "facetsTop",
+   "facetsBottom",
+   "item_id"
+  ],
+  "robots_ok": true
+ },
+ "html": null,
+ "jobs_seen": 211,
+ "india_jobs_seen": false,
+ "evidence": [
+  "https://www.kuka.com/en-in/company/careers/vacancies (render) -> XHR GET /en-in/api/job/getjobs?searchrootpath=...&q=",
+  "GET that URL (json) -> 200, 211 items, e.g. 'Dispatcher (m/w/d)' Siegen, Germany; 0 items with 'India' in facetsTop"
+ ],
+ "notes": "Global KUKA list (211) even on en-in site; none located in India at check time. Location is in facetsTop[0]; job detail href points to kuka.com/de-de/... pages. A /getjobsheadline endpoint also exists."
+}

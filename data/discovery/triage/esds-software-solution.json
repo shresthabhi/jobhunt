@@ -1,0 +1,23 @@
+{
+ "company": "ESDS Software Solution",
+ "slug": "esds-software-solution",
+ "verdict": "HTML_LIST",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.esds.co.in/careers/",
+ "api": null,
+ "html": {
+  "list_url": "https://www.esds.co.in/careers/",
+  "job_link_example": null,
+  "jobs_on_list_page": 1,
+  "job_page_has_jsonld": false,
+  "paging": "none seen"
+ },
+ "jobs_seen": 1,
+ "india_jobs_seen": true,
+ "evidence": [
+  "fetch+render https://www.esds.co.in/careers/ -> 200 (no bot wall this time); 'Jobs of the day ... Data Center Project Manager On-Roll 28-11-2026 Experience (Years): 10 - 15 ... Job ID: a688b3b568300f Kolkata, Delhi'",
+  "no job links/hrefs, no job JSON XHR, no ATS"
+ ],
+ "notes": "WordPress page (wp-json root https://www.esds.co.in/esds-peoples/wp-json/). Earlier pass got a Cloudflare 403 on this URL, so access may be intermittent. Only one job visible, no per-job URL."
+}

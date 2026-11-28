@@ -1,0 +1,18 @@
+{
+ "company": "Statiq",
+ "slug": "statiq",
+ "verdict": "BLOCKED_ROBOTS",
+ "platform": "Custom WordPress? (career.statiq.in)",
+ "board_token": null,
+ "jobs_url": "https://career.statiq.in/",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.statiq.in/ (fetch) -> 200, no careers/jobs link in nav/footer",
+  "web search -> https://career.statiq.in/job-category/software/ (Software Developer Engineer 3, QA Engineer)",
+  "https://career.statiq.in/ (render) -> SKIPPED: robots.txt HTTP 504 -> treated as disallow-all"
+ ],
+ "notes": "robots.txt on career.statiq.in returned 504, which the polite client treats as disallow-all (RFC 9309). May be transient; retry later. Search snippet suggested listings there look like template placeholders."
+}

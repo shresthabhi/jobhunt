@@ -1,0 +1,19 @@
+{
+ "company": "FarEye",
+ "slug": "fareye",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://fareye.com/careers -> 200 redirected to https://fareye.com/about/careers; text 'Explore our open positions' but no job links, no ATS signal, no JSON-LD",
+  "render https://fareye.com/about/careers -> no ATS signal, 0 job-like JSON XHRs, no job links",
+  "https://fareye.com/jobs -> 404",
+  "https://fareye.com/careers/openings -> 404"
+ ],
+ "notes": "Own careers page lists no jobs and does not visibly link to any ATS (not even Darwinbox). Darwinbox is known from earlier data only; nothing else found."
+}

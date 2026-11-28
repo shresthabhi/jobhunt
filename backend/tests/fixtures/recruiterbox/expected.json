@@ -1,0 +1,42 @@
+{
+ "company": {
+  "name": "Capillary Technologies",
+  "slug": "capillary-technologies",
+  "platform": "Trakstar Hire",
+  "board_token": "capillary",
+  "api_endpoint": null,
+  "careers_url": "http://capillary.recruiterbox.com/jobs"
+ },
+ "job_count": 2,
+ "first_job": {
+  "job_id": "fk0mjs",
+  "company_name": "Capillary Technologies",
+  "role_title": "UI Developer (Conquest)",
+  "department": null,
+  "team": null,
+  "posted_date": null,
+  "posted_date_raw": null,
+  "closing_date": null,
+  "closing_date_raw": null,
+  "location_raw": "Bangalore, Karnataka, India",
+  "city": "Bangalore",
+  "state": "Karnataka",
+  "country": "India",
+  "workplace_type": null,
+  "employment_type": null,
+  "experience_raw": null,
+  "experience_min_years": null,
+  "experience_max_years": null,
+  "salary_raw": null,
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "description_text": "UI Developer (Conquest)",
+  "description_html": "<p>UI Developer (Conquest)</p>",
+  "apply_url": "https://capillary.hire.trakstar.com/jobs/fk0mjs/",
+  "source_platform": "Trakstar Hire",
+  "source_url": "https://capillary.hire.trakstar.com/jobs/fk0mjs/",
+  "attachments": []
+ }
+}

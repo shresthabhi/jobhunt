@@ -1,0 +1,16 @@
+{
+ "company": "BigHaat",
+ "slug": "bighaat",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.bighaat.com/pages/careers",
+ "api": null,
+ "html": null,
+ "jobs_seen": 0,
+ "india_jobs_seen": null,
+ "evidence": [
+  "fetch https://www.bighaat.com/pages/careers -> 'Join BigHaat, by sending us your updated Curriculum Vitae ... at: careers@bighaat.com'; no job list, links or ATS"
+ ],
+ "notes": "No openings published; CV-by-email only. Not an explicit 'no openings' statement, hence UNCLEAR rather than NO_OPEN_JOBS. Nothing to scrape."
+}

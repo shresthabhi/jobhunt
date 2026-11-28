@@ -1,0 +1,25 @@
+{
+ "company": "Renesas Electronics",
+ "slug": "renesas-electronics",
+ "verdict": "HTML_LIST",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://jobs.renesas.com/india",
+ "api": null,
+ "html": {
+  "list_url": "https://jobs.renesas.com/jobs?options=659&page=1",
+  "job_link_example": "https://jobs.renesas.com/job/senior-product-engineer-in-bengaluru-ka-india-jid-7713",
+  "jobs_on_list_page": 12,
+  "job_page_has_jsonld": true,
+  "paging": "page= query param; options=659 is the India filter"
+ },
+ "jobs_seen": 12,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://jobs.renesas.com/ -> 200, home page, no job links",
+  "https://jobs.renesas.com/india -> 'Explore all jobs in India' -> /jobs?options=659&page=1",
+  "https://jobs.renesas.com/jobs?options=659&page=1 -> 200 server-rendered, 36 job links (~12 jobs x 3 links), e.g. Senior Product Engineer, Senior Test Engineer, Staff DevOps Engineer (Bengaluru)",
+  "job page -> JobPosting JSON-LD present"
+ ],
+ "notes": "Plain fetch works; list is server-rendered and job pages carry JobPosting JSON-LD. Vendor not identified (URL pattern /job/<slug>-jid-<n>)."
+}

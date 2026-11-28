@@ -1,0 +1,23 @@
+{
+ "company": "Freight Tiger",
+ "slug": "freight-tiger",
+ "verdict": "HTML_LIST",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://freighttiger.com/careers/",
+ "api": null,
+ "html": {
+  "list_url": "https://freighttiger.com/careers/",
+  "job_link_example": "https://freighttiger.com/careers/partner-service-associate/",
+  "jobs_on_list_page": 1,
+  "job_page_has_jsonld": false,
+  "paging": "none (single page)"
+ },
+ "jobs_seen": 1,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://freighttiger.com/careers/ (fetch) -> 1 job card linking /careers/partner-service-associate/",
+  "https://freighttiger.com/careers/partner-service-associate/ (fetch) -> 'Partner Service Associate, Hybrid · Full-Time · Delhi · Mumbai · Bengaluru, Apply via email hr@freighttiger.com'; no JobPosting JSON-LD"
+ ],
+ "notes": "Small static list; job links are /careers/<slug>/. Apply by email."
+}

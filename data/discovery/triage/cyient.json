@@ -1,0 +1,18 @@
+{
+ "company": "Cyient",
+ "slug": "cyient",
+ "verdict": "UNCLEAR",
+ "platform": "Zwayam (Naukri) - suspected",
+ "board_token": null,
+ "jobs_url": "https://careers.cyient.com/cyient/",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "fetch https://www.cyient.com/careers -> 'See open roles' -> https://careers.cyient.com/cyient/",
+  "fetch https://careers.cyient.com/cyient/ -> 200, title 'Cyient | Careers', no job links, iframe https://webhooks.naukri.com/zwayam?conversation=cyient_root (Zwayam chatbot)",
+  "render https://careers.cyient.com/cyient/ -> net::ERR_HTTP2_PROTOCOL_ERROR (browser could not load)"
+ ],
+ "notes": "Same page template as careers.livspace.com/livspace/ (same gtag G-PYHXQ015W9, '#current_openings' -> '#jobs' scroll). Job list is JS-loaded; likely from a Zwayam/Naukri host that our tool refuses (naukri.com is forbidden), but not verified. Browser load fails on HTTP/2 here."
+}

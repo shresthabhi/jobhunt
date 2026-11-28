@@ -1,0 +1,26 @@
+{
+ "company": "Data Patterns",
+ "slug": "data-patterns",
+ "verdict": "OWN_SITE_HTML_NO_JSONLD",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.datapatternsindia.com/careers/current-openings.php",
+ "api": null,
+ "html": {
+  "list_url": "https://www.datapatternsindia.com/careers/current-openings.php",
+  "job_link_regex": "https://datapatterns\\.darwinbox\\.in/ms/candidatev2/main/careers/jobDetails/([0-9a-f]+)\\?from=all",
+  "job_link_example": "https://datapatterns.darwinbox.in/ms/candidatev2/main/careers/jobDetails/a6a61b84833dee?from=all",
+  "jobs_on_list_page": 13,
+  "job_page_has_jsonld": null,
+  "needs_render": false,
+  "paging": "none (single table)"
+ },
+ "jobs_seen": 13,
+ "india_jobs_seen": 12,
+ "evidence": [
+  "https://www.datapatternsindia.com/careers/careers.php -> 200, landing; links to current-openings.php",
+  "https://www.datapatternsindia.com/careers/current-openings.php -> 200 (plain fetch), static HTML table, 13 'Apply' links to datapatterns.darwinbox.in/ms/candidatev2/main/careers/jobDetails/<id>?from=all; no JSON-LD",
+  "same URL via render -> table columns Job ID, Designation, Department, Experience, Industry Type, Location, Action; e.g. 'DP_Jobs73 Associate Manager HDD RF Group 8-15 Years ... Siruseri, Chennai, Tamil Nadu, India'"
+ ],
+ "notes": "Own site lists all openings in a server-rendered HTML table (title, department, experience, location, Job ID) - no description or date. Per-job detail pages are on Darwinbox only (not fetched). Job ID column (DP_JobsNN) is a stable id; Darwinbox jobDetails id in Apply href also usable as unique key. All locations seen are in India (Chennai, Thiruvananthapuram). (india_jobs_seen=12: 13th row location was cut off in tool output.)"
+}

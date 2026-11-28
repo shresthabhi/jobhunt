@@ -1,0 +1,24 @@
+type: json
+evidence: >-
+  upstox.com/careers/ server-renders its open roles: the Next.js page payload carries
+  "initialJobs":[{id,title,department,location,locationType,workType,description,requirements,
+  responsibilities,postedDate,isActive}]. No per-job pages; the Darwinbox tenant
+  (upstox.darwinbox.in) is behind Cloudflare's bot wall for us. Found by Darwinbox triage 2026-11-28.
+source_platform: Own site (embedded JSON)
+embedded:
+  url: https://upstox.com/careers/
+  marker: '"initialJobs":'
+  next_rsc: true
+items_path: $
+fields:
+  job_id: id
+  role_title: title
+  department: department
+  location: location
+  workplace_type: locationType
+  employment_type: workType
+  posted_date: postedDate
+  description_html: [description, requirements, responsibilities]
+  experience_in_text: description
+date_formats: {posted_date: iso}
+base_url: https://upstox.com/careers/

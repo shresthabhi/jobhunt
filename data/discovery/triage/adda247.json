@@ -1,0 +1,22 @@
+{
+ "company": "Adda247",
+ "slug": "adda247",
+ "verdict": "HTML_LIST",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.adda247.com/jobs/careers/",
+ "api": null,
+ "html": {
+  "list_url": "https://www.adda247.com/jobs/careers/",
+  "job_link_example": null,
+  "jobs_on_list_page": 2,
+  "job_page_has_jsonld": null,
+  "paging": "none; single static WordPress page"
+ },
+ "jobs_seen": 2,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://www.adda247.com/jobs/careers/ (fetch+render) -> 'We are Hiring!' with '1. Content Writer ... No of Positions: 1 Location: Gurgaon' and '2. Content Writer (Maths/Science)'; apply by emailing resume"
+ ],
+ "notes": "Jobs are inline text blocks in one WordPress article (numbered headings with Experience/Positions/Location), no per-job pages or links, no JSON-LD. Apply by email. Low volume; scraping would mean parsing the article body."
+}

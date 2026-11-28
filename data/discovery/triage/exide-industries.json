@@ -1,0 +1,23 @@
+{
+ "company": "Exide Industries",
+ "slug": "exide-industries",
+ "verdict": "HTML_LIST",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://careers.exideindustries.com/current-vacancy.aspx",
+ "api": null,
+ "html": {
+  "list_url": "https://careers.exideindustries.com/current-vacancy.aspx",
+  "job_link_example": "https://www.naukri.com/job-listings-291026034330",
+  "jobs_on_list_page": 3,
+  "job_page_has_jsonld": null,
+  "paging": "none seen"
+ },
+ "jobs_seen": 3,
+ "india_jobs_seen": true,
+ "evidence": [
+  "fetch professionals.aspx -> link 'Vacancies @ Exide' -> /current-vacancy.aspx",
+  "fetch https://careers.exideindustries.com/current-vacancy.aspx -> 3 rows: 'Territory Sales Executive Guwahati Sales 3+ years 22 days ago', 'Civil Technical Lead Kolkata', 'Key Accounts Manager- Datacenter Chennai, Hyderabad, Delhi'; each links to naukri.com/job-listings-*"
+ ],
+ "notes": "List (title, location, function, experience, age) is on Exide's own ASP.NET page; detail/apply links go to Naukri (forbidden to fetch), so scrape only the list. Page also contains boilerplate 'No jobs are posted right now' text even when rows exist - don't use it as an empty signal."
+}

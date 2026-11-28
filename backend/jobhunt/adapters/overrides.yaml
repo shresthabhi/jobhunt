@@ -1,0 +1,187 @@
+# Manual, evidence-backed corrections applied on top of discovery results.
+# Each entry must say why. Keys are exact company names.
+Leena AI:
+  platform: Workable
+  board_token: leena-ai
+  evidence: >-
+    Careers page loads bots.leena.ai/api/website/careers/jobs (disallowed by that host's
+    robots.txt); its items link to leena-ai.workable.com. apply.workable.com/api/v1/widget/accounts/leena-ai
+    (robots allows) returns the same jobs. Checked 2026-11-27.
+TrueFoundry:
+  platform: Greenhouse
+  board_token: truefoundry
+  evidence: >-
+    Careers page is a CareerPuck board (app.careerpuck.com/job-board/truefoundry) whose API reports
+    atsSourcePlatform=greenhouse, board truefoundry; boards-api.greenhouse.io/v1/boards/truefoundry/jobs
+    returns the same 21 jobs. Checked 2026-11-28.
+Exotel:
+  board_token: exotel
+  evidence: >-
+    Discovery captured the shared app.recruiterbox.com widget host ("app"). The careers widget's
+    client is "exotel": jsapi.recruiterbox.com/v1/openings?client_name=exotel returns 39 openings
+    whose hosted_url is exotel.hire.trakstar.com. Checked 2026-11-28.
+FlexiLoans:
+  board_token: flexiloans
+  evidence: >-
+    Careers page embeds joblist.klimb.io/flexiloans; jobs.klimb.io/ChatBot/getCustomerId/flexiloans
+    returns the company "FlexiLoans Technologies Pvt. Ltd." with its open positions. Checked 2026-11-28.
+Genrobotics:
+  board_token: genrobotic-innovations-private-limited
+  evidence: >-
+    PyjamaHR public job pages for company_uuid B6ADD0C522 live under
+    jobs.pyjamahr.com/genrobotic-innovations-private-limited/{job slug} (link captured by discovery,
+    page returns 200). Checked 2026-11-28.
+NXP Semiconductors:
+  platform: Workday
+  board_token: nxp.wd3.myworkdayjobs.com|nxp|careers
+  evidence: >-
+    Careers URL is https://nxp.wd3.myworkdayjobs.com/careers (host nxp.wd3, tenant nxp, site
+    "careers"). On 2026-11-28 the tenant redirected to Workday's maintenance page
+    ("Workday is currently unavailable") and the CXS API returned 422, so the site name could not
+    be confirmed live yet; a scrape will report FAILED with that reason until Workday is back.
+Schneider Electric:
+  platform: Workday
+  board_token: schneider.wd3.myworkdayjobs.com|schneider|careers
+  evidence: >-
+    Careers URL is https://schneider.wd3.myworkdayjobs.com/careers (host schneider.wd3, tenant
+    schneider, site "careers"). Same Workday outage as NXP on 2026-11-28; not confirmed live yet.
+Niyo:
+  platform: Keka
+  board_token: niyo
+  evidence: >-
+    niyo.keka.com/careers is Niyo's Keka board; the Keka adapter read 13 open jobs from it on
+    2026-11-28.
+Apna:
+  platform: Workable
+  board_token: apna
+  evidence: >-
+    careers.apna.co is a Workable custom-domain board (account "apna"); the Workable adapter read
+    156 jobs on 2026-11-28.
+Ultraviolette Automotive:
+  platform: Zoho Recruit
+  board_token: ultraviolette.zohorecruit.in
+  evidence: >-
+    ultraviolette.com/np/careers loads ultraviolette.zohorecruit.in Job_Openings; the Zoho Recruit
+    adapter read 35 jobs on 2026-11-28.
+SISA:
+  platform: Keka
+  board_token: sisainfosec
+  careers_url: https://www.sisa.ai/careers
+  evidence: >-
+    SISA's site moved to sisa.ai (sisa.com no longer resolves); its careers page uses Keka
+    "sisainfosec". The Keka adapter read 45 jobs on 2026-11-28.
+HealthPlix:
+  platform: Zoho Recruit
+  board_token: recruit.healthplix.com
+  evidence: >-
+    HealthPlix's careers board is Zoho Recruit on its own domain (recruit.healthplix.com/jobs/Careers);
+    the Zoho Recruit adapter read 1 job on 2026-11-28.
+Infineon Technologies:
+  platform: Eightfold
+  board_token: jobs.infineon.com|infineon.com
+  careers_url: https://jobs.infineon.com/careers
+  evidence: >-
+    jobs.infineon.com is an Eightfold (PCSX) site, domain infineon.com; the Eightfold adapter read
+    183 India jobs on 2026-11-28.
+Ninjacart:
+  platform: Freshteam
+  board_token: ninjacart
+  evidence: >-
+    ninjacart.freshteam.com/jobs lists Ninjacart's open roles (job pages carry JobPosting JSON-LD);
+    read on 2026-11-28. (It also links a Darwinbox portal, which is Cloudflare-blocked.)
+Educational Initiatives:
+  platform: Zoho Recruit
+  board_token: talent.ei-india.com
+  evidence: >-
+    talent.ei-india.com/jobs/Careers is EI's Zoho Recruit board on a custom domain; 2 jobs on
+    2026-11-28.
+Coforge (including Encora and Cigniti):
+  platform: Zwayam
+  board_token: careers.coforge.com/coforge
+  evidence: >-
+    coforge.com/careers -> careers.coforge.com/coforge/, a Zwayam career site; public.zwayam.com/jobs/search
+    with domain=careers.coforge.com returned totalCount 146 on 2026-11-28 (robots allows).
+Cyient:
+  platform: Zwayam
+  board_token: careers.cyient.com/cyient
+  evidence: >-
+    careers.cyient.com/cyient/ is a Zwayam career site (same template as Coforge); jobs/search with
+    domain=careers.cyient.com returned totalCount 247 on 2026-11-28.
+Livspace:
+  platform: Zwayam
+  board_token: careers.livspace.com/livspace
+  evidence: >-
+    careers.livspace.com/livspace/ is a Zwayam career site; jobs/search with
+    domain=careers.livspace.com returned totalCount 86 on 2026-11-28.
+TheMathCompany:
+  platform: PeopleStrong
+  board_token: mathco-careers.peoplestrong.com
+  careers_url: https://mathco-careers.peoplestrong.com/job/joblist
+  evidence: >-
+    The company is now MathCo (mathco.com); its jobs are on the PeopleStrong portal
+    mathco-careers.peoplestrong.com (21 jobs via /api/cp/rest/altone/cp/jobs/v1 on 2026-11-28).
+Premier Energies:
+  platform: PeopleStrong
+  board_token: premierenergiescareers.peoplestrong.com
+  evidence: >-
+    premierenergiescareers.peoplestrong.com/job/joblist is Premier Energies' PeopleStrong portal
+    (1 job on 2026-11-28).
+ElasticRun:
+  platform: PeopleStrong
+  board_token: elasticruncareers.peoplestrong.com
+  evidence: >-
+    elasticruncareers.peoplestrong.com is ElasticRun's PeopleStrong portal; it showed "No Jobs
+    Available" and the API returned 0 jobs on 2026-11-28.
+IndiaMART:
+  platform: Klimb
+  board_token: indiamart
+  evidence: >-
+    careers.indiamart.com embeds Klimb (joblist.klimb.io ... getCustomerId/indiamart); the Klimb
+    adapter read 306 positions on 2026-11-28.
+Magenta Mobility:
+  platform: Keka
+  board_token: magentamobility
+  evidence: >-
+    magentamobility.keka.com/careers is Magenta Mobility's Keka board; 8 jobs on 2026-11-28.
+Marut Dronetech:
+  platform: Keka
+  board_token: marut
+  evidence: >-
+    marut.keka.com/careers is Marut Dronetech's Keka board (not linked from its site); 23 jobs on
+    2026-11-28.
+MosChip:
+  platform: Keka
+  board_token: moschip
+  evidence: >-
+    moschip.com/careers embeds Keka "moschip" in its HTML; the Keka adapter read 29 jobs on 2026-11-28.
+Ecozen:
+  platform: Own site
+  board_token: null
+  careers_url: https://www.ecozensolutions.com/careers
+  evidence: >-
+    Darwinbox (ecozensolutions.darwinbox.in) is behind Cloudflare's bot wall for us. The company's
+    own site www.ecozensolutions.com/careers lists the same openings with JobPosting JSON-LD per job,
+    so it is read via custom_configs/ecozen.yaml instead. Checked 2026-11-28.
+Tessolve:
+  platform: Phenom
+  board_token: null
+  careers_url: https://careers.tessolve.com/in/en/
+  evidence: >-
+    www.tessolve.com/careers redirects to the Phenom site careers.tessolve.com (search-results shows
+    76 jobs). The Darwinbox tenant (tessolve.darwinbox.com) is behind Cloudflare's bot wall for us.
+    Found by Darwinbox triage 2026-11-28.
+Upstox:
+  platform: Own site
+  board_token: null
+  careers_url: https://upstox.com/careers/
+  evidence: >-
+    Darwinbox (upstox.darwinbox.in) is behind Cloudflare's bot wall for us; upstox.com/careers/
+    embeds the same open roles as labelled JSON, read via custom_configs/upstox.yaml. Checked 2026-11-28.
+Data Patterns:
+  platform: Own site
+  board_token: null
+  careers_url: https://www.datapatternsindia.com/careers/current-openings.php
+  evidence: >-
+    Darwinbox (datapatterns.darwinbox.in) is behind Cloudflare's bot wall for us; the company's own
+    current-openings.php lists every opening in a table with Job ID / Designation / Department /
+    Experience / Location headers, read via custom_configs/data-patterns.yaml. Checked 2026-11-28.

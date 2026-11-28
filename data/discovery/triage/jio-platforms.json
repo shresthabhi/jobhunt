@@ -1,0 +1,19 @@
+{
+ "company": "Jio Platforms",
+ "slug": "jio-platforms",
+ "verdict": "UNCLEAR",
+ "platform": "custom ASP.NET (careers.jio.com)",
+ "board_token": null,
+ "jobs_url": "https://careers.jio.com/",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.jio.com/careers -> page-not-found",
+  "https://careers.jio.com/ (fetch) -> 200, ASP.NET PageMethods (GetDataTab1...) ; render landed on frmStudent_Campus.aspx with nav 'Job Opportunities', 'Digital Sales Jobs', 'Jio Point Jobs'",
+  "https://careers.jio.com/frmfttxjobs.aspx (render) -> PWD hiring page text, no job links, no job JSON",
+  "web search -> howwehire.aspx says jobs are listed by service line and geography; third-party sites claim ~30,000 openings"
+ ],
+ "notes": "Real job search page not located; probably an ASPX page using ASP.NET PageMethods (POST JSON) that the detector does not flag. Needs a look at the 'Job Opportunities' nav target."
+}

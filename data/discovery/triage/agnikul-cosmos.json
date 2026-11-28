@@ -1,0 +1,22 @@
+{
+ "company": "Agnikul Cosmos",
+ "slug": "agnikul-cosmos",
+ "verdict": "HTML_LIST",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://agnikul.in/careers/",
+ "api": null,
+ "html": {
+  "list_url": "https://agnikul.in/careers/",
+  "job_link_example": null,
+  "jobs_on_list_page": 4,
+  "job_page_has_jsonld": null,
+  "paging": "none (single page)"
+ },
+ "jobs_seen": 4,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://agnikul.in/careers/ (fetch) -> 'Job Openings' section lists Power electronics Engineer, Mission Design Software Developer, Launch Vehicle Operations Strategist, ERPNext Developer, all 'Chennai, India Full Time'"
+ ],
+ "notes": "Static WordPress/Elementor HTML; jobs are inline cards with no per-job pages. Apply by email: 'To apply, send a mail to humancapital@agnikul.in with your resume.' 'Select Crew' filter tabs exist (Electrical, Software, etc.)."
+}

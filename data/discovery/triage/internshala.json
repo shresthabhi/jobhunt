@@ -1,0 +1,22 @@
+{
+ "company": "Internshala",
+ "slug": "internshala",
+ "verdict": "HTML_LIST",
+ "platform": "Custom (Next.js, internshala.com) + Notion for full-time JDs",
+ "board_token": null,
+ "jobs_url": "https://internshala.com/careers/#we_are_hiring",
+ "api": null,
+ "html": {
+  "list_url": "https://internshala.com/careers/",
+  "job_link_example": "https://internshala.com/internship/detail/devops-engineer-internship-in-gurgaon-at-interns...",
+  "jobs_on_list_page": 7,
+  "job_page_has_jsonld": null,
+  "paging": "none; all on one page grouped by Business / Technical"
+ },
+ "jobs_seen": 7,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://internshala.com/careers/ (fetch) -> 200, server-rendered 'We are hiring' section: Enterprise Sales Manager (3-5, Full-Time; link app.notion.com/p/internshala/Enterprise-Sales-Manager-...), Marketing Operations Internship, Business Development (Sales) Internship, Proofreading And Client Interaction Internship, DevOps Engineer Internship, Software Development Engineer (App) Internship, Visual Design Internship (links to internshala.com/internship/detail/...-in-gurgaon-at-internshala...)"
+ ],
+ "notes": "Cards are <a class~='w-[348px]'> with title, experience and type. Internship links go to Internshala's own marketplace listing pages; full-time JD on Notion. Most roles Gurgaon. The page footer also links thousands of marketplace jobs (/jobs/...) — those are NOT Internshala's own openings; scraper must restrict to the 'We are hiring' section."
+}

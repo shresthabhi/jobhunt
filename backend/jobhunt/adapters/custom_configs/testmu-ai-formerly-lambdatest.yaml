@@ -1,0 +1,16 @@
+type: json
+verified_from: data/discovery/network/testmu-ai-formerly-lambdatest.json
+request:
+  url: https://api.nova-testmuai.com/v1/public/testmu-ai/jobs
+  method: GET
+items_path: $
+fields:
+  job_id: jobNumber
+  role_title: title
+  department: departmentName
+  location: jobLocations[*].name
+  employment_type: jobType
+  workplace_type: workMode
+  experience: experience
+  posted_date: publishedOn
+  description_html: description

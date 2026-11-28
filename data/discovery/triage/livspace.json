@@ -1,0 +1,18 @@
+{
+ "company": "Livspace",
+ "slug": "livspace",
+ "verdict": "UNCLEAR",
+ "platform": "Zwayam (Naukri) - suspected",
+ "board_token": null,
+ "jobs_url": "https://careers.livspace.com/livspace/",
+ "api": null,
+ "html": null,
+ "jobs_seen": 0,
+ "india_jobs_seen": null,
+ "evidence": [
+  "fetch https://www.livspace.com/in/careers -> 'VIEW OPEN POSITIONS' -> https://careers.livspace.com/livspace/",
+  "render https://careers.livspace.com/livspace/ -> 'Current Openings Search ... Join Talent Pool ... Powered by' and no job rows, no job JSON XHR",
+  "render https://livspace.sensehq.com/careers (seen in web search) -> 404"
+ ],
+ "notes": "Same template as careers.cyient.com/cyient/. Listing renders empty for us; can't tell whether there are no jobs or the job feed comes from a host the tool blocks (e.g. naukri.com). Needs a manual look."
+}

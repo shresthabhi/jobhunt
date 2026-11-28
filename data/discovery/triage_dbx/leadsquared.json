@@ -1,0 +1,16 @@
+{
+ "company": "LeadSquared",
+ "slug": "leadsquared",
+ "verdict": "DARWINBOX_ONLY",
+ "platform": "darwinbox",
+ "board_token": "leadsquaredhrms.darwinbox.in",
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.leadsquared.com/careers/ -> 200, only 'Check out hot opportunities' -> https://leadsquaredhrms.darwinbox.in/ms/candidatev2/main/careers/home; no JSON-LD, no job list"
+ ],
+ "notes": "Openings only on Darwinbox."
+}

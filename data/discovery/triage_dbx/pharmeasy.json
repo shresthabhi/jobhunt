@@ -1,0 +1,11 @@
+{
+ "company": "PharmEasy", "slug": "pharmeasy",
+ "verdict": "DARWINBOX_ONLY",
+ "platform": "darwinbox", "board_token": "myhr.darwinbox.in",
+ "jobs_url": null, "api": null, "html": null,
+ "jobs_seen": null, "india_jobs_seen": null,
+ "evidence": [
+  "https://pharmeasy.in/careers -> 200 (final https://pharmeasy.in/careers/), title 'Careers'; culture landing page, all 'Start Applying' links -> https://myhr.darwinbox.in/ms/candidate/careers; no job list, no JobPosting JSON-LD"
+ ],
+ "notes": "Own site lists no jobs; openings only on Darwinbox tenant 'myhr' (not fetched). Note the generic tenant name myhr.darwinbox.in."
+}

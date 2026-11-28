@@ -1,0 +1,39 @@
+{
+ "company": "GoFrugal",
+ "slug": "gofrugal",
+ "verdict": "ATS",
+ "platform": "Zoho Recruit (parent Zoho Corp's careers site)",
+ "board_token": "us-careers.zohorecruit.in, mx-careers.zohorecruit.in (Zoho Corp boards, not GoFrugal-specific)",
+ "jobs_url": "https://www.zoho.com/careers/",
+ "api": {
+  "method": "GET",
+  "url": "https://us-careers.zohorecruit.in/recruit/v2/public/Job_Openings?pagename=Careers&source=CareerSite&extra_fields=%5B%22Remote_Job%22%2C%22Job_Description%22%5D",
+  "body": null,
+  "body_kind": "none",
+  "items_path": "data",
+  "items_seen": 4,
+  "total": null,
+  "paging": "not seen",
+  "sample_keys": [
+   "$url",
+   "City",
+   "Country",
+   "Date_Opened",
+   "Job_Opening_Name",
+   "Job_Type",
+   "Posting_Title",
+   "State",
+   "id"
+  ],
+  "robots_ok": true
+ },
+ "html": null,
+ "jobs_seen": 5,
+ "india_jobs_seen": false,
+ "evidence": [
+  "https://www.gofrugal.com/careers and /careers.html -> 404",
+  "https://www.gofrugal.com/ (render) footer 'Careers' -> https://www.zoho.com/careers/?ref=gofrugal-website",
+  "https://www.zoho.com/careers/ (render) -> 'All (5) United States (4) Mexico (1)'; XHR GET us-careers.zohorecruit.in and mx-careers.zohorecruit.in /recruit/v2/public/Job_Openings returned 4 and 1 jobs; 'Log in' goes to careers.zohocorp.com/candidateportal"
+ ],
+ "notes": "GoFrugal (a Zoho company) has no careers page of its own; its footer 'Careers' link goes to Zoho Corp's careers page. That page lists only 5 US/Mexico roles, none for GoFrugal or India. Zoho's India hiring seems to run through careers.zohocorp.com (not checked). Third-party search hits: Cutshort (GoFrugal company page said 'No jobs found'). Probably low value."
+}

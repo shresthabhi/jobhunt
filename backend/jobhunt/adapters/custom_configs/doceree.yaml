@@ -1,0 +1,6 @@
+type: browser
+auto_generated: true
+list_url: https://doceree.com/careers
+job_link_regex: ^https://doceree\.com/careers/[^?#]+
+max_jobs: 200
+evidence: 25 links matched on the rendered page during discovery

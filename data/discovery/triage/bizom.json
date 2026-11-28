@@ -1,0 +1,17 @@
+{
+ "company": "Bizom",
+ "slug": "bizom",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://bizom.com/career/",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://bizom.com/career (fetch) -> 'We're growing and hiring across departments... write to us at hr@mobisy.com' plus a general application form (name, resume); no job list",
+  "https://wellfound.com/company/bizom-mobisy/jobs (fetch) -> company tab shows 'View 0 jobs'; other links are 'similar jobs' from other companies"
+ ],
+ "notes": "Only a general application form on the official page. Effectively no scrapeable listing; Wellfound shows 0 jobs."
+}

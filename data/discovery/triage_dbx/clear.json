@@ -1,0 +1,16 @@
+{
+ "company": "Clear",
+ "slug": "clear",
+ "verdict": "DARWINBOX_ONLY",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://clear.in/s/careers -> 200 (final https://www.clear.in/s/careers), 'Careers at Cleartax'; no JSON-LD; 'View Current Openings' links to https://clear.darwinbox.in/ms/candidate/careers"
+ ],
+ "notes": "Landing page only; jobs on Darwinbox."
+}

@@ -1,0 +1,17 @@
+{
+ "company": "Molbio Diagnostics",
+ "slug": "molbio-diagnostics",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.molbiodiagnostics.com/careers/",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.molbiodiagnostics.com/careers/ (fetch+render) -> careers text, two 'Apply' anchors (href '#'), no job links, no ATS, no job JSON",
+  "web search -> only third-party listings (biotecnika, docthub, myinternships)"
+ ],
+ "notes": "The two '#'-href 'Apply' buttons suggest in-page job cards opening a form/modal, but titles were not visible in the tool output."
+}

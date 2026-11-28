@@ -1,0 +1,819 @@
+[
+ {
+  "name": "Agnikul Cosmos",
+  "slug": "agnikul-cosmos",
+  "sector": "Space, drones and geospatial technology",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://agnikul.in/careers/",
+  "website": "https://agnikul.in",
+  "start_url": "https://agnikul.in/careers/",
+  "final_url": "https://agnikul.in/careers/",
+  "pages": [
+   [
+    "https://agnikul.in/careers/",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Appsmith",
+  "slug": "appsmith",
+  "sector": "AI, analytics and data infrastructure",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://www.appsmith.com/careers",
+  "website": "https://appsmith.com",
+  "start_url": "https://www.appsmith.com/careers",
+  "final_url": "https://www.appsmith.com/careers",
+  "pages": [
+   [
+    "https://www.appsmith.com/careers",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Ather Energy",
+  "slug": "ather-energy",
+  "sector": "Climate tech, energy and electric mobility",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://careers.atherenergy.com/jobs",
+  "website": "https://atherenergy.com",
+  "start_url": "https://careers.atherenergy.com/jobs",
+  "final_url": "https://careers.atherenergy.com/jobs",
+  "pages": [
+   [
+    "https://careers.atherenergy.com/jobs",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Battery Smart",
+  "slug": "battery-smart",
+  "sector": "Climate tech, energy and electric mobility",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://batterysmart.in/careers",
+  "website": "https://batterysmart.in",
+  "start_url": "https://batterysmart.in/careers",
+  "final_url": "https://batterysmart.in/careers",
+  "pages": [
+   [
+    "https://batterysmart.in/careers",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Bizom",
+  "slug": "bizom",
+  "sector": "Enterprise software and SaaS",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://bizom.com/career",
+  "website": "https://bizom.com",
+  "start_url": "https://bizom.com/career",
+  "final_url": "https://bizom.com/id/career/",
+  "pages": [
+   [
+    "https://bizom.com/career",
+    200,
+    "start",
+    0,
+    null
+   ],
+   [
+    "https://bizom.com/id/career/",
+    200,
+    "careers link",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "CarTrade Tech",
+  "slug": "cartrade-tech",
+  "sector": "Consumer internet and digital marketplaces",
+  "status": "NO_CAREERS_PAGE",
+  "error": "homepage loaded but no careers/jobs link found",
+  "platform": null,
+  "careers_url": null,
+  "website": "https://cartradetech.com",
+  "start_url": "https://cartradetech.com",
+  "final_url": "https://cartradetech.com/",
+  "pages": [
+   [
+    "https://cartradetech.com",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Coforge (including Encora and Cigniti)",
+  "slug": "coforge-including-encora-and-cigniti",
+  "sector": "IT services and business process technology",
+  "status": "FAILED",
+  "error": "careers page link failed to load (https://careers.coforge.com/coforge/: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://careers.coforge.com/coforge/)",
+  "platform": null,
+  "careers_url": "https://www.coforge.com/careers",
+  "website": "https://coforge.com",
+  "start_url": "https://www.coforge.com/careers",
+  "final_url": "https://www.coforge.com/success-stories/enhancing-user-engagement-with-intelligent-personalization-and-scalable-cloud-native-architecture",
+  "pages": [
+   [
+    "https://www.coforge.com/careers",
+    null,
+    "start",
+    0,
+    "Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.cofo"
+   ],
+   [
+    "https://coforge.com",
+    200,
+    "homepage fallback",
+    0,
+    null
+   ],
+   [
+    "https://careers.coforge.com/coforge/",
+    null,
+    "careers link",
+    0,
+    "Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://careers."
+   ],
+   [
+    "https://www.coforge.com/success-stories/enhancing-user-engagement-with-intelligent-personalization-and-scalable-cloud-native-architecture?hsLang=en",
+    200,
+    "careers link",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Datamatics",
+  "slug": "datamatics",
+  "sector": "IT services and business process technology",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://www.datamatics.com/human-resources/job-openings",
+  "website": "https://datamatics.com",
+  "start_url": "https://www.datamatics.com/human-resources/job-openings",
+  "final_url": "https://www.datamatics.com/human-resources/job-openings",
+  "pages": [
+   [
+    "https://www.datamatics.com/human-resources/job-openings",
+    200,
+    "start",
+    0,
+    null
+   ],
+   [
+    "https://www.datamatics.com/human-resources/life-at-datamatics",
+    200,
+    "careers link",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Educational Initiatives",
+  "slug": "educational-initiatives",
+  "sector": "Education technology",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": null,
+  "website": "https://ei.study",
+  "start_url": "https://ei.study",
+  "final_url": "https://ei.study/en-IN/career",
+  "pages": [
+   [
+    "https://ei.study",
+    200,
+    "start",
+    1,
+    null
+   ],
+   [
+    "https://ei.study/en-IN/career",
+    200,
+    "careers link",
+    2,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Fasal",
+  "slug": "fasal",
+  "sector": "Agritech and food supply chains",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://jobs.fasal.co/jobs/Careers",
+  "website": "https://fasal.co",
+  "start_url": "https://jobs.fasal.co/jobs/Careers",
+  "final_url": "https://jobs.fasal.co/jobs/Careers",
+  "pages": [
+   [
+    "https://jobs.fasal.co/jobs/Careers",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Freight Tiger",
+  "slug": "freight-tiger",
+  "sector": "Logistics and supply chain technology",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://freighttiger.com/careers/",
+  "website": "https://freighttiger.com",
+  "start_url": "https://freighttiger.com/careers/",
+  "final_url": "https://freighttiger.com/careers/partner-service-associate/",
+  "pages": [
+   [
+    "https://freighttiger.com/careers/",
+    200,
+    "start",
+    1,
+    null
+   ],
+   [
+    "https://freighttiger.com/careers/partner-service-associate/",
+    200,
+    "careers link",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Gupshup",
+  "slug": "gupshup",
+  "sector": "Enterprise software and SaaS",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://www.gupshup.ai/careers",
+  "website": "https://gupshup.io",
+  "start_url": "https://www.gupshup.ai/careers",
+  "final_url": "https://www.gupshup.ai/careers",
+  "pages": [
+   [
+    "https://www.gupshup.ai/careers",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "INDmoney",
+  "slug": "indmoney",
+  "sector": "Fintech and financial infrastructure",
+  "status": "NO_CAREERS_PAGE",
+  "error": "homepage loaded but no careers/jobs link found",
+  "platform": null,
+  "careers_url": null,
+  "website": "https://indmoney.com",
+  "start_url": "https://indmoney.com",
+  "final_url": "https://www.indmoney.com/",
+  "pages": [
+   [
+    "https://indmoney.com",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Infineon Technologies",
+  "slug": "infineon-technologies",
+  "sector": "Electronics, semiconductors and telecom",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://www.infineon.com/careers",
+  "website": "https://infineon.com",
+  "start_url": "https://www.infineon.com/careers",
+  "final_url": "https://www.infineon.com/de/careers",
+  "pages": [
+   [
+    "https://www.infineon.com/careers",
+    200,
+    "start",
+    0,
+    null
+   ],
+   [
+    "https://www.infineon.com/ja/careers",
+    200,
+    "careers link",
+    0,
+    null
+   ],
+   [
+    "https://www.infineon.com/de/careers",
+    200,
+    "careers link",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Janitri",
+  "slug": "janitri",
+  "sector": "Healthtech and medical devices",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://www.janitri.in/company/careers",
+  "website": "https://janitri.in",
+  "start_url": "https://www.janitri.in/company/careers",
+  "final_url": "https://www.janitri.in/company/careers",
+  "pages": [
+   [
+    "https://www.janitri.in/company/careers",
+    200,
+    "start",
+    1,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "KUKA",
+  "slug": "kuka",
+  "sector": "Robotics, automation and engineering",
+  "status": "NEEDS_BROWSER",
+  "error": "",
+  "platform": "Custom (HTML)",
+  "careers_url": "https://www.kuka.com/en-in/company/careers/vacancies",
+  "website": "https://kuka.com",
+  "start_url": "https://www.kuka.com/en-in/company/careers/vacancies",
+  "final_url": "https://www.kuka.com/en-in/company/careers/vacancies?filters=,,,,",
+  "pages": [
+   [
+    "https://www.kuka.com/en-in/company/careers/vacancies",
+    200,
+    "start",
+    35,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "LEAD Group",
+  "slug": "lead-group",
+  "sector": "Education technology",
+  "status": "FAILED",
+  "error": "could not load any page (https://leadgroup.in: host unreachable: ConnectError: [Errno 8] nodename nor servname provided, or not known; https://www.leadgroup.in: host unreachable: ConnectError: [Errno ",
+  "platform": null,
+  "careers_url": null,
+  "website": "https://leadgroup.in",
+  "start_url": "https://leadgroup.in",
+  "final_url": null,
+  "pages": [
+   [
+    "https://leadgroup.in",
+    null,
+    "start",
+    0,
+    "host unreachable: ConnectError: [Errno 8] nodename nor servn"
+   ],
+   [
+    "https://www.leadgroup.in",
+    null,
+    "www variant",
+    0,
+    "host unreachable: ConnectError: [Errno 8] nodename nor servn"
+   ]
+  ]
+ },
+ {
+  "name": "Magicbricks",
+  "slug": "magicbricks",
+  "sector": "Consumer internet and digital marketplaces",
+  "status": "NO_CAREERS_PAGE",
+  "error": "homepage loaded but no careers/jobs link found",
+  "platform": null,
+  "careers_url": null,
+  "website": "https://magicbricks.com",
+  "start_url": "https://magicbricks.com",
+  "final_url": "https://www.magicbricks.com/",
+  "pages": [
+   [
+    "https://magicbricks.com",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Moglix",
+  "slug": "moglix",
+  "sector": "Consumer internet and digital marketplaces",
+  "status": "NEEDS_BROWSER",
+  "error": "",
+  "platform": "Custom (HTML)",
+  "careers_url": null,
+  "website": "https://moglix.com",
+  "start_url": "https://moglix.com",
+  "final_url": "https://www.moglix.com/career",
+  "pages": [
+   [
+    "https://moglix.com",
+    200,
+    "start",
+    2,
+    null
+   ],
+   [
+    "https://www.moglix.com/career",
+    200,
+    "careers link",
+    2,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Mylab Discovery Solutions",
+  "slug": "mylab-discovery-solutions",
+  "sector": "Healthtech and medical devices",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://mylabglobal.com/careers",
+  "website": "https://mylabglobal.com",
+  "start_url": "https://mylabglobal.com/careers",
+  "final_url": "https://mylabglobal.com/careers/",
+  "pages": [
+   [
+    "https://mylabglobal.com/careers",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Ninjacart",
+  "slug": "ninjacart",
+  "sector": "Agritech and food supply chains",
+  "status": "FAILED",
+  "error": "could not load any page (https://ninjacart.com/careers: navigation timeout after 30s; https://www.ninjacart.com/careers: navigation timeout after 30s)",
+  "platform": null,
+  "careers_url": "https://ninjacart.com/careers",
+  "website": "https://ninjacart.com",
+  "start_url": "https://ninjacart.com/careers",
+  "final_url": null,
+  "pages": [
+   [
+    "https://ninjacart.com/careers",
+    null,
+    "start",
+    0,
+    "navigation timeout after 30s"
+   ],
+   [
+    "https://www.ninjacart.com/careers",
+    null,
+    "www variant",
+    0,
+    "navigation timeout after 30s"
+   ]
+  ]
+ },
+ {
+  "name": "OneCard (FPL Technologies)",
+  "slug": "onecard-fpl-technologies",
+  "sector": "Fintech and financial infrastructure",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://www.getonecard.app/careers/",
+  "website": "https://getonecard.app",
+  "start_url": "https://www.getonecard.app/careers/",
+  "final_url": "https://www.getonecard.app/careers/",
+  "pages": [
+   [
+    "https://www.getonecard.app/careers/",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Park+",
+  "slug": "park",
+  "sector": "Consumer internet and digital marketplaces",
+  "status": "NO_CAREERS_PAGE",
+  "error": "homepage loaded but no careers/jobs link found",
+  "platform": null,
+  "careers_url": null,
+  "website": "https://parkplus.io",
+  "start_url": "https://parkplus.io",
+  "final_url": "https://parkplus.io/",
+  "pages": [
+   [
+    "https://parkplus.io",
+    200,
+    "start",
+    1,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Pixis",
+  "slug": "pixis",
+  "sector": "AI, analytics and data infrastructure",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://pixis.ai/careers/",
+  "website": "https://pixis.ai",
+  "start_url": "https://pixis.ai/careers/",
+  "final_url": "https://pixis.ai/careers/",
+  "pages": [
+   [
+    "https://pixis.ai/careers/",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "RailTel",
+  "slug": "railtel",
+  "sector": "Electronics, semiconductors and telecom",
+  "status": "FAILED",
+  "error": "could not load any page (https://www.railtel.in/careers.html: host unreachable: ConnectTimeout: ; https://railtel.in: host unreachable: ConnectTimeout: )",
+  "platform": null,
+  "careers_url": "https://www.railtel.in/careers.html",
+  "website": "https://railtel.in",
+  "start_url": "https://www.railtel.in/careers.html",
+  "final_url": null,
+  "pages": [
+   [
+    "https://www.railtel.in/careers.html",
+    null,
+    "start",
+    0,
+    "host unreachable: ConnectTimeout: "
+   ],
+   [
+    "https://railtel.in",
+    null,
+    "homepage fallback",
+    0,
+    "host unreachable: ConnectTimeout: "
+   ]
+  ]
+ },
+ {
+  "name": "Sahasra Electronic Solutions",
+  "slug": "sahasra-electronic-solutions",
+  "sector": "Electronics, semiconductors and telecom",
+  "status": "FAILED",
+  "error": "could not load any page (https://sahasraelectronics.com/career.php: HTTP 500 ('' at https://sahasraelectronics.com/career.php); https://www.sahasraelectronics.com/career.php: HTTP 500 ('' at https://w",
+  "platform": null,
+  "careers_url": "https://sahasraelectronics.com/career.php",
+  "website": "https://sahasraelectronics.com",
+  "start_url": "https://sahasraelectronics.com/career.php",
+  "final_url": "https://www.sahasraelectronics.com/career.php",
+  "pages": [
+   [
+    "https://sahasraelectronics.com/career.php",
+    500,
+    "start",
+    0,
+    "HTTP 500 ('' at https://sahasraelectronics.com/career.php)"
+   ],
+   [
+    "https://www.sahasraelectronics.com/career.php",
+    500,
+    "www variant",
+    0,
+    "HTTP 500 ('' at https://www.sahasraelectronics.com/career.ph"
+   ]
+  ]
+ },
+ {
+  "name": "Signalchip",
+  "slug": "signalchip",
+  "sector": "Electronics, semiconductors and telecom",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": null,
+  "website": "https://signalchip.com",
+  "start_url": "https://signalchip.com",
+  "final_url": "https://www.signalchip.com/job-openings/",
+  "pages": [
+   [
+    "https://signalchip.com",
+    200,
+    "start",
+    1,
+    null
+   ],
+   [
+    "https://www.signalchip.com/job-openings/",
+    200,
+    "careers link",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Strand Life Sciences",
+  "slug": "strand-life-sciences",
+  "sector": "Healthtech and medical devices",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://us.strandls.com/careers",
+  "website": "https://strandls.com",
+  "start_url": "https://us.strandls.com/careers",
+  "final_url": "https://us.strandls.com/careers",
+  "pages": [
+   [
+    "https://us.strandls.com/careers",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "TakeMe2Space",
+  "slug": "takeme2space",
+  "sector": "Space, drones and geospatial technology",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://tm2.space/careers",
+  "website": "https://tm2.space",
+  "start_url": "https://tm2.space/careers",
+  "final_url": "https://www.tm2.space/about-tm2s",
+  "pages": [
+   [
+    "https://tm2.space/careers",
+    200,
+    "start",
+    0,
+    null
+   ],
+   [
+    "https://www.tm2.space/careers",
+    200,
+    "careers link",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "TheMathCompany",
+  "slug": "themathcompany",
+  "sector": "AI, analytics and data infrastructure",
+  "status": "FAILED",
+  "error": "could not load any page (https://themathcompany.com/careers: host unreachable: ConnectError: [Errno 8] nodename nor servname provided, or not known; https://www.themathcompany.com/careers: host unreac",
+  "platform": null,
+  "careers_url": "https://themathcompany.com/careers",
+  "website": "https://themathcompany.com",
+  "start_url": "https://themathcompany.com/careers",
+  "final_url": null,
+  "pages": [
+   [
+    "https://themathcompany.com/careers",
+    null,
+    "start",
+    0,
+    "host unreachable: ConnectError: [Errno 8] nodename nor servn"
+   ],
+   [
+    "https://www.themathcompany.com/careers",
+    null,
+    "www variant",
+    0,
+    "host unreachable: ConnectError: [Errno 8] nodename nor servn"
+   ]
+  ]
+ },
+ {
+  "name": "VVDN Technologies",
+  "slug": "vvdn-technologies",
+  "sector": "Robotics, automation and engineering",
+  "status": "FAILED",
+  "error": "discovery timed out after 300s",
+  "platform": null,
+  "careers_url": "https://vvdntech.com/careers/new-openings",
+  "website": "https://vvdntech.com",
+  "start_url": "https://vvdntech.com/careers/new-openings",
+  "final_url": null,
+  "pages": []
+ },
+ {
+  "name": "XDLINX Space Labs",
+  "slug": "xdlinx-space-labs",
+  "sector": "Space, drones and geospatial technology",
+  "status": "FAILED",
+  "error": "discovery timed out after 300s",
+  "platform": null,
+  "careers_url": "https://xdlinx.space/careers/",
+  "website": "https://xdlinx.space",
+  "start_url": "https://xdlinx.space/careers/",
+  "final_url": null,
+  "pages": []
+ },
+ {
+  "name": "upGrad (including Unacademy)",
+  "slug": "upgrad-including-unacademy",
+  "sector": "Education technology",
+  "status": "NEEDS_BROWSER",
+  "error": "",
+  "platform": "Custom (HTML)",
+  "careers_url": "https://www.upgrad.com/careers/",
+  "website": "https://upgrad.com",
+  "start_url": "https://www.upgrad.com/careers/",
+  "final_url": "https://www.upgrad.com/us/blog/career-spotlight-salaries-jobs-and-skills-in-operations-and-supply-chain-management/",
+  "pages": [
+   [
+    "https://www.upgrad.com/careers/",
+    200,
+    "start",
+    1,
+    null
+   ],
+   [
+    "https://www.upgrad.com/us/blog/",
+    200,
+    "careers link",
+    1,
+    null
+   ],
+   [
+    "https://www.upgrad.com/us/blog/career/",
+    200,
+    "careers link",
+    1,
+    null
+   ],
+   [
+    "https://www.upgrad.com/us/blog/career-spotlight-salaries-jobs-and-skills-in-operations-and-supply-chain-management/",
+    200,
+    "careers link",
+    2,
+    null
+   ]
+  ]
+ }
+]

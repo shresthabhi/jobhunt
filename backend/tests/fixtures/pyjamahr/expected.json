@@ -1,0 +1,42 @@
+{
+ "company": {
+  "name": "Genrobotics",
+  "slug": "genrobotics",
+  "platform": "PyjamaHR",
+  "board_token": "genrobotic-innovations-private-limited",
+  "api_endpoint": "https://api.pyjamahr.com/api/career/jobs/433713/?company_uuid=B6ADD0C522&is_careers_page=false",
+  "careers_url": "https://genrobotics.com/jobs"
+ },
+ "job_count": 21,
+ "first_job": {
+  "job_id": "433713",
+  "company_name": "Genrobotics",
+  "role_title": "Robotic Operator (G-Gaiter) \u2013 Fresher",
+  "department": "Operations and Maintenance",
+  "team": null,
+  "posted_date": null,
+  "posted_date_raw": null,
+  "closing_date": "2027-01-26",
+  "closing_date_raw": "2027-01-26T10:11:42.227329+05:30",
+  "location_raw": "Thrissur, Kerala, India",
+  "city": "Thrissur",
+  "state": "Kerala",
+  "country": "India",
+  "workplace_type": "onsite",
+  "employment_type": "Full-time",
+  "experience_raw": "0.0-1.0 years",
+  "experience_min_years": 0.0,
+  "experience_max_years": 1.0,
+  "salary_raw": null,
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "description_text": "We are looking for a Robotic Operator to operate the G-Gaiter robotic rehabilitation system, ensure smooth functioning during therapy sessions, assist patients, perform routine inspections, and maintain accurate reports on device usage and performance.\n\nRESPONSIBILITIES\n\nOperate the G-Gaiter robotic system during therapy sessions.\n\nAssist patients with device usage, ensuring their safety, comfort, and proper handling.\n\nConduct routine servicing and periodic inspections of the device.\n\nMonitor device performance and report technical issues promptly.\n\nMaintain records of device usage, performance, and patient progress observations.\n\nCoordinate with the relevant team to ensure smooth and effective therapy sessions.\n\nSKILLS REQUIRED\n\nPatient handling and device operation.\n\nGood communication and interpersonal skills.\n\nBasic technical understanding of robotic or medical devices.\n\nProficiency in\nEnglish\nand\nMalayalam\nis mandatory.\n\nQualification\n: Diploma,Bachelor of Physiotherapy (BPT),B.Tech (Mech, Biomedical, Electrical, Electronics, and Robotics).\n\nExperience\n: Fresher\n\nLocation\n: Thrissur,Kerala",
+  "description_html": "<p>We are looking for a Robotic Operator to operate the G-Gaiter robotic rehabilitation system, ensure smooth functioning during therapy sessions, assist patients, perform routine inspections, and maintain accurate reports on device usage and performance.</p>\n<p><strong>RESPONSIBILITIES</strong></p>\n<ul>\n<li>Operate the G-Gaiter robotic system during therapy sessions.</li>\n<li>Assist patients with device usage, ensuring their safety, comfort, and proper handling.</li>\n<li>Conduct routine servicing and periodic inspections of the device.</li>\n<li>Monitor device performance and report technical issues promptly.</li>\n<li>Maintain records of device usage, performance, and patient progress observations.</li>\n<li>Coordinate with the relevant team to ensure smooth and effective therapy sessions.</li>\n</ul>\n<p><strong>SKILLS REQUIRED</strong></p>\n<ul>\n<li>Patient handling and device operation.</li>\n<li>Good communication and interpersonal skills.</li>\n<li>Basic technical understanding of robotic or medical devices.</li>\n<li>Proficiency in <strong>English</strong> and <strong>Malayalam</strong> &nbsp;is mandatory.</li>\n</ul>\n<p><strong>Qualification</strong>: &nbsp;Diploma,Bachelor of Physiotherapy (BPT),B.Tech (Mech, Biomedical, Electrical, Electronics, and Robotics).</p>\n<p><strong>Experience</strong>: Fresher</p>\n<p><strong>Location</strong>: &nbsp;Thrissur,Kerala&nbsp;</p>",
+  "apply_url": "https://jobs.pyjamahr.com/genrobotic-innovations-private-limited/robotic-operator-g-gaiter-fresher-5/apply",
+  "source_platform": "PyjamaHR",
+  "source_url": "https://jobs.pyjamahr.com/genrobotic-innovations-private-limited/robotic-operator-g-gaiter-fresher-5",
+  "attachments": []
+ }
+}

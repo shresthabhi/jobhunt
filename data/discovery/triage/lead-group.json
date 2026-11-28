@@ -1,0 +1,18 @@
+{
+ "company": "LEAD Group",
+ "slug": "lead-group",
+ "verdict": "ATS",
+ "platform": "Darwinbox",
+ "board_token": "myleadschool.darwinbox.in",
+ "jobs_url": "https://myleadschool.darwinbox.in/jobs",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://leadgroup.in -> DNS failure (host does not resolve)",
+  "web search -> official careers at leadschool.in/careers.html",
+  "https://www.leadschool.in/careers.html (fetch) -> redirects to leadschool.in/about-us/life-at-lead/; 'Find Jobs' / 'Apply Now' link to https://myleadschool.darwinbox.in/jobs"
+ ],
+ "notes": "Website in batch (leadgroup.in) is dead; real site is leadschool.in. Darwinbox board not fetched (Darwinbox currently Cloudflare-blocked per project notes)."
+}

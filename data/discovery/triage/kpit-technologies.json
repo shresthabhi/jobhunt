@@ -1,0 +1,23 @@
+{
+ "company": "KPIT Technologies",
+ "slug": "kpit-technologies",
+ "verdict": "HTML_LIST",
+ "platform": "TalentOjo (talentojo.kpit.com, apply only)",
+ "board_token": null,
+ "jobs_url": "https://www.kpit.com/job-listing/",
+ "api": null,
+ "html": {
+  "list_url": "https://www.kpit.com/job-listing/?show_all=1",
+  "job_link_example": "https://talentojo.kpit.com/tojo/app/job-apply/#/Career%20Portal/85262",
+  "jobs_on_list_page": 80,
+  "job_page_has_jsonld": false,
+  "paging": "?show_all=1 returns the full list in one server-rendered page (the default page has 'Load More' -> ?show_all=1); location filter ?location=Pune&country"
+ },
+ "jobs_seen": 80,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://www.kpit.com/job-listing/ (render) -> job cards with 'Apply' links to talentojo.kpit.com/tojo/app/job-apply/#/Career%20Portal/<id>, location filters (Pune, Bangalore, Munich, Novi...), 'Load More' -> ?show_all=1",
+  "https://www.kpit.com/job-listing/?show_all=1 (plain fetch, 316 KB) -> 80 distinct talentojo apply links; no JobPosting JSON-LD"
+ ],
+ "notes": "The full list is server-rendered on kpit.com (WordPress), so no browser is needed. The job id is the number at the end of the talentojo apply URL (a hash route, so no separate job page). Earlier discovery missed it because the job links point at talentojo, not kpit.com."
+}

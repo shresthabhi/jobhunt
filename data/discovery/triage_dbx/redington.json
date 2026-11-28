@@ -1,0 +1,35 @@
+{
+ "company": "Redington",
+ "slug": "redington",
+ "verdict": "UNCLEAR",
+ "platform": "Darwinbox",
+ "board_token": "hrpulserlgroup.darwinbox.in",
+ "jobs_url": "https://redingtongroup.com/careers/",
+ "api": {
+  "method": "POST (form)",
+  "url": "https://redingtongroup.com/wp-admin/admin-ajax.php",
+  "body": {
+   "action": "get_jobs",
+   "offset": 0,
+   "search": "",
+   "job_type": "",
+   "country": "",
+   "city": "",
+   "role": "",
+   "skill": "",
+   "nonce": "<job_nonce from careers page HTML, regex job_nonce = \"(\\w+)\">"
+  },
+  "items_path": "$ (JSON array, per page JS)",
+  "total_path": null,
+  "sample_keys": null
+ },
+ "html": null,
+ "jobs_seen": 10,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://redingtongroup.com/careers/ -> 200; plain HTML has no jobs but inline JS calls POST /wp-admin/admin-ajax.php action=get_jobs (form fields offset, search, job_type, country, city, role, skill, nonce=<job_nonce embedded in page>) and JSON.parse()s the response",
+  "render https://redingtongroup.com/careers/ -> 200; 10 job cards rendered on own site, each 'Full Job Description' linking to Darwinbox, e.g. https://hrpulserlgroup.darwinbox.in/ms/candidatev2/main/careers/jobDetails/a6977ae0272fc4?from=all; inspect tool reported 0 job-like JSON responses",
+  "POST to admin-ajax.php get_jobs NOT attempted: the call was denied by the session permission classifier"
+ ],
+ "notes": "Own WordPress site lists jobs (infinite scroll, 10 per load via offset) fed by its own admin-ajax 'get_jobs' JSON endpoint (needs a per-page nonce scraped from the careers HTML). Detail pages are Darwinbox only. Likely workable as OWN_SITE_JSON_API (list fields only) but the endpoint response was not verified; user should decide whether hitting wp-admin/admin-ajax.php is acceptable (check robots.txt; WP default robots usually Allow admin-ajax.php)."
+}

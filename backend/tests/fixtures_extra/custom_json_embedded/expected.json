@@ -1,0 +1,42 @@
+{
+ "company": {
+  "name": "Upstox",
+  "slug": "upstox",
+  "platform": "Own site",
+  "board_token": null,
+  "api_endpoint": "https://upstox.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main",
+  "careers_url": "https://upstox.com/careers/"
+ },
+ "job_count": 12,
+ "first_job": {
+  "job_id": "a69d777abc807b",
+  "company_name": "Upstox",
+  "role_title": "Associate Director - Program Manager",
+  "department": "Engineering",
+  "team": null,
+  "posted_date": "2026-04-09",
+  "posted_date_raw": "2026-04-09T09:55:55.000Z",
+  "closing_date": null,
+  "closing_date_raw": null,
+  "location_raw": "Mumbai, Maharashtra",
+  "city": "Mumbai",
+  "state": "Maharashtra",
+  "country": "India",
+  "workplace_type": "onsite",
+  "employment_type": "Full-time",
+  "experience_raw": "7-15 years",
+  "experience_min_years": 7.0,
+  "experience_max_years": 15.0,
+  "salary_raw": null,
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "description_text": "Join our Tech (Engg+IT) team as a Associate Director - Program Manager. Experience required: 7-15 years. Location: Sunshine Tower, Mumbai, Maharashtra, India (BOM.001).\n7-15 years of experience; Location: Sunshine Tower, Mumbai, Maharashtra, India (BOM.001); Employee Type: Permanent\nWork as part of the Tech (Engg+IT) team; Contribute to RKSV Securities India Private Limited initiatives",
+  "description_html": null,
+  "apply_url": null,
+  "source_platform": "Own site (embedded JSON)",
+  "source_url": "https://upstox.com/careers/",
+  "attachments": []
+ }
+}

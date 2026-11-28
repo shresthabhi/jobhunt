@@ -1,0 +1,25 @@
+{
+ "company": "Lendingkart", "slug": "lendingkart",
+ "verdict": "OWN_SITE_HTML_NO_JSONLD",
+ "platform": "wordpress-elementor (apply links -> Darwinbox hrlendingkart)", "board_token": null,
+ "jobs_url": "https://www.lendingkart.com/job/",
+ "api": null,
+ "html": {
+  "list_url": "https://www.lendingkart.com/job/  (then /job/page/2, /job/page/3 ...)",
+  "job_link_regex": "https://hrlendingkart\\.darwinbox\\.in/ms/candidatev2/main/careers/jobDetails/([a-z0-9]+)\\?from=all",
+  "job_link_example": "https://hrlendingkart.darwinbox.in/ms/candidatev2/main/careers/jobDetails/a6b03f520f38dd?from=all",
+  "jobs_on_list_page": 10,
+  "job_page_has_jsonld": false,
+  "needs_render": false,
+  "paging": "WordPress /job/page/N, 10 per page; title 'Jobs - Page N of M'; page 3 was empty"
+ },
+ "jobs_seen": 15, "india_jobs_seen": 15,
+ "evidence": [
+  "https://www.lendingkart.com/job/ -> 200 (plain GET), 10 job cards (div.job-loop-item), each 'Apply Now' + data-share-url point to hrlendingkart.darwinbox.in jobDetails/<id>; no JobPosting JSON-LD",
+  "https://www.lendingkart.com/job/page/2 -> 200, 5 job cards, title 'Jobs - Page 2 of 3'",
+  "https://www.lendingkart.com/job/page/3 -> 200, 0 job cards",
+  "https://www.lendingkart.com/job/page/2 (render) -> 403 Akamai 'Access Denied' (real browser blocked; plain GET works)",
+  "https://www.lendingkart.com/wp-json/wp/v2/job -> 404 rest_no_route; /wp-json/wp/v2/types lists no job type (no REST API for jobs)"
+ ],
+ "notes": "No own-site per-job pages: 'View Details' is a JS toggle expanding the card inline. Each card in the list HTML carries department, title, full description text, posted month (e.g. 'November 2026'), location (e.g. 'Bangalore') and experience (e.g. '0 Years'), but these are unlabelled text blocks inside Elementor loop markup, so parsing needs per-widget selectors. Darwinbox jobDetails id can serve as stable external id / apply URL (do not fetch it). Use plain HTTP, not the browser (Akamai blocks render)."
+}

@@ -1,0 +1,18 @@
+{
+ "company": "Tally Solutions",
+ "slug": "tally-solutions",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://tallysolutions.com/careers/opportunities/",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://tallysolutions.com/careers/opportunities/ (fetch+render) -> Department/Country/Company filters; no job links, no job JSON XHR",
+  "web search snippet -> page shows '18 jobs in 6 Country in 3 Company'",
+  "https://tallysolutions.com/workwithus/engineering -> department page, no job links"
+ ],
+ "notes": "Jobs appear to be rendered in-page (likely cards/modals without hrefs); could not see items or an endpoint."
+}

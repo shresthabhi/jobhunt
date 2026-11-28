@@ -1,0 +1,22 @@
+{
+ "company": "Netweb Technologies",
+ "slug": "netweb-technologies",
+ "verdict": "HTML_LIST",
+ "platform": "Custom PHP (netwebindia.com)",
+ "board_token": null,
+ "jobs_url": "https://www.netwebindia.com/career.php",
+ "api": null,
+ "html": {
+  "list_url": "https://www.netwebindia.com/career.php",
+  "job_link_example": null,
+  "jobs_on_list_page": 19,
+  "job_page_has_jsonld": false,
+  "paging": "none; all jobs in a Bootstrap accordion on one page"
+ },
+ "jobs_seen": 19,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://www.netwebindia.com/career.php (fetch) -> 200, 'Job Search All Job' list: Technical Lead, Operations Head, Production Head, AI Engineer, Channel Sales Manager, HPC Engineer, SAP Administrator, ... (19 collapse blocks); first: 'Position Technical Lead, Work Expereince 4-5 Years, Location Faridabad'"
+ ],
+ "notes": "Server-rendered. Each job: heading with title, then collapse#collapseNNN with 'About Company', description, Position / Work Expereince / Location fields. No per-job URLs; application via an on-page form (name/email/CV)."
+}

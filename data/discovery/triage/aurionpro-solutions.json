@@ -1,0 +1,18 @@
+{
+ "company": "Aurionpro Solutions",
+ "slug": "aurionpro-solutions",
+ "verdict": "NO_OPEN_JOBS",
+ "platform": "ZingHR",
+ "board_token": "AHJX1-HGSAB-BSHB1",
+ "jobs_url": "https://www.aurionpro.com/careers/",
+ "api": null,
+ "html": null,
+ "jobs_seen": 0,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.aurionpro.com/careers/ (fetch) -> 403 '403 Forbidden' (118 bytes)",
+  "https://www.aurionpro.com/careers/ (render) -> 200, iframe https://zingnext.zinghr.com/portal/embed/career-website?CareerClientKey=AHJX1-HGSAB-BSHB1",
+  "that iframe (render) -> 'Find the job you love ... No such Job Requisition exist for your search query, try with different search query.'"
+ ],
+ "notes": "Jobs live in a ZingHR embedded career site (unadapted ATS). Default view was empty today; no job JSON XHR was captured. Plain fetch of the company page 403s but browser render loaded normally (not a challenge page)."
+}

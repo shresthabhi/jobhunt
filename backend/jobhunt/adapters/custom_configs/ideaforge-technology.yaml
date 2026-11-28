@@ -1,0 +1,15 @@
+type: json
+verified_from: data/discovery/network/ideaforge-technology.json
+request:
+  method: POST
+  url: https://appapi.webbtree.com/candidate/jobs/getjobs
+  json:
+    params: {}
+items_path: message
+fields:
+  job_id: jobnumber
+  role_title: jobname
+  location: locationname
+  employment_type: employmenttype
+  source_url: jobdescriptionurl
+source_platform: Custom (JSON API, Webbtree)

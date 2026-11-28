@@ -1,0 +1,42 @@
+{
+ "company": "TheMathCompany",
+ "slug": "themathcompany",
+ "verdict": "JSON_API",
+ "platform": "PeopleStrong",
+ "board_token": "mathco-careers.peoplestrong.com",
+ "jobs_url": "https://mathco-careers.peoplestrong.com/job/joblist",
+ "api": {
+  "method": "POST",
+  "url": "https://mathco-careers.peoplestrong.com/api/cp/rest/altone/cp/jobs/v1?offset=0&limit=45",
+  "body": {},
+  "body_kind": "json",
+  "items_path": "$.response",
+  "items_seen": 21,
+  "total": 21,
+  "paging": "offset/limit query params; totalRecords in response",
+  "sample_keys": [
+   "jobTitle",
+   "jobCode",
+   "jobDetailUrl",
+   "jobPostedDate",
+   "jobClosureDate",
+   "locationHierarchyComplete",
+   "organizationUnitComplete",
+   "expRange",
+   "designation",
+   "openings",
+   "skills"
+  ],
+  "robots_ok": true
+ },
+ "html": null,
+ "jobs_seen": 21,
+ "india_jobs_seen": true,
+ "evidence": [
+  "themathcompany.com -> DNS failure; company is now MathCo (mathco.com)",
+  "https://mathco.com/careers (fetch) -> 'Explore Roles' -> /explore-roles/ which redirects to https://mathco-careers.peoplestrong.com/home",
+  "render of PeopleStrong portal -> XHR POST /api/cp/rest/altone/cp/jobs/v1?offset=0&limit=45 body {} with 21 items",
+  "same POST via json -> 200, totalRecords 21, e.g. 'Data Scientist-II Pharma' India>Karnataka>Bangalore, jobDetailUrl .../job/detail/MCP_D-P_1914500"
+ ],
+ "notes": "PeopleStrong career portal (not adapted). Portal HTML returns HTTP 404 status with an SPA shell, but the API works directly with an empty JSON body. Rebranded: update website to mathco.com."
+}

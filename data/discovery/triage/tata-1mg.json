@@ -1,0 +1,18 @@
+{
+ "company": "Tata 1mg",
+ "slug": "tata-1mg",
+ "verdict": "NO_CAREERS_PAGE",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.1mg.com/ (fetch) -> 200, no careers/jobs link in page",
+  "https://www.1mg.com/careers -> 404",
+  "web search 'Tata 1mg careers job openings' -> only aggregators (AmbitionBox, Indeed, Jobhai, talentd, LinkedIn posts); no official careers URL"
+ ],
+ "notes": "No first-party careers page found; openings appear only on external boards (LinkedIn/Naukri/Indeed, not checked). Could be EXTERNAL_BOARD_ONLY."
+}

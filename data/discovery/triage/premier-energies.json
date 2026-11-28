@@ -1,0 +1,41 @@
+{
+ "company": "Premier Energies",
+ "slug": "premier-energies",
+ "verdict": "ATS",
+ "platform": "PeopleStrong",
+ "board_token": "premierenergiescareers.peoplestrong.com",
+ "jobs_url": "https://premierenergiescareers.peoplestrong.com/job/joblist",
+ "api": {
+  "method": "POST",
+  "url": "https://premierenergiescareers.peoplestrong.com/api/cp/rest/altone/cp/jobs/v1?offset=0&limit=45",
+  "body": "{}",
+  "body_kind": "json",
+  "items_path": "response",
+  "items_seen": 1,
+  "total": 1,
+  "paging": "query params offset & limit (totalRecords in response)",
+  "sample_keys": [
+   "jobTitle",
+   "jobCode",
+   "designation",
+   "jobPostedDate",
+   "jobClosureDate",
+   "jobDetailUrl",
+   "locationHierarchyComplete",
+   "organizationUnitComplete",
+   "expRange",
+   "functionalArea"
+  ],
+  "robots_ok": true
+ },
+ "html": null,
+ "jobs_seen": 1,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://premierenergies.com/careers -> 404",
+  "https://www.premierenergies.com/ -> header 'Careers' link https://premierenergiescareers.peoplestrong.com/",
+  "render .../job/joblist -> 1 job 'Deputy Manager - IT PEL/DM-I/1926944', Naidupeta, Andhra Pradesh; XHR POST /api/cp/rest/altone/cp/jobs/v1?offset=0&limit=45 body {}",
+  "json POST same -> 200 totalRecords=1, response[0].jobDetailUrl .../job/detail/PEL_DM-I_1926944"
+ ],
+ "notes": "PeopleStrong (not yet adapted) has a clean public API: POST {} to /api/cp/rest/altone/cp/jobs/v1?offset=N&limit=M on the tenant subdomain, which returns totalRecords and response[]. It can be reused for other PeopleStrong tenants (<x>careers.peoplestrong.com). The SPA returns HTTP 404 for /job/joblist but still renders."
+}

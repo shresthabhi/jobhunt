@@ -1,0 +1,16 @@
+{
+ "company": "Rapido",
+ "slug": "rapido",
+ "verdict": "DARWINBOX_ONLY",
+ "platform": "Darwinbox",
+ "board_token": "rapido.darwinbox.in",
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://rapido.bike/Careers -> 200, landing page only; 'View Jobs' links to https://rapido.darwinbox.in/ms/candidate/careers; no JobPosting JSON-LD, no job list"
+ ],
+ "notes": "Own careers page is a marketing landing page; jobs only on Darwinbox."
+}

@@ -1,0 +1,18 @@
+{
+ "company": "RailTel",
+ "slug": "railtel",
+ "verdict": "UNREACHABLE",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.railtel.in/careers.html",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.railtel.in/careers.html (fetch) -> robots.txt unreachable (ConnectTimeout), tool treats as disallow-all",
+  "earlier discovery: railtel.in and www.railtel.in both ConnectTimeout",
+  "web search -> aggregators cite railtel.in/careers.html 'Current Job Openings' with PDF notices (e.g. RCIL/2026/P&A/44/1, closed 6 Apr 2026)"
+ ],
+ "notes": "Host times out from here (possibly geo/IP filtering). Government PSU style: notices are PDFs on the careers page, not a job board."
+}

@@ -1,0 +1,117 @@
+"""Storage rules: dedupe, folders, new/updated/closed tracking, tracking fields preserved."""
+
+import json
+
+import pytest
+from sqlalchemy import select
+
+from jobhunt.adapters.base import CompanyRef, Job, RawJob
+from jobhunt.db import SessionLocal
+from jobhunt.models import Company, NewJobEvent, ScrapeRun
+from jobhunt.models import Job as JobRow
+from jobhunt.settings import get_settings
+from jobhunt.storage import job_dir_name, persist_company
+from jobhunt.util import utcnow
+
+
+@pytest.fixture
+def company():
+    with SessionLocal() as s:
+        name = f"StoreCo {utcnow().timestamp()}"
+        c = Company(name=name, slug=name.lower().replace(" ", "-").replace(".", "-"))
+        s.add(c)
+        s.commit()
+        return c.id, CompanyRef(name=c.name, slug=c.slug, platform="Greenhouse", board_token="x")
+
+
+def new_run() -> int:
+    with SessionLocal() as s:
+        r = ScrapeRun(kind="scrape", trigger="test", started_at=utcnow())
+        s.add(r)
+        s.commit()
+        return r.id
+
+
+def make(ref, jid, title="Engineer", desc="<p>Build things</p>"):
+    job = Job(job_id=jid, company_name=ref.name, role_title=title, description_html=desc,
+              description_text="Build things" if desc else None, source_platform="Greenhouse",
+              source_url=f"https://x/{jid}")  # fmt: skip
+    return job, RawJob(source_id=jid, source_url=job.source_url, listing={"id": jid})
+
+
+def persist(cid, ref, items, complete=True):
+    jobs, raws = zip(*items, strict=True) if items else ((), ())
+    return persist_company(cid, ref, list(jobs), list(raws), new_run(), complete)
+
+
+def rows(ref):
+    with SessionLocal() as s:
+        return {
+            r.job_id: r for r in s.scalars(select(JobRow).where(JobRow.company_name == ref.name))
+        }
+
+
+def test_first_run_inserts_and_writes_folders(company):
+    cid, ref = company
+    res = persist(cid, ref, [make(ref, "1"), make(ref, "2", desc=None), make(ref, "1")])
+    assert (res.new, res.duplicates) == (2, 1)
+    r = rows(ref)
+    assert set(r) == {"1", "2"} and all(x.is_active for x in r.values())
+    folder = get_settings().data_dir / r["1"].files_dir
+    doc = json.loads((folder / "job.json").read_text())
+    assert doc["role_title"] == "Engineer" and doc["is_active"] is True
+    assert (folder / "description.html").read_text() == "<p>Build things</p>"
+    assert json.loads((folder / "raw_response.json").read_text())["listing"] == {"id": "1"}
+    # no description in source -> no description files (never an empty placeholder)
+    f2 = get_settings().data_dir / r["2"].files_dir
+    assert not (f2 / "description.txt").exists() and not (f2 / "description.html").exists()
+    with SessionLocal() as s:
+        assert s.scalar(select(NewJobEvent).where(NewJobEvent.job_pk == r["1"].id)) is not None
+
+
+def test_second_run_tracks_new_updated_closed_and_keeps_my_fields(company):
+    cid, ref = company
+    persist(cid, ref, [make(ref, "1"), make(ref, "2"), make(ref, "3")])
+    with SessionLocal() as s:
+        row = s.scalar(select(JobRow).where(JobRow.company_name == ref.name, JobRow.job_id == "1"))
+        row.track_status, row.notes = "applied", "called recruiter"
+        first_seen = row.first_seen_at
+        s.commit()
+    res = persist(
+        cid, ref, [make(ref, "1", title="Senior Engineer"), make(ref, "2"), make(ref, "4")]
+    )
+    assert (res.new, res.updated, res.unchanged, res.closed) == (1, 1, 1, 1)
+    r = rows(ref)
+    assert r["3"].is_active is False and r["4"].is_active is True
+    assert r["1"].role_title == "Senior Engineer"
+    assert (r["1"].track_status, r["1"].notes, r["1"].first_seen_at) == (
+        "applied",
+        "called recruiter",
+        first_seen,
+    )
+    closed_doc = json.loads((get_settings().data_dir / r["3"].files_dir / "job.json").read_text())
+    assert closed_doc["is_active"] is False and "closed_detected_at" in closed_doc
+    # job reappears -> reactivated, not duplicated
+    res = persist(
+        cid,
+        ref,
+        [make(ref, "1", title="Senior Engineer"), make(ref, "2"), make(ref, "3"), make(ref, "4")],
+    )
+    assert (res.new, res.reactivated) == (0, 1) and rows(ref)["3"].is_active
+
+
+def test_partial_or_collapsed_runs_never_close(company):
+    cid, ref = company
+    persist(cid, ref, [make(ref, str(i)) for i in range(20)])
+    res = persist(cid, ref, [make(ref, "0")], complete=False)
+    assert res.closed == 0 and res.closing_skipped == "adapter result marked partial"
+    res = persist(cid, ref, [make(ref, str(i)) for i in range(5)])  # 5 of 20: broken fetch?
+    assert res.closed == 0 and "broken fetch" in res.closing_skipped
+    assert sum(x.is_active for x in rows(ref).values()) == 20
+
+
+def test_job_dir_names_are_safe_and_unique():
+    assert job_dir_name("4741226005") == "4741226005"
+    a, b = job_dir_name("a/b"), job_dir_name("a?b")
+    assert "/" not in a and a != b
+    assert len(job_dir_name("x" * 300)) <= 90

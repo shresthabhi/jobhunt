@@ -1,0 +1,29 @@
+{
+ "company": "Pine Labs",
+ "slug": "pine-labs",
+ "verdict": "BLOCKED_ROBOTS",
+ "platform": "TurboHire (via site proxy /api/gateway/turbo-hire)",
+ "board_token": null,
+ "jobs_url": "https://www.pinelabs.com/careers/open-jobs",
+ "api": {
+  "method": "POST",
+  "url": "https://www.pinelabs.com/api/gateway/turbo-hire",
+  "body": null,
+  "body_kind": "json",
+  "items_path": null,
+  "items_seen": null,
+  "total": null,
+  "paging": "unknown",
+  "sample_keys": [],
+  "robots_ok": false
+ },
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.pinelabs.com/careers (fetch, 200) -> 'Explore opportunities' -> /careers/open-jobs",
+  "https://www.pinelabs.com/careers/open-jobs (render) -> 'Open roles All Departments All Locations No jobs found matching your criteria.'; page made XHR POST https://www.pinelabs.com/api/gateway/turbo-hire",
+  "json POST https://www.pinelabs.com/api/gateway/turbo-hire -> ROBOTS DISALLOWED (Disallow rule in https://www.pinelabs.com/robots.txt)"
+ ],
+ "notes": "The jobs feed is a TurboHire proxy under /api/, which robots.txt disallows. The 'No jobs found' in our render may be because the crawler won't fetch disallowed URLs, so it doesn't prove there are zero openings. A search hit (Foundit TA job ad) confirms Pine Labs uses TurboHire. A public TurboHire board for Pine Labs wasn't found. Don't scrape via the proxy."
+}

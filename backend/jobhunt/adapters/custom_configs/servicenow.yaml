@@ -1,0 +1,14 @@
+type: browser
+evidence: >-
+  careers.servicenow.com/jobs/ is server-rendered, paged ?page=N (49 pages on 2026-11-28); each job
+  page (/jobs/{id}/{slug}/) carries schema.org JobPosting JSON-LD. robots.txt allows both. (Applying
+  happens on SmartRecruiters, whose API robots.txt disallows crawlers, so it is not used.)
+list_url: https://careers.servicenow.com/jobs/
+# plain GET of ?page=N returns page 1 again; the browser-rendered page is paged correctly
+render_list: true
+paging:
+  url: https://careers.servicenow.com/jobs/?page={page}
+  start: 2
+  max_pages: 80
+job_link_regex: ^https://careers\.servicenow\.com/jobs/\d{9,}/[^/?#]+/?$
+max_jobs: 1500

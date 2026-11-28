@@ -1,0 +1,18 @@
+{
+ "company": "Bizongo",
+ "slug": "bizongo",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://bizongo.com/careers",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://careers.bizongo.com/ -> TLS error in earlier pass",
+  "https://bizongo.com/careers (fetch+render) -> culture page (videos, leaders), 0 job links, no ATS, no job JSON",
+  "web search -> no live list; Cutshort has past postings; desworks.bizongo.com/careers says to email design@bizongo.com"
+ ],
+ "notes": "No openings list and no 'no openings' statement found on the careers page."
+}

@@ -1,0 +1,16 @@
+{
+ "company": "CarDekho Group",
+ "slug": "cardekho-group",
+ "verdict": "DARWINBOX_ONLY",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://careers.cardekho.com -> 200, 'Career'; no JSON-LD; 'View Openings' links to https://cardekho.darwinbox.in/ms/candidate/606876f7e2c79/careers"
+ ],
+ "notes": "Landing page only; jobs on Darwinbox."
+}

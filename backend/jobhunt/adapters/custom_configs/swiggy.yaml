@@ -1,0 +1,21 @@
+type: json
+verified_from: >-
+  https://careers.swiggy.in/api/jobs.json (GET, robots allows) is the feed behind Swiggy's careers
+  page: 152 jobs on 2026-11-28, one file. Apply links go to SmartRecruiters, whose API robots.txt
+  disallows crawlers, so descriptions are not fetched. Field "d" is an unlabelled epoch timestamp:
+  not mapped as a posting date.
+request:
+  url: https://careers.swiggy.in/api/jobs.json
+  method: GET
+items_path: jobs
+fields:
+  job_id: u
+  role_title: t
+  department: b
+  location: l
+  city: c
+  employment_type: e
+  apply_url: u
+  source_url: u
+# the URL carries a per-request ?trid= tracking id; the SmartRecruiters posting id is the stable part
+job_id_regex: /SWIGGY/(\d+)-

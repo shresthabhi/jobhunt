@@ -1,0 +1,37 @@
+{
+ "company": "Ultraviolette Automotive",
+ "slug": "ultraviolette-automotive",
+ "verdict": "ATS",
+ "platform": "Zoho Recruit",
+ "board_token": "ultraviolette.zohorecruit.in",
+ "jobs_url": "https://www.ultraviolette.com/np/careers",
+ "api": {
+  "method": "GET",
+  "url": "https://ultraviolette.zohorecruit.in/recruit/v2/public/Job_Openings?pagename=Careers&source=CareerSite",
+  "body": null,
+  "body_kind": "none",
+  "items_path": "$.data",
+  "items_seen": 35,
+  "total": null,
+  "paging": "not seen",
+  "sample_keys": [
+   "$url",
+   "City",
+   "Country",
+   "Job_Opening_Name",
+   "Job_Type",
+   "Posting_Title",
+   "Publish",
+   "id"
+  ],
+  "robots_ok": true
+ },
+ "html": null,
+ "jobs_seen": 33,
+ "india_jobs_seen": true,
+ "evidence": [
+  "web search -> https://www.ultraviolette.com/np/careers (the /careers and /in/careers paths 404)",
+  "render https://www.ultraviolette.com/np/careers -> 'CURRENT OPENINGS Contract (1) ... Full time (32)', links to ultraviolette.zohorecruit.in/jobs/Careers/<id>/<slug>; XHR /recruit/v2/public/Job_Openings 35 items"
+ ],
+ "notes": "Existing Zoho Recruit adapter, domain ultraviolette.zohorecruit.in. The jobs section is on the region-prefixed careers page (np)."
+}

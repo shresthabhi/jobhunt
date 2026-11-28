@@ -1,0 +1,17 @@
+{
+ "company": "Aquaconnect",
+ "slug": "aquaconnect",
+ "verdict": "NO_CAREERS_PAGE",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://aquaconnect.blue/ -> fetch+render: nav 'Our Brands, Global, Newsroom, Contact Us'; footer has only contact emails and a Great Place to Work badge link; no careers/jobs link",
+  "web search 'Aquaconnect careers' -> no official careers page found"
+ ],
+ "notes": "No careers section on site."
+}

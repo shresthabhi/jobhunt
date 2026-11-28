@@ -1,0 +1,23 @@
+{
+ "company": "Sify Technologies",
+ "slug": "sify-technologies",
+ "verdict": "HTML_LIST",
+ "platform": "Tallite",
+ "board_token": null,
+ "jobs_url": "https://sifycareer.tallite.com/jobs",
+ "api": null,
+ "html": {
+  "list_url": "https://sifycareer.tallite.com/jobs",
+  "job_link_example": null,
+  "jobs_on_list_page": 10,
+  "job_page_has_jsonld": null,
+  "paging": "pager '1 (current) 2 »' (links all point to /jobs - JS/postback paging); 'Found 19 Jobs'"
+ },
+ "jobs_seen": 10,
+ "india_jobs_seen": true,
+ "evidence": [
+  "render https://sifycareer.tallite.com/jobs -> 'Found 19 Jobs' table: Job Title, Job Code (e.g. SIFY/7684/2026), Posted On, Location, Experience, Key Skills, 'View Job'",
+  "fetch same URL -> 200 but empty body text (table needs JS); no job JSON XHR detected in render"
+ ],
+ "notes": "Tallite ATS (unadapted). Needs browser; 'View Job' and paging have no hrefs (JS). Look for the XHR/postback that loads rows if building an adapter."
+}

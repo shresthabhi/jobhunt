@@ -1,0 +1,40 @@
+{
+ "company": "SS Innovations",
+ "slug": "ss-innovations",
+ "verdict": "JSON_API",
+ "platform": "custom (careers.ssistudios.com)",
+ "board_token": null,
+ "jobs_url": "https://ssinnovations.com/careers/",
+ "api": {
+  "method": "GET",
+  "url": "https://careers.ssistudios.com/api/public/jobs",
+  "body": null,
+  "body_kind": "none",
+  "items_path": "$.jobs",
+  "items_seen": 23,
+  "total": null,
+  "paging": "none - all jobs in one response",
+  "sample_keys": [
+   "id",
+   "title",
+   "department",
+   "location",
+   "type",
+   "mode",
+   "experience",
+   "summary",
+   "responsibilities",
+   "requirements",
+   "postedAt"
+  ],
+  "robots_ok": true
+ },
+ "html": null,
+ "jobs_seen": 23,
+ "india_jobs_seen": true,
+ "evidence": [
+  "render https://ssinnovations.com/careers/ -> XHR GET https://careers.ssistudios.com/api/public/jobs, 23 items at $.jobs",
+  "json GET https://careers.ssistudios.com/api/public/jobs -> 200, success:true, 23 jobs e.g. 'Sr. Hardware Design Engineer' R&D Gurgaon, postedAt 2026-11-28"
+ ],
+ "notes": "Clean public JSON with full JD fields; no per-job URL field seen (id like 'shpk7z6k')."
+}

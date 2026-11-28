@@ -1,0 +1,17 @@
+{
+ "company": "STMicroelectronics",
+ "slug": "stmicroelectronics",
+ "verdict": "ATS",
+ "platform": "Eightfold",
+ "board_token": "stmicroelectronics",
+ "jobs_url": "https://stmicroelectronics.eightfold.ai/careers",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.st.com/content/st_com/en/about/careers.html (plain fetch) -> 200 (the earlier HTTP2 error was browser-only); links to careers/job-categories.html",
+  "https://www.st.com/content/st_com/en/about/careers/job-categories.html -> ATS signal Eightfold token=stmicroelectronics; link 'Search jobs at ST' -> https://stmicroelectronics.eightfold.ai/careers"
+ ],
+ "notes": "Eightfold already has an adapter, so use the 'stmicroelectronics' tenant. Job count wasn't checked (we avoided hitting the shared Eightfold host). st.com fails in headless Chromium (ERR_HTTP2_PROTOCOL_ERROR) but works over plain HTTP."
+}

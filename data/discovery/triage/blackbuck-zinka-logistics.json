@@ -1,0 +1,18 @@
+{
+ "company": "BlackBuck (Zinka Logistics)",
+ "slug": "blackbuck-zinka-logistics",
+ "verdict": "NO_CAREERS_PAGE",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://blackbuck.com/ -> fetch+render: nav Home, Products, Team, Company, Governance, Investor Relations, Blogs & News, Contact Us; no careers link",
+  "https://blackbuck.com/careers -> 404 (S3 NoSuchKey)",
+  "web search 'BlackBuck careers' -> only aggregators (Accel/B Capital portfolio boards, Wellfound, Cutshort, AmbitionBox); no official ATS"
+ ],
+ "notes": "VC portfolio boards (jobs.accel.com/companies/blackbuck, jobs.b.capital/companies/blackbuck) list some BlackBuck roles - possible secondary source (Getro boards), not checked."
+}

@@ -1,0 +1,18 @@
+{
+ "company": "Gupshup",
+ "slug": "gupshup",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.gupshup.ai/careers",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.gupshup.ai/careers (fetch + render) -> no job list, no ATS; 'Explore Opportunities' CTA links to https://api.whatsapp.com/send?phone=+919873865178 (WhatsApp chatbot)",
+  "https://gupshup.io/about/careers -> redirects to the same gupshup.ai page",
+  "web search -> only aggregator listings (Wellfound, Cutshort, myinternships)"
+ ],
+ "notes": "Openings appear to be served through a WhatsApp bot, not a web page. Nothing scrapeable found."
+}

@@ -1,0 +1,17 @@
+{
+ "company": "OneCard (FPL Technologies)",
+ "slug": "onecard-fpl-technologies",
+ "verdict": "BLOCKED_BOT_WALL",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.fplabs.tech/careers/",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.getonecard.app/careers/ (fetch) -> no jobs; 'Work With Us' links to https://www.fplabs.tech/careers/",
+  "https://www.fplabs.tech/careers/ (fetch) -> 307 'You are being redirected... Javascript is required' Sucuri CloudProxy JS challenge"
+ ],
+ "notes": "Real careers page is behind a Sucuri JS challenge; stopped there."
+}

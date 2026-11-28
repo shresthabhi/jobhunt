@@ -1,0 +1,40 @@
+{
+ "company": "Infineon Technologies",
+ "slug": "infineon-technologies",
+ "verdict": "ATS",
+ "platform": "Eightfold",
+ "board_token": "jobs.infineon.com (domain=infineon.com)",
+ "jobs_url": "https://jobs.infineon.com/careers",
+ "api": {
+  "method": "GET",
+  "url": "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=India&start=0",
+  "body": null,
+  "body_kind": "none",
+  "items_path": "$.data.positions",
+  "items_seen": 10,
+  "total": 184,
+  "paging": "start=0,10,20,... (10 per page)",
+  "sample_keys": [
+   "id",
+   "displayJobId",
+   "name",
+   "locations",
+   "standardizedLocations",
+   "postedTs",
+   "department",
+   "workLocationOption",
+   "atsJobId",
+   "positionUrl"
+  ],
+  "robots_ok": true
+ },
+ "html": null,
+ "jobs_seen": 10,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://www.infineon.com/careers (fetch) -> 'Job Search' links to https://jobs.infineon.com/careers",
+  "https://jobs.infineon.com/careers (fetch) -> Eightfold PCS (pcsx_view, config domain 'infineon.com')",
+  "GET /api/pcsx/search?domain=infineon.com&location=India -> 200, count 184, 10 positions, e.g. 'Staff Analog Mixed Signal Design Engineer' Hyderabad"
+ ],
+ "notes": "Eightfold PCS (pcsx) variant; 184 is the India-filtered count. Job page: https://jobs.infineon.com/careers/job/<id>."
+}

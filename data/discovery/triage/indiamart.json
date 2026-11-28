@@ -1,0 +1,39 @@
+{
+ "company": "IndiaMART",
+ "slug": "indiamart",
+ "verdict": "ATS",
+ "platform": "Klimb",
+ "board_token": "indiamart",
+ "jobs_url": "https://careers.indiamart.com/leadership-product-tech-corporate-roles.html#currentOpenings",
+ "api": {
+  "method": "GET",
+  "url": "https://joblist.klimb.io/ChatBot/getCustomerId/indiamart",
+  "body": null,
+  "body_kind": "none",
+  "items_path": "positions",
+  "items_seen": 20,
+  "total": null,
+  "paging": "not checked",
+  "sample_keys": [
+   "department",
+   "description",
+   "expRange",
+   "id",
+   "location",
+   "positionType",
+   "role",
+   "salType",
+   "salary",
+   "title"
+  ],
+  "robots_ok": true
+ },
+ "html": null,
+ "jobs_seen": 20,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://corporate.indiamart.com/careers-at-im/ -> redirects to https://careers.indiamart.com/ (category tiles with 'Know More' links: field-sales-and-servicing.html, tele-sales-and-servicing.html, leadership-product-tech-corporate-roles.html)",
+  "render careers.indiamart.com/leadership-product-tech-corporate-roles.html -> job list (e.g. Lead Engineer- Frontend & Android, Noida; Manager – Investor Relations, Noida); XHR GET https://joblist.klimb.io/ChatBot/getCustomerId/indiamart -> $.positions 20 items; also joblist.klimb.io/indiamart; resume link jobs.klimb.io/indiamart"
+ ],
+ "notes": "Klimb already has an adapter: use token 'indiamart'. The category pages are filtered views of the same Klimb feed."
+}

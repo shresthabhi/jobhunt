@@ -1,0 +1,23 @@
+{
+ "company": "Educational Initiatives",
+ "slug": "educational-initiatives",
+ "verdict": "ATS",
+ "platform": "Zoho Recruit",
+ "board_token": "talent.ei-india.com (custom domain, IN DC)",
+ "jobs_url": "https://talent.ei-india.com/jobs/Careers",
+ "api": null,
+ "html": {
+  "list_url": "https://talent.ei-india.com/jobs/Careers",
+  "job_link_example": null,
+  "jobs_on_list_page": 2,
+  "job_page_has_jsonld": null,
+  "paging": "all jobs in hidden input id='jobs' (HTML-escaped JSON array)"
+ },
+ "jobs_seen": 2,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://ei.study/en-IN/career (render) -> 'Explore Jobs' -> https://talent.ei-india.com/jobs/Careers",
+  "https://talent.ei-india.com/jobs/Careers (fetch) -> Zoho Recruit career site (deployment_DC 'IN', chatbot 'zohorecruit'); hidden input id='jobs' holds 2 jobs: 'test' (Bangalore North) and 'Operations  Associate' (Delhi)"
+ ],
+ "notes": "Zoho Recruit on a custom domain, so the *.zohorecruit.in subdomain is not visible; adapter must accept the custom domain and parse input#jobs (fields Posting_Title, City, Country, Job_Type, id). One posting is literally titled 'test'."
+}

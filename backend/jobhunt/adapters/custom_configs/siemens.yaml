@@ -1,0 +1,6 @@
+type: browser
+auto_generated: true
+list_url: https://jobs.siemens.com/en_US/externaljobs/SearchJobs
+job_link_regex: ^https://jobs\.siemens\.com/en_US/externaljobs/[^?#]+
+max_jobs: 200
+evidence: 6 links matched on the rendered page during discovery

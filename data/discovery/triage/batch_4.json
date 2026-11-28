@@ -1,0 +1,797 @@
+[
+ {
+  "name": "Adda247",
+  "slug": "adda247",
+  "sector": "Education technology",
+  "status": "NEEDS_BROWSER",
+  "error": "",
+  "platform": "Custom (HTML)",
+  "careers_url": "https://www.adda247.com/jobs/careers/",
+  "website": "https://adda247.com",
+  "start_url": "https://www.adda247.com/jobs/careers/",
+  "final_url": "https://www.adda247.com/jobs/careers/",
+  "pages": [
+   [
+    "https://www.adda247.com/jobs/careers/",
+    200,
+    "start",
+    25,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Apna",
+  "slug": "apna",
+  "sector": "Consumer internet and digital marketplaces",
+  "status": "NEEDS_BROWSER",
+  "error": "",
+  "platform": "Custom (HTML)",
+  "careers_url": null,
+  "website": "https://apna.co",
+  "start_url": "https://apna.co",
+  "final_url": "https://apna.co/",
+  "pages": [
+   [
+    "https://apna.co",
+    200,
+    "start",
+    219,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Arya.ag",
+  "slug": "arya-ag",
+  "sector": "Agritech and food supply chains",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": null,
+  "website": "https://arya.ag",
+  "start_url": "https://arya.ag",
+  "final_url": "https://arya.ag/career",
+  "pages": [
+   [
+    "https://arya.ag",
+    200,
+    "start",
+    0,
+    null
+   ],
+   [
+    "https://arya.ag/career",
+    200,
+    "careers link",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Aye Finance",
+  "slug": "aye-finance",
+  "sector": "Fintech and financial infrastructure",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://www.ayefin.com/careers/join-us",
+  "website": "https://ayefin.com",
+  "start_url": "https://www.ayefin.com/careers/join-us",
+  "final_url": "https://www.ayefin.com/careers/why-us",
+  "pages": [
+   [
+    "https://www.ayefin.com/careers/join-us",
+    200,
+    "start",
+    0,
+    null
+   ],
+   [
+    "https://www.ayefin.com/careers",
+    200,
+    "careers link",
+    2,
+    null
+   ],
+   [
+    "https://www.ayefin.com/careers/why-us",
+    200,
+    "careers link",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "BigHaat",
+  "slug": "bighaat",
+  "sector": "Agritech and food supply chains",
+  "status": "NEEDS_BROWSER",
+  "error": "",
+  "platform": "Custom (HTML)",
+  "careers_url": null,
+  "website": "https://bighaat.com",
+  "start_url": "https://bighaat.com",
+  "final_url": "https://www.bighaat.com/",
+  "pages": [
+   [
+    "https://bighaat.com",
+    200,
+    "start",
+    5,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "CE Info Systems (MapmyIndia)",
+  "slug": "ce-info-systems-mapmyindia",
+  "sector": "Space, drones and geospatial technology",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://about.mappls.com/careers",
+  "website": "https://mapmyindia.com",
+  "start_url": "https://about.mappls.com/careers",
+  "final_url": "https://about.mappls.com/careers/",
+  "pages": [
+   [
+    "https://about.mappls.com/careers",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Chargebee",
+  "slug": "chargebee",
+  "sector": "Enterprise software and SaaS",
+  "status": "FAILED",
+  "error": "discovery timed out after 300s",
+  "platform": null,
+  "careers_url": "https://www.chargebee.com/company/careers/join-us/",
+  "website": "https://chargebee.com",
+  "start_url": "https://www.chargebee.com/company/careers/join-us/",
+  "final_url": null,
+  "pages": []
+ },
+ {
+  "name": "Cyient",
+  "slug": "cyient",
+  "sector": "Robotics, automation and engineering",
+  "status": "FAILED",
+  "error": "could not load any page (https://careers.cyient.com/cyient/: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://careers.cyient.com/cyient/; https://cyient.com: host unreachable: ConnectTimeout: )",
+  "platform": null,
+  "careers_url": "https://careers.cyient.com/cyient/",
+  "website": "https://cyient.com",
+  "start_url": "https://careers.cyient.com/cyient/",
+  "final_url": null,
+  "pages": [
+   [
+    "https://careers.cyient.com/cyient/",
+    null,
+    "start",
+    0,
+    "Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://careers."
+   ],
+   [
+    "https://cyient.com",
+    null,
+    "homepage fallback",
+    0,
+    "host unreachable: ConnectTimeout: "
+   ]
+  ]
+ },
+ {
+  "name": "ESDS Software Solution",
+  "slug": "esds-software-solution",
+  "sector": "IT services and business process technology",
+  "status": "BLOCKED",
+  "error": "bot protection page (title: 'Just a moment...', HTTP 403)",
+  "platform": null,
+  "careers_url": "https://www.esds.co.in/esds-peoples/careers/",
+  "website": "https://esds.co.in",
+  "start_url": "https://www.esds.co.in/esds-peoples/careers/",
+  "final_url": "https://www.esds.co.in/careers/",
+  "pages": [
+   [
+    "https://www.esds.co.in/esds-peoples/careers/",
+    200,
+    "start",
+    0,
+    null
+   ],
+   [
+    "https://www.esds.co.in/careers/",
+    403,
+    "careers link",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Exide Industries",
+  "slug": "exide-industries",
+  "sector": "Climate tech, energy and electric mobility",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://careers.exideindustries.com/",
+  "website": "https://exideindustries.com",
+  "start_url": "https://careers.exideindustries.com/",
+  "final_url": "https://careers.exideindustries.com/opportunities-exide/professionals.aspx",
+  "pages": [
+   [
+    "https://careers.exideindustries.com/",
+    200,
+    "start",
+    0,
+    null
+   ],
+   [
+    "https://careers.exideindustries.com/opportunities-exide/interns.aspx",
+    200,
+    "careers link",
+    0,
+    null
+   ],
+   [
+    "https://careers.exideindustries.com/opportunities-exide/campus-recruits.aspx",
+    200,
+    "careers link",
+    0,
+    null
+   ],
+   [
+    "https://careers.exideindustries.com/opportunities-exide/professionals.aspx",
+    200,
+    "careers link",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Fourth Partner Energy",
+  "slug": "fourth-partner-energy",
+  "sector": "Climate tech, energy and electric mobility",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://fourthpartner.co/careers/",
+  "website": "https://fourthpartner.co",
+  "start_url": "https://fourthpartner.co/careers/",
+  "final_url": "https://fourthpartner.co/careers/",
+  "pages": [
+   [
+    "https://fourthpartner.co/careers/",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Go Digit General Insurance",
+  "slug": "go-digit-general-insurance",
+  "sector": "Fintech and financial infrastructure",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://www.godigit.com/careers",
+  "website": "https://godigit.com",
+  "start_url": "https://www.godigit.com/careers",
+  "final_url": "https://www.godigit.com/careers",
+  "pages": [
+   [
+    "https://www.godigit.com/careers",
+    403,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Hinduja Global Solutions",
+  "slug": "hinduja-global-solutions",
+  "sector": "IT services and business process technology",
+  "status": "NO_CAREERS_PAGE",
+  "error": "homepage loaded but no careers/jobs link found",
+  "platform": null,
+  "careers_url": null,
+  "website": "https://hgs.cx",
+  "start_url": "https://hgs.cx",
+  "final_url": "https://hgs.com/",
+  "pages": [
+   [
+    "https://hgs.cx",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Incedo",
+  "slug": "incedo",
+  "sector": "IT services and business process technology",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://www.incedoinc.com/careers",
+  "website": "https://incedoinc.com",
+  "start_url": "https://www.incedoinc.com/careers",
+  "final_url": "https://www.incedoinc.com/careers/",
+  "pages": [
+   [
+    "https://www.incedoinc.com/careers",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "IoTechWorld Avigation",
+  "slug": "iotechworld-avigation",
+  "sector": "Space, drones and geospatial technology",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://iotechworld.com/careers",
+  "website": "https://iotechworld.com",
+  "start_url": "https://iotechworld.com/careers",
+  "final_url": "https://iotechworld.com/careers",
+  "pages": [
+   [
+    "https://iotechworld.com/careers",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "K7 Computing",
+  "slug": "k7-computing",
+  "sector": "AI, analytics and data infrastructure",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": null,
+  "website": "https://k7computing.com",
+  "start_url": "https://k7computing.com",
+  "final_url": "https://www.k7computing.com/us/careers",
+  "pages": [
+   [
+    "https://k7computing.com",
+    200,
+    "start",
+    0,
+    null
+   ],
+   [
+    "https://www.k7computing.com/us/careers",
+    200,
+    "careers link",
+    0,
+    null
+   ],
+   [
+    "http://careers.k7computing.com/",
+    null,
+    "careers link",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Kuku FM",
+  "slug": "kuku-fm",
+  "sector": "Consumer internet and digital marketplaces",
+  "status": "NO_CAREERS_PAGE",
+  "error": "homepage loaded but no careers/jobs link found",
+  "platform": null,
+  "careers_url": null,
+  "website": "https://kukufm.com",
+  "start_url": "https://kukufm.com",
+  "final_url": "https://kukufm.com/",
+  "pages": [
+   [
+    "https://kukufm.com",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Livspace",
+  "slug": "livspace",
+  "sector": "Consumer internet and digital marketplaces",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://careers.livspace.com/livspace/",
+  "website": "https://livspace.com",
+  "start_url": "https://careers.livspace.com/livspace/",
+  "final_url": "https://careers.livspace.com/livspace/",
+  "pages": [
+   [
+    "https://careers.livspace.com/livspace/",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "MedGenome",
+  "slug": "medgenome",
+  "sector": "Healthtech and medical devices",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://www.signiosbio.com/careers/",
+  "website": "https://medgenome.com",
+  "start_url": "https://www.signiosbio.com/careers/",
+  "final_url": "https://www.signiosbio.com/careers-ngs-research-associate/",
+  "pages": [
+   [
+    "https://www.signiosbio.com/careers/",
+    200,
+    "start",
+    0,
+    null
+   ],
+   [
+    "https://www.signiosbio.com/careers-associate-project-manager/",
+    200,
+    "careers link",
+    0,
+    null
+   ],
+   [
+    "https://www.signiosbio.com/careers-ngs-research-associate/",
+    200,
+    "careers link",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Mu Sigma",
+  "slug": "mu-sigma",
+  "sector": "AI, analytics and data infrastructure",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://www.mu-sigma.com/career/",
+  "website": "https://mu-sigma.com",
+  "start_url": "https://www.mu-sigma.com/career/",
+  "final_url": "https://www.mu-sigma.com/hr-queries/",
+  "pages": [
+   [
+    "https://www.mu-sigma.com/career/",
+    200,
+    "start",
+    0,
+    null
+   ],
+   [
+    "https://www.mu-sigma.com/our-people/life/",
+    200,
+    "careers link",
+    0,
+    null
+   ],
+   [
+    "https://www.mu-sigma.com/hr-queries/",
+    200,
+    "careers link",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "NewSpace India Limited",
+  "slug": "newspace-india-limited",
+  "sector": "Space, drones and geospatial technology",
+  "status": "NO_CAREERS_PAGE",
+  "error": "homepage loaded but no careers/jobs link found",
+  "platform": null,
+  "careers_url": null,
+  "website": "https://nsilindia.co.in",
+  "start_url": "https://nsilindia.co.in",
+  "final_url": "https://www.nsilindia.co.in/",
+  "pages": [
+   [
+    "https://nsilindia.co.in",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "OfBusiness",
+  "slug": "ofbusiness",
+  "sector": "Fintech and financial infrastructure",
+  "status": "NO_CAREERS_PAGE",
+  "error": "homepage loaded but no careers/jobs link found",
+  "platform": null,
+  "careers_url": null,
+  "website": "https://ofbusiness.com",
+  "start_url": "https://ofbusiness.com",
+  "final_url": "https://www.ofbusiness.com/",
+  "pages": [
+   [
+    "https://ofbusiness.com",
+    200,
+    "start",
+    2,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "PRISM (OYO)",
+  "slug": "prism-oyo",
+  "sector": "Consumer internet and digital marketplaces",
+  "status": "NO_CAREERS_PAGE",
+  "error": "homepage loaded but no careers/jobs link found",
+  "platform": null,
+  "careers_url": null,
+  "website": "https://prismlife.com",
+  "start_url": "https://prismlife.com",
+  "final_url": "https://prismlife.com/",
+  "pages": [
+   [
+    "https://prismlife.com",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "PierSight",
+  "slug": "piersight",
+  "sector": "Space, drones and geospatial technology",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://piersight.space/company/careers",
+  "website": "https://piersight.space",
+  "start_url": "https://piersight.space/company/careers",
+  "final_url": "https://piersight.space/company/careers",
+  "pages": [
+   [
+    "https://piersight.space/company/careers",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Pratilipi",
+  "slug": "pratilipi",
+  "sector": "Consumer internet and digital marketplaces",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://pratilipi.com/careers",
+  "website": "https://pratilipi.com",
+  "start_url": "https://pratilipi.com/careers",
+  "final_url": "https://www.pratilipi.com/careers",
+  "pages": [
+   [
+    "https://pratilipi.com/careers",
+    200,
+    "start",
+    0,
+    null
+   ],
+   [
+    "https://www.pratilipi.com/careers",
+    200,
+    "careers link",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "SS Innovations",
+  "slug": "ss-innovations",
+  "sector": "Healthtech and medical devices",
+  "status": "NO_CAREERS_PAGE",
+  "error": "homepage loaded but no careers/jobs link found",
+  "platform": null,
+  "careers_url": null,
+  "website": "https://ssinnovations.com",
+  "start_url": "https://ssinnovations.com",
+  "final_url": "https://ssinnovations.com/",
+  "pages": [
+   [
+    "https://ssinnovations.com",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Sify Technologies",
+  "slug": "sify-technologies",
+  "sector": "IT services and business process technology",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://sifycareer.tallite.com/",
+  "website": "https://sifytechnologies.com",
+  "start_url": "https://sifycareer.tallite.com/",
+  "final_url": "https://sifycareer.tallite.com/jobs",
+  "pages": [
+   [
+    "https://sifycareer.tallite.com/",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Stellapps",
+  "slug": "stellapps",
+  "sector": "Agritech and food supply chains",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": null,
+  "website": "https://stellapps.com",
+  "start_url": "https://stellapps.com",
+  "final_url": "https://www.stellapps.com/career/",
+  "pages": [
+   [
+    "https://stellapps.com",
+    200,
+    "start",
+    0,
+    null
+   ],
+   [
+    "https://www.stellapps.com/career/",
+    200,
+    "careers link",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Systemantics",
+  "slug": "systemantics",
+  "sector": "Robotics, automation and engineering",
+  "status": "FAILED",
+  "error": "discovery timed out after 300s",
+  "platform": null,
+  "careers_url": "https://systemantics.com/careers",
+  "website": "https://systemantics.com",
+  "start_url": "https://systemantics.com/careers",
+  "final_url": null,
+  "pages": []
+ },
+ {
+  "name": "Tata Communications",
+  "slug": "tata-communications",
+  "sector": "Electronics, semiconductors and telecom",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://jobs.tatacommunications.com",
+  "website": "https://tatacommunications.com",
+  "start_url": "https://jobs.tatacommunications.com",
+  "final_url": "https://jobs.tatacommunications.com/",
+  "pages": [
+   [
+    "https://jobs.tatacommunications.com",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Ultraviolette Automotive",
+  "slug": "ultraviolette-automotive",
+  "sector": "Climate tech, energy and electric mobility",
+  "status": "NO_CAREERS_PAGE",
+  "error": "homepage loaded but no careers/jobs link found",
+  "platform": null,
+  "careers_url": null,
+  "website": "https://ultraviolette.com",
+  "start_url": "https://ultraviolette.com",
+  "final_url": "https://www.ultraviolette.com/",
+  "pages": [
+   [
+    "https://ultraviolette.com",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Waaree Energies",
+  "slug": "waaree-energies",
+  "sector": "Climate tech, energy and electric mobility",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://waaree.com/careers",
+  "website": "https://waaree.com",
+  "start_url": "https://waaree.com/careers",
+  "final_url": "https://www.waaree.com/careers/",
+  "pages": [
+   [
+    "https://waaree.com/careers",
+    200,
+    "start",
+    0,
+    null
+   ],
+   [
+    "https://www.waaree.com/life-at-waaree",
+    200,
+    "careers link",
+    0,
+    null
+   ],
+   [
+    "https://www.waaree.com/careers",
+    200,
+    "careers link",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "boAt (Imagine Marketing)",
+  "slug": "boat-imagine-marketing",
+  "sector": "Electronics, semiconductors and telecom",
+  "status": "FAILED",
+  "error": "discovery timed out after 300s",
+  "platform": null,
+  "careers_url": null,
+  "website": "https://boat-lifestyle.com",
+  "start_url": "https://boat-lifestyle.com",
+  "final_url": null,
+  "pages": []
+ }
+]

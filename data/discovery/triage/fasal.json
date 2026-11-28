@@ -1,0 +1,22 @@
+{
+ "company": "Fasal",
+ "slug": "fasal",
+ "verdict": "NO_OPEN_JOBS",
+ "platform": "Zoho Recruit",
+ "board_token": "jobs.fasal.co (custom domain, US DC)",
+ "jobs_url": "https://jobs.fasal.co/jobs/Careers",
+ "api": null,
+ "html": {
+  "list_url": "https://jobs.fasal.co/jobs/Careers",
+  "job_link_example": null,
+  "jobs_on_list_page": 0,
+  "job_page_has_jsonld": null,
+  "paging": "jobs in hidden input id='jobs'"
+ },
+ "jobs_seen": 0,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://jobs.fasal.co/jobs/Careers (fetch) -> Zoho Recruit career site (resume inbox resumes@fasal.zohorecruitmail.com); hidden input id='jobs' value='[]'"
+ ],
+ "notes": "Official Zoho Recruit list is empty. Page title says 'Jobs at PeoplePlus' though org_info website is https://fasal.co/. Same input#jobs parsing as other Zoho custom-domain sites."
+}

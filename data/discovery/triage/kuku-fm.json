@@ -1,0 +1,17 @@
+{
+ "company": "Kuku FM",
+ "slug": "kuku-fm",
+ "verdict": "BLOCKED_ROBOTS",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://kuku.app/careers/open-roles/",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "fetch https://kukufm.com/careers -> redirects to https://kuku.app/careers/ with 'Explore open roles' -> /careers/open-roles/",
+  "render https://kuku.app/careers/open-roles/ -> SKIPPED: robots.txt Disallow rule in https://kuku.app/robots.txt"
+ ],
+ "notes": "Careers landing is allowed but the open-roles listing is disallowed by robots; not fetched."
+}

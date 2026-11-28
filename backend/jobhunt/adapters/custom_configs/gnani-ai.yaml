@@ -1,0 +1,14 @@
+type: json
+verified_from: data/discovery/network/gnani-ai.json
+request:
+  url: https://careers.gnani.ai/api/jobs
+  method: GET
+items_path: data.jobs
+fields:
+  job_id: code
+  role_title: title
+  department: department
+  location: location
+  experience_min: minExperience
+  experience_max: maxExperience
+  posted_date: positionPublishDate

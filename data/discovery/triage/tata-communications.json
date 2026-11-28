@@ -1,0 +1,18 @@
+{
+ "company": "Tata Communications",
+ "slug": "tata-communications",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://jobs.tatacommunications.com/",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "fetch https://jobs.tatacommunications.com/ and /search/?q= -> 2.5KB 'Career Portal' Flutter shell that loads botd (bot detection) script",
+  "render https://jobs.tatacommunications.com/ -> no text (canvas), no job JSON XHR",
+  "web search -> older indexed job URLs like https://jobs.tatacommunications.com/job/Pune-Manager-Global-Network-Services/1110635800/ (SuccessFactors RMK URL pattern)"
+ ],
+ "notes": "Portal has been rebuilt as a Flutter web app with a FingerprintJS botd check; we saw no jobs. Old URLs suggest SuccessFactors behind it but not verified. Did not try to work around the bot detection."
+}

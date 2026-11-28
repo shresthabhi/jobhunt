@@ -1,0 +1,18 @@
+{
+ "company": "Krutrim",
+ "slug": "krutrim",
+ "verdict": "NO_CAREERS_PAGE",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.olakrutrim.com/ (fetch) -> 200, 'Krutrim Cloud' site; no careers/jobs link in nav or footer",
+  "https://www.olakrutrim.com/careers (render) -> redirected to cloud.olakrutrim.com/signIn, 404",
+  "web search -> only aggregator listings (career.com, gravityer, builtin); one aggregator claims olakrutrim.com/careers which now redirects to sign-in"
+ ],
+ "notes": "Site was rebuilt as a cloud product site; former careers page is gone. Roles likely only on LinkedIn (not checked)."
+}

@@ -1,0 +1,12 @@
+type: browser
+evidence: >-
+  jobs.renesas.com/jobs?options=659 is the site's India filter (paged with &page=N); job pages
+  /job/...-jid-N carry schema.org JobPosting JSON-LD. Found by triage 2026-11-28.
+list_url: https://jobs.renesas.com/jobs?options=659&page=1
+render_list: false
+paging:
+  url: https://jobs.renesas.com/jobs?options=659&page={page}
+  start: 2
+  max_pages: 20
+job_link_regex: ^https://jobs\.renesas\.com/job/[^?#]+-jid-\d+
+max_jobs: 400

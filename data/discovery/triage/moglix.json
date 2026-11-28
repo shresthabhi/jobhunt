@@ -1,0 +1,29 @@
+{
+ "company": "Moglix",
+ "slug": "moglix",
+ "verdict": "ATS",
+ "platform": "Flexiele",
+ "board_token": "moglix (moglix.flexiele.com)",
+ "jobs_url": "https://moglix.flexiele.com/careers/moglix/jobs",
+ "api": {
+  "method": "POST",
+  "url": "https://moglix-api.flexiele.com/api-pub/rec/careers/list",
+  "body": null,
+  "body_kind": "json",
+  "items_path": null,
+  "items_seen": null,
+  "total": null,
+  "paging": null,
+  "sample_keys": [],
+  "robots_ok": true
+ },
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://www.moglix.com/career (fetch) -> 'EXPLORE OPPORTUNITIES'/'APPLY NOW' -> https://moglix.flexiele.com/careers/moglix/jobs",
+  "render of moglix.flexiele.com/careers/moglix/jobs -> 'Current Openings' list e.g. 'Principle Engineer - Verification, Date Posted: 27-11-2026, 11 to 15 yrs, Noida', 'Design Engineer - Verification ... Noida'; XHR POST https://moglix-api.flexiele.com/api-pub/rec/careers/list (body not captured)",
+  "POST that URL with {} (json) -> 200 {'err':['ERR0001822: Sorry, this request cant be processed.']}"
+ ],
+ "notes": "Flexiele ATS (not adapted). Exact request body still unknown; needs to be captured from the browser (render reported the call but not its body). Listed jobs looked semiconductor-related, which is unusual for Moglix; verify the tenant before trusting."
+}

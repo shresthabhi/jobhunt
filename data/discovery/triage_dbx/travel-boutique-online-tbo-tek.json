@@ -1,0 +1,16 @@
+{
+ "company": "Travel Boutique Online (TBO Tek)",
+ "slug": "travel-boutique-online-tbo-tek",
+ "verdict": "DARWINBOX_ONLY",
+ "platform": "Darwinbox",
+ "board_token": "tbo.darwinbox.in",
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.tbo.com/careers -> 200; 'Apply Now' links to https://tbo.darwinbox.in/ms/candidate/careers; no JSON-LD, no own job list"
+ ],
+ "notes": "Jobs only on Darwinbox."
+}

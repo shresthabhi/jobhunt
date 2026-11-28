@@ -1,0 +1,779 @@
+[
+ {
+  "name": "AXISCADES",
+  "slug": "axiscades",
+  "sector": "Robotics, automation and engineering",
+  "status": "NO_CAREERS_PAGE",
+  "error": "homepage loaded but no careers/jobs link found",
+  "platform": null,
+  "careers_url": null,
+  "website": "https://axiscades.com",
+  "start_url": "https://axiscades.com",
+  "final_url": "https://www.axiscades.com/",
+  "pages": [
+   [
+    "https://axiscades.com",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Ananth Technologies",
+  "slug": "ananth-technologies",
+  "sector": "Space, drones and geospatial technology",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://ananthtech.com/careers",
+  "website": "https://ananthtech.com",
+  "start_url": "https://ananthtech.com/careers",
+  "final_url": "https://ananthtech.com/careers/",
+  "pages": [
+   [
+    "https://ananthtech.com/careers",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Aquaconnect",
+  "slug": "aquaconnect",
+  "sector": "Agritech and food supply chains",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": null,
+  "website": "https://aquaconnect.blue",
+  "start_url": "https://aquaconnect.blue",
+  "final_url": "https://aquaconnect.blue/",
+  "pages": [
+   [
+    "https://aquaconnect.blue",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Avalon Technologies",
+  "slug": "avalon-technologies",
+  "sector": "Electronics, semiconductors and telecom",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://www.avalontec.com/careers/",
+  "website": "https://avalontec.com",
+  "start_url": "https://www.avalontec.com/careers/",
+  "final_url": "https://www.avalontec.com/careers/",
+  "pages": [
+   [
+    "https://www.avalontec.com/careers/",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Bharat Electronics",
+  "slug": "bharat-electronics",
+  "sector": "Space, drones and geospatial technology",
+  "status": "NO_CAREERS_PAGE",
+  "error": "homepage loaded but no careers/jobs link found",
+  "platform": null,
+  "careers_url": null,
+  "website": "https://bel-india.in",
+  "start_url": "https://bel-india.in",
+  "final_url": "https://bel-india.in/",
+  "pages": [
+   [
+    "https://bel-india.in",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "BlackBuck (Zinka Logistics)",
+  "slug": "blackbuck-zinka-logistics",
+  "sector": "Logistics and supply chain technology",
+  "status": "NO_CAREERS_PAGE",
+  "error": "homepage loaded but no careers/jobs link found",
+  "platform": null,
+  "careers_url": null,
+  "website": "https://blackbuck.com",
+  "start_url": "https://blackbuck.com",
+  "final_url": "https://blackbuck.com/",
+  "pages": [
+   [
+    "https://blackbuck.com",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Chalo",
+  "slug": "chalo",
+  "sector": "Consumer internet and digital marketplaces",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://chalo.com/jobs",
+  "website": "https://chalo.com",
+  "start_url": "https://chalo.com/jobs",
+  "final_url": "https://chalo.com/jobs",
+  "pages": [
+   [
+    "https://chalo.com/jobs",
+    200,
+    "start",
+    1,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "CoinDCX",
+  "slug": "coindcx",
+  "sector": "Fintech and financial infrastructure",
+  "status": "BLOCKED",
+  "error": "bot protection page (title: 'Just a moment...', HTTP 403)",
+  "platform": null,
+  "careers_url": null,
+  "website": "https://coindcx.com",
+  "start_url": "https://coindcx.com",
+  "final_url": "https://coindcx.com/",
+  "pages": [
+   [
+    "https://coindcx.com",
+    403,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Drip Capital",
+  "slug": "drip-capital",
+  "sector": "Fintech and financial infrastructure",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://dripcapital.com/careers",
+  "website": "https://dripcapital.com",
+  "start_url": "https://dripcapital.com/careers",
+  "final_url": "https://www.dripcapital.com/en-us/careers",
+  "pages": [
+   [
+    "https://dripcapital.com/careers",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Eternal (Zomato and Blinkit)",
+  "slug": "eternal-zomato-and-blinkit",
+  "sector": "Consumer internet and digital marketplaces",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://www.eternal.com/careers/",
+  "website": "https://eternal.com",
+  "start_url": "https://www.eternal.com/careers/",
+  "final_url": "https://www.eternal.com/careers/",
+  "pages": [
+   [
+    "https://www.eternal.com/careers/",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Fleetx",
+  "slug": "fleetx",
+  "sector": "Enterprise software and SaaS",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://www.fleetx.ai/careers",
+  "website": "https://fleetx.io",
+  "start_url": "https://www.fleetx.ai/careers",
+  "final_url": "https://www.fleetx.ai/careers",
+  "pages": [
+   [
+    "https://www.fleetx.ai/careers",
+    200,
+    "start",
+    1,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "GUVI",
+  "slug": "guvi",
+  "sector": "Education technology",
+  "status": "NO_CAREERS_PAGE",
+  "error": "homepage loaded but no careers/jobs link found",
+  "platform": null,
+  "careers_url": null,
+  "website": "https://guvi.in",
+  "start_url": "https://guvi.in",
+  "final_url": "https://www.guvi.in/",
+  "pages": [
+   [
+    "https://guvi.in",
+    200,
+    "start",
+    1,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "HealthPlix",
+  "slug": "healthplix",
+  "sector": "Healthtech and medical devices",
+  "status": "NO_CAREERS_PAGE",
+  "error": "homepage loaded but no careers/jobs link found",
+  "platform": null,
+  "careers_url": null,
+  "website": "https://healthplix.com",
+  "start_url": "https://healthplix.com",
+  "final_url": "https://www.healthplix.com/",
+  "pages": [
+   [
+    "https://healthplix.com",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Ignitarium",
+  "slug": "ignitarium",
+  "sector": "Robotics, automation and engineering",
+  "status": "NEEDS_BROWSER",
+  "error": "",
+  "platform": "Custom (HTML)",
+  "careers_url": "https://www.neurealm.com/about-us/openings/",
+  "website": "https://ignitarium.com",
+  "start_url": "https://www.neurealm.com/about-us/openings/",
+  "final_url": "https://www.neurealm.com/about-us/openings/",
+  "pages": [
+   [
+    "https://www.neurealm.com/about-us/openings/",
+    200,
+    "start",
+    33,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Intellect Design Arena",
+  "slug": "intellect-design-arena",
+  "sector": "Enterprise software and SaaS",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://cloud.myadrenalin.com/CandidateMAX/#/?CompanyID=INTELLECT",
+  "website": "https://intellectdesign.com",
+  "start_url": "https://cloud.myadrenalin.com/CandidateMAX/#/?CompanyID=INTELLECT",
+  "final_url": "https://cloud.myadrenalin.com/CandidateMAX/#/?CompanyID=INTELLECT",
+  "pages": [
+   [
+    "https://cloud.myadrenalin.com/CandidateMAX/#/?CompanyID=INTELLECT",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Jumbotail",
+  "slug": "jumbotail",
+  "sector": "Consumer internet and digital marketplaces",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://jumbotail.com/careers",
+  "website": "https://jumbotail.com",
+  "start_url": "https://jumbotail.com/careers",
+  "final_url": "https://jumbotail.com/careers/decision-science-analyst/",
+  "pages": [
+   [
+    "https://jumbotail.com/careers",
+    200,
+    "start",
+    0,
+    null
+   ],
+   [
+    "http://jumbotail.com/product-manager/",
+    200,
+    "careers link",
+    0,
+    null
+   ],
+   [
+    "http://jumbotail.com/decision-science-analyst/",
+    200,
+    "careers link",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Kellton",
+  "slug": "kellton",
+  "sector": "IT services and business process technology",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://www.kellton.com/job-list",
+  "website": "https://kellton.com",
+  "start_url": "https://www.kellton.com/job-list",
+  "final_url": "https://www.kellton.com/life-at-kellton",
+  "pages": [
+   [
+    "https://www.kellton.com/job-list",
+    200,
+    "start",
+    0,
+    null
+   ],
+   [
+    "https://www.kellton.com/life-at-kellton",
+    200,
+    "careers link",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Lentra",
+  "slug": "lentra",
+  "sector": "Fintech and financial infrastructure",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://lentra.ai/careers",
+  "website": "https://lentra.ai",
+  "start_url": "https://lentra.ai/careers",
+  "final_url": "https://lentra.ai/careers",
+  "pages": [
+   [
+    "https://lentra.ai/careers",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Manastu Space",
+  "slug": "manastu-space",
+  "sector": "Space, drones and geospatial technology",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://manastuspace.com/careers",
+  "website": "https://manastuspace.com",
+  "start_url": "https://manastuspace.com/careers",
+  "final_url": "https://manastuspace.com/life-at-manastu",
+  "pages": [
+   [
+    "https://manastuspace.com/careers",
+    200,
+    "start",
+    0,
+    null
+   ],
+   [
+    "https://manastuspace.com/life-at-manastu",
+    200,
+    "careers link",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Montra Electric",
+  "slug": "montra-electric",
+  "sector": "Climate tech, energy and electric mobility",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://www.montraelectric.com/life-montra",
+  "website": "https://montraelectric.com",
+  "start_url": "https://www.montraelectric.com/life-montra",
+  "final_url": "https://www.montraelectric.com/life-montra",
+  "pages": [
+   [
+    "https://www.montraelectric.com/life-montra",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Nazara Technologies",
+  "slug": "nazara-technologies",
+  "sector": "Consumer internet and digital marketplaces",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://nazara.com/careers",
+  "website": "https://nazara.com",
+  "start_url": "https://nazara.com/careers",
+  "final_url": "https://nazara.com/careers",
+  "pages": [
+   [
+    "https://nazara.com/careers",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "NxtGen Datacenter and Cloud Technologies",
+  "slug": "nxtgen-datacenter-and-cloud-technologies",
+  "sector": "IT services and business process technology",
+  "status": "NO_CAREERS_PAGE",
+  "error": "homepage loaded but no careers/jobs link found",
+  "platform": null,
+  "careers_url": null,
+  "website": "https://nxtgen.com",
+  "start_url": "https://nxtgen.com",
+  "final_url": "https://nxtgen.com/",
+  "pages": [
+   [
+    "https://nxtgen.com",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "PB Fintech (Policybazaar)",
+  "slug": "pb-fintech-policybazaar",
+  "sector": "Fintech and financial infrastructure",
+  "status": "BLOCKED",
+  "error": "bot protection page (title: 'Access Denied', HTTP 403)",
+  "platform": null,
+  "careers_url": null,
+  "website": "https://pbfintech.in",
+  "start_url": "https://pbfintech.in",
+  "final_url": "https://www.pbfintech.in/",
+  "pages": [
+   [
+    "https://pbfintech.in",
+    403,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "PeopleStrong",
+  "slug": "peoplestrong",
+  "sector": "Enterprise software and SaaS",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://careers.peoplestrong.com/home",
+  "website": "https://peoplestrong.com",
+  "start_url": "https://careers.peoplestrong.com/home",
+  "final_url": "https://careers.peoplestrong.com/job/joblist",
+  "pages": [
+   [
+    "https://careers.peoplestrong.com/home",
+    404,
+    "start",
+    1,
+    null
+   ],
+   [
+    "https://careers.peoplestrong.com/job/joblist",
+    404,
+    "careers link",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Portkey",
+  "slug": "portkey",
+  "sector": "AI, analytics and data infrastructure",
+  "status": "NO_CAREERS_PAGE",
+  "error": "homepage loaded but no careers/jobs link found",
+  "platform": null,
+  "careers_url": null,
+  "website": "https://portkey.ai",
+  "start_url": "https://portkey.ai",
+  "final_url": "https://portkey.ai/",
+  "pages": [
+   [
+    "https://portkey.ai",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "SISA",
+  "slug": "sisa",
+  "sector": "AI, analytics and data infrastructure",
+  "status": "FAILED",
+  "error": "could not load any page (https://sisa.com: host unreachable: ConnectError: [Errno 8] nodename nor servname provided, or not known; https://www.sisa.com: host unreachable: ConnectError: [Errno 8] noden",
+  "platform": null,
+  "careers_url": null,
+  "website": "https://sisa.com",
+  "start_url": "https://sisa.com",
+  "final_url": null,
+  "pages": [
+   [
+    "https://sisa.com",
+    null,
+    "start",
+    0,
+    "host unreachable: ConnectError: [Errno 8] nodename nor servn"
+   ],
+   [
+    "https://www.sisa.com",
+    null,
+    "www variant",
+    0,
+    "host unreachable: ConnectError: [Errno 8] nodename nor servn"
+   ]
+  ]
+ },
+ {
+  "name": "Sequretek",
+  "slug": "sequretek",
+  "sector": "AI, analytics and data infrastructure",
+  "status": "NO_CAREERS_PAGE",
+  "error": "homepage loaded but no careers/jobs link found",
+  "platform": null,
+  "careers_url": null,
+  "website": "https://sequretek.com",
+  "start_url": "https://sequretek.com",
+  "final_url": "https://www.sequretek.com/",
+  "pages": [
+   [
+    "https://sequretek.com",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Square Yards",
+  "slug": "square-yards",
+  "sector": "Consumer internet and digital marketplaces",
+  "status": "BLOCKED",
+  "error": "bot protection page (title: 'Access Denied', HTTP 403)",
+  "platform": null,
+  "careers_url": null,
+  "website": "https://squareyards.com",
+  "start_url": "https://squareyards.com",
+  "final_url": "https://www.squareyards.com/",
+  "pages": [
+   [
+    "https://squareyards.com",
+    403,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Swiggy",
+  "slug": "swiggy",
+  "sector": "Consumer internet and digital marketplaces",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://careers.swiggy.com/",
+  "website": "https://swiggy.com",
+  "start_url": "https://careers.swiggy.com/",
+  "final_url": "https://careers.swiggy.in/explore-jobs",
+  "pages": [
+   [
+    "https://careers.swiggy.com/",
+    200,
+    "start",
+    0,
+    null
+   ],
+   [
+    "https://careers.swiggy.in/life-at-swiggy",
+    200,
+    "careers link",
+    0,
+    null
+   ],
+   [
+    "https://careers.swiggy.in/",
+    200,
+    "careers link",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Tanla Platforms",
+  "slug": "tanla-platforms",
+  "sector": "Enterprise software and SaaS",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://www.tanla.com/careers/jobs-listing",
+  "website": "https://tanla.com",
+  "start_url": "https://www.tanla.com/careers/jobs-listing",
+  "final_url": "https://www.tanla.com/job-info/sr-manager-product-engineering",
+  "pages": [
+   [
+    "https://www.tanla.com/careers/jobs-listing",
+    200,
+    "start",
+    0,
+    null
+   ],
+   [
+    "https://www.tanla.com/careers",
+    200,
+    "careers link",
+    0,
+    null
+   ],
+   [
+    "https://www.tanla.com/job-info/sr-manager-product-engineering",
+    200,
+    "careers link",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "UST",
+  "slug": "ust",
+  "sector": "IT services and business process technology",
+  "status": "BLOCKED",
+  "error": "bot protection page (title: 'Attention Required! | Cloudflare', HTTP 403)",
+  "platform": null,
+  "careers_url": null,
+  "website": "https://ust.com",
+  "start_url": "https://ust.com",
+  "final_url": "https://www.ust.com/en/careers",
+  "pages": [
+   [
+    "https://ust.com",
+    200,
+    "start",
+    0,
+    null
+   ],
+   [
+    "https://www.ust.com/en/careers",
+    403,
+    "careers link",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Vinculum Group",
+  "slug": "vinculum-group",
+  "sector": "Enterprise software and SaaS",
+  "status": "FAILED",
+  "error": "NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",
+  "platform": null,
+  "careers_url": "https://vinculumgroup.com/careers",
+  "website": "https://vinculumgroup.com",
+  "start_url": "https://vinculumgroup.com/careers",
+  "final_url": "https://www.vinculumgroup.com/career/",
+  "pages": [
+   [
+    "https://vinculumgroup.com/careers",
+    200,
+    "start",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Yaskawa India",
+  "slug": "yaskawa-india",
+  "sector": "Robotics, automation and engineering",
+  "status": "FAILED",
+  "error": "could not load any page (https://www.yaskawaindia.in/career.php: host unreachable: ConnectTimeout: ; https://yaskawaindia.in: host unreachable: ConnectTimeout: )",
+  "platform": null,
+  "careers_url": "https://www.yaskawaindia.in/career.php",
+  "website": "https://yaskawaindia.in",
+  "start_url": "https://www.yaskawaindia.in/career.php",
+  "final_url": null,
+  "pages": [
+   [
+    "https://www.yaskawaindia.in/career.php",
+    null,
+    "start",
+    0,
+    "host unreachable: ConnectTimeout: "
+   ],
+   [
+    "https://yaskawaindia.in",
+    null,
+    "homepage fallback",
+    0,
+    "host unreachable: ConnectTimeout: "
+   ]
+  ]
+ }
+]

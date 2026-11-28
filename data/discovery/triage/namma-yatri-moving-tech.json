@@ -1,0 +1,18 @@
+{
+ "company": "Namma Yatri (Moving Tech)",
+ "slug": "namma-yatri-moving-tech",
+ "verdict": "EXTERNAL_BOARD_ONLY",
+ "platform": "Antler portfolio board (Getro)",
+ "board_token": null,
+ "jobs_url": "https://careers.antler.co/companies/namma-yatri-2",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://nammayatri.in -> no careers link",
+  "https://nammayatri.in/careers -> 404",
+  "web search -> postings on careers.antler.co/companies/namma-yatri-2 (Growth PM, Finance Lead, ...), Foundit, Weekday"
+ ],
+ "notes": "No company careers page; Antler board not fetched (not needed to prove existence). Underlying ATS unknown."
+}

@@ -1,0 +1,20 @@
+{
+ "company": "SigTuple",
+ "slug": "sigtuple",
+ "verdict": "NO_CAREERS_PAGE",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://sigtuple.com (fetch) -> nav: Home, Products, About, Research, Contact; no careers/jobs link",
+  "https://sigtuple.com/about/ -> no job links",
+  "https://sigtuple.com/careers -> 404",
+  "web search 'SigTuple careers jobs' -> only Glassdoor/builtin/Accel aggregator pages",
+  "https://jobs.accel.com/companies/sigtuple-2 (render) -> 'This company does not have jobs relevant to this job board at this time.'"
+ ],
+ "notes": "No official careers page or ATS found. Third-party search snippets claim openings on Glassdoor (forbidden), so it may effectively be EXTERNAL_BOARD_ONLY."
+}

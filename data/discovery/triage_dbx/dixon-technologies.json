@@ -1,0 +1,16 @@
+{
+ "company": "Dixon Technologies",
+ "slug": "dixon-technologies",
+ "verdict": "DARWINBOX_ONLY",
+ "platform": "darwinbox",
+ "board_token": "dixon.darwinbox.in",
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://dixoninfo.com/job-openings -> 200, landing page only; single 'EXPLORE JOB OPENINGS' link to https://dixon.darwinbox.in/ms/candidate/careers; no JobPosting JSON-LD"
+ ],
+ "notes": "Own site has no job list; all openings on Darwinbox (dixon.darwinbox.in)."
+}

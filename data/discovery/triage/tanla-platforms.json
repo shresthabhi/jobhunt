@@ -1,0 +1,23 @@
+{
+ "company": "Tanla Platforms",
+ "slug": "tanla-platforms",
+ "verdict": "HTML_LIST",
+ "platform": "Custom (Webflow + Jetboost)",
+ "board_token": null,
+ "jobs_url": "https://www.tanla.com/careers/jobs-listing",
+ "api": null,
+ "html": {
+  "list_url": "https://www.tanla.com/careers/jobs-listing",
+  "job_link_example": "https://www.tanla.com/job-info/sr-manager-product-engineering",
+  "jobs_on_list_page": 7,
+  "job_page_has_jsonld": false,
+  "paging": "none seen (Webflow CMS list, Jetboost filters)"
+ },
+ "jobs_seen": 7,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.tanla.com/careers/jobs-listing -> 200, 7 'Apply' links to /job-info/<slug> (sr-manager-product-engineering, sde-ii-iii-golang-2, senior-product-manager-2, dba, sr-qa-automation-engineer, data-engineer, data-analyst)",
+  "https://www.tanla.com/job-info/sr-manager-product-engineering -> 200, JobPosting JSON-LD: False"
+ ],
+ "notes": "Static Webflow HTML; collect /job-info/ links from list page. Webflow CMS lists can paginate at 100 items (?xxx_page=2) but only 7 shown."
+}

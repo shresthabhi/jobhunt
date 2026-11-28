@@ -1,0 +1,18 @@
+{
+ "company": "RateGain",
+ "slug": "rategain",
+ "verdict": "DARWINBOX_ONLY",
+ "platform": "Darwinbox",
+ "board_token": "rategain.darwinbox.com",
+ "jobs_url": "https://rategain.com/careers/",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://rategain.com -> 200 but title 'Request Rejected' (WAF block page, 269 bytes) on plain GET",
+  "https://rategain.com/careers/ and https://www.rategain.com/careers/ -> plain GET 'Request Rejected' (WAF)",
+  "render https://rategain.com/careers/ -> 200 'Careers - RateGain'; only ATS signal https://rategain.darwinbox.com/ms/candidate/careers; no job-like JSON, no job links (only #anchors)"
+ ],
+ "notes": "Plain HTTP GET is blocked by a WAF ('The requested URL was rejected'); rendered page loads but contains no job list, only a link to Darwinbox (rategain.darwinbox.com)."
+}

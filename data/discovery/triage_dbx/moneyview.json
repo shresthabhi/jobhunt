@@ -1,0 +1,11 @@
+{
+ "company": "Moneyview", "slug": "moneyview",
+ "verdict": "DARWINBOX_ONLY",
+ "platform": "darwinbox", "board_token": "moneyview.darwinbox.in",
+ "jobs_url": null, "api": null, "html": null,
+ "jobs_seen": null, "india_jobs_seen": null,
+ "evidence": [
+  "https://moneyview.in/careers -> 200, title 'Moneyview Careers - Join us & grow with us!'; landing page only, all 4 'View Openings' buttons -> https://moneyview.darwinbox.in/ms/candidate/careers; no job list, no JobPosting JSON-LD"
+ ],
+ "notes": "Own site lists no jobs; openings only on Darwinbox (not fetched)."
+}

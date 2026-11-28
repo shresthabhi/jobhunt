@@ -1,0 +1,43 @@
+{
+ "company": "Genesys International",
+ "slug": "genesys-international",
+ "verdict": "ATS",
+ "platform": "HROne (career.hrone.cloud)",
+ "board_token": "dc=genesys; companyCode=X8nRQsjuwpbBhlITwEKpzQ; careerPortalType=UVozgs-AUV1ILPLBxDlf7A",
+ "jobs_url": "https://hr-1.in/d42b7f",
+ "api": {
+  "method": "POST",
+  "url": "https://gateway.app.hrone.cloud/api/external/public/referral/CareerPosition/Details",
+  "body": "{\"departmentCode\":\"\",\"companyCode\":\"X8nRQsjuwpbBhlITwEKpzQ\",\"careerPortalType\":\"UVozgs-AUV1ILPLBxDlf7A\",\"jobTitle\":\"\",\"employmentType\":\"\",\"seniorityName\":\"\",\"jobFunction\":\"\",\"company\":\"\",\"businessUnitCode\":\"\",\"department\":\"\",\"subDepartment\":\"\",\"gradeCode\":\"\",\"designationCode\":\"\",\"levelCode\":\"\",\"branchCode\":\"\",\"subBranchCode\":\"\",\"regionCode\":\"\",\"locationId\":\"\",\"experience\":\"\",\"qualification\":\"\",\"sk... (truncated in tool output)",
+  "body_kind": "json",
+  "items_path": "$",
+  "items_seen": 1,
+  "total": null,
+  "paging": "none seen (1 item)",
+  "sample_keys": [
+   "departmentCode",
+   "encryptedPositionId",
+   "experienceFrom",
+   "experienceTo",
+   "jobApplicationPath",
+   "jobCode",
+   "jobTitle",
+   "noOfOpening",
+   "positionId",
+   "preferredLocation",
+   "preferredLocationOptionId",
+   "seniorityName",
+   "sourceType"
+  ],
+  "robots_ok": true
+ },
+ "html": null,
+ "jobs_seen": 1,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://www.igenesys.com/career-page-1 (fetch) -> 200, 'Apply now' links to https://hr-1.in/d42b7f; text: 'To know more about current job openings ... write to hr@igenesys.com'",
+  "https://hr-1.in/d42b7f (render) -> career.hrone.cloud/career-portal?appId=...&dc=genesys&rqt=UVozgs-AUV1ILPLBxDlf7A&cc=X8nRQsjuwpbBhlITwEKpzQ, 'CURRENT VACANCIES': 'Assistant Manager - Travel Desk GENESYS0105', Mumbai, 3-5 yrs; XHR POST CareerPosition/Details returned 1 item",
+  "json POST of the same body (without the truncated tail) directly -> 400 {'error':'Please provide the header with an appropriate value'}"
+ ],
+ "notes": "HROne (Indian HRMS) career portal; not an adapted ATS. The public API needs a specific request header (likely a tenant/domain header set by the portal JS) that the inspect tool cannot send; a scraper would have to replicate it or render the portal page. Exact request body was truncated at 400 chars in the tool output."
+}

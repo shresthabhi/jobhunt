@@ -1,0 +1,14 @@
+type: json
+verified_from: data/discovery/network/zerodha.json
+request:
+  url: https://careers.zerodha.com/api/jobs
+  method: GET
+items_path: data
+fields:
+  job_id: name
+  role_title: job_title
+  location: location
+  workplace_type: location_type
+  description_html: description
+templates:
+  source_url: https://careers.zerodha.com/{name}

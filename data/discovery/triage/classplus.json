@@ -1,0 +1,28 @@
+{
+ "company": "Classplus",
+ "slug": "classplus",
+ "verdict": "NO_OPEN_JOBS",
+ "platform": "in-house (crm.classplus.co)",
+ "board_token": null,
+ "jobs_url": "https://classplusapp.com/careers/open-role",
+ "api": {
+  "method": "GET",
+  "url": "https://crm.classplus.co/ts/jobs/get-job-list?",
+  "body": null,
+  "body_kind": "none",
+  "items_path": "data",
+  "items_seen": 0,
+  "total": null,
+  "paging": "unknown (empty)",
+  "sample_keys": [],
+  "robots_ok": true
+ },
+ "html": null,
+ "jobs_seen": 0,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://classplusapp.com/careers/open-role (render) -> filters + 'Maybe we are destined to meet in the future No results found'; XHR GET https://crm.classplus.co/ts/jobs/get-job-list?",
+  "json GET https://crm.classplus.co/ts/jobs/get-job-list? -> 200 {'data': {}, 'message': 'Jobs Fetched Successfully'}"
+ ],
+ "notes": "Official list is empty right now ('No results found'). The endpoint is a public GET JSON API and robots allow it, so it is a cheap one to re-poll; item shape unknown until it has jobs."
+}

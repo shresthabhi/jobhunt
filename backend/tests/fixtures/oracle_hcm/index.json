@@ -1,0 +1,17 @@
+{
+ "0fdb2688686a53a5": "GET https://eiyi.fa.ap1.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true&finder=ById;Id=\"814\",siteNumber=CX_3001",
+ "2a999944c927d1ba": "GET https://eiyi.fa.ap1.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true&finder=ById;Id=\"8199\",siteNumber=CX_3001",
+ "362003b8d6e89c07": "GET https://eiyi.fa.ap1.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true&finder=ById;Id=\"8213\",siteNumber=CX_3001",
+ "3a3e1da55a0e5806": "GET https://eiyi.fa.ap1.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true&finder=ById;Id=\"7594\",siteNumber=CX_3001",
+ "3e96d9b17fe1f192": "GET https://eiyi.fa.ap1.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true&finder=ById;Id=\"7699\",siteNumber=CX_3001",
+ "4285c9dfe52779d2": "GET https://eiyi.fa.ap1.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true&finder=ById;Id=\"8141\",siteNumber=CX_3001",
+ "6a247df480726869": "GET https://eiyi.fa.ap1.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true&finder=ById;Id=\"8135\",siteNumber=CX_3001",
+ "7d99d71661d09f06": "GET https://eiyi.fa.ap1.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber=CX_3001,facetsList=LOCATIONS,limit=100,offset=0,sortBy=POSTING_DATES_DESC",
+ "8263229e2fa73253": "GET https://eiyi.fa.ap1.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true&finder=ById;Id=\"964\",siteNumber=CX_3001",
+ "859771e8b2d9662b": "GET https://eiyi.fa.ap1.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber=CX_3001,facetsList=LOCATIONS,limit=100,offset=0,locationId=300000000296042,sortBy=POSTING_DATES_DESC",
+ "99da878de6f9e5fd": "GET https://eiyi.fa.ap1.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true&finder=ById;Id=\"867\",siteNumber=CX_3001",
+ "9d23f30cb0a1922b": "GET https://eiyi.fa.ap1.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true&finder=ById;Id=\"8140\",siteNumber=CX_3001",
+ "a0b5e56266227f42": "GET https://eiyi.fa.ap1.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true&finder=ById;Id=\"7982\",siteNumber=CX_3001",
+ "a366986c72660c88": "GET https://eiyi.fa.ap1.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true&finder=ById;Id=\"8194\",siteNumber=CX_3001",
+ "ee0ff0366c026e93": "GET https://eiyi.fa.ap1.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true&finder=ById;Id=\"7984\",siteNumber=CX_3001"
+}

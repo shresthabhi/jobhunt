@@ -1,0 +1,17 @@
+{
+ "company": "GUVI",
+ "slug": "guvi",
+ "verdict": "BLOCKED_BOT_WALL",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://guvi.in -> 403 Cloudflare 'Just a moment...' (final https://www.guvi.in/)",
+  "web search 'GUVI careers' -> only aggregators (AmbitionBox, Cutshort, Weekday, TeamLease); no official careers URL or ATS found"
+ ],
+ "notes": "Whole site behind Cloudflare challenge; could not inspect navigation. Stopped per rules."
+}

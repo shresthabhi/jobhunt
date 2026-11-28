@@ -1,0 +1,18 @@
+{
+ "company": "Zepto",
+ "slug": "zepto",
+ "verdict": "BLOCKED_BOT_WALL",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.zeptonow.com/careers",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.zeptonow.com/careers (fetch) -> 202, AWS WAF challenge page ('we need to verify that you're not a robot. This requires JavaScript')",
+  "same URL (render) -> 202, empty page",
+  "https://zepto.bamboohr.com/careers (fetch) -> 200 BambooHR board 'Zepto', but GLOBAL_CURRENCY_CODE=AUD"
+ ],
+ "notes": "zeptonow.com is behind AWS WAF; stopped. Scoutify claims Zepto hires via BambooHR, but the zepto.bamboohr.com tenant uses AUD currency and looks like the Australian payments company Zepto, not Zepto (India quick-commerce) — do not use it without confirmation."
+}

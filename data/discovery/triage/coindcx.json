@@ -1,0 +1,18 @@
+{
+ "company": "CoinDCX",
+ "slug": "coindcx",
+ "verdict": "BLOCKED_BOT_WALL",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://coindcx.com/opportunities/openings",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://coindcx.com -> 403 Cloudflare 'Just a moment...'",
+  "web search -> official openings page coindcx.com/opportunities/openings",
+  "https://coindcx.com/opportunities/openings -> 403 Cloudflare 'Just a moment...'"
+ ],
+ "notes": "Cloudflare managed challenge on the whole domain. No third-party ATS host found in search. Stopped per rules."
+}

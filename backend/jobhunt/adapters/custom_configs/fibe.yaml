@@ -1,0 +1,17 @@
+type: json
+verified_from: data/discovery/network/fibe.json
+request:
+  url: https://altcont.fibe.in/wp-json/wp/v2/jobpost?order=desc&per_page=100&page={page}
+  method: GET
+pagination:
+  kind: page
+  start: 1
+  size: 100
+  max_pages: 10
+items_path: $
+fields:
+  job_id: id
+  role_title: title.rendered
+  posted_date: date
+  description_html: content.rendered
+  source_url: link

@@ -1,0 +1,16 @@
+{
+ "company": "Forus Health",
+ "slug": "forus-health",
+ "verdict": "NO_OPEN_JOBS",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://forushealth.com/careers/",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://forushealth.com/careers/ (fetch+render) -> 200, culture text and 'Join Our Team ... please reach out at careers@forushealth.com'; no job list, no ATS, no job XHR"
+ ],
+ "notes": "No openings are published; the page only invites emails to careers@forushealth.com (not an explicit 'no openings' statement). '{title}' links seen are cookie-banner templates, not jobs."
+}

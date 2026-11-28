@@ -1,0 +1,20 @@
+{
+ "company": "Tessolve",
+ "slug": "tessolve",
+ "verdict": "OTHER_ATS",
+ "platform": "Phenom",
+ "board_token": "careers.tessolve.com",
+ "jobs_url": "https://careers.tessolve.com/in/en/search-results",
+ "api": null,
+ "html": null,
+ "jobs_seen": 76,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://tessolve.com/careers/ -> robots unreachable (DNS fail for bare domain)",
+  "https://www.tessolve.com/careers/ -> 200, redirected to https://careers.tessolve.com/in/en ; ATS signal Phenom (cdn.phenompeople.com)",
+  "render https://careers.tessolve.com/in/en/search-results -> 'Available jobs 76 results found'; job links like https://careers.tessolve.com/in/en/job/P-100004/Test-Design-Engineer",
+  "https://careers.tessolve.com/in/en/job/P-100004/Test-Design-Engineer -> 200, 'JobPosting JSON-LD on this page: True' (title 'Test Design Engineer in Bengaluru, Karnataka, India')",
+  "https://careers.tessolve.com/in/en/job/TSV-1098/Product-Engineer-1 -> 200, JSON-LD False (Hsinchu, Taiwan)"
+ ],
+ "notes": "Tessolve moved to a Phenom career site at careers.tessolve.com (not Darwinbox). Existing project adapter jobhunt/adapters/phenom.py should handle it (base https://careers.tessolve.com/in/en/). 76 jobs globally; listing shows Bengaluru India jobs plus Taiwan/others (India count not determined). Job page plain HTML contains a templated 'job has been filled' text even for listed jobs - likely a hidden template block, worth checking in the adapter."
+}

@@ -1,0 +1,14 @@
+type: json
+verified_from: data/discovery/network/fynd.json
+request:
+  url: https://hiring.fynd.com/api/public/careers/gofynd/jobs
+  method: GET
+items_path: jobs
+fields:
+  job_id: id
+  role_title: title
+  department: department
+  team: team
+  location: location
+  employment_type: employmentType
+  posted_date: publishedAt

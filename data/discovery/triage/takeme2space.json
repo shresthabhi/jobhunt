@@ -1,0 +1,24 @@
+{
+ "company": "TakeMe2Space",
+ "slug": "takeme2space",
+ "verdict": "HTML_LIST",
+ "platform": "Wix",
+ "board_token": null,
+ "jobs_url": "https://www.tm2.space/about-tm2s",
+ "api": null,
+ "html": {
+  "list_url": "https://www.tm2.space/about-tm2s",
+  "job_link_example": "https://www.tm2.space/fpga-engineer-job",
+  "jobs_on_list_page": 3,
+  "job_page_has_jsonld": false,
+  "paging": "none (single page)"
+ },
+ "jobs_seen": 3,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://tm2.space/careers (fetch) -> redirects to https://www.tm2.space/about-tm2s",
+  "about-tm2s -> 'Join the crew!' 3 roles: Mechanical Engineer (3-5 yrs, Hyderabad), FPGA Engineer (1-2 yrs, Hyderabad), RF Engineer (1 yr, Hyderabad); 'GO FOR IT' links to /mechanical-engineer-job, /fpga-engineer-job, /rf-engineer-job",
+  "https://www.tm2.space/fpga-engineer-job (fetch) -> 'FPGA Engineer Application' page, no JobPosting JSON-LD"
+ ],
+ "notes": "Wix site; job pages are hand-made /<role>-job pages with an application form. /careers redirects to the about page where the list lives."
+}

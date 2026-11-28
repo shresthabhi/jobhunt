@@ -1,0 +1,16 @@
+{
+ "company": "Yaskawa India",
+ "slug": "yaskawa-india",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.yaskawaindia.in/career.php",
+ "api": null,
+ "html": null,
+ "jobs_seen": 0,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.yaskawaindia.in/career.php -> 200 now (earlier pass timed out); page body is only a 'Career' heading plus office contact block: 'For Careers: careers@yaskawa.in'; no job list, no ATS, no iframe (only Google Maps)"
+ ],
+ "notes": "Email-only careers page; no listings. Host was previously unreachable (timeouts) - it may be intermittently slow."
+}

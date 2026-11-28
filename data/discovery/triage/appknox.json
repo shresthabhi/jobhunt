@@ -1,0 +1,22 @@
+{
+ "company": "Appknox",
+ "slug": "appknox",
+ "verdict": "HTML_LIST",
+ "platform": "Cutshort (apply links)",
+ "board_token": null,
+ "jobs_url": "https://www.appknox.com/careers",
+ "api": null,
+ "html": {
+  "list_url": "https://www.appknox.com/careers",
+  "job_link_example": "https://cutshort.io/job/Security-Researcher-Bengaluru-Bangalore-Appknox-hn1SaGOF",
+  "jobs_on_list_page": 3,
+  "job_page_has_jsonld": null,
+  "paging": "none (single HubSpot page)"
+ },
+ "jobs_seen": 3,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://www.appknox.com/careers (fetch, static HubSpot page) -> 3 'Apply Now' links to cutshort.io/job/... (Sales Development Representative, Sales Account Executive, Security Researcher; all Bengaluru)"
+ ],
+ "notes": "Roles are listed in static HTML on the HubSpot careers page, each linking to a Cutshort job page. Cutshort job pages not fetched."
+}

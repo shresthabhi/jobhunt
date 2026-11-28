@@ -1,0 +1,22 @@
+{
+ "company": "Fleetx",
+ "slug": "fleetx",
+ "verdict": "HTML_LIST",
+ "platform": "Custom (Next.js, server-rendered)",
+ "board_token": null,
+ "jobs_url": "https://www.fleetx.ai/careers",
+ "api": null,
+ "html": {
+  "list_url": "https://www.fleetx.ai/careers",
+  "job_link_example": null,
+  "jobs_on_list_page": 19,
+  "job_page_has_jsonld": null,
+  "paging": "none; all openings inline on one page"
+ },
+ "jobs_seen": 19,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://www.fleetx.ai/careers -> 200, 'Current Openings' section with 19 cards (<h3 class=\"text-fleetx-black\">title</h3> + p: 'Minimum Exp.', 'Key Skills', 'Location: Delhi, Gurgaon, ...'), e.g. Area Sales Manager, Data Analyst, Firmware Developer"
+ ],
+ "notes": "Cards have no per-job links or detail pages; parse h3 title + 'Location:' p from the static HTML. Apply is via (Cloudflare-obfuscated) email."
+}

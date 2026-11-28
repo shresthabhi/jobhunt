@@ -1,0 +1,16 @@
+{
+ "company": "Turtlemint",
+ "slug": "turtlemint",
+ "verdict": "NO_OPEN_JOBS",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.turtlemint.com/careers/",
+ "api": null,
+ "html": null,
+ "jobs_seen": 0,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.turtlemint.com/careers/ (render) -> 'There are no active openings at the moment ... Reach out to us at: careers@turtlemint.com'"
+ ],
+ "notes": "Quote: 'There are no active openings at the moment'."
+}

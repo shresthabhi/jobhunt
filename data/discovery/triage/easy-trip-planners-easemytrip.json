@@ -1,0 +1,23 @@
+{
+ "company": "Easy Trip Planners (EaseMyTrip)",
+ "slug": "easy-trip-planners-easemytrip",
+ "verdict": "HTML_LIST",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.easemytrip.com/career.html#roles",
+ "api": null,
+ "html": {
+  "list_url": "https://www.easemytrip.com/career.html",
+  "job_link_example": null,
+  "jobs_on_list_page": 12,
+  "job_page_has_jsonld": false,
+  "paging": "none; all roles are in one inline JS array"
+ },
+ "jobs_seen": 12,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://www.easemytrip.com/career.html (fetch) -> static HTML with inline script 'const ROLES = [ {title:..., dept:..., loc:..., type:..., about:...}, ...]' holding 12 roles (e.g. Senior Frontend Engineer, Gurugram; Backend Engineer (Java), Noida)",
+  "render -> 'Apply' link goes to a Google Form (docs.google.com/forms/...); no job XHR"
+ ],
+ "notes": "Jobs are a JS object literal (`const ROLES = [...]`) in the page source with title/dept/loc/type/about, and no per-job URLs. The roles look generic (UX Researcher, Data Analyst...), so they may be evergreen/template entries rather than live requisitions. Applications go through one Google Form."
+}

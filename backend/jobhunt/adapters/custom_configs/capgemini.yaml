@@ -1,0 +1,23 @@
+type: json
+verified_from: data/discovery/network/capgemini.json
+request:
+  url: https://cg-jobstream-api.azurewebsites.net/api/job-search?page={page}&size=100&country_code=in-en
+  method: GET
+pagination:
+  kind: page
+  start: 1
+  size: 100
+  max_pages: 30
+  total_path: total
+items_path: data
+fields:
+  job_id: id
+  role_title: title
+  department: department
+  location: location
+  employment_type: contract_type
+  description_html: description
+  source_url: apply_job_url
+  apply_url: apply_job_url
+default_country: India
+default_country_reason: API queried with country_code=in-en

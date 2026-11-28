@@ -1,0 +1,24 @@
+{
+ "company": "PB Fintech (Policybazaar)",
+ "slug": "pb-fintech-policybazaar",
+ "verdict": "HTML_LIST",
+ "platform": "Custom (policybazaar.com careers page)",
+ "board_token": null,
+ "jobs_url": "https://www.policybazaar.com/careers/",
+ "api": null,
+ "html": {
+  "list_url": "https://www.policybazaar.com/careers/",
+  "job_link_example": null,
+  "jobs_on_list_page": 4,
+  "job_page_has_jsonld": null,
+  "paging": "none"
+ },
+ "jobs_seen": 4,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://pbfintech.in -> fetch 200 (no careers link); render 403 Akamai 'Access Denied'",
+  "web search -> official careers page policybazaar.com/careers",
+  "https://www.policybazaar.com/careers/ -> 200, 'Find the job that's right for you': Associate Sales Consultant, Associate Service Consultant, Relationship Manager, Careers in Technology - each with Role/Eligibility and 'Apply now' (javascript:void(0) form); plus 'Apply for other jobs' resume share"
+ ],
+ "notes": "These are 4 evergreen role categories, not specific requisitions; apply is a JS lead form. Low value for scraping. pbfintech.in itself has no careers link."
+}

@@ -1,0 +1,18 @@
+{
+ "company": "CG Power and Industrial Solutions",
+ "slug": "cg-power-and-industrial-solutions",
+ "verdict": "UNCLEAR",
+ "platform": "in-house (cghr4u.cgglobal.com CGDNA)",
+ "board_token": null,
+ "jobs_url": "https://www.cgglobal.com/explore_roles",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.cgglobal.com/career (render) -> 'Explore Open Positions' link to /explore_roles",
+  "https://www.cgglobal.com/explore_roles (render) -> 'Explore the Latest Job Opportunities Loading Filter No Jobs Found'; page called GET https://cghr4u.cgglobal.com/CGDNA/Dashboard/frm_CGWebsite.aspx",
+  "json https://cghr4u.cgglobal.com/CGDNA/Dashboard/frm_CGWebsite.aspx -> robots.txt unreachable (ConnectTimeout) -> treated as disallow"
+ ],
+ "notes": "The page showed 'No Jobs Found', but its job feed host cghr4u.cgglobal.com timed out for us, so the empty list may be a load failure rather than zero openings. The feed is frm_CGWebsite.aspx on cghr4u.cgglobal.com (an in-house HR portal). Retry later; if it is reachable and robots allow it, that's the endpoint."
+}

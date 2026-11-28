@@ -1,0 +1,18 @@
+{
+ "company": "Eternal (Zomato and Blinkit)",
+ "slug": "eternal-zomato-and-blinkit",
+ "verdict": "NO_OPEN_JOBS",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.eternal.com/careers/",
+ "api": null,
+ "html": null,
+ "jobs_seen": 0,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.eternal.com/careers/ -> render: Astro client-only React careers component, no job XHR; text: 'we only accept applications through employee referrals so find someone in our team who can vouch for you'",
+  "https://www.zomato.com/careers -> ROBOTS DISALLOWED (zomato.com robots.txt)",
+  "https://blinkit.com/careers -> 403 bot-protection page ('sorry, you have been blocked')"
+ ],
+ "notes": "Eternal publishes no openings; it states it hires by employee referral only. Zomato careers is robots-disallowed and Blinkit careers is behind a bot wall. Treat as no scrapeable source (not literally 'no openings')."
+}

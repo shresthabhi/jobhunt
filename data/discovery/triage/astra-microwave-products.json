@@ -1,0 +1,17 @@
+{
+ "company": "Astra Microwave Products",
+ "slug": "astra-microwave-products",
+ "verdict": "BLOCKED_BOT_WALL",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://astramwp.com -> HTTP 307 Sucuri CloudProxy JS challenge ('Javascript is required...')",
+  "https://www.astramwp.com/careers -> same Sucuri JS challenge"
+ ],
+ "notes": "Sucuri cloudproxy JS challenge on all pages; stopped per rules."
+}

@@ -1,0 +1,16 @@
+{
+ "company": "Fourth Partner Energy",
+ "slug": "fourth-partner-energy",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://fourthpartner.co/careers/",
+ "api": null,
+ "html": null,
+ "jobs_seen": 0,
+ "india_jobs_seen": null,
+ "evidence": [
+  "render+fetch https://fourthpartner.co/careers/ -> 'Job Aspirants ... Upload your CV' form with function dropdown and reCAPTCHA; no job list, no ATS, no job XHR"
+ ],
+ "notes": "CV-upload form only; no openings published and no explicit 'no openings' statement."
+}

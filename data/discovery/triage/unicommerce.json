@@ -1,0 +1,19 @@
+{
+ "company": "Unicommerce",
+ "slug": "unicommerce",
+ "verdict": "EXTERNAL_BOARD_ONLY",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://unicommerce.com/life-at-unicommerce/#job-openings",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://unicommerce.com/careers -> redirects to an image (infowordpress.s3...Careers.png), a broken link",
+  "https://unicommerce.com/career/ -> redirects to /life-at-unicommerce/",
+  "https://unicommerce.com/life-at-unicommerce/ #job-openings section -> no list: 'Write to recruitment@unicommerce.com and be a part of our community...'",
+  "web search 'Unicommerce careers current openings' -> live-looking roles only on iimjobs, foundit, hirist, arc.dev"
+ ],
+ "notes": "The official site has no job list, only a recruitment email. Postings appear on third-party boards (iimjobs/hirist/foundit), which are not forbidden but weren't fetched. Shipway (a Unicommerce company) has a role on arc.dev."
+}

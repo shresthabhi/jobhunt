@@ -1,0 +1,17 @@
+{
+ "company": "BharatPe",
+ "slug": "bharatpe",
+ "verdict": "DARWINBOX_ONLY",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://bharatpe.com/career -> 200 (fetch): no ATS signals, no JSON-LD (JS-rendered)",
+  "https://bharatpe.com/career -> render 200: 'See openings' links to https://bharatpe.darwinbox.in/ms/candidatev2/main/careers/allJobs; 0 job-like JSON XHRs; other links are culture articles"
+ ],
+ "notes": "No job listing on own site; only Darwinbox."
+}

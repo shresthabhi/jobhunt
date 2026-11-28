@@ -1,0 +1,23 @@
+{
+ "company": "Newgen Software",
+ "slug": "newgen-software",
+ "verdict": "HTML_LIST",
+ "platform": "Newgen OmniRecruit (in-house ASP.NET career portal)",
+ "board_token": null,
+ "jobs_url": "https://omnirecruit.newgen.co.in/IShareReferral/CareerPortal.aspx",
+ "api": null,
+ "html": {
+  "list_url": "https://omnirecruit.newgen.co.in/IShareReferral/CareerPortal.aspx",
+  "job_link_example": "/CandidateRegistration/CandidateRegistration.aspx?JobExternalUsers=<sJobID> (built in JS, no plain hrefs)",
+  "jobs_on_list_page": 10,
+  "job_page_has_jsonld": false,
+  "paging": "'Total Records :10' all shown; ASP.NET WebForms (UpdatePanel), no JSON XHR seen"
+ },
+ "jobs_seen": 10,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://omnirecruit.newgen.co.in/IShareReferral/CareerPortal.aspx (plain fetch) -> 158 KB ASP.NET page; hidden field hdn_TotalJob_TotalOpenings_CareerPortal='10_18_0_0'; job cards not present as static HTML",
+  "render -> 'Total Records :10' with job cards (e.g. 'Senior Lead Design Engineer 6-10 YRS Noida, India ... Posted On: 16 Nov 2026 Valid Till: 31 Jan 2027 APPLY'; Software Engineer / Senior Software Engineer, Mumbai/Chennai/Hyderabad); no job-like JSON XHR"
+ ],
+ "notes": "Needs a browser render (ASP.NET postback-populated list, no JSON API seen). Apply links are built in JS from sJobID. The hidden field '10_18_0_0' looks like jobs_openings counts (10 jobs / 18 openings) and is cheap to check for changes from the plain fetch."
+}

@@ -1,0 +1,23 @@
+type: json
+verified_from: data/discovery/network/bosch-india.json
+request:
+  url: https://bosch-i3-caas-api.e-spirit.cloud/bosch-i3-prod/bosch-de.jobs.content/?count&filter=%7B%22location.country%22%3A%22in%22%7D&page={page}&pagesize=100
+  method: GET
+pagination:
+  kind: page
+  start: 1
+  size: 100
+  max_pages: 30
+  total_path: _size
+items_path: _embedded.rh:doc
+fields:
+  job_id: id
+  role_title: name
+  location: location.city
+  city: location.city
+  employment_type: typeOfEmployment.label
+  posted_date: releasedDate
+  description_html: jobAd
+  source_url: postingUrl
+  apply_url: applyUrl
+source_platform: Custom (JSON API, SmartRecruiters-backed)

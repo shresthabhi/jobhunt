@@ -1,0 +1,17 @@
+{
+ "company": "FirstCry",
+ "slug": "firstcry",
+ "verdict": "NO_OPEN_JOBS",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.firstcry.com/careers",
+ "api": null,
+ "html": null,
+ "jobs_seen": 0,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.firstcry.com/careers -> department cards (Design, Marketing, Product, Technology) all link to /careers/position-closed",
+  "https://www.firstcry.com/careers/position-closed -> 'We open new jobs from time to time, so please check again soon!'"
+ ],
+ "notes": "Quote: 'We open new jobs from time to time, so please check again soon!'. When jobs exist they would likely appear as links in the department cards."
+}

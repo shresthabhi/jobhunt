@@ -1,0 +1,23 @@
+{
+ "company": "XDLINX Space Labs",
+ "slug": "xdlinx-space-labs",
+ "verdict": "ATS",
+ "platform": "Zoho Recruit",
+ "board_token": "xdlinx (https://xdlinx.zohorecruit.com)",
+ "jobs_url": "https://xdlinx.space/careers/",
+ "api": null,
+ "html": {
+  "list_url": "https://xdlinx.space/careers/",
+  "job_link_example": "https://xdlinx.space/jobs/pcb-design-engineer-avionics/",
+  "jobs_on_list_page": 7,
+  "job_page_has_jsonld": false,
+  "paging": "none (single page)"
+ },
+ "jobs_seen": 7,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://xdlinx.space/careers/ (fetch) -> 'Open Positions' with Zoho Recruit embed rec_embed_js.load({site:'https://xdlinx.zohorecruit.com', page_name:'Careers', empty_job_msg:'No current Openings'})",
+  "same page also has 7 WordPress job links /jobs/<slug>/ e.g. PCB Design Engineer (Avionics), Program Manager, Spacecraft GNC Engineer, Optical Design Engineer, Propulsion Engineer, Hardware Design Engineer, DSP Engineer"
+ ],
+ "notes": "Zoho Recruit board xdlinx.zohorecruit.com (not fetched; adapter exists). Site also keeps its own WP job pages; they may duplicate the Zoho list. Earlier timeout was the browser, plain fetch is fine."
+}

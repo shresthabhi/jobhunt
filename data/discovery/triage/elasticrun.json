@@ -1,0 +1,28 @@
+{
+ "company": "ElasticRun",
+ "slug": "elasticrun",
+ "verdict": "NO_OPEN_JOBS",
+ "platform": "PeopleStrong",
+ "board_token": "elasticruncareers.peoplestrong.com",
+ "jobs_url": "https://elasticruncareers.peoplestrong.com/job/joblist",
+ "api": {
+  "method": "POST",
+  "url": "https://elasticruncareers.peoplestrong.com/api/cp/rest/altone/cp/jobs/v1?offset=0&limit=45",
+  "body": null,
+  "body_kind": "json",
+  "items_path": null,
+  "items_seen": 0,
+  "total": 0,
+  "paging": "offset/limit query params",
+  "sample_keys": [],
+  "robots_ok": true
+ },
+ "html": null,
+ "jobs_seen": 0,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://elastic.run/careers (render) -> 'View Open Roles' links to https://elasticruncareers.peoplestrong.com/job/joblist",
+  "that page (render) -> 'No Jobs Available'; XHR POST .../api/cp/rest/altone/cp/jobs/v1?offset=0&limit=45 (body not captured)"
+ ],
+ "notes": "PeopleStrong candidate portal (unadapted). List explicitly empty today. Request body of the jobs POST was not captured; robots allowed the render."
+}

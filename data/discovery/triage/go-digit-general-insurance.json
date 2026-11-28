@@ -1,0 +1,17 @@
+{
+ "company": "Go Digit General Insurance",
+ "slug": "go-digit-general-insurance",
+ "verdict": "BLOCKED_BOT_WALL",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.godigit.com/careers",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "fetch https://www.godigit.com/careers -> 403 CloudFront 'Request blocked'",
+  "web search -> official page godigit.com/careers; jobs also on Naukri/Indeed (not fetched)"
+ ],
+ "notes": "CloudFront WAF blocks our UA (earlier pass also 403). Stopped per rules."
+}

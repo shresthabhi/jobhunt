@@ -1,0 +1,16 @@
+{
+ "company": "Appsmith",
+ "slug": "appsmith",
+ "verdict": "NO_OPEN_JOBS",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.appsmith.com/careers#open-roles",
+ "api": null,
+ "html": null,
+ "jobs_seen": 0,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.appsmith.com/careers (fetch) -> section id=open-roles contains 'No open roles currently. Please check back later.'"
+ ],
+ "notes": "Next.js page, roles section is server-rendered. No ATS link present. Re-check this page periodically; if roles appear the source ATS should be visible in links."
+}

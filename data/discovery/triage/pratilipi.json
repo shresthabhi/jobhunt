@@ -1,0 +1,42 @@
+{
+ "company": "Pratilipi",
+ "slug": "pratilipi",
+ "verdict": "ATS",
+ "platform": "TalentzQ",
+ "board_token": "pratilipi (tenant 1009)",
+ "jobs_url": "https://pratilipi.talentzq.io/careers",
+ "api": {
+  "method": "GET",
+  "url": "https://pratilipi.talentzq.io/api/1009/jd?v=1LYBpXsIL0WC7NxwiulQVA",
+  "body": null,
+  "body_kind": "none",
+  "items_path": "$ (response is a JSON-encoded string containing an array; decode twice)",
+  "items_seen": 23,
+  "total": null,
+  "paging": "none - whole array in one response",
+  "sample_keys": [
+   "Id",
+   "Title",
+   "Jdcode",
+   "Location",
+   "JobLocation",
+   "Status",
+   "Published",
+   "Datecreated",
+   "Experience",
+   "Jobtype",
+   "WorkMode",
+   "Jobcategory"
+  ],
+  "robots_ok": true
+ },
+ "html": null,
+ "jobs_seen": 1,
+ "india_jobs_seen": true,
+ "evidence": [
+  "render https://www.pratilipi.com/careers -> 'See Openings' -> https://pratilipi.talentzq.io/careers",
+  "render https://pratilipi.talentzq.io/careers -> GET /api/1009/jd?v=... 23 items; page shows '1 Open Jobs': 'Market Place Growth Manager Bangalore Fulltime Published On 197 Days Ago'; 'Powered by TalentzQ'",
+  "json GET same URL -> 200, JSON string of array (first: 'Bengali Content Operations Manager')"
+ ],
+ "notes": "Unadapted ATS. API returns 23 JDs but the board shows 1 open job - filter on Status/Published. The 'v' query param may be a version/cache key taken from the page; check whether it changes."
+}

@@ -1,0 +1,16 @@
+{
+ "company": "Pixis",
+ "slug": "pixis",
+ "verdict": "NO_OPEN_JOBS",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://pixis.ai/careers/#vacancies",
+ "api": null,
+ "html": null,
+ "jobs_seen": 0,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://pixis.ai/careers/ (fetch) -> section 'Open roles' id=vacancies: 'There are no vacancies at this time, but we are always on the lookout for passionate people to join our team.'"
+ ],
+ "notes": "Server-rendered job-listing module; would show roles inline if any."
+}

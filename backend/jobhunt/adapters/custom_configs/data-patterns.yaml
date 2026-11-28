@@ -1,0 +1,16 @@
+type: table
+evidence: >-
+  www.datapatternsindia.com/careers/current-openings.php lists every opening in one server-rendered
+  table (Job ID, Designation, Department, Experience, Industry Type, Location, Action). Apply links
+  go to Darwinbox job pages, which we don't fetch (Cloudflare bot wall). No description or date is
+  shown, so those stay null. Found by Darwinbox triage 2026-11-28.
+list_url: https://www.datapatternsindia.com/careers/current-openings.php
+table: table#alternatecolor
+columns:
+  job_id: Job ID
+  role_title: Designation
+  department: Department
+  experience: Experience
+  location: Location
+apply_link_column: Action
+location_strip: '\s*\([A-Z0-9_]+\)$'

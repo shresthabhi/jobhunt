@@ -1,0 +1,13 @@
+type: json
+verified_from: data/discovery/network/lohum.json
+request:
+  url: https://lohum.com/api/Currentopening/getlist
+  method: GET
+items_path: $
+fields:
+  job_id: id
+  role_title: designation
+  location: location
+  employment_type: jobtype
+  experience: experience
+  description_html: jobdescription

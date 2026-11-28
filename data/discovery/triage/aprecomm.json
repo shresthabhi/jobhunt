@@ -1,0 +1,24 @@
+{
+ "company": "Aprecomm",
+ "slug": "aprecomm",
+ "verdict": "HTML_LIST",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://aprecomm.ai/culture-career/",
+ "api": null,
+ "html": {
+  "list_url": "https://aprecomm.ai/culture-career/",
+  "job_link_example": "https://aprecomm.ai/wlan-developer/",
+  "jobs_on_list_page": null,
+  "job_page_has_jsonld": false,
+  "paging": "none"
+ },
+ "jobs_seen": 1,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://aprecomm.ai/culture-career/ (fetch+render) -> 200, culture text, no job-pattern links (job pages use bare slugs, so the detector misses them)",
+  "web search -> aprecomm.ai/wlan-developer/ and a 'Current Openings' section on the careers page",
+  "https://aprecomm.ai/wlan-developer/ -> 200, 'WLAN Developer (5+ Years of Experience) ... full-time on-site role ... in Bengaluru', no JSON-LD"
+ ],
+ "notes": "WordPress site; job posts are top-level pages like /wlan-developer/ linked from the 'Current Openings' block on /culture-career/. Could not see how many are listed (tool text sample truncated). Applications via form or email info@aprecomm.ai (per search snippet)."
+}

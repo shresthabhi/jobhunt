@@ -1,0 +1,17 @@
+{
+ "company": "PeopleStrong",
+ "slug": "peoplestrong",
+ "verdict": "NO_OPEN_JOBS",
+ "platform": "PeopleStrong Recruit (own candidate portal)",
+ "board_token": "careers.peoplestrong.com",
+ "jobs_url": "https://careers.peoplestrong.com/job/joblist",
+ "api": null,
+ "html": null,
+ "jobs_seen": 0,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://careers.peoplestrong.com/home -> 404 status but SPA renders 'Candidate Portal' with 'EXPLORE ALL JOBS' -> /job/joblist",
+  "https://careers.peoplestrong.com/job/joblist -> render (HTTP 404 shell): 'All Jobs Filter By (0) ... No Jobs Available'; no job-like JSON XHR captured"
+ ],
+ "notes": "SPA returns HTTP 404 for deep links but renders the portal. List explicitly says 'No Jobs Available'. The same PeopleStrong portal product is used by other companies (careers.<company>.com/job/joblist) — worth an adapter if it shows up elsewhere."
+}

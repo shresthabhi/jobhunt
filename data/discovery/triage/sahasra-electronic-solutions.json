@@ -1,0 +1,17 @@
+{
+ "company": "Sahasra Electronic Solutions",
+ "slug": "sahasra-electronic-solutions",
+ "verdict": "UNREACHABLE",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://sahasraelectronics.com/career.php",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://sahasraelectronics.com/ (fetch) -> 200, nav link 'Career' -> career.php",
+  "https://sahasraelectronics.com/career.php (fetch) -> HTTP 500, empty body"
+ ],
+ "notes": "Career page is broken server-side (500). Homepage works."
+}

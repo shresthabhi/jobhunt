@@ -1,0 +1,16 @@
+{
+ "company": "LetsTransport",
+ "slug": "letstransport",
+ "verdict": "NO_OPEN_JOBS",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://letstransport.in/we-are-hiring/",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://letstransport.in/we-are-hiring/ (render) -> 200, 'Open opportunities Send your resume to recruitment@letstransport.team'; no list, no ATS, no job XHR"
+ ],
+ "notes": "Email-only; no openings are published (not an explicit 'no openings' statement)."
+}

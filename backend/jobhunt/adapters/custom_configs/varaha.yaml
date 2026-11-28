@@ -1,0 +1,22 @@
+type: json
+verified_from: data/discovery/network/varaha.json
+request:
+  url: https://core.pitchnhire.com/client/jobs?page={page}&take=100
+  method: GET
+pagination:
+  kind: page
+  start: 1
+  size: 100
+  max_pages: 10
+items_path: data
+fields:
+  job_id: id
+  role_title: job_title
+  city: city
+  state: state
+  country: country
+  location: city
+  employment_type: job_type
+  posted_date: published_at
+  closing_date: expires_at
+source_platform: Custom (JSON API, PitchNHire)

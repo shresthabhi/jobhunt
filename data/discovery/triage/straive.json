@@ -1,0 +1,22 @@
+{
+ "company": "Straive",
+ "slug": "straive",
+ "verdict": "HTML_LIST",
+ "platform": "WordPress (custom)",
+ "board_token": null,
+ "jobs_url": "https://www.straive.com/careers/",
+ "api": null,
+ "html": {
+  "list_url": "https://www.straive.com/careers/",
+  "job_link_example": "https://www.straive.com/careers/associate-director-data-analytics-and-ai/",
+  "jobs_on_list_page": 1,
+  "job_page_has_jsonld": null,
+  "paging": "none"
+ },
+ "jobs_seen": 1,
+ "india_jobs_seen": false,
+ "evidence": [
+  "https://www.straive.com/careers/ (fetch + render) -> 'Open Position Associate Director – Data Analytics and AI Job Site Princeton Apply Now' (only one); 'APPLY FOR JOB' general form (#careerform); regional emails INCareers@straive.com, PHCareers@..., USCareers@... etc."
+ ],
+ "notes": "Only 1 open position is listed (US, Princeton). India hiring seems to go through the general form or INCareers@straive.com rather than listed jobs. The job detail URL pattern is /careers/<slug>/. Low yield."
+}

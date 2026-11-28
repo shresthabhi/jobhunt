@@ -1,0 +1,23 @@
+{
+ "company": "ChargeZone",
+ "slug": "chargezone",
+ "verdict": "HTML_LIST",
+ "platform": "Webflow (static site)",
+ "board_token": null,
+ "jobs_url": "https://www.chargezone.co.in/career#jobs",
+ "api": null,
+ "html": {
+  "list_url": "https://www.chargezone.co.in/career",
+  "job_link_example": null,
+  "jobs_on_list_page": 9,
+  "job_page_has_jsonld": null,
+  "paging": "none; all jobs on one page"
+ },
+ "jobs_seen": 9,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.chargezone.co.in/career (fetch) -> 200, 9 div.jobs-tab-container cards, e.g. 'Solar Design Engineer', 'Software Developer', 'Sr. Network Engineer', each tagged 'Immediate joining' / 'Full-time'",
+  "Apply now -> Google Form docs.google.com/forms/d/e/1FAIpQLSeoTR5sFhKWJcjdMUTZbpQVsnmgU7KWggnEJQ8Vsl5vjtGKOQ/viewform"
+ ],
+ "notes": "Server-rendered Webflow. Each card: div.join-card-bold (title), div.join-card-light (one-line summary), tags. No per-job pages, no locations, no dates; applications via a single Google Form."
+}

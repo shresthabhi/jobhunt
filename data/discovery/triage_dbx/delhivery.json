@@ -1,0 +1,17 @@
+{
+ "company": "Delhivery",
+ "slug": "delhivery",
+ "verdict": "DARWINBOX_ONLY",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.delhivery.com/careers -> 200 (fetch): no ATS signals, no job links (JS-rendered)",
+  "https://www.delhivery.com/careers -> render 200: 'Jobs at Delhivery' / 'Corporate Jobs' link to https://delhivery.darwinbox.in/ms/candidate/careers; 0 job-like JSON XHRs"
+ ],
+ "notes": "Landing page only; jobs on Darwinbox. Also delivery-partner / skills program CTAs, not job listings."
+}

@@ -1,0 +1,18 @@
+{
+ "company": "EKA Mobility",
+ "slug": "eka-mobility",
+ "verdict": "NO_CAREERS_PAGE",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://ekamobility.com/ (fetch) -> 200, nav/footer has About, Media, Partner with Us, Dealership, Vendor Registration, Contact; no careers/jobs link",
+  "https://ekamobility.com/careers/ -> 404 'Page not found'",
+  "web search 'EKA Mobility careers' -> no official careers page (results were for unrelated Eka Robotics)"
+ ],
+ "notes": "Legal entity is Pinnacle Mobility Solutions; hiring likely via LinkedIn/Naukri (not checked, forbidden)."
+}

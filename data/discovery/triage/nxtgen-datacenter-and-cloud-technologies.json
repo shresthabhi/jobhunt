@@ -1,0 +1,17 @@
+{
+ "company": "NxtGen Datacenter and Cloud Technologies",
+ "slug": "nxtgen-datacenter-and-cloud-technologies",
+ "verdict": "NO_CAREERS_PAGE",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://nxtgen.com/ -> fetch+render: no careers/jobs link in nav or footer",
+  "web search 'NxtGen Cloud Technologies careers' -> only a Cutshort listing; other hits are NexGen Cloud (different UK company, Greenhouse 'nexgencloud' - NOT this company)"
+ ],
+ "notes": "Do not confuse with NexGen Cloud (UK). No official careers page found."
+}

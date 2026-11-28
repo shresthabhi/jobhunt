@@ -1,0 +1,16 @@
+type: json
+verified_from: data/discovery/network/river.json
+request:
+  url: https://main-svc-v2.prd.rideriver.com/api/v1/career/jobs
+  method: GET
+items_path: data
+items_are_dict_values: true
+fields:
+  job_id: requisitionId
+  role_title: requisitionTitle
+  department: orgUnitName
+  location: officeLocationNames
+  employment_type: employmentType
+  experience_min: yrsOfExpMin
+  experience_max: yrsOfExpMax
+  description_html: jobDescription

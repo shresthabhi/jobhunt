@@ -1,0 +1,22 @@
+{
+ "company": "Datamatics",
+ "slug": "datamatics",
+ "verdict": "HTML_LIST",
+ "platform": "HubSpot CMS page",
+ "board_token": null,
+ "jobs_url": "https://www.datamatics.com/human-resources/job-openings",
+ "api": null,
+ "html": {
+  "list_url": "https://www.datamatics.com/human-resources/job-openings",
+  "job_link_example": null,
+  "jobs_on_list_page": 30,
+  "job_page_has_jsonld": false,
+  "paging": "none; location tabs (Mumbai, Bengaluru, Gurugram, Nashik, USA, UK) all in same HTML"
+ },
+ "jobs_seen": 30,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://www.datamatics.com/human-resources/job-openings (fetch) -> 'Job Openings' with location tabs; ~30 inline 'Job Title ... Job Location ...' blocks e.g. 'Inside Sales' Mumbai/Pune/Bangalore, 'Data Expert' Mumbai, 'Technical Project Manager' Mumbai, 'OutSystem Architect' Mumbai"
+ ],
+ "notes": "All jobs server-rendered in one HubSpot page as accordion blocks with fields 'Job Title', 'Job Location', 'Role Summary', 'Mandatory Skills'. No per-job URLs. Count of 30 = occurrences of 'Job Title' (may include a few duplicates across tabs)."
+}

@@ -1,0 +1,18 @@
+{
+ "company": "Portkey",
+ "slug": "portkey",
+ "verdict": "NO_CAREERS_PAGE",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://portkey.ai/ -> fetch+render: banner 'Portkey is now PRISMA AIRS AI Gateway'; no careers link in nav/footer",
+  "https://portkey.ai/careers -> 404",
+  "web search -> Palo Alto Networks press release: acquisition of Portkey completed (May 2026)"
+ ],
+ "notes": "Portkey was acquired by Palo Alto Networks; hiring presumably moves to Palo Alto Networks careers (not checked). Consider remapping/removing this company."
+}

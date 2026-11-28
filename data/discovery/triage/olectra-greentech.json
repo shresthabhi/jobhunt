@@ -1,0 +1,16 @@
+{
+ "company": "Olectra Greentech",
+ "slug": "olectra-greentech",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.olectra.com/career",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.olectra.com/career (render) -> marketing copy and 'Explore Opportunities at Olectra ... share your details and submit your CV through the below form. We'll reach out if a suitable opportunity arises. Submit Your CV'; only other job-ish link is a LinkedIn icon; no job list, no job XHR"
+ ],
+ "notes": "No openings list on the official site, only a CV-drop form (reCAPTCHA-protected). It doesn't explicitly say 'no openings'. Any postings are probably on LinkedIn/Naukri (not checked). Nothing to scrape here."
+}

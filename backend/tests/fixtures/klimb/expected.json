@@ -1,0 +1,42 @@
+{
+ "company": {
+  "name": "FlexiLoans",
+  "slug": "flexiloans",
+  "platform": "Klimb",
+  "board_token": "flexiloans",
+  "api_endpoint": null,
+  "careers_url": "https://flexiloans.com/loan/careers"
+ },
+ "job_count": 3,
+ "first_job": {
+  "job_id": "69a5289981230690fab8a673",
+  "company_name": "FlexiLoans",
+  "role_title": "Collection Strategy",
+  "department": "Collections",
+  "team": null,
+  "posted_date": null,
+  "posted_date_raw": null,
+  "closing_date": null,
+  "closing_date_raw": null,
+  "location_raw": "Mumbai, Maharashtra, India",
+  "city": "Mumbai",
+  "state": "Maharashtra",
+  "country": "India",
+  "workplace_type": null,
+  "employment_type": "Full-time",
+  "experience_raw": "10-15 years",
+  "experience_min_years": 10.0,
+  "experience_max_years": 15.0,
+  "salary_raw": "1500000 - 2500000 P.A",
+  "salary_min": 1500000.0,
+  "salary_max": 2500000.0,
+  "salary_currency": null,
+  "salary_period": "year",
+  "description_text": "\u25cf\nWork on Collection Strategy Design & Monitoring, and provide data driven solutions to improve collections strategy.\n\u25cf Create and Monitor MIS to ensure portfolio health.\n\u25cf Areas of work - Collections analytics, loss estimation, recovery models, strategy for improvement.\n\u25cf Designing Agency payout and employee incentive.\n\u25cf Vendor onboarding and engagement.\n\u25cf Design Predictive Models for Pre-delinquency and post Delinquency pools using Machine Learning/Statistical Techniques to identify Potential Defaulters/Recoveries.\n\u25cf Design Settlement/Write - off Recovery Models.",
+  "description_html": "<p><strong>\u25cf </strong>Work on Collection Strategy Design &amp; Monitoring, and provide data driven solutions to improve collections strategy.</p><p style=\"text-align: justify\">\u25cf Create and Monitor MIS to ensure portfolio health.</p><p style=\"text-align: justify\">\u25cf Areas of work - Collections analytics, loss estimation, recovery models, strategy for improvement.</p><p style=\"text-align: justify\">\u25cf Designing Agency payout and employee incentive.</p><p style=\"text-align: justify\">\u25cf Vendor onboarding and engagement.</p><p>\u25cf Design Predictive Models&nbsp; for Pre-delinquency and post Delinquency pools using Machine Learning/Statistical Techniques to identify Potential&nbsp; Defaulters/Recoveries.</p><p style=\"text-align: justify\">\u25cf Design Settlement/Write - off Recovery Models.</p>",
+  "apply_url": "https://jobs.klimb.io/flexiloans/69a5289981230690fab8a673/apply",
+  "source_platform": "Klimb",
+  "source_url": "https://jobs.klimb.io/flexiloans/69a5289981230690fab8a673",
+  "attachments": []
+ }
+}

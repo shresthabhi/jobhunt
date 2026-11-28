@@ -1,0 +1,33 @@
+{
+ "company": "Shadowfax",
+ "slug": "shadowfax",
+ "verdict": "NO_OPEN_JOBS",
+ "platform": "Custom (shadowfax.in + website-backend API)",
+ "board_token": null,
+ "jobs_url": "https://shadowfax.in/careers",
+ "api": {
+  "method": "GET",
+  "url": "https://website-backend.shadowfax.in/api/shadowfax/careers/listofopenings",
+  "body": null,
+  "body_kind": "none",
+  "items_path": "unknown (no items key when empty)",
+  "items_seen": 0,
+  "total": 0,
+  "paging": "not seen",
+  "sample_keys": [
+   "totalRecords",
+   "messageCode",
+   "campusHiring",
+   "solrSearch"
+  ],
+  "robots_ok": true
+ },
+ "html": null,
+ "jobs_seen": 0,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://shadowfax.in/careers (render) -> 'Error loading jobs. Please try again later.' + talent-pool form; page calls GET website-backend.shadowfax.in/api/shadowfax/careers/listofopenings",
+  "that URL (json) -> 200 {'totalRecords':0,'messageCode':{'code':200,'messages':'success'},'campusHiring':0,'solrSearch':true}"
+ ],
+ "notes": "First-party JSON API exists and is fetchable; it currently reports totalRecords 0 (the page's 'Error loading jobs' is likely its empty-state). When jobs exist this would be a JSON_API source; items key unknown until non-empty."
+}

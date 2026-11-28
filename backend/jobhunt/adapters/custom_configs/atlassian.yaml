@@ -1,0 +1,18 @@
+type: json
+verified_from: >-
+  https://www.atlassian.com/endpoint/careers/listings (GET, robots allows) returns every open job
+  with full text; jobs apply on Atlassian's iCIMS portals. Checked 2026-11-28.
+request:
+  url: https://www.atlassian.com/endpoint/careers/listings
+  method: GET
+items_path: $
+fields:
+  job_id: id
+  role_title: title
+  department: category
+  location: locations
+  employment_type: type
+  # updatedDate is a last-modified time, not a posting date: not mapped
+  description_html: [overview, responsibilities, qualifications]
+  apply_url: applyUrl
+  source_url: portalJobPost.portalUrl

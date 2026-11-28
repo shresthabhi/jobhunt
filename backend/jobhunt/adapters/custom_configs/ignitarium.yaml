@@ -1,0 +1,9 @@
+type: browser
+evidence: >-
+  Ignitarium is now Neurealm; neurealm.com/about-us/openings/ lists its openings (mirrored from its
+  Darwinbox portal, which is Cloudflare-blocked) and each /job-details/ page carries JobPosting
+  JSON-LD. Listings are Neurealm-wide. Found by triage 2026-11-28.
+list_url: https://www.neurealm.com/about-us/openings/
+render_list: false
+job_link_regex: ^https://www\.neurealm\.com/job-details/\?id=[^&]+&job_code=[A-Za-z_]+\d+$
+max_jobs: 300

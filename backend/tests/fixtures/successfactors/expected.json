@@ -1,0 +1,42 @@
+{
+ "company": {
+  "name": "VerSe Innovation",
+  "slug": "verse-innovation",
+  "platform": "SAP SuccessFactors",
+  "board_token": null,
+  "api_endpoint": null,
+  "careers_url": "https://jobs.careerswith-us.com/verse"
+ },
+ "job_count": 2,
+ "first_job": {
+  "job_id": "61750644",
+  "company_name": "VerSe Innovation",
+  "role_title": "Senior Manager",
+  "department": null,
+  "team": null,
+  "posted_date": "2026-11-23",
+  "posted_date_raw": "23 Nov 2026",
+  "closing_date": "2026-12-23",
+  "closing_date_raw": "Wed Dec 23 05:30:00 UTC 2026",
+  "location_raw": "Mantri Commercio, India",
+  "city": "Mantri Commercio",
+  "state": null,
+  "country": "India",
+  "workplace_type": null,
+  "employment_type": null,
+  "experience_raw": null,
+  "experience_min_years": null,
+  "experience_max_years": null,
+  "salary_raw": null,
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "description_text": "About Us\n\nBenfits for you\n\nBehavioural-Competencies\n\nJob Summary\n\nMandate Skills\n\nDesirable skills\n\nNew/Replacement\n\nFull Time/Direct Contract / Fixed Term Contract",
+  "description_html": "<span xml:lang=\"en-GB\" lang=\"en-GB\" itemprop=\"description\" data-careersite-propertyid=\"description\" class=\"rtltextaligneligible\">\n                <span class=\"jobdescription\"><div><div style=\"padding:10.0px 0.0px;border:1.0px solid transparent\"><div style=\"font-size:14.0px;word-wrap:break-word\"><h2 style=\"font-size:1.0em;margin:0.0px\"><b>About Us</b></h2>\n</div><div></div></div><div style=\"padding:10.0px 0.0px;border:1.0px solid transparent\"><div style=\"font-size:14.0px;word-wrap:break-word\"><h2 style=\"font-size:1.0em;margin:0.0px\"><b>Benfits for you</b></h2>\n</div><div></div></div><div style=\"padding:10.0px 0.0px;border:1.0px solid transparent\"><div style=\"font-size:14.0px;word-wrap:break-word\"><h2 style=\"font-size:1.0em;margin:0.0px\"><b>Behavioural-Competencies</b></h2>\n</div><div></div></div><div style=\"padding:10.0px 0.0px;border:1.0px solid transparent\"><div style=\"font-size:14.0px;word-wrap:break-word\"><h2 style=\"font-size:1.0em;margin:0.0px\"><b>Job Summary</b></h2>\n</div><div></div></div><div style=\"padding:10.0px 0.0px;border:1.0px solid transparent\"><div style=\"font-size:14.0px;word-wrap:break-word\"><h2 style=\"font-size:1.0em;margin:0.0px\"><b></b></h2>\n</div><div></div></div><div style=\"padding:10.0px 0.0px;border:1.0px solid transparent\"><div style=\"font-size:14.0px;word-wrap:break-word\"><h2 style=\"font-size:1.0em;margin:0.0px\"><b>Mandate Skills</b></h2>\n</div><div></div></div><div style=\"padding:10.0px 0.0px;border:1.0px solid transparent\"><div style=\"font-size:14.0px;word-wrap:break-word\"><h2 style=\"font-size:1.0em;margin:0.0px\"><b>Desirable skills</b></h2>\n</div><div></div></div><div style=\"padding:10.0px 0.0px;border:1.0px solid transparent\"><div style=\"font-size:14.0px;word-wrap:break-word\"><h2 style=\"font-size:1.0em;margin:0.0px\"><b>New/Replacement</b></h2>\n</div><div></div></div><div style=\"padding:10.0px 0.0px;border:1.0px solid transparent\"><div style=\"font-size:14.0px;word-wrap:break-word\"><h2 style=\"font-size:1.0em;margin:0.0px\"><b>Full Time/Direct Contract / Fixed Term Contract</b></h2>\n</div><div></div></div></div>\n                </span>\n    </span>",
+  "apply_url": "https://jobs.careerswith-us.com/verse/job/Mantri-Commercio-Senior-Manager/61750644/",
+  "source_platform": "SAP SuccessFactors",
+  "source_url": "https://jobs.careerswith-us.com/verse/job/Mantri-Commercio-Senior-Manager/61750644/",
+  "attachments": []
+ }
+}

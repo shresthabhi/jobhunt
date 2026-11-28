@@ -1,0 +1,18 @@
+{
+ "company": "AvenuesAI (CCAvenue, formerly Infibeam Avenues)",
+ "slug": "avenuesai-ccavenue-formerly-infibeam-avenues",
+ "verdict": "NO_OPEN_JOBS",
+ "platform": "Custom WordPress",
+ "board_token": null,
+ "jobs_url": "https://avenuesai.com/career-opportunities",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://avenuesai.com/career-opportunities (fetch+render) -> 200, generic 'Come Build The Future With Us' text, no job list, no job links, no ATS, no job XHR; only contact mailto:contactus@avenuesai.com",
+  "https://www.avenuesai.com/?p=41 -> redirects to the same page",
+  "web search snippet mentioned a 'Latest Job Openings' section (Database Developer, SDE) on avenuesai.com that is not present on the live page"
+ ],
+ "notes": "Official careers page currently shows no openings section at all (it does not literally say 'no openings'). A search snippet shows this page has carried a 'Latest Job Openings' list in the past, so the list is just empty now. WordPress (theme 'infibeam'); if it reappears it would be HTML on the same URL. Re-check periodically."
+}

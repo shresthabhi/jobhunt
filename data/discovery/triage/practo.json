@@ -1,0 +1,19 @@
+{
+ "company": "Practo",
+ "slug": "practo",
+ "verdict": "UNCLEAR",
+ "platform": "param.ai",
+ "board_token": "practo.app.param.ai",
+ "jobs_url": "https://practo.app.param.ai/jobs/",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.practo.com/company/careers (fetch) -> redirects to https://practo.app.param.ai/jobs/ ('Showing 0 job openings Nothing here...')",
+  "https://practo.app.param.ai/jobs/ (render) -> 'Showing 0 job openings ... Failed to fetch jobs. Please try again later.'; calls GET /api/career/get_company_details/, /get_company_documents/, /get_job/",
+  "GET https://practo.app.param.ai/api/career/get_job/ (json) -> 404 {'code':'team_not_found'}",
+  "GET .../api/career/get_company_details/ (json) -> 404 team_not_found"
+ ],
+ "notes": "Official board is param.ai but it errors even in a real browser ('Failed to fetch jobs'); direct API calls return team_not_found (team probably resolved from a header/Origin the tool doesn't send, or Practo's param.ai account is inactive). Aggregators (hirist, levels.fyi) show recent Practo roles, so jobs may have moved elsewhere. Unresolved."
+}

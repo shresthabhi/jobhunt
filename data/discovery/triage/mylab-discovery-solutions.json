@@ -1,0 +1,16 @@
+{
+ "company": "Mylab Discovery Solutions",
+ "slug": "mylab-discovery-solutions",
+ "verdict": "NO_OPEN_JOBS",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://mylabglobal.com/careers/",
+ "api": null,
+ "html": null,
+ "jobs_seen": 0,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://mylabglobal.com/careers (fetch + render) -> heading 'Most recent jobs. Explore our open jobs and find the perfect fit.' followed by no job entries; only 'APPLY FOR THIS JOB' form template and mailto hr@mylabglobal.com"
+ ],
+ "notes": "WordPress/Elementor; the jobs widget renders empty. Page does not say 'no openings' in words; the list is simply empty."
+}

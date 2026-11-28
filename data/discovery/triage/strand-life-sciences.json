@@ -1,0 +1,17 @@
+{
+ "company": "Strand Life Sciences",
+ "slug": "strand-life-sciences",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://us.strandls.com/careers",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://strandls.com/careers -> redirects to https://us.strandls.com/",
+  "https://us.strandls.com/careers (fetch + render) -> 'View Open Roles' button opens an Alpine.js modal; page has only a 'Register your Interest' form (name, email, phone, PDF upload); no job list, no ATS links"
+ ],
+ "notes": "No listing found on the official site."
+}

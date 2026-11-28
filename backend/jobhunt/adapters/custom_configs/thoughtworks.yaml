@@ -1,0 +1,13 @@
+type: json
+verified_from: data/discovery/network/thoughtworks.json
+request:
+  url: https://www.thoughtworks.com/rest/careersv2/jobs
+  method: GET
+items_path: jobs
+fields:
+  job_id: sourceSystemId
+  role_title: name
+  department: jobFunctions
+  location: location
+  country: country
+  workplace_type: locationType

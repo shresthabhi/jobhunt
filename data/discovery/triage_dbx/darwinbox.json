@@ -1,0 +1,16 @@
+{
+ "company": "Darwinbox",
+ "slug": "darwinbox",
+ "verdict": "DARWINBOX_ONLY",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://darwinbox.com/careers -> 200 (final https://darwinbox.com/en-us/careers); no JSON-LD; 'View Open Positions' links to https://dbx.darwinbox.in/ms/candidatev2/main/careers/allJobs"
+ ],
+ "notes": "Marketing site careers page only links to their own Darwinbox tenant (dbx.darwinbox.in)."
+}

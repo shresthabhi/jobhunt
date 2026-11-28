@@ -1,0 +1,18 @@
+{
+ "company": "Arya.ag",
+ "slug": "arya-ag",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://arya.ag/career",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "render https://arya.ag/career -> 200, text 'Want to join us? View Current Job Openings' but no link/href captured, no job JSON XHR, reCAPTCHA iframe (form)",
+  "fetch https://arya.ag/career -> SPA shell only (schema.org JSON, no content)",
+  "web search -> no official listing found; only a newsletter post with an email-apply role"
+ ],
+ "notes": "'View Current Job Openings' is a JS button with no href; clicking was not attempted. Openings may open a modal/form or external board. Needs a manual look."
+}

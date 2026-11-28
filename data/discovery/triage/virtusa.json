@@ -1,0 +1,18 @@
+{
+ "company": "Virtusa",
+ "slug": "virtusa",
+ "verdict": "BLOCKED_BOT_WALL",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.virtusa.com/careers",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.virtusa.com/careers (fetch) -> 403 'Access Denied ... errors.edgesuite.net' (Akamai)",
+  "earlier pass: homepage also 403",
+  "web search -> job pages like virtusa.com/careers/job-search/job/8327/consultant (first-party job search under the same Akamai-protected host)"
+ ],
+ "notes": "Akamai blocks the honest UA on all of virtusa.com; stopped there. Back-end ATS not identified."
+}

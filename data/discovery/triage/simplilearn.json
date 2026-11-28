@@ -1,0 +1,18 @@
+{
+ "company": "Simplilearn",
+ "slug": "simplilearn",
+ "verdict": "BLOCKED_ROBOTS",
+ "platform": "Ceipal",
+ "board_token": "api_key=NDlYd05RTlF2REZhaHVnTEdjT294dz09; cp_id=Z3RkUkt2OXZJVld2MjFpOVRSTXoxZz09",
+ "jobs_url": "https://www.simplilearn.com/job-openings/",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.simplilearn.com/careers -> 'Explore Opportunities' -> /job-openings/",
+  "https://www.simplilearn.com/job-openings -> iframe https://jobsapi.ceipal.com/APISource/v1/index.html?...api_key=...&cp_id=...",
+  "render of that iframe -> SKIPPED: Disallow rule in https://jobsapi.ceipal.com/robots.txt"
+ ],
+ "notes": "Jobs are in a Ceipal widget; jobsapi.ceipal.com robots.txt disallows it."
+}

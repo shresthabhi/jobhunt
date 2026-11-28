@@ -1,0 +1,18 @@
+{
+ "company": "OfBusiness",
+ "slug": "ofbusiness",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.ofbcareers.com/",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "fetch https://www.ofbusiness.com/ -> 'Careers' -> https://www.ofbcareers.com/",
+  "render https://www.ofbcareers.com/ -> 'Explore Roles' buttons, no external/job links, no job XHR",
+  "render https://www.ofbcareers.com/jobs-1-1 (only job-like link) -> 404"
+ ],
+ "notes": "Careers site (looks like a Wix/site-builder page) exists but no roles visible; 'Explore Roles' target not found. Mentions career@ofbusiness.in."
+}

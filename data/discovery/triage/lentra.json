@@ -1,0 +1,16 @@
+{
+ "company": "Lentra",
+ "slug": "lentra",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://lentra.ai/careers",
+ "api": null,
+ "html": null,
+ "jobs_seen": 0,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://lentra.ai/careers -> 200, 'Want to be a fintech pioneer? Send Your Resume careers@lentra.ai' plus a data-consent popup; no job list, no ATS links"
+ ],
+ "notes": "Email/resume-only careers page; no listings."
+}

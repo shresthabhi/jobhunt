@@ -1,0 +1,23 @@
+{
+ "company": "5paisa",
+ "slug": "5paisa",
+ "verdict": "HTML_LIST",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.5paisa.com/careers",
+ "api": null,
+ "html": {
+  "list_url": "https://www.5paisa.com/careers",
+  "job_link_example": "https://www.5paisa.com/careers/job-1",
+  "jobs_on_list_page": 6,
+  "job_page_has_jsonld": false,
+  "paging": "none seen; all 6 on one page"
+ },
+ "jobs_seen": 6,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.5paisa.com/careers -> 200 (plain fetch), links /careers/job-1..job-6: Performance Marketing Manager, Digital Revenue Manager, SEO & Content Head, Application Support Engineer, Billing & Vendor Management, Business Intelligence - MIS",
+  "https://www.5paisa.com/careers/job-1 -> 200, title 'Performance Marketing Manager | 5paisa', no JobPosting JSON-LD"
+ ],
+ "notes": "Earlier pass got Akamai-style 403; today a plain polite fetch returned 200 with server-rendered list. Job URLs are sequential (/careers/job-N). Locations not visible in the summary."
+}

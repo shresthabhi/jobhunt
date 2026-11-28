@@ -1,0 +1,18 @@
+{
+ "company": "AXISCADES",
+ "slug": "axiscades",
+ "verdict": "NO_CAREERS_PAGE",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.axiscades.com/ -> fetch+render: nav/footer only Home, Aerospace, Defence, ESAI, About Us, Management, Infrastructure, Investor, Contact Us; no careers link",
+  "https://www.axiscades.com/careers/ -> 404 'Page not found'",
+  "web search 'AXISCADES careers' -> only third-party boards (Glassdoor, Foundit, getmereferred, etc.); no official careers page or ATS"
+ ],
+ "notes": "Company currently posts only via third-party boards (incl. LinkedIn/Naukri per aggregators). Could be EXTERNAL_BOARD_ONLY but not verified on forbidden boards."
+}

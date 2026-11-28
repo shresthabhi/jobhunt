@@ -1,0 +1,6 @@
+type: browser
+auto_generated: true
+list_url: https://www.globallogic.com/career-search-page/
+job_link_regex: ^https://www\.globallogic\.com/careers/[^?#]+
+max_jobs: 200
+evidence: 13 links matched on the rendered page during discovery

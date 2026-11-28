@@ -1,0 +1,17 @@
+{
+ "company": "UST",
+ "slug": "ust",
+ "verdict": "ATS",
+ "platform": "RippleHire (apply) + Coveo-powered job search on ust.com",
+ "board_token": "usource.ripplehire.com tokens: IND=ToIrEvwSP5G6GkynnO0v, APAC=XG69x2ttqBZYTRlZg2VN, AMERICAS=On5gMJEiB1xO1ERjDbtd, UK_EUR=lQ6RBhOZYoDoOhLJeLW7",
+ "jobs_url": "https://www.ust.com/en/jobsearch",
+ "api": null,
+ "html": null,
+ "jobs_seen": 1286,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://ust.com -> earlier pass: /en/careers 403 Cloudflare; this pass fetch+render of https://www.ust.com/en/careers -> 200, links 'Search our open roles' -> /en/jobsearch",
+  "https://www.ust.com/en/jobsearch -> render 200: <ust-job-search organization-id=\"ustglobalproduction4ggrtx7v\" job-search-hub=\"prod-jobs-search-hub\"> (Coveo) showing 'Current openings Showing 1286 results'; aem-data lists apply links https://usource.ripplehire.com/candidate/?token=<token>&lang=en&source=CAREERSITE#apply/job/ for IND/APAC/AMERICAS/UK_EUR"
+ ],
+ "notes": "Did NOT fetch ripplehire.com (scrape running there). RippleHire adapter exists: use host usource.ripplehire.com with the IND token (and others for non-India). The Coveo search XHR was not captured as job-like JSON by the render (likely needs a Coveo search token), so the RippleHire route is the practical one. 1286 = global count from the rendered page."
+}

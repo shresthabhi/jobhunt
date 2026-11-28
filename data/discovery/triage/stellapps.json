@@ -1,0 +1,16 @@
+{
+ "company": "Stellapps",
+ "slug": "stellapps",
+ "verdict": "NO_OPEN_JOBS",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.stellapps.com/career/#jobOpenings",
+ "api": null,
+ "html": null,
+ "jobs_seen": 0,
+ "india_jobs_seen": null,
+ "evidence": [
+  "fetch+render https://www.stellapps.com/career/ -> 'JOB OPENINGS' anchor to #jobOpenings; the 'Job Openings' section in rendered text is followed directly by the footer, with no entries; no ATS or job XHR"
+ ],
+ "notes": "Official list section is present but empty. No explicit 'no openings' sentence."
+}

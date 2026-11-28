@@ -1,0 +1,1 @@
+"""jobhunt backend package."""

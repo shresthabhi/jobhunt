@@ -1,0 +1,17 @@
+{
+ "company": "KreditBee",
+ "slug": "kreditbee",
+ "verdict": "DARWINBOX_ONLY",
+ "platform": "darwinbox",
+ "board_token": "kreditbee.darwinbox.in",
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://kreditbee.in/careers -> 200 (final www.kreditbee.in/careers), 10KB SPA shell, no links",
+  "render https://www.kreditbee.in/careers -> only job link https://kreditbee.darwinbox.in/ms/candidatev2/main/careers/home; 0 job-like JSON XHRs; no job list"
+ ],
+ "notes": "Own page is a generic careers blurb; openings only on Darwinbox."
+}

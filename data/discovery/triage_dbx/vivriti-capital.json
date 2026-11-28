@@ -1,0 +1,25 @@
+{
+ "company": "Vivriti Capital",
+ "slug": "vivriti-capital",
+ "verdict": "OWN_SITE_HTML_NO_JSONLD",
+ "platform": "Darwinbox",
+ "board_token": "vivriti.darwinbox.in",
+ "jobs_url": "https://www.vivriticapital.com/job-opening.html",
+ "api": null,
+ "html": {
+  "list_url": "https://www.vivriticapital.com/job-opening.html",
+  "job_link_regex": null,
+  "job_link_example": "https://vivriti.darwinbox.in/ms/candidate/careers (same generic link for all rows)",
+  "jobs_on_list_page": 14,
+  "job_page_has_jsonld": false,
+  "needs_render": false,
+  "paging": "none"
+ },
+ "jobs_seen": 14,
+ "india_jobs_seen": 14,
+ "evidence": [
+  "https://www.vivriticapital.com/work-with-us.html -> 200; Apply Now -> https://vivriti.darwinbox.in/ms/candidate/careers",
+  "https://www.vivriticapital.com/job-opening.html -> 200; static HTML table 'JOB OPENINGS' with columns Job Title / Department / Location, 14 rows (e.g. 'Relationship Manager and Co-Lending | Business | Chennai/Bangalore', 'Senior Associate | Sales | Chennai'); every row links to the generic Darwinbox root https://vivriti.darwinbox.in/ms/candidate/careers"
+ ],
+ "notes": "Own site has a hand-maintained static table (title, department, location only; no dates, no descriptions, no per-job pages, no JSON-LD). Titles repeat ('Senior Associate' x many) and links are generic, so it may be stale; low value. Effectively Darwinbox-only for real data."
+}

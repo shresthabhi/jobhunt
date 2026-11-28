@@ -1,0 +1,17 @@
+{
+ "company": "Intellect Design Arena",
+ "slug": "intellect-design-arena",
+ "verdict": "NO_OPEN_JOBS",
+ "platform": "Adrenalin eSystems CandidateMAX (myadrenalin.com)",
+ "board_token": "CompanyID=INTELLECT",
+ "jobs_url": "https://cloud.myadrenalin.com/CandidateMAX/#/?CompanyID=INTELLECT",
+ "api": null,
+ "html": null,
+ "jobs_seen": 0,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.intellectdesign.com/careers/ -> 200, 'Apply Now' links to https://cloud.myadrenalin.com/CandidateMAX/#/?CompanyID=INTELLECT",
+  "https://cloud.myadrenalin.com/CandidateMAX/#/?CompanyID=INTELLECT -> render 200 'Candidate Portal': 'Open Positions ... We could not find jobs matching your search criteria.'; no job-like JSON XHR captured"
+ ],
+ "notes": "Unadapted ATS (Adrenalin CandidateMAX, hash-routed SPA). Official list was empty at check time; re-check later — the listing API was not observed because there were no items."
+}

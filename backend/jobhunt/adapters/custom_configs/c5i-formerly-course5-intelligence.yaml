@@ -1,0 +1,23 @@
+type: json
+verified_from: data/discovery/network/c5i-formerly-course5-intelligence.json
+prefetch:
+  url: https://www.c5i.ai/careers/
+  regex: const nonce = "([a-f0-9]+)"
+  name: nonce
+request:
+  method: POST
+  url: https://www.c5i.ai/wp-admin/admin-ajax.php
+  form:
+    action: c5i_jobs_by_city
+    nonce: '{nonce}'
+    city: ''
+items_path: data.data.careersJobsList
+fields:
+  job_id: requisitionId
+  role_title: requisitionTitle
+  department: orgUnitName
+  location: officeLocationNames
+  employment_type: employmentType
+  experience_min: yrsOfExpMin
+  experience_max: yrsOfExpMax
+  description_html: jobDescription

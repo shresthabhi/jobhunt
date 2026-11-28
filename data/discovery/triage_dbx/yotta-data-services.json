@@ -1,0 +1,16 @@
+{
+ "company": "Yotta Data Services",
+ "slug": "yotta-data-services",
+ "verdict": "DARWINBOX_ONLY",
+ "platform": "Darwinbox",
+ "board_token": "yotta.darwinbox.in",
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://yotta.com/careers -> 200 (final https://yotta.com/careers/); 'View Open Positions' links to https://yotta.darwinbox.in/ms/candidatev2/main/careers/allJobs; no JSON-LD, no own job list"
+ ],
+ "notes": "Jobs only on Darwinbox."
+}

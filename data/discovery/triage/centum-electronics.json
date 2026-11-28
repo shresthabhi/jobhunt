@@ -1,0 +1,19 @@
+{
+ "company": "Centum Electronics",
+ "slug": "centum-electronics",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "http://careers.centumelectronics.com/ -> unreachable in earlier pass",
+  "https://centumelectronics.com (fetch+render) -> nav has 'Careers' and 'Careers – India' but the tool showed no job-pattern hrefs",
+  "web search -> says the official careers page has 'Current openings in India/France/Canada' sections but no URL surfaced",
+  "https://centumelectronics.com/?p=2250 -> 404"
+ ],
+ "notes": "Could not resolve the careers link target with the available tool output. Next step: read the homepage nav href for 'Careers – India'."
+}

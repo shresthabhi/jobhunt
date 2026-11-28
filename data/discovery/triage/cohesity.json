@@ -1,0 +1,19 @@
+{
+ "company": "Cohesity",
+ "slug": "cohesity",
+ "verdict": "BLOCKED_BOT_WALL",
+ "platform": "Greenhouse (historical?)",
+ "board_token": null,
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.cohesity.com/careers/open-positions/ -> 403 Akamai 'Access Denied' (errors.edgesuite.net)",
+  "https://careers.cohesity.com/ -> 403 Akamai 'Access Denied'",
+  "https://boards-api.greenhouse.io/v1/boards/cohesity/jobs -> 404 'Job not found' (board token 'cohesity' not active)",
+  "web search -> old boards.greenhouse.io/cohesity/jobs/... and ?gh_jid= links"
+ ],
+ "notes": "Both cohesity.com and careers.cohesity.com sit behind Akamai bot blocking. Greenhouse token 'cohesity' no longer exists; current ATS not identified. Stopped per rules."
+}

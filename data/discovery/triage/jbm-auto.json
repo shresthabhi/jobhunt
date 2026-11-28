@@ -1,0 +1,18 @@
+{
+ "company": "JBM Auto",
+ "slug": "jbm-auto",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.jbmgroup.com/our-people/",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.jbmgroup.com/ -> no careers/jobs link in nav",
+  "web search 'JBM Auto careers' -> official https://jbmgroup.com/our-people; otherwise Indeed and unrelated companies",
+  "https://www.jbmgroup.com/our-people/ (render) -> 'JBM Group offers vast opportunities for freshers and experienced professionals. Please send your CV to corporate.hr@jbmgroup.com' plus fraud warning; only other link is the Careers FAQ"
+ ],
+ "notes": "The People/Careers page has no job list, only CV-by-email. That is neither an explicit 'no openings' nor a list, so there is nothing to scrape on the official site. Any postings probably sit on LinkedIn/Naukri (not checked, per the rules)."
+}

@@ -1,0 +1,136 @@
+import type { ReactNode } from 'react'
+import { TRACK_STATUSES, type TrackStatus } from '../lib/api'
+import { utc } from '../lib/lastVisit'
+
+export const STATUS_STYLE: Record<TrackStatus, string> = {
+  new: 'bg-gray-100 text-gray-700',
+  saved: 'bg-sky-100 text-sky-800',
+  applied: 'bg-indigo-100 text-indigo-800',
+  interviewing: 'bg-amber-100 text-amber-800',
+  rejected: 'bg-rose-100 text-rose-800',
+  offer: 'bg-emerald-100 text-emerald-800',
+}
+
+export function StatusSelect({
+  value,
+  onChange,
+  disabled,
+  className = '',
+}: {
+  value: TrackStatus
+  onChange: (s: TrackStatus) => void
+  disabled?: boolean
+  className?: string
+}) {
+  return (
+    <select
+      aria-label="Tracking status"
+      value={value}
+      disabled={disabled}
+      onChange={(e) => onChange(e.target.value as TrackStatus)}
+      className={`rounded border-0 px-2 py-1 text-xs font-medium ${STATUS_STYLE[value]} ${className}`}
+    >
+      {TRACK_STATUSES.map((s) => (
+        <option key={s} value={s}>
+          {s}
+        </option>
+      ))}
+    </select>
+  )
+}
+
+export function Badge({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return <span className={`inline-block rounded px-1.5 py-0.5 text-xs ${className}`}>{children}</span>
+}
+
+export function Loading({ label = 'Loading…' }: { label?: string }) {
+  return <p className="p-6 text-sm text-gray-500">{label}</p>
+}
+
+export function ErrorBox({ error }: { error: unknown }) {
+  return (
+    <p className="m-4 rounded border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">
+      {error instanceof Error ? error.message : String(error)}
+    </p>
+  )
+}
+
+/** Search snippet: matches arrive wrapped in ⟦ ⟧ in plain text; render them as <mark> safely. */
+export function Snippet({ text }: { text: string }) {
+  const parts = text.split(/(⟦[^⟧]*⟧)/g)
+  return (
+    <p className="mt-1 line-clamp-2 text-xs text-gray-600">
+      {parts.map((p, i) =>
+        p.startsWith('⟦') ? (
+          <mark key={i} className="rounded bg-yellow-100 px-0.5 text-gray-900">
+            {p.slice(1, -1)}
+          </mark>
+        ) : (
+          <span key={i}>{p.replace(/\s+/g, ' ')}</span>
+        ),
+      )}
+    </p>
+  )
+}
+
+/** Date-only values ("2026-11-27") are shown as stated; never shifted by timezone. */
+export function fmtDate(d: string | null): string | null {
+  if (!d) return null
+  const [y, m, day] = d.split('-').map(Number)
+  return new Date(y, m - 1, day).toLocaleDateString(undefined, {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  })
+}
+
+export function fmtDateTime(d: string | null): string {
+  return d ? utc(d).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : '—'
+}
+
+export function ago(d: string): string {
+  const s = (Date.now() - utc(d).getTime()) / 1000
+  if (s < 3600) return `${Math.max(1, Math.round(s / 60))}m ago`
+  if (s < 86400) return `${Math.round(s / 3600)}h ago`
+  return `${Math.round(s / 86400)}d ago`
+}
+
+export function Pager({
+  page,
+  pageSize,
+  total,
+  onPage,
+}: {
+  page: number
+  pageSize: number
+  total: number
+  onPage: (p: number) => void
+}) {
+  const pages = Math.max(1, Math.ceil(total / pageSize))
+  if (pages <= 1) return null
+  const btn = 'rounded border bg-white px-3 py-1 text-sm disabled:opacity-40'
+  return (
+    <nav className="flex items-center justify-center gap-2 py-4" aria-label="Pagination">
+      <button className={btn} disabled={page <= 1} onClick={() => onPage(page - 1)}>
+        ← Prev
+      </button>
+      <span className="text-sm text-gray-600">
+        Page {page} of {pages.toLocaleString()}
+      </span>
+      <button className={btn} disabled={page >= pages} onClick={() => onPage(page + 1)}>
+        Next →
+      </button>
+    </nav>
+  )
+}
+
+/** A value from the source, or an explicit "not stated" (we never fill gaps). */
+export function Field({ label, value }: { label: string; value: ReactNode }) {
+  const empty = value === null || value === undefined || value === ''
+  return (
+    <div>
+      <dt className="text-xs uppercase tracking-wide text-gray-500">{label}</dt>
+      <dd className={empty ? 'text-sm text-gray-400 italic' : 'text-sm'}>{empty ? 'not stated' : value}</dd>
+    </div>
+  )
+}

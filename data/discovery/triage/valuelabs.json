@@ -1,0 +1,23 @@
+{
+ "company": "ValueLabs",
+ "slug": "valuelabs",
+ "verdict": "HTML_LIST",
+ "platform": "AiDE Recruit (ValueLabs in-house candidate portal)",
+ "board_token": null,
+ "jobs_url": "https://careers.valuelabs.com/career-listing",
+ "api": null,
+ "html": {
+  "list_url": "https://careers.valuelabs.com/career-listing",
+  "job_link_example": null,
+  "jobs_on_list_page": 10,
+  "job_page_has_jsonld": null,
+  "paging": "'10 of 198 Result(s)' - paging control not inspected"
+ },
+ "jobs_seen": 10,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://careers.valuelabs.com (fetch) -> 'AiDE Recruit - Candidate Portal', 'Loading job openings...'",
+  "render (twice) -> /career-listing, '10 of 198 Result(s)', rows e.g. 'Associate Manager Nov 19, 2026 AM1117 5+ Years Chicago, IL', 'Executive - Technical Support ... 1-3 Years Hyderabad'; no job JSON XHR flagged, no job hrefs"
+ ],
+ "notes": "Client-side rendered list (198 jobs). Data must come from an XHR the detector did not classify; needs a manual look at network calls. Rows have 'Apply now' buttons rather than links."
+}

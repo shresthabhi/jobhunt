@@ -1,0 +1,18 @@
+{
+ "company": "NewSpace India Limited",
+ "slug": "newspace-india-limited",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "fetch https://www.nsilindia.co.in/ -> nav text includes 'Career' but no career href found in HTML",
+  "fetch https://nsilindia.co.in/career and /careers -> 404",
+  "web search -> advertisements are PDFs under nsilindia.co.in/sites/default/files/ (e.g. Advertisement No.NSIL_2025_02...) and NSIL notices on isro.gov.in"
+ ],
+ "notes": "PSU; recruitment is by occasional PDF advertisements. The /career page (indexed by search) now 404s for us. Not worth a scraper."
+}

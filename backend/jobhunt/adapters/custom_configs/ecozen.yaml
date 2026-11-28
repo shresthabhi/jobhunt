@@ -1,0 +1,14 @@
+type: browser
+evidence: >-
+  www.ecozensolutions.com/careers mirrors the company's Darwinbox openings server-side (paged with
+  ?edb_page=N); each job page careers?edb_job=<id> carries schema.org JobPosting JSON-LD. Use the
+  www host: the bare domain's TLS certificate doesn't match, so its robots.txt can't be read.
+  Found by Darwinbox triage 2026-11-28.
+list_url: https://www.ecozensolutions.com/careers
+render_list: false
+paging:
+  url: https://www.ecozensolutions.com/careers?edb_page={page}
+  start: 2
+  max_pages: 15
+job_link_regex: ^https://www\.ecozensolutions\.com/careers\?edb_job=[a-f0-9]+$
+max_jobs: 300

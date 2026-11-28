@@ -1,0 +1,16 @@
+{
+ "company": "Mu Sigma",
+ "slug": "mu-sigma",
+ "verdict": "EXTERNAL_BOARD_ONLY",
+ "platform": "LinkedIn",
+ "board_token": null,
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "fetch https://www.mu-sigma.com/career/ -> FAQ: 'share your resume at DSRecruitment@mu-sigma.com . Openings also appear on our LinkedIn page'; no job list/ATS"
+ ],
+ "notes": "Email for students/grads; openings only on LinkedIn (not fetched)."
+}

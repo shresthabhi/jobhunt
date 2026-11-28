@@ -1,0 +1,19 @@
+{
+ "company": "Foxconn",
+ "slug": "foxconn",
+ "verdict": "UNCLEAR",
+ "platform": "in-house Hon Hai recruit portal (recruit.foxconn.com, Taiwan)",
+ "board_token": null,
+ "jobs_url": "https://recruit.foxconn.com/isite-web-tw/main/home",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.foxconn.com/ (render) -> links '人才招募' https://recruit.foxconn.com/isite-web/mbMain.init.do and '加入我們的行列' https://app.foxconn.com/recruit/",
+  "https://app.foxconn.com/recruit/ -> 404 nginx",
+  "https://recruit.foxconn.com/isite-web/mbMain.init.do (render) -> redirects to isite-web-tw/main/home, a Traditional-Chinese Hon Hai global recruitment site (login/register, campus events); XHRs to /hh_recruit_tw_api/portal_api/* (menus/news only, no job list on home page)",
+  "web search 'Foxconn India careers' -> only third-party boards (Indeed, jobhai, ambitionbox, embedded.jobs); no official India careers page found"
+ ],
+ "notes": "The group's only official job portal is the Taiwan one (recruit.foxconn.com, Chinese, has hh_recruit_tw_api JSON backend); its job-search page was not explored. India roles (Foxconn India / Foxconn Technology India) appear only on third-party boards in search results. If India coverage is the goal this is effectively EXTERNAL_BOARD_ONLY, but that is not verified."
+}

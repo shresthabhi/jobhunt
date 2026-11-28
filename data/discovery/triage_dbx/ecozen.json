@@ -1,0 +1,30 @@
+{
+ "company": "Ecozen",
+ "slug": "ecozen",
+ "verdict": "OWN_SITE_JSONLD",
+ "platform": "own_site",
+ "board_token": null,
+ "jobs_url": "https://www.ecozensolutions.com/careers",
+ "api": null,
+ "html": {
+  "list_url": "https://www.ecozensolutions.com/careers?edb_page={n}",
+  "job_link_regex": "https://www\\.ecozensolutions\\.com/careers\\?edb_job=([a-f0-9]+)",
+  "job_link_example": "https://www.ecozensolutions.com/careers?edb_job=a6acde2d23ac45",
+  "jobs_on_list_page": 12,
+  "job_page_has_jsonld": true,
+  "needs_render": false,
+  "paging": "?edb_page=N (1..3 seen; stop when no 'Next »' link)"
+ },
+ "jobs_seen": 31,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://ecozensolutions.com/careers -> robots.txt unreachable (TLS cert mismatch on bare domain), treated as disallow; use www host",
+  "https://www.ecozensolutions.com/careers -> 200, server-rendered job list (12 job links e.g. 'Intern - Mechanical Engineering', 'Territory Sales Manager- Solar Heroes'), paging link ?edb_page=2; no JSON-LD on list",
+  "https://www.ecozensolutions.com/careers?edb_page=2 -> 200, 12 more jobs, link to page 3",
+  "https://www.ecozensolutions.com/careers?edb_page=3 -> 200, 7 jobs, no Next (last page)",
+  "https://www.ecozensolutions.com/careers?edb_job=a6acde2d23ac45 -> 200, JobPosting JSON-LD on this page: True",
+  "render https://www.ecozensolutions.com/careers -> 0 job-like JSON XHRs (list is server-rendered)",
+  "https://ecozen.ai/careers -> 404"
+ ],
+ "notes": "Own WordPress site mirrors Darwinbox jobs server-side (edb_ plugin; Apply goes to ecozensolutions.darwinbox.in login). Use www host only. Detail pages carry JobPosting JSON-LD; ids match Darwinbox job ids. Plain fetch works, no render needed."
+}

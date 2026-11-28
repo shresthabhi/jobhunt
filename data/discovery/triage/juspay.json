@@ -1,0 +1,18 @@
+{
+ "company": "Juspay",
+ "slug": "juspay",
+ "verdict": "NO_OPEN_JOBS",
+ "platform": "Custom (Astro, juspay.io)",
+ "board_token": null,
+ "jobs_url": "https://juspay.io/careers",
+ "api": null,
+ "html": null,
+ "jobs_seen": 0,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://juspay.io/careers (render) -> 200, 'Join our team ... North America (0) Global (0) No job openings available in North America at the moment'",
+  "https://juspay.in/careers (render) -> redirects to juspay.io/careers, same content",
+  "https://juspay.io/careers/APRG02 (old job URL from web search) -> 404"
+ ],
+ "notes": "Both tabs show 0. No job XHR captured in render (counts may be baked in at build time). Web search shows Juspay roles on Peerlist (peerlist.io/company/juspay_io/careers) and other aggregators; if the official list stays empty, Peerlist may be where they post. Surprising for a company this size: re-check."
+}

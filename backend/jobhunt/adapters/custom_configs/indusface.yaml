@@ -1,0 +1,6 @@
+type: browser
+auto_generated: true
+list_url: https://www.indusface.com/careers/
+job_link_regex: ^https://www\.indusface\.com/careers/current\-openings/[^?#]+
+max_jobs: 200
+evidence: 7 links matched on the rendered page during discovery

@@ -1,0 +1,8 @@
+type: browser
+evidence: >-
+  syrmasgs.com/job-listing/ lists openings; job pages /jobs/{slug}/ carry JobPosting JSON-LD.
+  Found by triage 2026-11-28.
+list_url: https://syrmasgs.com/job-listing/
+render_list: false
+job_link_regex: ^https://syrmasgs\.com/jobs/[^/?#]+/?$
+max_jobs: 200

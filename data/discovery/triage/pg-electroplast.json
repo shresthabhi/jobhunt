@@ -1,0 +1,17 @@
+{
+ "company": "PG Electroplast",
+ "slug": "pg-electroplast",
+ "verdict": "NO_OPEN_JOBS",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://pgel.in/careers.html",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://pgel.in (fetch) -> 200, nav 'Careers' -> careers.html",
+  "https://pgel.in/careers.html (fetch) -> 200, 'Career Overview ... Why work with us? ... Join our team Submit Request' (general application form); no job list"
+ ],
+ "notes": "No openings are published; only a general application form (not an explicit 'no openings' statement). Earlier discovery timeout was the browser, plain fetch is fast."
+}

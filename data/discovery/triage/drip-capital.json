@@ -1,0 +1,16 @@
+{
+ "company": "Drip Capital",
+ "slug": "drip-capital",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.dripcapital.com/en-us/careers/",
+ "api": null,
+ "html": null,
+ "jobs_seen": 0,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.dripcapital.com/en-us/careers/ -> 200, 'Open Positions' section contains no jobs: 'We are always looking for exceptional talent... Email Us at careers@dripcapital.com'; only link is mailto"
+ ],
+ "notes": "Email-only; the 'Open Positions' block lists no roles. Effectively no scrapeable listings."
+}

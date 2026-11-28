@@ -1,0 +1,23 @@
+{
+ "company": "Banyan Nation",
+ "slug": "banyan-nation",
+ "verdict": "HTML_LIST",
+ "platform": "WordPress (custom)",
+ "board_token": null,
+ "jobs_url": "https://www.banyannation.com/jobs-openings/",
+ "api": null,
+ "html": {
+  "list_url": "https://www.banyannation.com/jobs-openings/",
+  "job_link_example": "https://www.banyannation.com/jobs/manager-data-analytics-control-tower/",
+  "jobs_on_list_page": 8,
+  "job_page_has_jsonld": true,
+  "paging": "none seen; department filter pages at /jobs-openings/<dept>/"
+ },
+ "jobs_seen": 8,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://www.banyannation.com/careers/ -> department links to /jobs-openings/<dept>/ and 'See All' /jobs-openings/",
+  "https://www.banyannation.com/jobs-openings/ -> 8 distinct /jobs/<slug>/ links; page carries JobPosting JSON-LD (e.g. 'Executive – Purchase', Hyderabad)"
+ ],
+ "notes": "Apex banyannation.com times out; use www. The list page itself embeds JobPosting JSON-LD (location Hyderabad), so JSON-LD may cover more postings than the 8 linked ones."
+}

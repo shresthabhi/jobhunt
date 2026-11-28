@@ -1,0 +1,22 @@
+{
+ "company": "Signalchip",
+ "slug": "signalchip",
+ "verdict": "HTML_LIST",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.signalchip.com/job-openings/",
+ "api": null,
+ "html": {
+  "list_url": "https://www.signalchip.com/job-openings/",
+  "job_link_example": null,
+  "jobs_on_list_page": 7,
+  "job_page_has_jsonld": false,
+  "paging": "none (single page)"
+ },
+ "jobs_seen": 7,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.signalchip.com/job-openings/ (fetch) -> 'CURRENT POSITIONS' with 7 inline role blocks ('Roles & Responsibilities' x7), e.g. Analog/RF IC Design Engineer, Communications Protocol Engineer, Communications/Signal Processing Algorithm Engineer, Digital IC Design Engineer"
+ ],
+ "notes": "Static WordPress page; roles are inline text blocks (no per-job URLs, no locations shown); apply via a single form on the page. Content may be long-lived/evergreen."
+}

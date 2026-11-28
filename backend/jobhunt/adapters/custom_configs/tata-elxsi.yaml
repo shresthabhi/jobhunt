@@ -1,0 +1,6 @@
+type: browser
+auto_generated: true
+list_url: https://www.tataelxsi.com/careers/job-openings
+job_link_regex: ^https://www\.tataelxsi\.com/careers/[^?#]+
+max_jobs: 200
+evidence: 12 links matched on the rendered page during discovery

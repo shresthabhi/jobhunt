@@ -1,0 +1,18 @@
+{
+ "company": "Euler Motors",
+ "slug": "euler-motors",
+ "verdict": "EXTERNAL_BOARD_ONLY",
+ "platform": "Wellfound (AngelList)",
+ "board_token": "euler-motors-2",
+ "jobs_url": "https://wellfound.com/company/euler-motors-2/jobs",
+ "api": null,
+ "html": null,
+ "jobs_seen": 1,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.eulermotors.com/en/ (fetch) -> 200, no careers/jobs link in nav/footer",
+  "https://www.eulermotors.com/en/careers -> 403 AccessDenied (S3/CloudFront, page does not exist)",
+  "https://wellfound.com/company/euler-motors-2/jobs (fetch) -> 200, 'Jobs at Euler Motors', 1 job: /jobs/4809755-sales (posted 1 month ago)"
+ ],
+ "notes": "No first-party careers page. Web search shows roles on Foundit, AmbitionBox, Internshala, Jobhai (aggregators). Wellfound list is server-rendered but small; Wellfound is often bot-protected, so one fetch only."
+}

@@ -1,0 +1,18 @@
+{
+ "company": "PRISM (OYO)",
+ "slug": "prism-oyo",
+ "verdict": "NO_CAREERS_PAGE",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "fetch https://prismlife.com/ -> nav: Home, Brands, Culture, Investors, Newsroom, Contact us; no career/job links",
+  "fetch https://prismlife.com/careers -> 404; render /culture -> 404",
+  "web search -> no official PRISM/OYO careers page, only third-party boards"
+ ],
+ "notes": ""
+}

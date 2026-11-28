@@ -1,0 +1,16 @@
+{
+ "company": "upGrad (including Unacademy)",
+ "slug": "upgrad-including-unacademy",
+ "verdict": "ATS",
+ "platform": "Darwinbox",
+ "board_token": "upgrad.darwinbox.in",
+ "jobs_url": "https://upgrad.darwinbox.in/ms/candidate/careers",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.upgrad.com/careers/ (render) -> 'Explore open positions' links to https://upgrad.darwinbox.in/ms/candidate/careers and /ms/candidate/main/careers"
+ ],
+ "notes": "Darwinbox board not fetched (Darwinbox currently Cloudflare-blocked per project notes). Unacademy not checked separately."
+}

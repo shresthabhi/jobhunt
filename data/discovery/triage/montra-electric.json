@@ -1,0 +1,17 @@
+{
+ "company": "Montra Electric",
+ "slug": "montra-electric",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.montraelectric.com/join-montra",
+ "api": null,
+ "html": null,
+ "jobs_seen": 0,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.montraelectric.com/life-montra -> 200, culture page with 'Apply Now' -> /join-montra",
+  "https://www.montraelectric.com/join-montra -> 200, only a resume form (state, city, experience, CTC, vertical, job function, CV upload); no job list, no ATS"
+ ],
+ "notes": "Resume-drop form only; no openings published on site."
+}

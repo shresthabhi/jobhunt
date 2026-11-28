@@ -1,0 +1,19 @@
+{
+ "company": "Dhruva Space",
+ "slug": "dhruva-space",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.dhruvaspace.com/careers",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.dhruvaspace.com/careers (fetch+render) -> 'Careers at Dhruva Space' text, reCAPTCHA form iframes, no job links",
+  "web search -> many past per-role pages /careers/<slug> and a Manatal careers-page.com/dhruva-space link",
+  "https://www.dhruvaspace.com/careers/senior-software-engineer -> 404",
+  "https://www.careers-page.com/dhruva-space -> 404 (Manatal)"
+ ],
+ "notes": "Per search snippet, applicants fill a Careers form / Internship form. Old Webflow job pages are gone; no current list visible."
+}

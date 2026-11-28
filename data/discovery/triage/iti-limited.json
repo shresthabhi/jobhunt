@@ -1,0 +1,16 @@
+{
+ "company": "ITI Limited",
+ "slug": "iti-limited",
+ "verdict": "UNREACHABLE",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://itiltd.in/careers -> robots.txt unreachable (ConnectTimeout), treated as disallow-all; earlier pass also timed out on itiltd.in and www.itiltd.in"
+ ],
+ "notes": "Host does not respond from here. PSU; recruitment notices may be published as PDFs when reachable."
+}

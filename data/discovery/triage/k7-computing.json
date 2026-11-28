@@ -1,0 +1,18 @@
+{
+ "company": "K7 Computing",
+ "slug": "k7-computing",
+ "verdict": "UNREACHABLE",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.k7computing.com/us/careers",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "render https://www.k7computing.com/us/careers -> 'View Openings' button, no href captured",
+  "earlier pass: careers link http://careers.k7computing.com/ (no response)",
+  "fetch http://careers.k7computing.com/ -> robots.txt unreachable (ConnectTimeout) -> treated as disallow"
+ ],
+ "notes": "Openings appear to live on careers.k7computing.com, which times out."
+}

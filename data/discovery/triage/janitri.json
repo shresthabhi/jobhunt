@@ -1,0 +1,17 @@
+{
+ "company": "Janitri",
+ "slug": "janitri",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.janitri.in/company/careers",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.janitri.in/company/careers (fetch) -> 'Looking for a Position at Janitri?' section repeats placeholder cards 'Executive Manager / Amet minim mollit non deserunt... / Indore / Apply Now'",
+  "Apply Now -> Google Form https://docs.google.com/forms/d/e/1FAIpQLSfOlW21qI_rO3B4caXYS-H4yF524LKCikw9fH7w7SQN6IFs2g/viewform"
+ ],
+ "notes": "The job cards are lorem-ipsum template placeholders, not real openings; applications go to a general Google Form. No real listing found."
+}

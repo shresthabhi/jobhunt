@@ -1,0 +1,18 @@
+{
+ "company": "Murf AI",
+ "slug": "murf-ai",
+ "verdict": "EXTERNAL_BOARD_ONLY",
+ "platform": "LinkedIn",
+ "board_token": null,
+ "jobs_url": "https://www.linkedin.com/company/murf-ai/jobs/",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://murf.ai -> no careers link in nav/footer",
+  "web search -> murf.ai/about-us has a 'Join Our Team' section",
+  "https://murf.ai/about (fetch) -> 'See Open Roles' links to https://www.linkedin.com/company/murf-ai/jobs/ (not fetched)"
+ ],
+ "notes": "The only official route to jobs is LinkedIn, which is forbidden for us. Third-party: choppingblock.ai lists Murf roles (search snippet said none open)."
+}

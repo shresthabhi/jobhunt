@@ -1,0 +1,6 @@
+type: browser
+auto_generated: true
+list_url: https://hire.medibuddy.in/careers/
+job_link_regex: ^https://hire\.medibuddy\.in/careers/function/[^?#]+
+max_jobs: 200
+evidence: 17 links matched on the rendered page during discovery

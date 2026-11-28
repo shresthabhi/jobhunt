@@ -1,0 +1,16 @@
+{
+ "company": "Avalon Technologies",
+ "slug": "avalon-technologies",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.avalontec.com/careers/",
+ "api": null,
+ "html": null,
+ "jobs_seen": 0,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.avalontec.com/careers/ -> 200, only a 'Post your Resume' form (location Chennai/Bangalore/Atlanta/Fremont, experience, CV upload); no job list, no ATS signals"
+ ],
+ "notes": "Resume-drop form only; no openings listed anywhere on the careers page."
+}

@@ -1,0 +1,26 @@
+{
+ "company": "Innoviti",
+ "slug": "innoviti",
+ "verdict": "OWN_SITE_HTML_NO_JSONLD",
+ "platform": "own_site",
+ "board_token": null,
+ "jobs_url": "https://old.innoviti.com/career/",
+ "api": null,
+ "html": {
+  "list_url": "https://old.innoviti.com/career/",
+  "job_link_regex": "https://old\\.innoviti\\.com/job/[^/]+/",
+  "job_link_example": "https://old.innoviti.com/job/content-writer/",
+  "jobs_on_list_page": 7,
+  "job_page_has_jsonld": false,
+  "needs_render": false,
+  "paging": "none"
+ },
+ "jobs_seen": 7,
+ "india_jobs_seen": 7,
+ "evidence": [
+  "https://innoviti.com/careers -> 200 (final /careers/), links only to https://myinnoviti.darwinbox.in/ms/candidate/careers; embeds iframe https://old.innoviti.com/career/",
+  "https://old.innoviti.com/career/ -> 200, 'Current Available Positions' list of 7 jobs with type + location (e.g. Content Writer, Bengaluru); page JS rewrites all job links to Darwinbox",
+  "https://old.innoviti.com/job/content-writer/ -> 200, full description, location Bengaluru, Apply -> myinnoviti.darwinbox.in/jobs; JobPosting JSON-LD False"
+ ],
+ "notes": "Legacy WordPress list on old.innoviti.com with job pages (title, location, description; no posted date visible). Possibly stale - it is an 'old.' host and the script redirects everything to Darwinbox; cannot verify against Darwinbox. Low value."
+}

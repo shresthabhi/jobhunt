@@ -1,0 +1,18 @@
+{
+ "company": "MakeMyTrip (including Goibibo and redBus)",
+ "slug": "makemytrip-including-goibibo-and-redbus",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://careers.makemytrip.com/",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://careers.makemytrip.com/ (fetch) -> 200, 1163-byte SPA shell, title 'MakeMyTrip'",
+  "https://careers.makemytrip.com/ (render, twice) -> navigation timeout after 30s",
+  "web search -> careers.makemytrip.com is the official portal (Glassdoor company post)"
+ ],
+ "notes": "Official portal identified but its content never loaded in the browser; jobs endpoint unknown."
+}

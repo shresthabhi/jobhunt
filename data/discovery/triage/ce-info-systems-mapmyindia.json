@@ -1,0 +1,23 @@
+{
+ "company": "CE Info Systems (MapmyIndia)",
+ "slug": "ce-info-systems-mapmyindia",
+ "verdict": "HTML_LIST",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://about.mappls.com/careers/",
+ "api": null,
+ "html": {
+  "list_url": "https://about.mappls.com/careers/",
+  "job_link_example": null,
+  "jobs_on_list_page": 3,
+  "job_page_has_jsonld": false,
+  "paging": "none seen; location filter dropdown on page"
+ },
+ "jobs_seen": 3,
+ "india_jobs_seen": true,
+ "evidence": [
+  "fetch https://about.mappls.com/careers/ -> server-rendered cards: 'Android Developer 2-4 Years Delhi NCR ... Apply now', 'IOS Developer 2-4 Years Delhi NCR', 'Inside Sales Executive 2-4 Years Delhi NCR' (3 'Apply now')",
+  "render same URL -> no job JSON XHR, no ATS; 'Read more'/'Apply now' are '#' anchors"
+ ],
+ "notes": "Jobs are in the static HTML (title, experience, location, short JD). Detail opens in-page (Read more = '#'), no per-job URLs. Also 'send it to hr@mapmyindia.com'."
+}

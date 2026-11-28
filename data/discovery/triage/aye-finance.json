@@ -1,0 +1,17 @@
+{
+ "company": "Aye Finance",
+ "slug": "aye-finance",
+ "verdict": "BLOCKED_BOT_WALL",
+ "platform": null,
+ "board_token": null,
+ "jobs_url": "https://www.ayefin.com/careers",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "render https://www.ayefin.com/careers/join-us -> 403 CloudFront 'The request could not be satisfied. Request blocked.'",
+  "fetch https://www.ayefin.com/careers -> 403 same CloudFront block"
+ ],
+ "notes": "CloudFront WAF blocks our UA (the earlier discovery pass got 200, so blocking may be intermittent/new). Stopped per rules."
+}

@@ -1,0 +1,23 @@
+{
+ "company": "diFACTO Robotics and Automation",
+ "slug": "difacto-robotics-and-automation",
+ "verdict": "HTML_LIST",
+ "platform": "WordPress (static careers page)",
+ "board_token": null,
+ "jobs_url": "https://difacto.com/careers/",
+ "api": null,
+ "html": {
+  "list_url": "https://difacto.com/careers/",
+  "job_link_example": null,
+  "jobs_on_list_page": 4,
+  "job_page_has_jsonld": false,
+  "paging": "none; India / US OFFICE tabs on the same page"
+ },
+ "jobs_seen": 4,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://difacto.com/careers/ (render) -> INDIA tab lists role blocks with headcounts: 'Engineer and Sr. Engineer: Controls' (Bengaluru, 10/6 positions), 'BIW Design' (Bangalore/Gurugram), 'Integration' (3/2 positions), 'Robotics' (12/10 positions); 'CLICK HERE FOR INDIA JOB APPLICATION' -> /careers/online-application-form-for-india-applicant/",
+  "plain fetch of the same page -> 200, 235 KB (content present server-side)"
+ ],
+ "notes": "Role descriptions are static text blocks with no per-job URLs; applications go through one generic form per country. Treat it as one page of 4 India role families (plus a US tab, not counted). These look like long-running evergreen openings."
+}

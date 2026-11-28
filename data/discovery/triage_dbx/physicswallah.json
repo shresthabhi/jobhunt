@@ -1,0 +1,12 @@
+{
+ "company": "PhysicsWallah", "slug": "physicswallah",
+ "verdict": "DARWINBOX_ONLY",
+ "platform": "darwinbox", "board_token": "pwhr.darwinbox.in",
+ "jobs_url": null, "api": null, "html": null,
+ "jobs_seen": null, "india_jobs_seen": null,
+ "evidence": [
+  "https://www.pw.live/careers -> 404 (no own careers page)",
+  "https://www.pw.live/ -> 200; footer 'Careers' link -> https://pwhr.darwinbox.in/ms/candidatev2/a62d7a6e288992/careers/home; no other careers/jobs page for PW employment in homepage HTML"
+ ],
+ "notes": "Only careers destination is Darwinbox (not fetched). https://www.pw.live/pwskills/jobs and /state-govt-jobs are learner/exam content (third-party job listings for students, not PW's own openings) - not examined further."
+}

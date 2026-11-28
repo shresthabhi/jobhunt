@@ -1,0 +1,24 @@
+{
+ "company": "CarTrade Tech",
+ "slug": "cartrade-tech",
+ "verdict": "HTML_LIST",
+ "platform": "custom (CarWale subsidiary site)",
+ "board_token": null,
+ "jobs_url": "https://www.carwale.com/career/",
+ "api": null,
+ "html": {
+  "list_url": "https://www.carwale.com/career/",
+  "job_link_example": null,
+  "jobs_on_list_page": 7,
+  "job_page_has_jsonld": false,
+  "paging": "none (single page)"
+ },
+ "jobs_seen": 7,
+ "india_jobs_seen": true,
+ "evidence": [
+  "https://cartradetech.com (fetch) -> no careers link in nav; https://cartradetech.com/careers -> 404",
+  "cartradetech.com homepage text lists CarWale, BikeWale, CarTrade, OLX India etc. as its platforms",
+  "https://www.carwale.com/career/ (fetch) -> 7 inline 'Job Title:' blocks (Key Account Manager - Enterprise Solutions, Account Manager - For Freshers, Product Manager, Full Stack Developer, ...), locations Navi Mumbai etc.; 'submit your CV at recruitment@carwale.com'"
+ ],
+ "notes": "Group site has no careers page; the only official listing found is the CarWale subsidiary page (inline accordion, no per-job URLs, apply by email). Covers CarWale only, not OLX India / Shriram Automall."
+}

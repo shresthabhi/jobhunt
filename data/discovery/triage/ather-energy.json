@@ -1,0 +1,28 @@
+{
+ "company": "Ather Energy",
+ "slug": "ather-energy",
+ "verdict": "NO_OPEN_JOBS",
+ "platform": "custom (Next.js)",
+ "board_token": null,
+ "jobs_url": "https://careers.atherenergy.com/jobs",
+ "api": {
+  "method": "GET",
+  "url": "https://careers.atherenergy.com/_next/data/FSB97lv_TyJ3-JT3nnZbQ/en/jobs.json",
+  "body": null,
+  "body_kind": "none",
+  "items_path": null,
+  "items_seen": null,
+  "total": null,
+  "paging": null,
+  "sample_keys": [],
+  "robots_ok": true
+ },
+ "html": null,
+ "jobs_seen": 0,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://careers.atherenergy.com/jobs (render) -> 'Role / Location: All locations' then 'No open jobs in this team / location right now. Check back in later for the right fit.'",
+  "GET .../_next/data/FSB97lv_TyJ3-JT3nnZbQ/en/jobs.json (json) -> 403 Cloudflare 'Just a moment...' challenge"
+ ],
+ "notes": "Custom Next.js careers site. The page list was empty at check time. Direct fetch of the Next data JSON hits a Cloudflare challenge (do not bypass); only browser render of the page worked. Build id in the path changes per deploy."
+}

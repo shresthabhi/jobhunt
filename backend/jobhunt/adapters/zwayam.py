@@ -7,7 +7,8 @@ POST form: domain={career site host}, filterCri={"paginationStartNo": N, ...}; 1
 Dates: Zwayam exposes creation / approval / modification times but no labelled posting date,
 so posted_date stays null. `mediumDescription` (HTML) is sometimes cut at 300 characters, so the
 full plain text (`mediumDescriptionWithoutHtml`) is the description, and the HTML is kept only
-when it isn't truncated.
+when it isn't truncated. When a job has no medium description fields at all, the description is
+in `shortDescription` (seen on Practo).
 """
 
 from __future__ import annotations
@@ -111,6 +112,10 @@ class ZwayamAdapter:
         html = s.get("mediumDescription") or None
         if html and text and len(html_to_text(html) or "") < 0.9 * len(text):
             html = None  # truncated HTML: keep only the full plain text
+        if not text and not html and not any(k.startswith("mediumDescription") for k in s):
+            # some tenants (e.g. Practo) send no medium description at all and put the whole
+            # description in shortDescription; elsewhere shortDescription is only a teaser
+            html = s.get("shortDescription") or None
         lo = _num(s.get("minYearOfExperience") or s.get("minYrsOfExperience"))
         hi = _num(s.get("maxYearOfExperience") or s.get("maxYrsOfExperience"))
         return Job(

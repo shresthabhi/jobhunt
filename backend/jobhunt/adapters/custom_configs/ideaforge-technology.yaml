@@ -1,15 +1,21 @@
 type: json
-verified_from: data/discovery/network/ideaforge-technology.json
-request:
-  method: POST
-  url: https://appapi.webbtree.com/candidate/jobs/getjobs
-  json:
-    params: {}
-items_path: message
+evidence: >-
+  app.webbtree.com/company/ideaforge/jobs server-renders its openings into the Angular
+  <script id="serverApp-state"> (the getjobs response: jobnumber, jobname, functions, locationname,
+  employmenttype, jobdescriptionurl). Calling the getjobs API directly returns HTTP 500 (it needs
+  the page's session context), and the job pages render client-side with no description or date in
+  the HTML, so only these list fields are stored. Re-checked 2026-11-28.
+source_platform: Webbtree (ideaForge careers)
+embedded:
+  url: https://app.webbtree.com/company/ideaforge/jobs
+  unescape: angular_state
+  marker: '"https://appapi.webbtree.com/candidate/jobs/getjobs":'
+items_path: body.message
 fields:
   job_id: jobnumber
   role_title: jobname
+  department: functions
   location: locationname
   employment_type: employmenttype
   source_url: jobdescriptionurl
-source_platform: Custom (JSON API, Webbtree)
+  apply_url: jobdescriptionurl

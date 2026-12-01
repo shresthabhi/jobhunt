@@ -1,0 +1,18 @@
+{
+ "company": "Gramophone",
+ "slug": "gramophone",
+ "verdict": "NO_OPEN_JOBS",
+ "platform": null,
+ "board_token": null,
+ "careers_url": "https://gramophone.in/life-at-gramophone/",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.gramophone.in -> ROBOTS DISALLOWED (cert name mismatch); apex https://gramophone.in -> 200 redirect to /?lang=en",
+  "https://gramophone.in/life-at-gramophone (render) -> culture page with 'Reach out to us' contact form (recaptcha), no job listings, no job JSON",
+  "https://gramophone.in/careers -> 404"
+ ],
+ "notes": "Only a Life@Gramophone page with reach-out form; no postings. Likely EXTERNAL/none."
+}

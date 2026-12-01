@@ -1,0 +1,33 @@
+{
+ "company": "Xpressbees", "slug": "xpressbees",
+ "verdict": "HTML_CUSTOM",
+ "platform": null, "board_token": null,
+ "careers_url": "https://www.xpressbees.com/career",
+ "api": null,
+ "html": {
+  "list_url": "https://www.xpressbees.com/career",
+  "needs_render": true,
+  "job_link_regex": null,
+  "job_link_example": null,
+  "paging": "none; all 6 jobs on one page",
+  "job_page_has_jsonld": false,
+  "labelled_fields": {
+   "title": "list item heading (jobPostDesignation), e.g. 'Senior Data Analyst'",
+   "posted_date": "date shown above each title, dd-mm-yyyy (jobPostedDate), e.g. '23-01-2026'",
+   "location": "labelled 'Location:' on list and detail panel",
+   "experience": "labelled 'Experience:' in the 'Job Details' panel",
+   "department": "labelled 'Department:' in the 'Job Details' panel",
+   "description": "'Job Description:' + 'Key Responsibilities:' + 'Desired Candidate Profile:' in the panel",
+   "apply_url": "'Apply Now' -> Google Forms link (applyJobLink)"
+  },
+  "static_js_alternative": "Jobs are hard-coded in a CRA webpack chunk, not fetched from an API. Plain GET /career returns a 1.4 KB shell with /static/js/main.<hash>.js; main.js has the chunk map n.u={...,15:\"466871b7\",...}; chunk https://www.xpressbees.com/static/js/15.466871b7.chunk.js holds a JS object-literal array (unquoted keys, NOT strict JSON) of objects {jobPostedDate, jobPostDesignation, jobPostLocation, id, details:{jobPostExperienceRequitred, jobPostDepartment, jobPostRoleDescription, applyJobLink, duties[], skills[], niceToHave[]}}. The array appears twice in the chunk (12 matches = 6 unique). Chunk number/hash change on every deploy, so an adapter would have to locate the chunk containing 'jobPostDesignation'. 'id' is a text slug like 'Senior Data Analyst' (no numeric id)."
+ },
+ "jobs_seen": 6, "india_jobs_seen": 6,
+ "evidence": [
+  "https://www.xpressbees.com/career (fetch) -> 200, 1459-byte React shell, script /static/js/main.1acdbeba.js, no job text",
+  "https://www.xpressbees.com/career (render) -> 'Job Openings' with 6 items: 06-11-2025 Executive / Associate Executive – Branch Incharge (PAN India); 23-01-2026 Senior Data Analyst (Pune / Bangalore); 23-01-2026 Senior Database Developer (Pune); 08-04-2025 Field Supervisor, Associate Executive, Executive, Sr Executive (PAN India); 07-04-2025 Associate Executive, Executive, Sr Executive (U.P, DELHI NCR, Haryana); 03-04-2025 Executive / Sr Executive (Mumbai, Delhi NCR, Chandigarh). 'Job Details' are buttons; no job JSON XHR",
+  "https://www.xpressbees.com/static/js/main.1acdbeba.js -> 200, 1.7 MB; no job titles; API paths are /api/blogs, /api/services etc. (no careers API); chunk map found",
+  "https://www.xpressbees.com/static/js/15.466871b7.chunk.js -> 200, 57 KB, contains the job array with jobPostedDate/jobPostDesignation/jobPostLocation/details; applyJobLink values are forms.gle / docs.google.com/forms URLs"
+ ],
+ "notes": "No ATS, no JSON API: the job list is compiled into the site's JS bundle. Several postings are dated 2025 and look stale but are still displayed. Either render the page and read the list + 'Job Details' panels, or write a small adapter that parses the JS chunk. No per-job URLs exist (apply links are Google Forms)."
+}

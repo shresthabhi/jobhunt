@@ -1,0 +1,27 @@
+type: json
+verified_from: >-
+  coditas.com/careers/job-opportunities (Next.js) loads openings client-side from
+  https://4ht8rp26o5.execute-api.ap-south-1.amazonaws.com/prod/job-openings/get-openings (GET, no
+  auth; base URL and path are in the page's JS chunks). Returns {statusCode, data:[...]} with the
+  full description (Zoho Recruit-style ids). 4 jobs on 2026-12-01 (Pune x3, Mumbai). Job pages are
+  /careers/job-apply-form?jobId=<id>. Found by triage 2026-12-01.
+source_platform: Own site (JSON API)
+request:
+  url: https://4ht8rp26o5.execute-api.ap-south-1.amazonaws.com/prod/job-openings/get-openings
+  method: GET
+  headers: {Accept: application/json}
+items_path: data
+fields:
+  job_id: jobId
+  role_title: jobPostTitle
+  department: category
+  location: city
+  city: city
+  employment_type: jobType
+  experience: workExpRequired
+  salary_raw: salary
+  description_html: jobDescription
+templates:
+  source_url: "https://www.coditas.com/careers/job-apply-form?jobId={jobId}"
+  apply_url: "https://www.coditas.com/careers/job-apply-form?jobId={jobId}"
+base_url: https://www.coditas.com

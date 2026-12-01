@@ -1,0 +1,18 @@
+{
+ "company": "LoadShare Networks",
+ "slug": "loadshare-networks",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "careers_url": "https://loadshare.net",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.loadshare.net -> 200 redirects to https://loadshare.net/, SPA shell (3988 bytes)",
+  "https://loadshare.net (render) -> nav shows 'Careers' item and 'Join as a rider'; no job links, no job JSON XHRs",
+  "https://loadshare.net/careers (render) -> 404 Page not found; /career and /jobs plain-fetch return same SPA shell"
+ ],
+ "notes": "Nav has Careers but its target not visible to tool (probably an anchor/section or off-site). No ATS signal, 0 job-like JSON. Needs manual look at the Careers nav href."
+}

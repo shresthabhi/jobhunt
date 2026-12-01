@@ -1,0 +1,17 @@
+{
+ "company": "Samsara",
+ "slug": "samsara",
+ "verdict": "KNOWN_ATS",
+ "platform": "Greenhouse",
+ "board_token": "samsara",
+ "careers_url": "https://www.samsara.com/company/careers/roles",
+ "api": "https://boards-api.greenhouse.io/v1/boards/samsara/jobs",
+ "html": null,
+ "jobs_seen": 307,
+ "india_jobs_seen": 5,
+ "evidence": [
+  "https://www.samsara.com/company/careers/roles -> 200, job links /company/careers/roles/{id}?gh_jid={id}&gh_board=samsara",
+  "https://boards-api.greenhouse.io/v1/boards/samsara/jobs -> 200, 307 jobs; all 307 ids appear on the careers page; 5 with India/Bengaluru locations"
+ ],
+ "notes": "Greenhouse board embedded via gh_jid links."
+}

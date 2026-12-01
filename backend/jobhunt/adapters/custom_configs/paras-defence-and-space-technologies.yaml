@@ -1,0 +1,19 @@
+type: cards
+evidence: >-
+  parasdefence.com/career server-renders every opening; each job's fields are named data-*
+  attributes on its "view" button (data-title, data-location, data-experience, data-category,
+  data-description, data-responsibility, data-qualification, data-job-id). data-created-at is
+  relative ("3 months ago") and labelled "created", so it is kept raw only. The per-job pages
+  (/admin-paras/view-application/<id>) are disallowed by robots.txt and are not fetched.
+  Found by triage 2026-11-28.
+source_platform: Own site (HTML cards)
+list_url: https://parasdefence.com/career
+card: "button[data-bs-target^='#exampleModal-']"
+fields:
+  job_id: {attr: data-job-id}
+  role_title: {attr: data-title}
+  department: {attr: data-category}
+  location: {attr: data-location}
+  experience: {attr: data-experience}
+  posted_date: {attr: data-created-at}   # relative ("3 months ago"): stored raw, never converted
+  description_html: [{attr: data-description}, {attr: data-responsibility}, {attr: data-qualification}]

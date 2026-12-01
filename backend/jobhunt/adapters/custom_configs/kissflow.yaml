@@ -1,0 +1,17 @@
+type: cards
+evidence: >-
+  careers.kissflow.com (HubSpot CMS) lists "Open Positions" as cards (.job_list_box .career-link):
+  h6 title, "Experience: N - M years", link to the job page. Each job page has a labelled
+  "Work Location:" heading and the description in div.jd; no JSON-LD and no posting date. Built
+  2026-11-29.
+source_platform: Own site (HTML cards)
+list_url: https://careers.kissflow.com/
+card: ".job_list_box .career-link"
+fields:
+  role_title: h6
+  experience: {css: p, regex: 'Experience:\s*(.+)$'}
+  source_url: {css: "a[href]", attr: href}
+detail:
+  description: div.jd
+  fields:
+    location: {css: h6.job-location, own_text: true}

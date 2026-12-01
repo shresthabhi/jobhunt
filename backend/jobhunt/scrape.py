@@ -1,11 +1,14 @@
 """Run adapters for every company, store the jobs, and record coverage.
 
-    uv run python -m jobhunt.scrape [--company NAME] [--adapter TAG] [--concurrency 8]
+    uv run python -m jobhunt.scrape [--company NAME] [--adapter TAG] [--batch 3/9] [--concurrency 8]
+    uv run python -m jobhunt.scrape --resume RUN_ID     # finish a stopped/crashed run
 
 Per company: pick the adapter (registry order), fetch + normalize, download linked JD files,
 upsert into the jobs table and data/jobs/{slug}/{job}/ (see storage.py), mark vanished jobs
-inactive (only after a complete, successful fetch), log new jobs, update the companies table and
-write data/discovery/adapter_coverage.csv and data/scrape/new_jobs/run_{id}.csv.
+inactive (only after a complete, successful fetch), log new jobs, then checkpoint the company
+(checkpoint.record_company: companies table, company_runs, run totals). At the end the run is
+closed and reports.py writes data/discovery/adapter_coverage.csv and new_jobs/run_{id}.csv.
+A stopped or crashed run resumes with only the companies it had not finished (checkpoint.py).
 
 Coverage status: OK (adapter ran; 0 jobs is a valid result), BLOCKED (robots.txt / bot
 protection), FAILED (other error, with reason), NO_ADAPTER (discovery status kept in the CSV).
@@ -15,14 +18,15 @@ from __future__ import annotations
 
 import argparse
 import asyncio
-import csv
 import logging
 import signal
+import statistics
 import sys
 import time
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 
+from jobhunt import batching, checkpoint, live, planner, reports, run_history
 from jobhunt.adapters.base import finalize_job
 from jobhunt.adapters.registry import adapter_for
 from jobhunt.adapters.runner import company_ref
@@ -30,19 +34,15 @@ from jobhunt.crawl import progress
 from jobhunt.crawl.polite import PoliteClient, RobotsDisallowed
 from jobhunt.db import SessionLocal
 from jobhunt.live import LiveProgress
-from jobhunt.models import Company, NewJobEvent, RunError, ScrapeRun
+from jobhunt.models import Company, CompanyRun, ScrapeRun
 from jobhunt.models import Job as JobRow
 from jobhunt.settings import get_settings
 from jobhunt.storage import job_folder, persist_company
 from jobhunt.util import utcnow
 
 log = logging.getLogger("jobhunt.scrape")
-COMPANY_TIMEOUT_S = 3 * 3600  # big Workday boards at 3 s/request take a while
-
-COVERAGE_COLUMNS = [
-    "company_name", "sector", "discovery_status", "detected_platform", "adapter", "status",
-    "jobs_returned", "last_success_at", "error", "note", "duration_s", "checked_at",
-]  # fmt: skip
+COMPANY_TIMEOUT_S = 3 * 3600  # ceiling: big Workday boards at 3 s/request take a while
+TIMEOUT_FLOOR_S = 600  # per-company limit = 3x its typical duration, at least this
 
 
 def _classify(exc: Exception) -> tuple[str, str]:
@@ -77,11 +77,55 @@ async def _download_attachments(client: PoliteClient, ref, jobs, raws) -> dict[s
     return out
 
 
+def typical_durations() -> dict[int, float]:
+    """company id -> median duration of its last successful runs (for per-company time limits)."""
+
+    by: dict[int, list[float]] = {}
+    with SessionLocal() as s:
+        q = (
+            select(CompanyRun.company_id, CompanyRun.duration_s)
+            .where(CompanyRun.status == "OK", CompanyRun.duration_s.is_not(None))
+            .order_by(CompanyRun.finished_at.desc())
+        )
+        for cid, d in s.execute(q):
+            if len(lst := by.setdefault(cid, [])) < 5:
+                lst.append(d)
+    return {cid: statistics.median(v) for cid, v in by.items() if v}
+
+
+INCREMENTAL_ADAPTERS = {"workday"}  # adapters that fetch details only for recent/unknown jobs
+
+
+def _incremental_hints(c: Company, run_id: int) -> dict:
+    """Last successful run of this company (before this run) and the job ids we already
+    hold a description for; the adapter uses them to skip detail requests."""
+    with SessionLocal() as s:
+        last_ok = s.scalar(
+            select(func.max(CompanyRun.finished_at)).where(
+                CompanyRun.company_id == c.id,
+                CompanyRun.status == "OK",
+                CompanyRun.run_id != run_id,
+            )
+        )
+        known = s.scalars(
+            select(JobRow.job_id).where(
+                JobRow.company_name == c.name, JobRow.description_text.is_not(None)
+            )
+        ).all()
+    return {"last_success_at": last_ok, "known_ids": frozenset(known)}
+
+
 async def run_company(
-    client: PoliteClient, c: Company, run_id: int, live: LiveProgress | None = None
+    client: PoliteClient,
+    c: Company,
+    run_id: int,
+    live: LiveProgress | None = None,
+    timeout_s: float = COMPANY_TIMEOUT_S,
 ) -> dict:
     ref = company_ref(c)
     proto = adapter_for(ref)
+    if proto is not None and proto.name in INCREMENTAL_ADAPTERS:
+        ref = ref.model_copy(update=_incremental_hints(c, run_id))
     if live is not None:
         live.start(c.name, proto.name if proto else None, ref.platform)
     row = {
@@ -98,7 +142,12 @@ async def run_company(
     adapter = type(proto)()  # fresh instance: per-company notes, no shared state
     t0 = time.monotonic()
     try:
-        raws = await asyncio.wait_for(adapter.fetch_jobs(ref, client), COMPANY_TIMEOUT_S)
+        try:
+            raws = await asyncio.wait_for(adapter.fetch_jobs(ref, client), timeout_s)
+        except TimeoutError as e:
+            raise TimeoutError(
+                f"stopped after {timeout_s / 60:.0f} min (limit: 3x this company's usual time)"
+            ) from e
         progress.stage(f"normalizing {len(raws)} jobs")
         jobs = [finalize_job(adapter.normalize(r, ref)) for r in raws]
         if any(r.attachments for r in raws):
@@ -136,30 +185,18 @@ async def run_company(
     return row
 
 
-async def run(args) -> list[dict]:
-    """Create the ScrapeRun row, scrape, save. A crash marks the run 'failed' (never left 'running')."""
+def _scope(args) -> str | None:
+    if getattr(args, "scope", None):
+        return args.scope
+    if getattr(args, "batch", None):
+        return batching.label(*batching.parse(args.batch))
+    return ",".join(args.company or args.adapter or []) or None
+
+
+def select_companies(args) -> list[Company]:
+    """The companies a new run covers, from --company / --exact / --adapter / --batch."""
     with SessionLocal() as s:
         companies = list(s.scalars(select(Company).order_by(Company.name)))
-        scope = ",".join(args.company or args.adapter or []) or None
-        run = ScrapeRun(kind="scrape", trigger=args.trigger, scope=scope, started_at=utcnow())
-        s.add(run)
-        s.commit()
-        run_id = run.id
-    try:
-        return await _run(args, companies, run_id)
-    except BaseException as e:
-        with SessionLocal() as s:
-            r = s.get(ScrapeRun, run_id)
-            if r is not None and r.status == "running":
-                r.status, r.finished_at = "failed", utcnow()
-                s.add(RunError(run=r, company_name=None, url=None,
-                               error=f"run aborted: {type(e).__name__}: {e}"[:1000],
-                               created_at=utcnow()))  # fmt: skip
-                s.commit()
-        raise
-
-
-async def _run(args, companies: list[Company], run_id: int) -> list[dict]:
     if getattr(args, "exact", False) and args.company:
         wanted = set(args.company)
         companies = [c for c in companies if c.name in wanted]
@@ -170,39 +207,109 @@ async def _run(args, companies: list[Company], run_id: int) -> list[dict]:
         companies = [
             c for c in companies if (a := adapter_for(company_ref(c))) and a.name in args.adapter
         ]
-    live = LiveProgress(
+    if getattr(args, "batch", None):
+        companies = batching.select(companies, *batching.parse(args.batch))
+    return companies
+
+
+async def run(args) -> list[dict]:
+    """Start a new run (or resume one with --resume ID), scrape, close the run.
+
+    Every company is checkpointed as soon as it finishes (checkpoint.record_company), so the
+    only thing lost when the process dies is the work on companies still in flight. A stop
+    (Ctrl-C / SIGTERM) marks the run 'interrupted' and the API resumes it; an unexpected error
+    marks it 'failed' (resumable by hand: --resume ID or POST /runs/{id}/resume)."""
+    previous_done: list[dict] = []
+    if getattr(args, "resume", None):
+        run_row, companies = checkpoint.claim(args.resume)
+        run_id, opts = run_row.id, run_row.options or {}
+        args.concurrency = opts.get("concurrency", args.concurrency)
+        args.cache_ttl = opts.get("cache_ttl", args.cache_ttl)
+        args.trigger, args.scope = run_row.trigger, run_row.scope
+        total = len(run_row.planned or [])
+        todo = {c.name for c in companies}  # these are redone: drop their old live entries
+        previous_done = [
+            d
+            for d in (live.read_snapshot(run_id) or {}).get("done") or []
+            if d.get("company") not in todo
+        ]
+    else:
+        companies = select_companies(args)
+        total = len(companies)
+        run_id = checkpoint.create_run(
+            trigger=args.trigger,
+            scope=_scope(args),
+            company_ids=[c.id for c in companies],
+            options={"concurrency": args.concurrency, "cache_ttl": args.cache_ttl},
+        )
+    try:
+        rows = await _run(args, companies, run_id, total, previous_done)
+    except (KeyboardInterrupt, SystemExit, asyncio.CancelledError) as e:
+        checkpoint.finish(run_id, checkpoint.INTERRUPTED, f"run stopped: {type(e).__name__}")
+        raise
+    except BaseException as e:
+        checkpoint.finish(run_id, checkpoint.FAILED, f"run aborted: {type(e).__name__}: {e}")
+        raise
+    return rows
+
+
+async def _heartbeat(run_id: int) -> None:
+    while True:
+        await asyncio.sleep(checkpoint.HEARTBEAT_EVERY_S)
+        try:
+            await asyncio.to_thread(checkpoint.heartbeat, run_id)
+        except Exception:  # noqa: BLE001 - a missed beat must never stop the scrape
+            log.exception("heartbeat failed")
+
+
+async def _run(
+    args, companies: list[Company], run_id: int, total: int, previous_done: list[dict]
+) -> list[dict]:
+    live_progress = LiveProgress(
         run_id,
         trigger=args.trigger,
-        scope=",".join(args.company or args.adapter or []) or None,
+        scope=_scope(args),
         concurrency=args.concurrency,
-        total=len(companies),
+        total=total,
+        done=previous_done,
     )
-    flusher = asyncio.create_task(live.run_flusher())
+    flusher = asyncio.create_task(live_progress.run_flusher())
+    beat = asyncio.create_task(_heartbeat(run_id))
     try:
-        rows = await _scrape_all(args, companies, run_id, live)
-        live.phase("saving", "writing run totals, the new-jobs CSV and adapter_coverage.csv")
-        await asyncio.to_thread(save, rows, run_id)
-    except BaseException:
-        live.stop("failed")
+        rows = await _scrape_all(args, companies, run_id, live_progress)
+        live_progress.phase("saving", "closing the run, writing the new-jobs CSV and coverage")
+        await asyncio.to_thread(finish_run, run_id)
+    except (KeyboardInterrupt, SystemExit, asyncio.CancelledError):
+        live_progress.stop("interrupted")  # matches scrape_runs.status; it will be resumed
         flusher.cancel()
         raise
-    live.stop("done")
+    except BaseException:
+        live_progress.stop("failed")
+        flusher.cancel()
+        raise
+    finally:
+        beat.cancel()
+    live_progress.stop("done")
     await flusher
     return rows
 
 
 async def _scrape_all(
-    args, companies: list[Company], run_id: int, live: LiveProgress
+    args, companies: list[Company], run_id: int, live_progress: LiveProgress
 ) -> list[dict]:
-    live.phase("scraping", f"{len(companies)} companies, {args.concurrency} at a time")
+    live_progress.phase("scraping", f"{len(companies)} companies, {args.concurrency} at a time")
     sem = asyncio.Semaphore(args.concurrency)
     rows: list[dict] = []
+    typical = typical_durations()
     async with PoliteClient(cache_ttl_seconds=args.cache_ttl) as client:
 
         async def one(c: Company):
             async with sem:
-                r = await run_company(client, c, run_id, live)
-                live.finish(r)
+                limit = planner.timeout_for(typical.get(c.id), TIMEOUT_FLOOR_S, COMPANY_TIMEOUT_S)
+                r = await run_company(client, c, run_id, live_progress, timeout_s=limit)
+                live_progress.finish(r)
+                async with _PERSIST_LOCK:  # checkpoint: this company is done for this run
+                    await asyncio.to_thread(checkpoint.record_company, run_id, r)
                 rows.append(r)
                 log.info(
                     "[%d/%d] %-34s %-15s %-10s %s %s",
@@ -212,110 +319,37 @@ async def _scrape_all(
                     (r.get("error") or "")[:90],
                 )  # fmt: skip
 
-        await asyncio.gather(*(one(c) for c in companies))
+        tasks = [asyncio.create_task(one(c)) for c in companies]
+        try:
+            await asyncio.gather(*tasks)
+        except BaseException:  # stop the other companies too: the run is over
+            for t in tasks:
+                t.cancel()
+            await asyncio.gather(*tasks, return_exceptions=True)
+            raise
     from jobhunt.adapters.generic_browser import shutdown_browser
 
-    live.phase("scraping", "all companies finished; closing the browser")
+    live_progress.phase("scraping", "all companies finished; closing the browser")
     await shutdown_browser()
     return rows
 
 
-def save(rows: list[dict], run_id: int) -> None:
-    now = utcnow()
-    by_name = {r["company_name"]: r for r in rows}
+def finish_run(run_id: int) -> None:
+    """Mark the run done and write its reports (per-company results are already saved)."""
+    checkpoint.finish(run_id, checkpoint.DONE)
     with SessionLocal() as s:
         run = s.get(ScrapeRun, run_id)
-        for c in s.scalars(select(Company).where(Company.name.in_(list(by_name)))):
-            r = by_name[c.name]
-            if r["status"] == "NO_ADAPTER":
-                continue  # keep discovery's status/error for companies we can't fetch yet
-            c.adapter_tag = r["adapter"]
-            c.status = r["status"]
-            c.error = r.get("error")
-            c.last_note = r.get("note")
-            c.last_run_at = now
-            run.companies_attempted += 1
-            if r["status"] == "OK":
-                c.last_success_at = now
-                run.companies_ok += 1
-                run.jobs_seen += r["jobs_returned"] or 0
-                run.jobs_new += r.get("new", 0)
-                run.jobs_updated += r.get("updated", 0)
-                run.jobs_closed += r.get("closed", 0)
-            else:
-                run.companies_failed += 1
-                s.add(RunError(run=run, company_name=c.name, url=c.api_endpoint or c.careers_url,
-                               error=f"{r['status']}: {r.get('error')}", created_at=now))  # fmt: skip
-        run.finished_at = utcnow()
-        run.status = "done"
-        s.commit()
         log.info(
             "run %d: %d companies OK, %d failed; %d jobs seen, %d new, %d updated, %d closed",
             run.id, run.companies_ok, run.companies_failed, run.jobs_seen, run.jobs_new,
             run.jobs_updated, run.jobs_closed,
         )  # fmt: skip
-    write_new_jobs_csv(run_id)
-    write_coverage_csv()
-
-
-def write_new_jobs_csv(run_id: int) -> None:
-    out_dir = get_settings().data_dir / "scrape" / "new_jobs"
-    out_dir.mkdir(parents=True, exist_ok=True)
-    cols = ["company_name", "role_title", "location_raw", "posted_date", "apply_url", "source_url",
-            "files_dir"]  # fmt: skip
-    with SessionLocal() as s:
-        q = (
-            select(JobRow)
-            .join(NewJobEvent, NewJobEvent.job_pk == JobRow.id)
-            .where(NewJobEvent.run_id == run_id)
-            .order_by(JobRow.company_name, JobRow.role_title)
-        )
-        jobs = list(s.scalars(q))
-    path = out_dir / f"run_{run_id}.csv"
-    with path.open("w", newline="") as f:
-        w = csv.writer(f)
-        w.writerow(cols)
-        for j in jobs:
-            w.writerow([getattr(j, c) for c in cols])
-    log.info("new jobs this run: %d -> %s", len(jobs), path)
-
-
-def write_coverage_csv() -> None:
-    """adapter_coverage.csv for ALL companies, from the DB + latest per-company results."""
-    data = get_settings().data_dir
-    disc = {}
-    disc_csv = data / "discovery" / "discovery_results.csv"
-    if disc_csv.exists():
-        with disc_csv.open() as f:
-            disc = {r["company_name"]: r for r in csv.DictReader(f)}
-    rows = []
-    with SessionLocal() as s:
-        for c in s.scalars(select(Company).order_by(Company.name)):
-            d = disc.get(c.name, {})
-            ref = company_ref(c)
-            a = adapter_for(ref)
-            note = c.last_note
-            ran = c.last_run_at is not None and c.adapter_tag is not None
-            rows.append({
-                "company_name": c.name,
-                "sector": c.sector,
-                "discovery_status": d.get("status"),
-                "detected_platform": ref.platform,
-                "adapter": a.name if a else None,
-                "status": c.status if ran else ("NOT_RUN" if a else "NO_ADAPTER"),
-                "jobs_returned": c.last_job_count if ran and c.status == "OK" else None,
-                "last_success_at": c.last_success_at.isoformat(timespec="seconds") if c.last_success_at else None,
-                "error": c.error if ran else d.get("error"),
-                "note": note,
-                "duration_s": None,
-                "checked_at": c.last_run_at.isoformat(timespec="seconds") if c.last_run_at else None,
-            })  # fmt: skip
-    out = data / "discovery" / "adapter_coverage.csv"
-    with out.open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=COVERAGE_COLUMNS)
-        w.writeheader()
-        w.writerows(rows)
-    log.info("wrote %s (%d rows)", out, len(rows))
+        try:  # catch up on runs that ended without history rows (never fails this run)
+            run_history.backfill(s)
+        except Exception:  # noqa: BLE001
+            log.exception("run history backfill failed")
+    reports.write_new_jobs_csv(run_id)
+    reports.write_coverage_csv()
 
 
 def main() -> None:
@@ -326,6 +360,14 @@ def main() -> None:
     ap.add_argument("--cache-ttl", type=float, default=3600, help="HTTP cache seconds")
     ap.add_argument("--trigger", default="cli")
     ap.add_argument("--exact", action="store_true", help="--company values are exact names")
+    ap.add_argument("--scope", help="label stored on the run (the scheduler sets 'auto: ...')")
+    ap.add_argument("--batch", help="I/N: only batch I of N (see jobhunt/batching.py)")
+    ap.add_argument(
+        "--resume",
+        type=int,
+        metavar="RUN_ID",
+        help="continue an interrupted/failed run with the companies it hadn't finished",
+    )
     args = ap.parse_args()
     log_path = get_settings().data_dir / "scrape" / "scrape.log"
     log_path.parent.mkdir(parents=True, exist_ok=True)
@@ -335,7 +377,7 @@ def main() -> None:
         handlers=[logging.StreamHandler(), logging.FileHandler(log_path)],
     )
     logging.getLogger("httpx").setLevel(logging.WARNING)
-    # a stop request (SIGTERM) unwinds normally, so the run is marked 'failed', not left 'running'
+    # a stop request (SIGTERM) unwinds normally, so the run is marked 'interrupted' (resumable)
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
     asyncio.run(run(args))
 

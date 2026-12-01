@@ -1,0 +1,18 @@
+{
+ "company": "Innovaccer", "slug": "innovaccer",
+ "verdict": "EXISTING_ATS",
+ "platform": "Workable", "board_token": "innovaccer-analytics",
+ "careers_url": "https://innovaccer.com/careers/jobs",
+ "api": {"method": "GET", "url": "https://apply.workable.com/api/v1/widget/accounts/innovaccer-analytics", "body": null, "items_path": "jobs", "total_path": null, "paging": "none - all jobs in one response",
+  "sample_item": {"title": "01-Software Development Engineer - III", "shortcode": "D1E02E0D44", "department": "Engineering And Analytics", "url": "https://apply.workable.com/j/D1E02E0D44", "published_on": "2026-09-25", "country": "India", "city": "Noida", "state": "Uttar Pradesh", "telecommuting": false}},
+ "html": null,
+ "jobs_seen": 95, "india_jobs_seen": true,
+ "evidence": [
+  "render https://innovaccer.com/careers -> 200, no listing; 'VIEW OPEN POSITIONS' links to /careers/jobs",
+  "render https://innovaccer.com/careers/jobs -> 200, job list (Brand Designer II, Noida...; SHOW MORE), Workable signal https://apply.workable.com/j/27192099BF",
+  "fetch https://apply.workable.com/j/27192099BF -> 200, redirects to https://apply.workable.com/innovaccer-analytics/j/27192099BF ('Brand Designer II - Innovaccer Analytics')",
+  "json https://apply.workable.com/api/v1/widget/accounts/innovaccer-analytics -> 200, name 'Innovaccer Analytics', 95 jobs (first: Noida, India)",
+  "json https://apply.workable.com/api/v1/widget/accounts/innovaccer -> 200, name 'InnovAccer', no jobs (wrong/empty account)"
+ ],
+ "notes": "Use Workable token innovaccer-analytics, NOT innovaccer (that account exists but is empty). Old careers_url https://innovaccer.com/careers is a landing page; the list is at /careers/jobs. Mix of India (Noida) and US/UAE roles; exact India count not tallied."
+}

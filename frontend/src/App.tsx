@@ -1,19 +1,19 @@
 import { NavLink, Route, Routes } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { api, type Health, type ScrapeStatus } from './lib/api'
+import Analytics from './pages/Analytics'
 import Companies from './pages/Companies'
 import JobDetail from './pages/JobDetail'
 import LiveScrape from './pages/LiveScrape'
 import Jobs from './pages/Jobs'
-import SavedSearches from './pages/SavedSearches'
-import Tracker from './pages/Tracker'
+import ScrapeHealth from './pages/ScrapeHealth'
 
 const nav = [
   { to: '/', label: 'Jobs' },
-  { to: '/tracker', label: 'Tracker' },
-  { to: '/searches', label: 'Saved searches' },
+  { to: '/analytics', label: 'Analytics' },
   { to: '/companies', label: 'Companies' },
   { to: '/scrape', label: 'Live scrape' },
+  { to: '/scrape-health', label: 'Scrape health' },
 ]
 
 function BackendStatus() {
@@ -69,10 +69,10 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Jobs />} />
         <Route path="/jobs/:id" element={<JobDetail />} />
-        <Route path="/tracker" element={<Tracker />} />
-        <Route path="/searches" element={<SavedSearches />} />
+        <Route path="/analytics" element={<Analytics />} />
         <Route path="/companies" element={<Companies />} />
         <Route path="/scrape" element={<LiveScrape />} />
+        <Route path="/scrape-health" element={<ScrapeHealth />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </div>

@@ -156,7 +156,7 @@ class EightfoldAdapter:
             detail = None
             url = f"{base}/api/pcsx/position_details?position_id={pid}&domain={quote(domain)}&hl=en"
             try:
-                r = await client.get(url)
+                r = await client.get(url, detail=True)
                 if r.status_code == 200 and r.is_json:
                     detail = (r.json() or {}).get("data") or None
             except RobotsDisallowed:

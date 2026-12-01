@@ -1,0 +1,17 @@
+{
+ "company": "Pristyn Care",
+ "slug": "pristyn-care",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "careers_url": "https://www.pristyncare.com/company/careers/",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.pristyncare.com/company/careers/ -> 200, 'Career Page', no ATS signals, no JobPosting JSON-LD; render: 0 job-like JSON responses",
+  "https://www.pristyncare.com/careers -> 404"
+ ],
+ "notes": "Careers page exists but the project tool only prints the first 3000 chars of page text (all nav), so no listing or apply link was visible. No XHR job API seen in render."
+}

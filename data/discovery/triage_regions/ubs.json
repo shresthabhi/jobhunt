@@ -1,0 +1,17 @@
+{
+ "company": "UBS",
+ "slug": "ubs",
+ "verdict": "BLOCKED",
+ "platform": null,
+ "board_token": null,
+ "careers_url": "https://www.ubs.com/global/en/careers/search-jobs.html",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.ubs.com/global/en/careers/search-jobs.html -> 403 Akamai 'Access Denied' (errors.edgesuite.net reference)",
+  "https://jobs.ubs.com/ -> 403 'You do not have permission to view this directory or page.'"
+ ],
+ "notes": "Akamai edge blocks the plain-HTTP client; stopped per rules. ATS not identified."
+}

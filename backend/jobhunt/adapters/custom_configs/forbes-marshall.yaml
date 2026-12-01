@@ -2,5 +2,4 @@ type: browser
 auto_generated: true
 list_url: https://www.forbesmarshall.com/career-demo/
 job_link_regex: ^https://www\.forbesmarshall\.com/careers/[^?#]+
-max_jobs: 200
 evidence: 3 links matched on the rendered page during discovery

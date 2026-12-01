@@ -1,0 +1,39 @@
+{
+ "company": "Licious",
+ "slug": "licious",
+ "verdict": "JSON_API",
+ "platform": "Nexthire (mynexthire)",
+ "board_token": "licious",
+ "careers_url": "https://www.licious.in/careers/jobs",
+ "api": {
+  "method": "POST",
+  "url": "https://licious.mynexthire.com/employer/careers/reqlist/get",
+  "body": {
+   "source": "careers",
+   "code": "",
+   "filterByBuId": -1
+  },
+  "items_path": "reqDetailsBOList",
+  "total_path": null,
+  "paging": "none seen (all items in one response)",
+  "sample_item": {
+   "reqId": 1625,
+   "reqTitle": "Assistant Manager \u2013 HR Operations",
+   "buName": "HR & Admin",
+   "location": "Bengaluru",
+   "employmentType": "onroll",
+   "expMin": 0.0,
+   "expMax": 0.0,
+   "jdDisplay": "We are Licious and we are a Bengaluru based meat and seafood company...",
+   "approvedOn": "2026-11-24T11:56:04.250+0000"
+  }
+ },
+ "html": null,
+ "jobs_seen": 34,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.licious.in/careers/jobs -> 200, iframe https://licious.mynexthire.com/employer/jobs/careers",
+  "POST https://licious.mynexthire.com/employer/careers/reqlist/get -> 200 JSON, reqDetailsBOList 34 items (render and json tool)"
+ ],
+ "notes": "Same config shape as existing custom_configs/yulu.yaml and netcore-cloud.yaml (mynexthire). Just swap host to licious.mynexthire.com. Locations not tallied; sampled item Bengaluru."
+}

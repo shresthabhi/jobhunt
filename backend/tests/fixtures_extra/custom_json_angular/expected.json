@@ -1,0 +1,42 @@
+{
+ "company": {
+  "name": "ideaForge Technology",
+  "slug": "ideaforge-technology",
+  "platform": "Custom (JSON API)",
+  "board_token": null,
+  "api_endpoint": "https://appapi.webbtree.com/candidate/jobs/getjobs",
+  "careers_url": "https://app.webbtree.com/company/ideaforge/jobs"
+ },
+ "job_count": 56,
+ "first_job": {
+  "job_id": "ea27bfe5-4be4-4b77-88b0-4cb37cdaea54",
+  "company_name": "ideaForge Technology",
+  "role_title": "Assistant Manager - HR & Admin (Plant)",
+  "department": "Admin",
+  "team": null,
+  "posted_date": null,
+  "posted_date_raw": null,
+  "closing_date": null,
+  "closing_date_raw": null,
+  "location_raw": "Navi Mumbai,India",
+  "city": "Navi Mumbai",
+  "state": null,
+  "country": "India",
+  "workplace_type": null,
+  "employment_type": "Full-time",
+  "experience_raw": null,
+  "experience_min_years": null,
+  "experience_max_years": null,
+  "salary_raw": null,
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "description_text": null,
+  "description_html": null,
+  "apply_url": "https://app.webbtree.com/ideaforge/iOaplOOYx4AfrULYSGkaesweqeq/job-board/career/jobdetail/ea27bfe5-4be4-4b77-88b0-4cb37cdaea54",
+  "source_platform": "Webbtree (ideaForge careers)",
+  "source_url": "https://app.webbtree.com/ideaforge/iOaplOOYx4AfrULYSGkaesweqeq/job-board/career/jobdetail/ea27bfe5-4be4-4b77-88b0-4cb37cdaea54",
+  "attachments": []
+ }
+}

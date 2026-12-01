@@ -2,5 +2,4 @@ type: browser
 auto_generated: true
 list_url: https://www.google.com/about/careers/applications/jobs/results?location=India
 job_link_regex: ^https://www\.google\.com/about/careers/[^?#]+
-max_jobs: 200
 evidence: 37 links matched on the rendered page during discovery

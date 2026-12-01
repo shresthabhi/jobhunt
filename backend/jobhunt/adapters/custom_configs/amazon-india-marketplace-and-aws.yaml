@@ -7,7 +7,6 @@ pagination:
   kind: offset
   start: 0
   size: 100
-  max_pages: 40
   total_path: hits
 items_path: jobs
 base_url: https://www.amazon.jobs

@@ -1,0 +1,17 @@
+{
+ "company": "Cult.fit",
+ "slug": "cult-fit",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "careers_url": "https://careers.cult.fit/cult/jobslist",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.cult.fit/careers -> 200 redirects to https://careers.cult.fit/cult/jobslist",
+  "render: page shows 'Find your perfect role. Search' with no job cards, 0 job-like JSON, no ATS signals, no listing links; footer has trailing 'Powered by' (vendor not identified)"
+ ],
+ "notes": "Jobs list renders empty: either no openings or loaded by a non-job-looking XHR. Needs a closer look (full network list) or recheck later."
+}

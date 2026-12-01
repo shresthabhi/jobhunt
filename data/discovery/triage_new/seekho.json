@@ -1,0 +1,17 @@
+{
+ "company": "Seekho",
+ "slug": "seekho",
+ "verdict": "BLOCKED_ROBOTS",
+ "platform": null,
+ "board_token": null,
+ "careers_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://seekho.ai -> ROBOTS DISALLOWED (robots.txt ConnectTimeout, treated as disallow-all)",
+  "https://seekho.ai/careers -> same"
+ ],
+ "notes": "Could not read robots.txt (timeout); nothing fetched. Retry later may work."
+}

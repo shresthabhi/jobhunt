@@ -1,0 +1,18 @@
+{
+ "company": "WayCool",
+ "slug": "waycool",
+ "verdict": "UNREACHABLE",
+ "platform": null,
+ "board_token": null,
+ "careers_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.waycool.in -> TLS ConnectError after retries",
+  "https://waycool.in -> ROBOTS DISALLOWED (robots.txt unreachable)",
+  "https://www.waycool.in/careers -> 404 'HTTP Status: 404' (response from a server that answered)"
+ ],
+ "notes": "Homepage not fetchable; /careers returned 404. Nothing else found."
+}

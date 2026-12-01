@@ -1,0 +1,17 @@
+{
+ "company": "HyperVerge",
+ "slug": "hyperverge",
+ "verdict": "EXTERNAL_BOARD_ONLY",
+ "platform": null,
+ "board_token": null,
+ "careers_url": "https://hyperverge.co/careers/",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://hyperverge.co/careers/ -> 200, #jobOpenings section; render shows 10+ 'Apply Now' links all to linkedin.com/jobs/view/... (not fetched)",
+  "0 job-like JSON, no ATS signals"
+ ],
+ "notes": "Roles appear listed on the own page (HTML) but each applies via LinkedIn; page titles not extracted. Could be html_cards for title only, no descriptions/apply URL beyond LinkedIn."
+}

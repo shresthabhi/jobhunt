@@ -1,0 +1,30 @@
+type: json
+# iCIMS Jibe careers site: public search API used by the page itself (robots: Allow /, crawl-delay 5)
+request:
+  method: GET
+  url: https://careers.cvent.com/api/jobs?page={page}&limit=100&sortBy=posted_date&descending=true&internal=false
+pagination:
+  kind: page
+  start: 1
+  size: 100
+  max_pages: 20
+  total_path: totalCount
+items_path: jobs
+base_url: https://careers.cvent.com
+fields:
+  job_id: data.req_id
+  role_title: data.title
+  department: data.tags2[0]
+  location: data.full_location
+  city: data.city
+  state: data.state
+  country: data.country
+  workplace_type: data.tags3[0]
+  employment_type: data.employment_type
+  posted_date: data.posted_date
+  description_html: [data.description, data.qualifications, data.responsibilities]
+  apply_url: data.apply_url
+templates:
+  source_url: https://careers.cvent.com/jobs/{data.slug}
+date_formats:
+  posted_date: iso

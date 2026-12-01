@@ -1,0 +1,17 @@
+{
+ "company": "Credgenics",
+ "slug": "credgenics",
+ "verdict": "EXTERNAL_BOARD_ONLY",
+ "platform": null,
+ "board_token": null,
+ "careers_url": "https://www.credgenics.com/about",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.credgenics.com/careers -> 404",
+  "https://www.credgenics.com/about -> 200, only careers link is 'See available positions' to a LinkedIn jobs search (not fetched)"
+ ],
+ "notes": "LinkedIn only."
+}

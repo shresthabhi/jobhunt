@@ -1,0 +1,19 @@
+{
+ "company": "Avalara",
+ "slug": "avalara",
+ "verdict": "CUSTOM_JSON",
+ "platform": "CareerPuck",
+ "board_token": "avalara",
+ "careers_url": "https://careers.avalara.com/india",
+ "api": "https://api.careerpuck.com/v1/public/job-boards/avalara",
+ "html": null,
+ "jobs_seen": 119,
+ "india_jobs_seen": 18,
+ "evidence": [
+  "https://careers.avalara.com/india -> 200, links app.careerpuck.com/job-board/avalara",
+  "https://app.careerpuck.com/job-board/avalara -> 200 SPA shell; bundle AppEntry-*.js has `${api}/v1/public/job-boards/${permalink}` with api=https://api.careerpuck.com",
+  "https://api.careerpuck.com/v1/public/job-boards/avalara -> 200, 119 jobs (atsSourcePlatform icims-api), Pune 13 + Remote India 5",
+  "Dry run (custom_json, triage_regions/avalara.yaml, no DB write): 119 jobs, posted dates, INR salary, apply URLs to careersind-avalara.icims.com"
+ ],
+ "notes": "No CareerPuck adapter exists; proposed custom_json config. Same endpoint shape would work for other CareerPuck boards (generic adapter candidate)."
+}

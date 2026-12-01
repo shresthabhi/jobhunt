@@ -1,0 +1,35 @@
+{
+ "company": "Adda247",
+ "slug": "adda247",
+ "verdict": "HTML_CUSTOM",
+ "platform": null,
+ "board_token": null,
+ "careers_url": "https://www.adda247.com/jobs/careers/",
+ "api": null,
+ "html": {
+  "list_url": "https://www.adda247.com/jobs/careers/",
+  "needs_render": false,
+  "job_link_regex": null,
+  "job_link_example": null,
+  "paging": "none; single WordPress page (post-7638)",
+  "job_page_has_jsonld": false,
+  "labelled_fields": {
+   "container": "article#post-7638 div.entry-content",
+   "title": "each h2 (text like '1. Content Writer'; strip leading number)",
+   "experience": "p > strong 'Experience:' following text, e.g. '0 to 1 year'",
+   "openings": "p > strong 'No of Positions:'",
+   "location": "p > strong 'Location:', e.g. 'Gurgaon (Work From Office)'",
+   "employment_type": "p > strong 'Job Profile-', e.g. 'Full-Time Seo-Content Writer'",
+   "description": "ul after p 'Job Description' up to next h2",
+   "apply": "by email (address in a 'Email your resume to-' paragraph); no apply URL"
+  }
+ },
+ "jobs_seen": 2,
+ "india_jobs_seen": 2,
+ "evidence": [
+  "https://www.adda247.com/jobs/careers/ (fetch) -> 200, title 'Work with Us', 'We are Hiring!' with h2 '1. Content Writer' and '2. Content Writer (Maths/Science)', each with labelled Experience / No of Positions / Location: Gurgaon (Work From Office) / Job Profile; apply by email",
+  "same page JSON-LD: datePublished 2021-11-24, dateModified 2022-07-25 (page not updated since mid-2022)",
+  "https://www.adda247.com/careers (fetch) -> 404"
+ ],
+ "notes": "Jobs are inline blocks in one WordPress page under the /jobs/ exam-news subsite; no per-job pages, no JSON-LD JobPosting. Page last modified 2022-07-25, so these 2 openings are very likely stale. Not worth an adapter; treat as effectively no live board."
+}

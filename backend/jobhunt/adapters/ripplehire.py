@@ -82,7 +82,8 @@ class RippleHireAdapter:
             detail = None
             dr = await client.get(
                 f"https://{host}/candidate/candidatejobdetail"
-                f"?token={token}&jobSeq={seq}&source=CAREERSITE&lang=en"
+                f"?token={token}&jobSeq={seq}&source=CAREERSITE&lang=en",
+                detail=True,
             )
             if dr.status_code == 200:
                 try:

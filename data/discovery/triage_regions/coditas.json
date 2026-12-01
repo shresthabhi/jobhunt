@@ -1,0 +1,19 @@
+{
+ "company": "Coditas",
+ "slug": "coditas",
+ "verdict": "CUSTOM_JSON",
+ "platform": null,
+ "board_token": null,
+ "careers_url": "https://www.coditas.com/careers/job-opportunities",
+ "api": "https://4ht8rp26o5.execute-api.ap-south-1.amazonaws.com/prod/job-openings/get-openings",
+ "html": null,
+ "jobs_seen": 4,
+ "india_jobs_seen": 4,
+ "evidence": [
+  "https://www.coditas.com/careers/job-opportunities -> 200 Next.js, empty pageProps (jobs loaded client-side)",
+  "chunk 6021-*.js: axios baseURL https://4ht8rp26o5.execute-api.ap-south-1.amazonaws.com/prod; chunk pages/careers/job-opportunities-*.js: GET /job-openings/get-openings",
+  "GET .../prod/job-openings/get-openings -> 200, {statusCode,data}: 4 jobs (Pune x2, 'Pune City', 'Mumbai City') with full jobDescription HTML",
+  "Dry run (custom_json, triage_regions/coditas.yaml, no DB write): 4 jobs, experience 3-5 parsed"
+ ],
+ "notes": "Ids look like Zoho Recruit but the site serves them through its own API gateway. 'Pune City'/'Mumbai City' values aren't parsed to city/country by parse_location (2 jobs end up country null). API base URL is baked into the JS build and may change on redeploy."
+}

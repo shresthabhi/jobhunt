@@ -1,0 +1,38 @@
+{
+ "company": "Sprinklr",
+ "slug": "sprinklr",
+ "verdict": "EXISTING_ATS",
+ "platform": "Workday",
+ "board_token": "sprinklr.wd1.myworkdayjobs.com|sprinklr|careers",
+ "careers_url": "https://www.sprinklr.com/careers/",
+ "api": {
+  "method": "POST",
+  "url": "https://sprinklr.wd1.myworkdayjobs.com/wday/cxs/sprinklr/careers/jobs",
+  "body": {
+   "limit": 20,
+   "offset": 0,
+   "searchText": "",
+   "appliedFacets": {}
+  },
+  "items_path": "jobPostings",
+  "total_path": "total",
+  "paging": "offset/limit",
+  "sample_item": {
+   "title": "Senior Revenue Accounting & Advisory",
+   "externalPath": "/job/Germany---Hamburg/Senior-Revenue-Accounting---Advisory_113659-JOB",
+   "locationsText": "2 Locations",
+   "postedOn": "Posted 3 Days Ago",
+   "bulletFields": [
+    "113659-JOB"
+   ]
+  }
+ },
+ "html": null,
+ "jobs_seen": 62,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.sprinklr.com/careers/ -> 200, 'Explore jobs' links to sprinklr.wd1.myworkdayjobs.com/careers",
+  "https://sprinklr.wd1.myworkdayjobs.com/wday/cxs/sprinklr/careers/jobs (POST via json tool) -> 200, total=62"
+ ],
+ "notes": "Workday CXS works live. Direct fetch of the myworkdayjobs HTML page hung (timed out), not needed."
+}

@@ -6,4 +6,3 @@ evidence: >-
 list_url: https://www.neurealm.com/about-us/openings/
 render_list: false
 job_link_regex: ^https://www\.neurealm\.com/job-details/\?id=[^&]+&job_code=[A-Za-z_]+\d+$
-max_jobs: 300

@@ -1,6 +1,8 @@
-# 8000 is used by another local project
-BACKEND_PORT ?= 8010
-.PHONY: setup migrate seed discover scrape dev backend frontend test lint fmt
+# Backend port: UVICORN_PORT from the environment, else from .env, else 8427 (8000 is used by
+# another local project). Exported so uvicorn and the frontend's dev proxy see the same value.
+UVICORN_PORT ?= $(or $(shell sed -n 's/^UVICORN_PORT=\([0-9][0-9]*\).*/\1/p' .env 2>/dev/null),8427)
+export UVICORN_PORT
+.PHONY: setup migrate seed discover scrape resume import dev backend frontend test lint fmt
 
 BACKEND := cd backend && uv run
 
@@ -24,8 +26,16 @@ discover:
 scrape:
 	$(BACKEND) python -m jobhunt.scrape $(ARGS)
 
+# make resume RUN=123  -> continue an interrupted/failed run with the companies it hadn't finished
+resume:
+	$(BACKEND) python -m jobhunt.scrape --resume $(RUN)
+
+# make import COMPANY="Tata 1mg" FILES=~/Downloads/1mg.har
+import:
+	$(BACKEND) python -m jobhunt.manual_import --company "$(COMPANY)" $(FILES)
+
 backend:
-	$(BACKEND) uvicorn jobhunt.main:app --reload --port $(BACKEND_PORT)
+	$(BACKEND) uvicorn jobhunt.main:app --reload
 
 frontend:
 	cd frontend && npm run dev

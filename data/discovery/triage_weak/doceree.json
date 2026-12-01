@@ -1,0 +1,29 @@
+{
+ "company": "Doceree", "slug": "doceree",
+ "verdict": "HTML_CUSTOM",
+ "platform": null, "board_token": null,
+ "careers_url": "https://doceree.com/careers",
+ "api": null,
+ "html": {"list_url": "https://doceree.com/careers", "needs_render": false,
+  "job_link_regex": "^/careers/[a-z0-9-]+$ (relative hrefs; exclude /careers itself and #anchors)",
+  "job_link_example": "https://doceree.com/careers/manager-data-science",
+  "paging": "none - all 24 roles on one page (#open-roles section)",
+  "job_page_has_jsonld": false,
+  "labelled_fields": {"title": "page <title> is '<Title> | Doceree Careers'; heading after the department line",
+   "department": "label 'Department' (e.g. Product & Engineering)",
+   "location": "label 'Location' (e.g. Noida, India)",
+   "job_scope": "label 'Job scope' (e.g. India)",
+   "workplace_type": "label 'Work setting' (e.g. Onsite)",
+   "reports_to": "label 'Reporting to'",
+   "employment_type": "unlabelled text next to location (e.g. Full-time)",
+   "description": "body text after the 'Apply for this role / Share' block",
+   "posted_date": null, "experience": null, "salary": null},
+  "list_card_text": "link text = DEPARTMENT, title, optional 'NEW' badge, location, employment type"},
+ "jobs_seen": 24, "india_jobs_seen": true,
+ "evidence": [
+  "render https://doceree.com/careers -> 200, no job JSON XHRs, 24 job links e.g. /careers/manager-data-science 'PRODUCT & ENGINEERING Manager - Data Science Noida, India Full-time'",
+  "fetch https://doceree.com/careers -> 200, server-rendered: 25 job-like links in raw HTML, no JobPosting JSON-LD",
+  "fetch https://doceree.com/careers/manager-data-science -> 200, no JSON-LD; labelled Department / Location / Job scope / Work setting / Reporting to; full JD in page"
+ ],
+ "notes": "Links are server-rendered so no browser needed. CSS selectors could not be read with inspect_site (it shows text, not markup); the adapter should pick links by the regex and parse the labelled fields by label text. Mix of Noida, India and Short Hills, NJ roles. Could not check whether the HTML embeds a Next.js/__next_f payload."
+}

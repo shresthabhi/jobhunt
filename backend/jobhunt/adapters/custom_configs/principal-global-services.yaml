@@ -1,0 +1,28 @@
+type: json
+evidence: >-
+  careers.principal.com is an iCIMS Jibe site; its public search API
+  /api/jobs?country=India returns every India opening (19 on 2026-12-01: Pune 13, Hyderabad 6)
+  under jobs[*].data with title, city/state/country, posted_date (ISO), employment type and the
+  full description as plain text. Apply links go to careersindia-principal.icims.com. Found by
+  triage 2026-12-01.
+source_platform: iCIMS Jibe (careers.principal.com)
+request:
+  method: GET
+  url: https://careers.principal.com/api/jobs?page={page}&limit=100&sortBy=posted_date&descending=true&internal=false&country=India
+pagination: {kind: page, start: 1, size: 100, max_pages: 10, total_path: totalCount}
+items_path: jobs
+fields:
+  job_id: data.req_id
+  role_title: data.title
+  location: [data.city, data.state, data.country]
+  city: data.city
+  state: data.state
+  country: data.country
+  workplace_type: data.tags9[0]
+  employment_type: data.tags1[0]
+  posted_date: data.posted_date
+  closing_date: data.posting_expiry_date
+  description_text: data.description
+  apply_url: data.apply_url
+  source_url: data.meta_data.canonical_url
+date_formats: {posted_date: iso}

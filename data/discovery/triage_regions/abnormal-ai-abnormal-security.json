@@ -1,0 +1,17 @@
+{
+ "company": "Abnormal AI (Abnormal Security)",
+ "slug": "abnormal-ai-abnormal-security",
+ "verdict": "KNOWN_ATS",
+ "platform": "Greenhouse",
+ "board_token": "abnormalsecurity",
+ "careers_url": "https://abnormal.ai/careers/open-roles",
+ "api": "https://boards-api.greenhouse.io/v1/boards/abnormalsecurity/jobs",
+ "html": null,
+ "jobs_seen": 86,
+ "india_jobs_seen": 8,
+ "evidence": [
+  "https://abnormal.ai/careers/open-roles -> 200, server-rendered list; contains Greenhouse job id 8036022003 (absolute_url https://abnormal.ai/careers/jobs/8036022003?gh_jid=8036022003)",
+  "https://boards-api.greenhouse.io/v1/boards/abnormalsecurity/jobs -> 200, 86 jobs; 8 'Hybrid - Bangalore, India'"
+ ],
+ "notes": "Own-site job pages wrap Greenhouse (gh_jid). Greenhouse adapter with token abnormalsecurity."
+}

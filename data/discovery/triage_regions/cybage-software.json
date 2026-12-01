@@ -1,0 +1,18 @@
+{
+ "company": "Cybage Software",
+ "slug": "cybage-software",
+ "verdict": "CUSTOM_CARDS",
+ "platform": "Own site (HTML)",
+ "board_token": null,
+ "careers_url": "https://www.cybage.com/careers/open-positions",
+ "api": null,
+ "html": "https://www.cybage.com/careers/open-positions",
+ "jobs_seen": 8,
+ "india_jobs_seen": 8,
+ "evidence": [
+  "https://www.cybage.com/careers/open-positions -> 200, Drupal views table (table.views-table), 8 rows: title link, Department, Location, Experience; no pager",
+  "https://www.cybage.com/careers/open-positions/current-openings/python-developer -> 200, server-rendered, description in div.job-description",
+  "Dry run html_cards: 8 jobs from 8 cards, all India (Pune x7, Hyderabad x1), experience parsed (e.g. '4 to 6 years')"
+ ],
+ "notes": "careers.cybage.com links are login portals (UserLogin.aspx / VendorLogin.aspx), not job lists. Used cards (not table) so per-job pages give descriptions."
+}

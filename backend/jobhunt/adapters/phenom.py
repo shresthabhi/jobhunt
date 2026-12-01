@@ -232,7 +232,7 @@ class PhenomAdapter:
             url = f"{base}job/{quote(jid)}"
             job = ld = None
             try:
-                r = await client.get_html(url)
+                r = await client.get_html(url, detail=True)
             except RobotsDisallowed:
                 r = None
             if r is not None and r.status_code == 200:

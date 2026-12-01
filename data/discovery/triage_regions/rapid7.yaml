@@ -1,0 +1,19 @@
+type: cards
+evidence: >-
+  careers.rapid7.com is a server-rendered career site (no JSON API found). /jobs/search with
+  cities[]=Pune lists Rapid7's India openings as table rows (tr[data-job-url]) with requisition id,
+  department, location and workplace type (6 on 2026-12-01; page size is 30, so paging would be
+  needed only past 30 Pune jobs). Job pages carry schema.org JobPosting JSON-LD and the text in
+  div.job-description. Found by triage 2026-12-01.
+source_platform: Own site (HTML cards)
+list_url: https://careers.rapid7.com/jobs/search?page=1&cities%5B%5D=Pune&query=
+card: tr[data-job-url]
+fields:
+  job_id: td.job-search-results-requisition-identifiers
+  role_title: td.job-search-results-title a
+  department: td.job-search-results-department li
+  location: td.job-search-results-location li
+  workplace_type: td.job-search-results-workplace-types
+  source_url: {attr: data-job-url}
+detail:
+  description: div.job-description

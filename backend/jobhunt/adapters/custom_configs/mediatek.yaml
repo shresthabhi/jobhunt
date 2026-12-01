@@ -7,7 +7,6 @@ pagination:
   kind: page
   start: 1
   size: 0
-  max_pages: 40
 items_path: '[0].result.data.json.jobs'
 fields:
   job_id: id

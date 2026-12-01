@@ -1,0 +1,16 @@
+{
+ "company": "Zypp Electric",
+ "slug": "zypp-electric",
+ "verdict": "UNREACHABLE",
+ "platform": null,
+ "board_token": null,
+ "careers_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://zyppelectric.com and https://www.zyppelectric.com -> tool refused: robots.txt unreachable (DNS lookup failed 'nodename nor servname provided'), treated as disallow-all"
+ ],
+ "notes": "Domain does not resolve from here. Real domain may differ (e.g. zypp.app); not guessed."
+}

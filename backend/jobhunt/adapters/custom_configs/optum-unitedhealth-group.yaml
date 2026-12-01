@@ -1,0 +1,15 @@
+type: browser
+evidence: >-
+  careers.unitedhealthgroup.com is a Radancy (TalentBrew) site (company id 34088). The India
+  country facet /search-jobs/India/34088/2/1269750/22/79/50/2 lists 208 jobs in 14 pages of 15
+  (further pages ?p=N); job pages /job/{city}/{title}/34088/{id} carry schema.org JobPosting
+  JSON-LD with datePosted and address. Same pattern as arm.yaml. The uhg.taleo.net link is only
+  the candidate-login/submissions page. Found by triage 2026-12-01.
+list_url: https://careers.unitedhealthgroup.com/search-jobs/India/34088/2/1269750/22/79/50/2
+render_list: false
+paging:
+  url: https://careers.unitedhealthgroup.com/search-jobs/India/34088/2/1269750/22/79/50/2?p={page}
+  start: 2
+  max_pages: 30
+job_link_regex: ^https://careers\.unitedhealthgroup\.com/job/[^/]+/[^/]+/34088/\d+$
+max_jobs: 400

@@ -1,0 +1,8 @@
+type: browser
+evidence: >-
+  xdlinx.space/careers/ links to /jobs/<slug>/ pages that carry schema.org JobPosting JSON-LD (no
+  jobLocation). The Zoho board named by earlier triage (xdlinx.zohorecruit.com) is empty. Found by
+  triage 2026-11-28.
+list_url: https://xdlinx.space/careers/
+render_list: false
+job_link_regex: ^https://xdlinx\.space/jobs/[a-z0-9-]+/$

@@ -265,7 +265,9 @@ def parse_job_page(html: str) -> dict | None:
         if label and label not in labels:
             labels[label] = value
     desc_html = "\n".join(descs) or md.get("description")
-    if not (md.get("title") or props.get("title") or labels.get("Title") or labels.get("Job Title")):
+    if not (
+        md.get("title") or props.get("title") or labels.get("Title") or labels.get("Job Title")
+    ):
         return None
     return {"md": md, "props": props, "labels": labels, "description_html": desc_html}
 
@@ -278,6 +280,15 @@ def _country_of(text: str | None) -> str | None:
     if re.fullmatch(r"[A-Z]{2}", last) and last in _ISO2:
         return _ISO2[last]
     return parse_location(text).country
+
+
+def _slug_country(url: str | None) -> str | None:
+    """Country from the site's own ISO-3 code at the end of the job URL slug
+    (".../job/Cebu-Developer-PHL-6000/123/" -> Philippines). Usually right, not always: a few
+    Wipro jobs located in India carry another country's code."""
+    slug = url.rstrip("/").split("/")[-2] if url and url.count("/") >= 2 else ""
+    m = re.search(r"-([A-Z]{3})(?:-[0-9A-Z]+)?$", slug)
+    return _ISO3.get(m[1]) if m else None
 
 
 def _code_country(code: str | None) -> str | None:
@@ -319,9 +330,9 @@ class SuccessFactorsAdapter:
             c.lower() for c in (load_user_config().get("scrape") or {}).get("countries") or []
         ]
 
-        async def get(url: str):
+        async def get(url: str, detail: bool = False):
             try:
-                return await client.get_html(url)
+                return await client.get_html(url, detail=detail)
             except RobotsDisallowed as e:
                 raise AdapterError(str(e)) from e
 
@@ -382,15 +393,24 @@ class SuccessFactorsAdapter:
             total = len(rows)
 
         listed = len(rows)
+        slug_skipped = 0
         if countries:
             rows = [x for x in rows if (_country_of(x.get("location")) or "").lower() in countries
                     or _country_of(x.get("location")) is None]  # fmt: skip
+            if mode != "search pages":
+                # sitemap rows carry no location: skip pages whose URL code names another
+                # country instead of fetching them (Wipro: ~1,060 requests/run; costs the rare
+                # job whose URL code disagrees with its page, e.g. 3 of 5,512 on 2026-11-29)
+                keep = [x for x in rows
+                        if (c := _slug_country(x["url"])) is None or c.lower() in countries]  # fmt: skip
+                slug_skipped = len(rows) - len(keep)
+                rows = keep
 
         out: list[RawJob] = []
         empty_streak = 0
         dropped = unavailable = 0
         for row in rows:
-            p = await get(row["url"])
+            p = await get(row["url"], detail=True)
             detail = parse_job_page(p.text) if p.status_code == 200 else None
             if detail is None:
                 unavailable += 1
@@ -421,6 +441,8 @@ class SuccessFactorsAdapter:
         )
         if countries:
             note += f"; {len(rows)} after country filter on list location"
+            if slug_skipped:
+                note += f" ({slug_skipped} skipped by the country code in the job URL)"
             if dropped:
                 note += f", {dropped} dropped by job-page country"
         if unavailable:
@@ -456,11 +478,7 @@ class SuccessFactorsAdapter:
         country = _country_of(loc_raw)
         for code in (md.get("addressCountry"), props.get("country")):
             country = country or _code_country(code)
-        if country is None:  # the site's own ISO-3 code in the job URL slug (".../Cebu-...-PHL-6000/")
-            slug = raw.source_url.rstrip("/").split("/")[-2] if raw.source_url else ""
-            if m := re.search(r"-([A-Z]{3})(?:-[0-9A-Z]+)?$", slug):
-                country = _ISO3.get(m[1])
-        return country
+        return country or _slug_country(raw.source_url)
 
     def normalize(self, raw: RawJob, company: CompanyRef) -> Job:
         row, d = raw.listing, raw.detail or {}

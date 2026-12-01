@@ -1,0 +1,18 @@
+{
+ "company": "Truemeds",
+ "slug": "truemeds",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "careers_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.truemeds.in -> 200, no careers/jobs links in nav/footer text",
+  "https://www.truemeds.in/careers, /careers-at-truemeds, /jobs -> 404",
+  "https://jobs.truemeds.in -> DNS failure"
+ ],
+ "notes": "No careers link found on homepage footer (Company: About Us, Health Article...)."
+}

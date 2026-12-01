@@ -1,0 +1,18 @@
+{
+ "company": "Vegrow",
+ "slug": "vegrow",
+ "verdict": "NO_OPEN_JOBS",
+ "platform": null,
+ "board_token": null,
+ "careers_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.vegrow.in -> 200 nav: HOME, COMPANY, FARMERS, CUSTOMERS, CONTACT US; no careers link, no job JSON",
+  "https://www.vegrow.in/careers -> 404 (S3 NoSuchKey)",
+  "https://www.vegrow.in/company -> 404; https://vegrow.in/careers -> robots unreachable"
+ ],
+ "notes": "No careers page found."
+}

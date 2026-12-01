@@ -1,0 +1,20 @@
+{
+ "company": "Gartner",
+ "slug": "gartner",
+ "verdict": "KNOWN_ATS",
+ "platform": "Workday",
+ "board_token": "gartner.wd5.myworkdayjobs.com|gartner|EXT",
+ "careers_url": "https://gartner.wd5.myworkdayjobs.com/EXT",
+ "api": "https://gartner.wd5.myworkdayjobs.com/wday/cxs/gartner/EXT/jobs",
+ "html": null,
+ "jobs_seen": 799,
+ "india_jobs_seen": 42,
+ "evidence": [
+  "https://jobs.gartner.com/ -> 403 Cloudflare 'Just a moment...' challenge (not attempted further)",
+  "https://www.gartner.com/en/careers -> 403",
+  "POST https://gartner.wd5.myworkdayjobs.com/wday/cxs/gartner/EXT/jobs {limit:1} -> 200, total 799 (job IDs e.g. 116422 match jobs.gartner.com's /jobs/job/1133xx ids)",
+  "Workday facets: Location Country India 42 (Gurgaon 31, Bangalore 6, Mumbai 3, Remote-India 2, Chennai 1)",
+  "Dry run workday adapter (no DB) with this token: country facet locationCountry applied; 34 jobs listed/kept (33 India + 1 with no country); 31 of 34 detail requests got HTTP 429 from Workday"
+ ],
+ "notes": "The branded site is behind Cloudflare, but Gartner's Workday tenant is public and is the same requisition pool. careers_url in DB (jobs.gartner.com) should be replaced by the Workday URL. India facet said 42 on the unfiltered first call but the filtered listing returned 34. Workday rate-limited detail fetches (429) during the dry run, so expect missing descriptions until a slower re-run."
+}

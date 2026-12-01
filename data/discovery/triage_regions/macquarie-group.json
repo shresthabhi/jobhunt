@@ -1,0 +1,21 @@
+{
+ "company": "Macquarie Group",
+ "slug": "macquarie-group",
+ "verdict": "NEEDS_BROWSER_CONFIG",
+ "platform": "Avature",
+ "board_token": null,
+ "careers_url": "https://recruitment.macquarie.com/en_US/careers/SearchJobs",
+ "api": null,
+ "html": "https://recruitment.macquarie.com/en_US/careers/SearchJobs",
+ "jobs_seen": 556,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://recruitment.macquarie.com -> /timeslots/Login (discovery); robots.txt allows /careers and /*/careers",
+  "https://recruitment.macquarie.com/en_US/careers/SearchJobs -> 200 server-rendered Avature list, 556 results, 9 per page, next pages ?jobRecordsPerPage=9&jobOffset=9,18,...",
+  "?jobRecordsPerPage=500&jobOffset=0 -> still 9 jobs (page size capped)",
+  "First page locations: Gurugram x3, Sydney x5, Manila x1",
+  "/en_US/careers/SearchJobs/feed/ -> 200 RSS but 20 stale/internal items (2025 dates, odd titles), not usable",
+  "JobDetail?jobId=25249 -> 200, no JSON-LD JobPosting"
+ ],
+ "notes": "No browser actually needed: lists are plain HTML, but 62 offset pages are required. html_cards reads one page only; generic_browser (render_list: false) paging supports only {page}, not {offset}=(page-1)*9. With an {offset} placeholder: list_url SearchJobs, paging.url '...SearchJobs/?jobRecordsPerPage=9&jobOffset={offset}', job_link_regex '^https://recruitment\\.macquarie\\.com/en_US/careers/JobDetail\\?jobId=\\d+'. Filters are JS autocompletes, so no India-only URL found; India count not determined."
+}

@@ -1,5 +1,4 @@
-// Jobs-page filters live in the URL (shareable, back-button friendly). Saved searches store the
-// same key/value map, so "run a saved search" is just navigating to /?<its params>.
+// Jobs-page filters live in the URL (shareable, back-button friendly).
 
 export const LIST_KEYS = [
   'company',
@@ -8,7 +7,6 @@ export const LIST_KEYS = [
   'city',
   'workplace',
   'employment_type',
-  'status',
   'exclude',
 ] as const
 export const SCALAR_KEYS = [

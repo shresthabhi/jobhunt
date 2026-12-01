@@ -1,0 +1,11 @@
+type: cards
+# Jobs are hard-coded accordion panels on indifi.com/careers; "Apply" goes to an HROne apply form
+# (app.hrone.cloud/apply-job?...&pid=<id>, login wall for anything beyond the form). No job pages.
+list_url: https://www.indifi.com/careers
+card: '#accordion-careers div.panel.panel-default'
+fields:
+  job_id: {css: 'a[href*="app.hrone.cloud/apply-job"]', attr: href, regex: '[?&]pid=([^&]+)'}
+  role_title: {css: h3, own_text: true}
+  location: h3 span.location
+  description_html: {css: div.panel-body, html: true}
+  apply_url: {css: 'a[href*="app.hrone.cloud/apply-job"]', attr: href}

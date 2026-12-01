@@ -1,0 +1,18 @@
+{
+ "company": "Tracxn Technologies",
+ "slug": "tracxn-technologies",
+ "verdict": "CUSTOM_CARDS",
+ "platform": null,
+ "board_token": null,
+ "careers_url": "https://w.tracxn.com/careers",
+ "api": null,
+ "html": "https://w.tracxn.com/careers",
+ "jobs_seen": 40,
+ "india_jobs_seen": 40,
+ "evidence": [
+  "https://w.tracxn.com/careers -> 200, Webflow CMS: department blocks with nested .collection-list-19 .w-dyn-item job links /career/{slug}; 40 links, department counters sum to 40",
+  "https://w.tracxn.com/career/finance-executive-payroll -> 200, description in div.w-richtext; apply via Google Form",
+  "dry run (no DB): html_cards -> 40 jobs, all Bengaluru/Bangalore"
+ ],
+ "notes": "Config is tracxn-technologies.yaml. Department not mapped (heading sits in an ancestor block, cards spec can't read a child of an ancestor)."
+}

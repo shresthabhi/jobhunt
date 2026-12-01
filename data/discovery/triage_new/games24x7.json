@@ -1,0 +1,18 @@
+{
+ "company": "Games24x7",
+ "slug": "games24x7",
+ "verdict": "DARWINBOX_ONLY",
+ "platform": "Darwinbox",
+ "board_token": "games24x7.darwinbox.in",
+ "careers_url": "https://games24x7.darwinbox.in/ms/candidate/a6150564417204/careers",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.games24x7.com/life -> 200, 'View all jobs' link to the darwinbox careers URL",
+  "render saw GET https://games24x7.darwinbox.in/ms/candidateapi/job?page=1&limit=3&companyId=a6150564417204 (not fetched, Darwinbox blocked)",
+  "https://www.games24x7.com/careers -> 404"
+ ],
+ "notes": "companyId a6150564417204. Darwinbox not fetched per rules."
+}

@@ -1,0 +1,22 @@
+type: json
+evidence: >-
+  Triage 2026-11-29 (data/discovery/triage_new/licious.json): the Licious careers page loads its
+  openings from MyNextHire, POST licious.mynexthire.com/employer/careers/reqlist/get (same API as Yulu).
+request:
+  method: POST
+  url: https://licious.mynexthire.com/employer/careers/reqlist/get
+  json:
+    source: careers
+    code: ''
+    filterByBuId: -1
+items_path: reqDetailsBOList
+fields:
+  job_id: reqId
+  role_title: reqTitle
+  department: buName
+  location: location
+  employment_type: employmentType
+  experience_min: expMin
+  experience_max: expMax
+  description_html: jdDisplay
+source_platform: Custom (JSON API, MyNextHire)

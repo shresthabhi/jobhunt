@@ -22,9 +22,6 @@ export const send = <T>(method: string, path: string, body?: unknown) =>
 
 export type Health = { status: string; companies: number; jobs: number; active_jobs: number }
 
-export const TRACK_STATUSES = ['new', 'saved', 'applied', 'interviewing', 'rejected', 'offer'] as const
-export type TrackStatus = (typeof TRACK_STATUSES)[number]
-
 export type Company = {
   id: number
   name: string
@@ -89,9 +86,7 @@ export type Job = {
   first_seen_at: string
   last_seen_at: string
   is_active: boolean
-  track_status: TrackStatus
-  notes: string | null
-  applied_on: string | null
+  updated_at: string | null
   snippet: string | null
 }
 
@@ -112,7 +107,7 @@ export type JobPage = { items: Job[]; total: number; page: number; page_size: nu
 
 export type Facet = { value: string | null; count: number }
 export type Facets = Record<
-  'country' | 'city' | 'workplace' | 'employment_type' | 'platform' | 'status' | 'company',
+  'country' | 'city' | 'workplace' | 'employment_type' | 'platform' | 'company',
   Facet[]
 >
 
@@ -145,16 +140,16 @@ export type ScrapeStatus = {
 
 export type Schedule = {
   enabled: boolean
-  daily_time: string | null
+  window_start: string | null
+  window_end: string | null
+  chunk_minutes: number | null
   timezone: string | null
   next_run_at: string | null
-}
-
-export type SavedSearch = {
-  id: number
-  name: string
-  filters: Record<string, string | string[]>
-  created_at: string
+  due_now: number
+  due_minutes: number
+  skipped: Record<string, number>
+  next_up: { name: string; reason: string; lane: string }[]
+  lanes: Record<string, number>
 }
 
 export type LiveRunning = {
@@ -216,4 +211,99 @@ export type LiveResponse = {
   state: LiveState | null
   running: boolean
   api_child_pid: number | null
+}
+
+export type Named = { name: string; jobs: number }
+export type Breakdown = { name: string; total: number; counts: Record<string, number> }
+export type Analytics = {
+  generated_at: string
+  data_as_of: string | null
+  as_of_date: string
+  country: string | null
+  posted_from: string | null
+  posted_to: string | null
+  exclude_top: number
+  excluded_companies: string[]
+  jobs: number
+  companies_with_jobs: number
+  jobs_dated: number
+  undated_excluded: number
+  coverage: { status: string; companies: string[] }[]
+  categories: Named[]
+  concentration: { company: string; jobs: number; cum_pct: number }[]
+  concentration_rest: number
+  levels: Named[]
+  level_basis: Named[]
+  level_by_category: Breakdown[]
+  age: Named[]
+  by_month: Named[]
+  age_by_category: Breakdown[]
+  undated_by_company: Named[]
+}
+
+// ---------------------------------------------------------------- /analytics/scrape
+
+export type Pct = {
+  n: number
+  mean: number | null
+  p50: number | null
+  p80: number | null
+  p90: number | null
+  p95: number | null
+  p99: number | null
+  max: number | null
+}
+export const TRANSITIONS = ['stayed_ok', 'recovered', 'new_ok', 'new_failed', 'regressed', 'still_failing'] as const
+export type Transition = (typeof TRANSITIONS)[number]
+export type HealthDay = {
+  date: string
+  runs: number
+  attempted: number
+  ok: number
+  failed: number
+  blocked: number
+  new_companies: number
+  jobs_new: number
+  transitions: Record<Transition, number>
+  duration_ok: Pct
+  duration_failed: Pct
+  duration_unknown: number
+}
+export type HealthCell = { status: string; duration_s: number | null; jobs: number | null; attempts: number }
+export const VERDICTS = ['regressed', 'flaky', 'recovered', 'new', 'still_failing', 'healthy'] as const
+export type Verdict = (typeof VERDICTS)[number]
+export type CompanyHealth = {
+  id: number
+  name: string
+  adapter: string | null
+  category: Verdict
+  flags: string[]
+  baseline_status: string | null
+  latest_status: string
+  latest_at: string
+  history: (HealthCell | null)[]
+  ok_days: number
+  attempted_days: number
+  flips: number
+  streak_status: 'OK' | 'failed'
+  streak_days: number
+  first_attempt: string
+  latest_duration_s: number | null
+  median_duration_s: number | null
+  latest_jobs: number | null
+  median_jobs: number | null
+  latest_error: string | null
+}
+export type ScrapeHealth = {
+  generated_at: string
+  timezone: string
+  full_runs_only: boolean
+  window_days: number
+  window_start: string
+  latest_day: string | null
+  days: HealthDay[]
+  categories: Record<Verdict, number>
+  companies: CompanyHealth[]
+  with_adapter: number
+  not_in_window: { id: number; name: string; adapter: string; last_attempt: string | null; last_status: string | null }[]
 }

@@ -1,0 +1,20 @@
+{
+ "company": "ICE (Intercontinental Exchange, Mortgage Technology)",
+ "slug": "ice-intercontinental-exchange-mortgage-technology",
+ "verdict": "CUSTOM_JSON",
+ "platform": "Custom (JSON API)",
+ "board_token": null,
+ "careers_url": "https://careers.ice.com/jobs",
+ "api": "https://careers.ice.com/api/jobs?page={page}&limit=100&sortBy=posted_date&descending=true&internal=false",
+ "html": null,
+ "jobs_seen": 301,
+ "india_jobs_seen": 38,
+ "evidence": [
+  "https://www.ice.com/careers -> careers.ice.com (iCIMS Jibe); discovery captured GET https://careers.ice.com/api/jobs?page=1&... ",
+  "GET https://careers.ice.com/api/jobs?page=1&limit=100&sortBy=relevance&descending=false&internal=false -> 200 JSON, totalCount 301, 100 jobs",
+  "Facets: country India 38; cities Hyderabad 33, Pune 6",
+  "https://careers.ice.com/robots.txt -> Allow: /, crawl-delay 5; https://careers.ice.com/jobs/12886 -> 200",
+  "Dry run custom_json: 301 items (API total 301), India 38"
+ ],
+ "notes": "Board is all of ICE (Mortgage Technology jobs are part of it; no separate board). globalcareers-ice.icims.com from discovery is the iCIMS login/apply portal."
+}

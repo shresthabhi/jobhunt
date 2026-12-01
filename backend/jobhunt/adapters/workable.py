@@ -46,7 +46,8 @@ class WorkableAdapter:
         for j in listing:
             detail = None
             d = await client.get(
-                f"https://apply.workable.com/api/v2/accounts/{slug}/jobs/{j['shortcode']}"
+                f"https://apply.workable.com/api/v2/accounts/{slug}/jobs/{j['shortcode']}",
+                detail=True,
             )
             if d.status_code == 200:
                 detail = d.json()

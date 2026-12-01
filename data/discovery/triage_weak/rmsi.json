@@ -1,0 +1,20 @@
+{
+ "company": "RMSI",
+ "slug": "rmsi",
+ "verdict": "EXISTING_ATS",
+ "platform": "Zoho Recruit",
+ "board_token": "rmsi.zohorecruit.com",
+ "careers_url": "https://rmsi.zohorecruit.com/jobs/Careers",
+ "api": null,
+ "html": null,
+ "jobs_seen": 21,
+ "india_jobs_seen": 8,
+ "evidence": [
+  "fetch https://www.rmsi.com/careers/opportunities/ -> 200, links to per-region pages /careers/current-openings-{australia,india,europe,uk,canada,...}/ (static WordPress pages, no JSON-LD)",
+  "render https://www.rmsi.com/careers/current-openings-india/ -> Zoho Recruit embed: XHR GET https://rmsi.zohorecruit.com/recruit/v2/public/Job_Openings?pagename=India&source=CareerSite (8 items at $.data); job links like https://rmsi.zohorecruit.com/jobs/India/594760000009718003/Senior-Engineers?source=CareerSite",
+  "json https://rmsi.zohorecruit.com/recruit/v2/public/Job_Openings?pagename=Careers -> ROBOTS DISALLOWED (expected; the Zoho adapter uses the HTML portal instead)",
+  "fetch https://rmsi.zohorecruit.com/jobs/Careers -> 200, title 'Jobs at Careers', embedded jobs list (input#jobs, parsed with zoho_recruit._list_records) = 21 jobs across India (8: Noida, Hyderabad), US, Canada, Australia, Saudi Arabia",
+  "fetch https://rmsi.zohorecruit.com/jobs/India -> 200, 8 jobs (subset of the Careers portal)"
+ ],
+ "notes": "Use the existing Zoho Recruit adapter with board_token rmsi.zohorecruit.com. The adapter derives the portal from careers_url only if it is on the zohorecruit host, otherwise defaults to 'Careers' - which here is the global portal containing all 21 jobs (region portals India/Australia/... are subsets). The earlier generic_browser failure was because it crawled rmsi.com region pages with no JobPosting JSON-LD."
+}

@@ -1,0 +1,12 @@
+type: cards
+# Webflow CMS: department blocks with nested job items, all server-rendered on /careers.
+list_url: https://w.tracxn.com/careers
+card: div.collection-list-19 div.w-dyn-item
+fields:
+  role_title: .text-block-292
+  location: .text-block-291
+  employment_type: .text-block-290
+  source_url: {css: "a[href]", attr: href}
+  job_id: {css: "a[href]", attr: href, regex: '/career/([^/?#]+)'}
+detail:
+  description: div.w-richtext

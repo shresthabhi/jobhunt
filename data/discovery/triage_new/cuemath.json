@@ -1,0 +1,16 @@
+{
+ "company": "Cuemath",
+ "slug": "cuemath",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "careers_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.cuemath.com -> 200, no careers link in nav text; /careers/, /jobs/, /about-us/careers/ -> 404"
+ ],
+ "notes": "No careers link found."
+}

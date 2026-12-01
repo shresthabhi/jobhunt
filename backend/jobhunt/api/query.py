@@ -19,7 +19,6 @@ from sqlalchemy.orm import Session
 from jobhunt.models import Job, NewJobEvent
 from jobhunt.settings import load_user_config
 
-TRACK_STATUSES = ("new", "saved", "applied", "interviewing", "rejected", "offer")
 SortKey = Literal["relevance", "posted", "first_seen", "company", "title", "closing"]
 HIT_START, HIT_END = "⟦", "⟧"  # ⟦ ⟧ mark matched words in snippets (plain text)
 FTS_WEIGHTS = "10.0, 4.0, 2.0, 1.0, 1.0"  # title, company, department, location, description
@@ -34,7 +33,6 @@ class JobFilters(BaseModel):
     city: list[str] = []  # matches the parsed city or the raw location text
     workplace: list[str] = []  # remote / hybrid / onsite
     employment_type: list[str] = []
-    status: list[str] = []  # tracking status
     include_closed: bool = False
     posted_within_days: int | None = None
     posted_after: date | None = None
@@ -57,7 +55,6 @@ def job_filters(
     city: list[str] = Query([]),
     workplace: list[str] = Query([]),
     employment_type: list[str] = Query([]),
-    status: list[str] = Query([]),
     include_closed: bool = False,
     posted_within_days: int | None = Query(None, ge=0),
     posted_after: date | None = None,
@@ -236,8 +233,6 @@ def build_job_query(session: Session, f: JobFilters) -> tuple[Select, object | N
         clauses.append(Job.workplace_type.in_([w.lower() for w in f.workplace]))
     if f.employment_type:
         clauses.append(Job.employment_type.in_(f.employment_type))
-    if f.status:
-        clauses.append(Job.track_status.in_(f.status))
     if f.posted_within_days is not None:
         since = date.today() - timedelta(days=f.posted_within_days)
         clauses.append(Job.posted_date >= since)

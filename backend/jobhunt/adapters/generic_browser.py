@@ -4,13 +4,14 @@ Config: adapters/custom_configs/{slug}.yaml with `type: browser`:
 
     list_url: https://example.com/careers          # page that lists jobs (rendered with Playwright)
     job_link_regex: '^https://example\\.com/careers/job/[^/?#]+'   # which links are job pages
-    max_jobs: 200
     render_detail: false     # true if job pages need JavaScript
     render_list: true        # false: list pages are server-rendered, fetch them with plain GET
     paging:                  # optional: more list pages, until one adds no new job links
-      url: https://example.com/careers?page={page}
+      url: https://example.com/careers?page={page}   # or ...&offset={offset}
       start: 2
-      max_pages: 50
+      size: 9                # page size, only for {offset} = (page - 1) * size
+
+No cap on the number of jobs or pages (a guard of 1000 list pages stops a site that repeats).
     selectors:               # optional CSS selectors used when a page has no schema.org JobPosting
       title: h1
       location: .job-location
@@ -49,7 +50,9 @@ from jobhunt.adapters.custom_json import load_config
 from jobhunt.adapters.schema_org import job_posting, posting_location
 from jobhunt.crawl.polite import PoliteClient, RobotsDisallowed
 from jobhunt.discovery.platforms import is_forbidden_host
-from jobhunt.settings import get_settings
+from jobhunt.settings import browser_user_agent
+
+PAGE_GUARD = 1000  # list pages; paging normally ends on a page with no new job links
 
 _PW = None
 _BROWSER: Browser | None = None
@@ -99,11 +102,9 @@ class GenericBrowserAdapter:
         if not verdict.allowed:
             raise RobotsDisallowed(url, verdict.reason)
         browser = await self._get_browser()
-        ua = (
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) "
-            f"Chrome/{browser.version} Safari/537.36 {get_settings().user_agent}"
+        ctx = await browser.new_context(
+            user_agent=browser_user_agent(browser.version), locale="en-IN"
         )
-        ctx = await browser.new_context(user_agent=ua, locale="en-IN")
         try:
             page = await ctx.new_page()
             await client.limiter.wait(url)
@@ -143,30 +144,27 @@ class GenericBrowserAdapter:
         await collect(cfg["list_url"])
         pages = 1
         paging = cfg.get("paging") or {}
-        max_jobs = int(cfg.get("max_jobs", 200))
         if paging.get("url") and links:
-            # next pages until one adds no new job links (or the caps are reached)
-            for n in range(int(paging.get("start", 2)), int(paging.get("max_pages", 50)) + 1):
-                if len(links) >= max_jobs:
-                    break
+            # next pages until one adds no new job links
+            size = int(paging.get("size", 0) or 0)
+            for n in range(int(paging.get("start", 2)), PAGE_GUARD + 1):
                 pages += 1
-                if await collect(paging["url"].format(page=n)) == 0:
+                url = paging["url"].format(page=n, offset=(n - 1) * size)
+                if await collect(url) == 0:
                     break
         where = cfg["list_url"] + (f" (+{pages - 1} more list pages)" if pages > 1 else "")
-        self.last_note = f"{len(links)} job links on {where}" + (
-            f" (capped at {max_jobs})" if len(links) > max_jobs else ""
-        )
+        self.last_note = f"{len(links)} job links on {where}"
         final_url = cfg["list_url"]
         if not links:
             raise AdapterError(f"no links matching {cfg['job_link_regex']!r} on {final_url}")
         trusted_selectors = bool((cfg.get("selectors") or {}).get("title"))
         out, rejected, fetch_failed = [], 0, 0
-        for link in links[:max_jobs]:
+        for link in links:
             try:
                 if cfg.get("render_detail"):
                     _, page_html = await self._render(client, link)
                 else:
-                    r = await client.get_html(link)
+                    r = await client.get_html(link, detail=True)
                     if r.status_code != 200:
                         fetch_failed += 1
                         continue
@@ -197,7 +195,7 @@ class GenericBrowserAdapter:
             + ("/reviewed selectors" if trusted_selectors else "")
             + (f", {rejected} links skipped (no structured job data)" if rejected else "")
         )
-        self.partial = len(links) > max_jobs or fetch_failed > 0
+        self.partial = fetch_failed > 0
         if links and not out:
             raise AdapterError(
                 f"{len(links)} candidate links but none carried schema.org JobPosting data; "

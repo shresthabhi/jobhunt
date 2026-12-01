@@ -1,0 +1,16 @@
+type: json
+# WordPress custom post type "career" (the same 6 posts the /careers/ page renders as Elementor cards)
+request:
+  method: GET
+  url: https://e42.ai/wp-json/wp/v2/career?per_page=100&_fields=id,date,slug,link,title,content
+items_path: $
+base_url: https://e42.ai
+fields:
+  job_id: id
+  role_title: title.rendered
+  posted_date: date
+  description_html: content.rendered
+  source_url: link
+date_formats:
+  posted_date: iso
+# No location field anywhere (page, API or job text); default_country not set for lack of a stated reason.

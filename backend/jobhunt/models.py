@@ -62,6 +62,19 @@ class Job(Base):
     __table_args__ = (
         UniqueConstraint("company_name", "job_id", name="uq_jobs_company_jobid"),
         Index("ix_jobs_active_posted", "is_active", "posted_date"),
+        Index("ix_jobs_updated", "updated_at", "id"),  # change-feed cursor
+        # covers /analytics: scans active jobs per country without reading description pages
+        Index(
+            "ix_jobs_analytics",
+            "is_active",
+            "country",
+            "posted_date",
+            "company_name",
+            "role_title",
+            "department",
+            "experience_min_years",
+            "experience_max_years",
+        ),
     )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
@@ -107,11 +120,9 @@ class Job(Base):
     first_seen_at: Mapped[datetime] = mapped_column(DateTime)
     last_seen_at: Mapped[datetime] = mapped_column(DateTime)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
-
-    # Personal tracking
-    track_status: Mapped[str] = mapped_column(String(32), default="new")
-    notes: Mapped[str | None] = mapped_column(Text)
-    applied_on: Mapped[date | None] = mapped_column(Date)
+    # Last time anything a downstream consumer cares about changed: created, content edited,
+    # closed or reopened (NOT bumped when a job is merely seen again). Drives GET /feed/jobs.
+    updated_at: Mapped[datetime | None] = mapped_column(DateTime)
 
     company: Mapped[Company] = relationship(back_populates="jobs")
 
@@ -120,12 +131,21 @@ class ScrapeRun(Base):
     __tablename__ = "scrape_runs"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    kind: Mapped[str] = mapped_column(String(32))  # discover / scrape
+    kind: Mapped[str] = mapped_column(String(32))  # discover / scrape / import
     trigger: Mapped[str] = mapped_column(String(32))  # cli / api / schedule
     scope: Mapped[str | None] = mapped_column(String(255))  # company name or null=all
     started_at: Mapped[datetime] = mapped_column(DateTime)
     finished_at: Mapped[datetime | None] = mapped_column(DateTime)
+    # running -> done | failed | interrupted (stopped or crashed; resumable, see checkpoint.py)
     status: Mapped[str] = mapped_column(String(32), default="running")
+
+    # Checkpoint / resume state (see jobhunt/checkpoint.py)
+    planned: Mapped[list | None] = mapped_column(JSON)  # company ids this run must cover
+    options: Mapped[dict | None] = mapped_column(JSON)  # concurrency, cache_ttl: reused on resume
+    pid: Mapped[int | None] = mapped_column(Integer)  # process currently working on the run
+    host: Mapped[str | None] = mapped_column(String(255))  # machine that process runs on
+    heartbeat_at: Mapped[datetime | None] = mapped_column(DateTime)  # refreshed every ~30 s
+    resume_count: Mapped[int] = mapped_column(Integer, default=0)
     companies_attempted: Mapped[int] = mapped_column(Integer, default=0)
     companies_ok: Mapped[int] = mapped_column(Integer, default=0)
     companies_failed: Mapped[int] = mapped_column(Integer, default=0)
@@ -135,6 +155,38 @@ class ScrapeRun(Base):
     jobs_updated: Mapped[int] = mapped_column(Integer, default=0)
 
     errors: Mapped[list["RunError"]] = relationship(back_populates="run")
+
+
+class CompanyRun(Base):
+    """One row per company attempted in a scrape run: the history behind /analytics/scrape.
+
+    Written by checkpoint.record_company() as each company finishes (it is also the resume
+    checkpoint: a resumed run skips companies that already have a row). Runs from before this table existed are backfilled from the live
+    snapshots (with durations) or scrape.log (status only, duration NULL) by jobhunt.run_history.
+    """
+
+    __tablename__ = "company_runs"
+    __table_args__ = (
+        UniqueConstraint("run_id", "company_id", name="uq_company_runs_run_company"),
+        Index("ix_company_runs_company_finished", "company_id", "finished_at"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    run_id: Mapped[int] = mapped_column(ForeignKey("scrape_runs.id"), index=True)
+    company_id: Mapped[int] = mapped_column(ForeignKey("companies.id"))
+    company_name: Mapped[str] = mapped_column(String(255))
+    adapter: Mapped[str | None] = mapped_column(String(64))
+    platform: Mapped[str | None] = mapped_column(String(64))
+    status: Mapped[str] = mapped_column(String(32))  # OK / FAILED / BLOCKED
+    jobs: Mapped[int | None] = mapped_column(Integer)  # jobs returned (OK only)
+    jobs_new: Mapped[int | None] = mapped_column(Integer)
+    jobs_closed: Mapped[int | None] = mapped_column(Integer)
+    duration_s: Mapped[float | None] = mapped_column(Float)  # NULL = not recorded (log backfill)
+    requests: Mapped[int | None] = mapped_column(Integer)
+    error: Mapped[str | None] = mapped_column(Text)
+    started_at: Mapped[datetime | None] = mapped_column(DateTime)
+    finished_at: Mapped[datetime] = mapped_column(DateTime, index=True)
+    source: Mapped[str] = mapped_column(String(16))  # run / snapshot / log
 
 
 class RunError(Base):
@@ -158,13 +210,4 @@ class NewJobEvent(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     run_id: Mapped[int] = mapped_column(ForeignKey("scrape_runs.id"), index=True)
     job_pk: Mapped[int] = mapped_column(ForeignKey("jobs.id"), index=True)
-    created_at: Mapped[datetime] = mapped_column(DateTime)
-
-
-class SavedSearch(Base):
-    __tablename__ = "saved_searches"
-
-    id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    name: Mapped[str] = mapped_column(String(255), unique=True)
-    filters: Mapped[dict] = mapped_column(JSON)
     created_at: Mapped[datetime] = mapped_column(DateTime)

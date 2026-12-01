@@ -1,0 +1,28 @@
+{
+ "company": "Sastra Robotics",
+ "slug": "sastra-robotics",
+ "verdict": "JSONLD_PAGES",
+ "platform": "WordPress careers on sister/parent site sgbi.us",
+ "board_token": null,
+ "careers_url": "https://sgbi.us/career/",
+ "api": null,
+ "html": {
+  "list_url": "https://sgbi.us/career/",
+  "needs_render": false,
+  "job_link_regex": "^https://sgbi\\.us/blog/careers/[a-z0-9-]+/$",
+  "job_link_example": "https://sgbi.us/blog/careers/embedded-software-engineer/",
+  "paging": "none seen",
+  "job_page_has_jsonld": true,
+  "labelled_fields": {
+   "title": "link text of job card / page title (e.g. 'Embedded Software Engineer Jobs in Kochi | SGBI')"
+  }
+ },
+ "jobs_seen": 7,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.sastrarobotics.com -> 200 (redirects sastrarobotics.com), 'Careers' links to https://sgbi.us/career/",
+  "https://sgbi.us/career/ -> 200, 7 job cards (Full Stack Developer x2, Embedded Software Engineer, Technical Content Writer, Quality Engineer, Fitter Machinist, Business Development Executive) each with /blog/careers/<slug>/ link",
+  "https://sgbi.us/blog/careers/embedded-software-engineer/ -> 200, JobPosting JSON-LD True (title mentions Kochi)"
+ ],
+ "notes": "Fits generic_browser. sgbi.us title 'Robotic Test Automation Careers | AI Robotics Jobs at SGBI': SGBI appears to be Sastra's group entity (inferred from the link, not verified); jobs could belong to it. Page is not dated, openings may be stale."
+}

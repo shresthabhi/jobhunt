@@ -1,0 +1,18 @@
+{
+ "company": "Simple Energy",
+ "slug": "simple-energy",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "careers_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.simpleenergy.in/ -> 200, no careers link",
+  "https://www.simpleenergy.in/careers -> 404; /about-us -> 404",
+  "https://www.simpleenergy.in/sitemap-0.xml -> 200, no career/job URL matched"
+ ],
+ "notes": "No careers page found on the site. Not investigated beyond homepage and sitemap."
+}

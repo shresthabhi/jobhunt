@@ -46,7 +46,7 @@ from jobhunt.discovery.platforms import (
 )
 from jobhunt.discovery.probes import ProbeResult, probe_platform, test_endpoint
 from jobhunt.models import Company, RunError, ScrapeRun
-from jobhunt.settings import get_settings
+from jobhunt.settings import browser_user_agent, get_settings
 from jobhunt.util import utcnow
 
 log = logging.getLogger("jobhunt.discover")
@@ -133,10 +133,11 @@ async def _csv_checks(client: PoliteClient, c: Company) -> ProbeResult | None:
 _CSV_ROWS: dict[str, dict] = {}
 
 
-def _load_csv_rows() -> None:
-    with open(get_settings().input_csv, encoding="utf-8-sig", newline="") as f:
-        for row in csv.DictReader(f):
-            _CSV_ROWS[row["company_name"].strip()] = row
+def _load_csv_rows(extra: str | None = None) -> None:
+    for path in [get_settings().input_csv] + ([extra] if extra else []):
+        with open(path, encoding="utf-8-sig", newline="") as f:
+            for row in csv.DictReader(f):
+                _CSV_ROWS[row["company_name"].strip()] = row
 
 
 async def discover_company(browser: Browser, client: PoliteClient, c: Company) -> dict:
@@ -308,12 +309,8 @@ def CAREERS_PATH_HINT(obs: PageObs) -> bool:  # noqa: N802
     return any(w in hay for w in ("career", "job", "join", "opening", "hiring", "vacanc", "work"))
 
 
-def _browser_ua(browser: Browser, ua_suffix: str) -> str:
-    v = browser.version
-    return (
-        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
-        f"(KHTML, like Gecko) Chrome/{v} Safari/537.36 {ua_suffix}"
-    )
+def _browser_ua(browser: Browser, ua_suffix: str = "") -> str:
+    return browser_user_agent(browser.version)
 
 
 def _best_json_hit(visits: list[PageObs]):
@@ -464,6 +461,10 @@ def _select(args) -> list[Company]:
     with SessionLocal() as s:
         q = select(Company).order_by(Company.name)
         companies = list(s.scalars(q))
+    if getattr(args, "input_csv", None):
+        with open(args.input_csv, encoding="utf-8-sig", newline="") as f:
+            wanted = {r["company_name"].strip() for r in csv.DictReader(f)}
+        companies = [c for c in companies if c.name in wanted]
     if args.company:
         needles = [n.lower() for n in args.company]
         companies = [c for c in companies if any(n in c.name.lower() for n in needles)]
@@ -482,7 +483,7 @@ def _select(args) -> list[Company]:
 
 async def run(args) -> None:
     d = _dirs()
-    _load_csv_rows()
+    _load_csv_rows(getattr(args, "input_csv", None))
     companies = _select(args)
     todo = []
     for c in companies:
@@ -555,7 +556,12 @@ async def run(args) -> None:
             await asyncio.gather(*(one(c) for c in todo))
             await browser.close()
 
-    write_outputs(companies, trigger="cli", scope=",".join(args.company or []) or None)
+    write_outputs(
+        companies,
+        trigger="cli",
+        scope=",".join(args.company or []) or args.input_csv or None,
+        only_selected=bool(args.only_selected or args.input_csv),
+    )
 
 
 def _error_result(c: Company, error: str) -> dict:
@@ -579,8 +585,14 @@ async def _safe_close(browser: Browser) -> None:
         await browser.close()
 
 
-def write_outputs(companies: list[Company], trigger: str, scope: str | None) -> None:
-    """Aggregate every raw result into the CSV + companies table, and log a run."""
+def write_outputs(
+    companies: list[Company], trigger: str, scope: str | None, only_selected: bool = False
+) -> None:
+    """Aggregate every raw result into the CSV + companies table, and log a run.
+
+    only_selected: update the companies table for the selected companies only, so statuses
+    set by hand-triage for everyone else are left alone (discovery_results.csv is still
+    rebuilt from every raw result)."""
     d = _dirs()
     raw_files = {p.stem: p for p in d["raw"].glob("*.json")}
     now = utcnow()
@@ -597,6 +609,8 @@ def write_outputs(companies: list[Company], trigger: str, scope: str | None) -> 
                 continue
             r = json.loads(p.read_text())
             rows.append({k: r.get(k) for k in CSV_COLUMNS})
+            if only_selected and slug not in selected:
+                continue
             c.detected_platform = r.get("detected_platform")
             c.board_token = r.get("board_token")
             c.api_endpoint = r.get("api_endpoint")
@@ -647,6 +661,15 @@ def main() -> None:
     ap.add_argument("--concurrency", type=int, default=6)
     ap.add_argument("--refresh", action="store_true", help="ignore cached per-company results")
     ap.add_argument("--report-only", action="store_true", help="only rebuild CSV/DB from cache")
+    ap.add_argument(
+        "--input-csv",
+        help="only companies named in this CSV (implies --only-selected; its rows feed CSV checks)",
+    )
+    ap.add_argument(
+        "--only-selected",
+        action="store_true",
+        help="write results to the DB for the selected companies only (keeps hand-set statuses)",
+    )
     args = ap.parse_args()
     log_path = _dirs()["base"] / "discovery.log"
     logging.basicConfig(

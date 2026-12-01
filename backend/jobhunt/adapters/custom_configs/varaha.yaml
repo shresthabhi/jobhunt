@@ -7,7 +7,6 @@ pagination:
   kind: page
   start: 1
   size: 100
-  max_pages: 10
 items_path: data
 fields:
   job_id: id

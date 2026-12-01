@@ -1,0 +1,33 @@
+{
+ "company": "Exide Industries",
+ "slug": "exide-industries",
+ "verdict": "HTML_CUSTOM",
+ "platform": null,
+ "board_token": null,
+ "careers_url": "https://careers.exideindustries.com/current-vacancy.aspx",
+ "api": null,
+ "html": {
+  "list_url": "https://careers.exideindustries.com/current-vacancy.aspx",
+  "needs_render": false,
+  "job_link_regex": "https://www\\.naukri\\.com/job-listings-(\\d+)",
+  "job_link_example": "https://www.naukri.com/job-listings-291026034330",
+  "paging": "none (ASP.NET repeater; no pager or __doPostBack links in the page; 3 items all on one page)",
+  "job_page_has_jsonld": null,
+  "labelled_fields": {
+   "card": "ul.carrer_listblock > li > aside",
+   "title": "aside > a (text); href = Naukri listing (do NOT fetch; usable as source_url/job id only)",
+   "location": "div.other_inf span.location (class-labelled, e.g. 'Guwahati'; may be comma list 'Chennai, Hyderabad, Delhi')",
+   "department": "div.other_inf span.market (e.g. 'Sales', 'Projects')",
+   "experience": "div.other_inf span.experience (e.g. '3+ years')",
+   "posted_age": "span.hours (relative, e.g. '22 days ago')"
+  }
+ },
+ "jobs_seen": 3,
+ "india_jobs_seen": 3,
+ "evidence": [
+  "fetch https://careers.exideindustries.com/current-vacancy.aspx -> 200, 18 KB server-rendered ASP.NET page, no ATS signals, no JSON-LD",
+  "list: ul.carrer_listblock with 3 li/aside cards: 'Territory Sales Executive' (Guwahati, Sales, 3+ years, 22 days ago, naukri.com/job-listings-291026034330), 'Civil Technical Lead' (Kolkata, Projects, 10+ years, 6 days ago, job-listings-291026014386), 'Key Accounts Manager- Datacenter' (Chennai, Hyderabad, Delhi, Sales, 5+ years, 30 days ago, job-listings-271026024547)",
+  "empty-state box div#msgbox.msgTxt_block has style='display:none' and text 'We could not find you any jobs.' - always present in HTML, hidden when rows exist"
+ ],
+ "notes": "Own list page, details on Naukri (forbidden - never fetch; store the Naukri URL only as link/ID from the list). Not a <table>, so html_table does not fit and generic_browser fails (no JSON-LD on our side). A small adapter: select 'ul.carrer_listblock > li > aside', title from a, job_id from the Naukri numeric id, location/department/experience from span.location/.market/.experience, posted date only as relative 'N days ago' (span.hours). Treat zero li as empty; ignore #msgbox text (it is display:none when jobs exist)."
+}

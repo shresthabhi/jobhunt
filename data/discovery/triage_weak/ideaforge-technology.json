@@ -1,0 +1,48 @@
+{
+ "company": "ideaForge Technology",
+ "slug": "ideaforge-technology",
+ "verdict": "EMBEDDED_JSON",
+ "platform": "Webbtree (not a supported ATS adapter)",
+ "board_token": "ideaforge (Webbtree company path; internal key iOaplOOYx4AfrULYSGkaesweqeq)",
+ "careers_url": "https://app.webbtree.com/company/ideaforge/jobs",
+ "api": {
+  "method": "GET (page) - embedded Angular Universal TransferState",
+  "url": "https://app.webbtree.com/company/ideaforge/jobs",
+  "body": null,
+  "items_path": "script#serverApp-state (type=application/json) -> after HTML-entity-style unescape (&q; -> \", &a; -> &, &l; -> <, &g; -> >, &s; -> ') -> JSON object; key \"https://appapi.webbtree.com/candidate/jobs/getjobs\" -> body.message",
+  "total_path": null,
+  "paging": "none; all 56 jobs in one payload",
+  "sample_item": {
+   "jobnumber": "ea27bfe5-4be4-4b77-88b0-4cb37cdaea54",
+   "jobname": "Assistant Manager - HR & Admin (Plant)",
+   "functions": "Admin",
+   "locationname": "Navi Mumbai,India",
+   "employmenttype": "Fulltime",
+   "remotelocation": 0,
+   "jobdescriptionurl": "https://app.webbtree.com/ideaforge/iOaplOOYx4AfrULYSGkaesweqeq/job-board/career/jobdetail/ea27bfe5-4be4-4b77-88b0-4cb37cdaea54"
+  }
+ },
+ "html": {
+  "list_url": "https://app.webbtree.com/company/ideaforge/jobs",
+  "needs_render": false,
+  "job_link_regex": "https://app\\.webbtree\\.com/ideaforge/jobs/[a-z0-9-]+-([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+  "job_link_example": "https://app.webbtree.com/ideaforge/jobs/assistant-manager---hr--admin-plant-ea27bfe5-4be4-4b77-88b0-4cb37cdaea54",
+  "paging": "none",
+  "job_page_has_jsonld": false,
+  "labelled_fields": {
+   "title": "p.jobnameHover a (server-rendered list)",
+   "location": "p.f-14 a (e.g. 'Navi Mumbai,India (On-Site)')",
+   "department": "group heading '<function> | N Open Roles'"
+  }
+ },
+ "jobs_seen": 56,
+ "india_jobs_seen": 56,
+ "evidence": [
+  "render https://app.webbtree.com/company/ideaforge/jobs -> 200; XHR POST https://appapi.webbtree.com/candidate/jobs/getjobs body {\"params\":{}} -> 56 items at $.message (keys jobnumber, jobname, functions, locationname, employmenttype, remotelocation, jobdescriptionurl)",
+  "json https://appapi.webbtree.com/candidate/jobs/getjobs --post '{\"params\":{}}' -> 500 api_error (the company is identified by something outside the body, presumably a header/session set by the SPA; not reproducible without header tricks) - this is why the existing custom_config fails",
+  "fetch https://app.webbtree.com/company/ideaforge/jobs -> 200, 98 KB server-rendered (Angular Universal); list visible in HTML; <script id=\"serverApp-state\" type=\"application/json\"> holds TransferState with keys getcompanyinfo?domain=ideaforge/iOaplOOYx4AfrULYSGkaesweqeq&c_n=ideaforge&c_e=..., joblistingfilters, getjobs; getjobs.body.message = 56 jobs, locations {Navi Mumbai, Bengaluru, Delhi, North East},India",
+  "same page also has BreadcrumbList JSON-LD listing per-job URLs app.webbtree.com/ideaforge/jobs/<slug>-<uuid> (not JobPosting)",
+  "fetch https://app.webbtree.com/ideaforge/jobs/assistant-manager---hr--admin-plant-ea27bfe5-... -> 200 but 'Please enable JavaScript', no JobPosting JSON-LD"
+ ],
+ "notes": "Replace the failing request-based config with an embedded read of the list page. custom_json's `embedded` marker uses raw_decode on the page text, but this TransferState JSON is entity-escaped with Angular's &q;/&a; scheme, so it needs a small option (e.g. embedded: {url, script_id: serverApp-state, angular_state: true, key: 'https://appapi.webbtree.com/candidate/jobs/getjobs'}) then items_path body.message. Field map: job_id=jobnumber, role_title=jobname, department=functions, location=locationname, employment_type=employmenttype, workplace_type from remotelocation (1=Remote), source_url=jobdescriptionurl. No posted date or description in the list payload."
+}

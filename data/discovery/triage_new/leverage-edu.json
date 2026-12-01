@@ -1,0 +1,17 @@
+{
+ "company": "Leverage Edu",
+ "slug": "leverage-edu",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "careers_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://leverageedu.com/careers/ and /jobs/ -> 404 (Next.js 404)",
+  "homepage has no careers link (only press links)"
+ ],
+ "notes": "No careers link found."
+}

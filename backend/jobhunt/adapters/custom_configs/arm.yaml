@@ -8,6 +8,4 @@ render_list: false
 paging:
   url: https://careers.arm.com/search-jobs?p={page}
   start: 2
-  max_pages: 60
 job_link_regex: ^https://careers\.arm\.com/job/[^/]+/[^/]+/33099/\d+$
-max_jobs: 1200

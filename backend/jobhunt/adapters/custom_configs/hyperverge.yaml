@@ -1,0 +1,21 @@
+type: cards
+evidence: >-
+  hyperverge.co/careers/ server-renders its openings in department tabs (div.tab-pane#engineering,
+  #product, ...): p.job-title, location and job type next to their icons, and an "Apply Now" link.
+  The apply links go to LinkedIn job pages; they are stored as apply_url only and never fetched.
+  There are no per-job pages on hyperverge.co, so description, date and experience stay null.
+  Department names are the labels of the page's own "Choose department" dropdown. Built 2026-11-29.
+source_platform: Own site (HTML cards)
+list_url: https://hyperverge.co/careers/
+card: ".tab-content .tab-pane .job-col"
+fields:
+  role_title: p.job-title
+  department:
+    ancestor: div.tab-pane
+    attr: id
+    map: {engineering: Engineering, deeplearning: Deep Learning, product: Product, business: Business,
+          account: Account, customer: Customer, marketing: Marketing, corporate: Corporate,
+          contribution: Contribution}
+  location: {css: "img[src*='location-icon']", parent_text: true}
+  employment_type: {css: "img[src*='clock-icon']", parent_text: true}
+  apply_url: {css: "a.btn[href]", attr: href}

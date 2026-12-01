@@ -143,7 +143,7 @@ class OracleHCMAdapter:
                 f"https://{host}/{_API}/recruitingCEJobRequisitionDetails?expand=all"
                 f'&onlyData=true&finder=ById;Id="{jid}",siteNumber={site}'
             )
-            d = await client.get(d_url)
+            d = await client.get(d_url, detail=True)
             if d.status_code == 200:
                 items = d.json().get("items") or []
                 detail = items[0] if items else None

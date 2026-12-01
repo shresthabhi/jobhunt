@@ -1,0 +1,26 @@
+type: json
+verified_from: >-
+  careers.avalara.com/india links to app.careerpuck.com/job-board/avalara (CareerPuck job board fed
+  from Avalara's iCIMS). The board SPA reads https://api.careerpuck.com/v1/public/job-boards/avalara
+  (GET, no auth), which returns every public job with full content (119 jobs, 18 in India, on
+  2026-12-01). No pagination. Applies go to careersind-avalara.icims.com / iCIMS. Found by
+  triage 2026-12-01.
+source_platform: CareerPuck (iCIMS)
+request:
+  url: https://api.careerpuck.com/v1/public/job-boards/avalara
+  method: GET
+items_path: jobs
+fields:
+  job_id: atsSourceId
+  role_title: title
+  department: team
+  location: location
+  employment_type: workType
+  workplace_type: workplaceType
+  salary_raw: salaryDescription
+  posted_date: postedAt
+  description_html: content      # HTML-entity-escaped (&lt;h3&gt;...) in the source
+  apply_url: applyUrl
+  source_url: publicUrl
+date_formats:
+  posted_date: iso

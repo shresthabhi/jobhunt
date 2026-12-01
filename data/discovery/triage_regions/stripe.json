@@ -1,0 +1,17 @@
+{
+ "company": "Stripe",
+ "slug": "stripe",
+ "verdict": "KNOWN_ATS",
+ "platform": "Greenhouse",
+ "board_token": "stripe",
+ "careers_url": "https://stripe.com/jobs/search",
+ "api": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs",
+ "html": null,
+ "jobs_seen": 766,
+ "india_jobs_seen": 45,
+ "evidence": [
+  "https://stripe.com/jobs/search -> 200 (redirects to /careers/search), page data has greenhouseId per job",
+  "https://boards-api.greenhouse.io/v1/boards/stripe/jobs -> 200, 766 jobs; 714 ids present in careers page; 45 with India/Bengaluru locations; absolute_url https://stripe.com/jobs/search?gh_jid=..."
+ ],
+ "notes": null
+}

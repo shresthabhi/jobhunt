@@ -1,0 +1,16 @@
+{
+ "company": "Rupeek",
+ "slug": "rupeek",
+ "verdict": "BLOCKED_BOT_WALL",
+ "platform": null,
+ "board_token": null,
+ "careers_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://rupeek.com -> 403 Forbidden bot protection page (fetch and render)"
+ ],
+ "notes": "Homepage walled; careers not reachable."
+}

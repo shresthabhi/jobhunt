@@ -1,0 +1,18 @@
+{
+ "company": "Practo",
+ "slug": "practo",
+ "verdict": "UNCLEAR",
+ "platform": "param.ai",
+ "board_token": "practo.app.param.ai",
+ "careers_url": "https://practo.app.param.ai/jobs/",
+ "api": null,
+ "html": null,
+ "jobs_seen": 0,
+ "india_jobs_seen": 0,
+ "evidence": [
+  "https://www.practo.com/company/careers and https://www.practo.com/careers (fetch) -> redirect to https://practo.app.param.ai/jobs/ (200), 'Showing 0 job openings Nothing here...'; Nuxt state has empty careerPageSettings and activeJobs: []",
+  "https://practo.app.param.ai/jobs/ (render) -> 'Showing 0 job openings ... Failed to fetch jobs. Please try again later.'; calls GET /api/career/get_company_details/, /get_company_documents/, /get_job/ (bodies not job-like)",
+  "https://practo.app.param.ai/api/career/get_job/ (json) -> 404 {'success':false,'error':{'code':'team_not_found','message':'Team does not exist'}}"
+ ],
+ "notes": "Practo's official careers links redirect to a param.ai board, but param.ai reports the team does not exist even in a real browser, so the board is broken/inactive (re-confirmed 2026-11-28). No adapter exists for param.ai and there are no jobs to read. No other official Practo board found; not investigated aggregators (forbidden/out of scope). Re-check later."
+}

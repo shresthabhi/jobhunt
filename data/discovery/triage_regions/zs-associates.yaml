@@ -1,0 +1,23 @@
+type: json
+# jobs.zs.com is an iCIMS Jibe career site; robots.txt allows / with crawl-delay 5.
+request:
+  method: GET
+  url: https://jobs.zs.com/api/jobs?page={page}&limit=100&country=India
+pagination: {kind: page, start: 1, size: 100, max_pages: 10, total_path: totalCount}
+items_path: jobs
+fields:
+  job_id: data.req_id
+  role_title: data.title
+  department: data.category[0]
+  location: data.full_location
+  city: data.city
+  state: data.state
+  country: data.country
+  employment_type: data.employment_type
+  posted_date: data.posted_date
+  closing_date: data.posting_expiry_date
+  description_html: [data.description, data.responsibilities, data.qualifications]
+  apply_url: data.apply_url
+  source_url: data.slug
+templates: {source_url: "https://jobs.zs.com/jobs/{data.slug}?lang=en-us"}
+date_formats: {posted_date: iso, closing_date: iso}

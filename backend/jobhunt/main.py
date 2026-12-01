@@ -1,4 +1,4 @@
-"""FastAPI app. Run with `make backend` (http://localhost:8000/docs for the interactive API)."""
+"""FastAPI app. Run with `make backend` (http://localhost:8427/docs for the interactive API)."""
 
 import logging
 from contextlib import asynccontextmanager
@@ -8,7 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from jobhunt.api import admin, jobs, scheduler
+from jobhunt.api import admin, analytics, feed, jobs, scheduler, scrape_health
 from jobhunt.db import get_session
 from jobhunt.models import Company, Job
 from jobhunt.settings import get_settings
@@ -18,8 +18,8 @@ log = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    if get_settings().scheduler_enabled:
-        scheduler.start()
+    settings = get_settings()
+    scheduler.start(queue=settings.scheduler_enabled, recovery=settings.auto_resume)
     yield
     scheduler.stop()
 
@@ -32,7 +32,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.include_router(jobs.router)
+app.include_router(feed.router)
 app.include_router(admin.router)
+app.include_router(analytics.router)
+app.include_router(scrape_health.router)
 
 
 @app.get("/health")

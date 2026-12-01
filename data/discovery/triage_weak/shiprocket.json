@@ -1,0 +1,63 @@
+{
+ "company": "Shiprocket",
+ "slug": "shiprocket",
+ "verdict": "JSON_API",
+ "platform": null,
+ "board_token": null,
+ "careers_url": "https://careers.shiprocket.in/",
+ "api": {
+  "method": "GET",
+  "url": "https://careers.shiprocket.in/wp-json/wp/v2/jobs?per_page=100&page={page}",
+  "body": null,
+  "items_path": "$",
+  "total_path": null,
+  "paging": "WordPress REST: per_page max 100, page=N; total normally in X-WP-Total/X-WP-TotalPages headers (headers not shown by tool). Only 6 items currently, so one page suffices.",
+  "sample_item": {
+   "id": 19555,
+   "date": "2026-10-19T15:45:14",
+   "date_gmt": "2026-10-19T10:15:14",
+   "slug": "lead-public-relations",
+   "status": "publish",
+   "type": "jobs",
+   "link": "https://careers.shiprocket.in/jobs/lead-public-relations/",
+   "title": {
+    "rendered": "Lead &#8211; Public Relations"
+   },
+   "content": {
+    "rendered": "<p><strong>About the Role</strong></p>..."
+   },
+   "departments": [
+    23
+   ]
+  }
+ },
+ "html": {
+  "list_url": "https://careers.shiprocket.in/",
+  "needs_render": false,
+  "job_link_regex": "^https://careers\\.shiprocket\\.in/jobs/[a-z0-9-]+/$",
+  "job_link_example": "https://careers.shiprocket.in/jobs/lead-public-relations/",
+  "paging": "none; all jobs in section#jobs div.listings (client-side isotope filter by department class)",
+  "job_page_has_jsonld": false,
+  "labelled_fields": {
+   "card": "section#jobs div.listings > div.job (2nd class = department slug, e.g. 'growth-marketing')",
+   "title": "list: div.job h5; job page: section.singleJob .jobMeta h1",
+   "experience": "list: div.job .meta .years small (unlabelled, icon only); job page: label 'Experience range' -> next small strong",
+   "location": "list: div.job .meta .location small (icon only); job page: .jobMeta .contentWrap > p (unlabelled, directly under h1)",
+   "department": "job page: label 'Department' -> small strong",
+   "posted_date": "job page: label 'Job posted on' -> small strong, e.g. 'October 19, 2026'",
+   "employment_type": "job page: label 'Employee Type' -> small strong, e.g. 'permanent'",
+   "description": "job page: div.jobContent",
+   "apply_url": "job page modal form (#form-modal); use job URL",
+   "job_link": "div.job > a[href] ('View Job')"
+  }
+ },
+ "jobs_seen": 6,
+ "india_jobs_seen": 6,
+ "evidence": [
+  "https://careers.shiprocket.in/ (fetch) -> 200, section#jobs with 6 div.job cards: Lead - Public Relations (Gurugram, Haryana, 10-20 years); Senior Devops Engineer - Fastrr (Gurugram); Senior Software Engineer - Backend Developer (Java) - Fastrr (Gurugram); Video Editor - Fastrr; Associate Product Manager / Product Manager - Fastrr; Business Development Manager (Sales) - Fastrr (all Gurugram)",
+  "https://careers.shiprocket.in/jobs/lead-public-relations/ (fetch) -> 200, no JSON-LD JobPosting; labelled Department / Job posted on / Employee Type / Experience range; page links wp-json/wp/v2/jobs/19555",
+  "https://careers.shiprocket.in/wp-json/wp/v2/jobs?per_page=100 (json) -> 200, list of 6 'jobs' posts (id, date, slug, link, title.rendered, content.rendered, departments[ids])",
+  "https://careers.shiprocket.in/jobs/ -> 404 (no archive page)"
+ ],
+ "notes": "Best fit: custom_json GET on the WP REST endpoint, items_path '$', job_id=id, role_title=title.rendered (HTML entities), description_html=content.rendered, source_url=link, posted_date=date_gmt (WP publish date). The REST item does NOT include location or experience (no ACF fields exposed); 'departments' are taxonomy ids (resolvable via /wp-json/wp/v2/departments, not fetched). Location/experience only in HTML (list card or job page). All 6 seen are Gurugram. Apply via on-page modal form or email in page header. Previous generic_browser failure is because job pages have no JobPosting JSON-LD."
+}

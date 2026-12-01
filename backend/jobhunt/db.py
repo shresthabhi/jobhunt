@@ -23,6 +23,9 @@ def make_engine(url: str) -> Engine:
             cur = dbapi_conn.cursor()
             cur.execute("PRAGMA foreign_keys=ON")
             cur.execute("PRAGMA journal_mode=WAL")
+            # the fast and slow scheduler queues are two processes saving at the same time:
+            # wait for the other writer instead of failing with "database is locked"
+            cur.execute("PRAGMA busy_timeout=60000")
             cur.close()
 
     return engine

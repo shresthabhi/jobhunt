@@ -1,0 +1,13 @@
+type: cards
+# All openings are server-rendered on /careers; "Load more" only un-hides collapsed cards.
+list_url: https://www.tothenew.com/careers
+card: div.co-card
+fields:
+  role_title: h3.co-card__title a
+  source_url: {css: "h3.co-card__title a", attr: href}
+  job_id: {css: "h3.co-card__title a", attr: href, regex: '/careers/([^/?#]+)'}
+  employment_type: p.co-card__type
+  location: .co-card__meta-item--location
+  experience: .co-card__meta-item--experience
+detail:
+  description: .jobDescription

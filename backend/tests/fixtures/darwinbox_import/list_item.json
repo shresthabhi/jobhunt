@@ -1,0 +1,71 @@
+{
+ "_id": "6ae061887a4f0143b801b472",
+ "id": "a6ae061884d785",
+ "parent_company_id": "5ee869edb4c92",
+ "designation": "a646b030964278",
+ "department_id": "a638f3a03a22ae",
+ "designation_display_name": "Assistant Manager  Sales - Ultra , Mumbai",
+ "internal_job_code": "AFFLE_958",
+ "employee_type": "5ee878a4b4e95",
+ "employee_sub_type": "",
+ "experience_from": "3",
+ "experience_to": "6",
+ "experience": "3 - 6 Years",
+ "salary_currency": "",
+ "salary_min": "",
+ "salary_max": "",
+ "salary_range": "",
+ "salary_timeframe": "Annual",
+ "officelocation_arr": [
+  "5ee8fa9dd8bed"
+ ],
+ "officelocation_show_arr": "Mumbai, Maharashtra\r, India (AIL_Mum)",
+ "officelocations_area": [
+  "Mumbai, Maharashtra\r, India"
+ ],
+ "officelocations_without_area": [
+  "Mumbai, Maharashtra\r, India"
+ ],
+ "country": "India",
+ "designation_title": "",
+ "created_on": "2026-10-27T08:32:08.000Z",
+ "job_posting": {
+  "careers": {
+   "source": "careers",
+   "from": 1795545000,
+   "to": 1798741799
+  },
+  "refer": {
+   "source": "refer",
+   "from": null,
+   "to": null
+  },
+  "ijp": {
+   "source": "ijp",
+   "from": null,
+   "to": null
+  }
+ },
+ "is_remote": 0,
+ "designation_name": "Manager",
+ "department_name": "Sales & Marketing (SM_AIL_Ultra)",
+ "department_name_only": "Sales & Marketing",
+ "emp_type_name": "Full Time",
+ "emp_sub_type_name": "",
+ "functional_area_name": "",
+ "functional_area": "",
+ "job_tags": [],
+ "jd_summary": "",
+ "legal_entity_ids": [],
+ "posted_on": 1795545000,
+ "designation_name_id": "a63c13e9ce6a4e",
+ "officelocation_show_arr_list": [
+  "Mumbai, Maharashtra, India "
+ ],
+ "locations": "Mumbai, Maharashtra\r, India",
+ "tool_tip_locations": [
+  "Mumbai, Maharashtra, India"
+ ],
+ "designation_title_name": "",
+ "title": "Assistant Manager  Sales - Ultra , Mumbai"
+}

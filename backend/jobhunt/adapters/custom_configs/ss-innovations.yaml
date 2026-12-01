@@ -1,0 +1,22 @@
+type: json
+evidence: >-
+  ssinnovations.com/careers loads its openings from careers.ssistudios.com/api/public/jobs (all jobs in
+  one response; postedAt is an ISO timestamp). Jobs have no individual pages, so the source is the
+  careers page. Found by triage 2026-11-28.
+source_platform: Own site (JSON API)
+request:
+  method: GET
+  url: https://careers.ssistudios.com/api/public/jobs
+items_path: jobs
+fields:
+  job_id: id
+  role_title: title
+  department: department
+  location: location
+  workplace_type: mode
+  employment_type: type
+  experience: experience
+  posted_date: postedAt
+  description_html: [summary, responsibilities, requirements, nice]
+date_formats: {posted_date: iso}
+base_url: https://ssinnovations.com/careers/

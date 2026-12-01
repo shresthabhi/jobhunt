@@ -38,8 +38,16 @@ class LiveProgress:
     """Owned by the scrape process. Mutated in place by the runner and by crawl.progress hooks."""
 
     def __init__(
-        self, run_id: int, *, trigger: str, scope: str | None, concurrency: int, total: int
+        self,
+        run_id: int,
+        *,
+        trigger: str,
+        scope: str | None,
+        concurrency: int,
+        total: int,
+        done: list[dict] | None = None,
     ):
+        """`done`: companies finished by an earlier process of the same run (when resuming)."""
         self.path = snapshot_path(run_id)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.state: dict = {
@@ -56,7 +64,8 @@ class LiveProgress:
             "finished_at": None,
             "total": total,
             "running": {},  # company -> live entry
-            "done": [],  # finished companies, in finish order
+            "done": list(done or []),  # finished companies, in finish order
+            "resumed": bool(done),
         }
         self._stop = asyncio.Event()
 
@@ -85,6 +94,7 @@ class LiveProgress:
 
     def finish(self, row: dict) -> None:
         entry = self.state["running"].pop(row["company_name"], None) or {}
+        row.setdefault("requests", entry.get("requests"))  # also saved to company_runs
         self.state["done"].append(
             {
                 "company": row["company_name"],

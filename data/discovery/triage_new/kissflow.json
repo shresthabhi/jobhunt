@@ -1,0 +1,31 @@
+{
+ "company": "Kissflow",
+ "slug": "kissflow",
+ "verdict": "HTML_CUSTOM",
+ "platform": "HubSpot CMS custom careers site",
+ "board_token": null,
+ "careers_url": "https://careers.kissflow.com/",
+ "api": null,
+ "html": {
+  "list_url": "https://careers.kissflow.com/",
+  "needs_render": false,
+  "job_link_regex": "^https://careers\\.kissflow\\.com/[a-z0-9-]+$ (slug pages; sitemap also lists non-job pages)",
+  "job_link_example": "https://careers.kissflow.com/solution-advisor",
+  "paging": "none seen",
+  "job_page_has_jsonld": false,
+  "labelled_fields": {
+   "title": "page <title> / heading (e.g. 'Solution Advisor')",
+   "experience": "'Experience: 8 - 12 years' on home list card",
+   "location": null
+  }
+ },
+ "jobs_seen": 2,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://kissflow.com/careers/ -> redirects https://careers.kissflow.com/, 200",
+  "https://careers.kissflow.com/ (render) -> 'Open Positions' lists Solution Advisor (Experience: 8-12 yrs) and Client Director (14-18 yrs), 'Explore More' links",
+  "https://careers.kissflow.com/sitemap.xml -> 200, ~47 URLs lastmod 2026-07/08 (stale: includes jobs no longer on home page, e.g. /product-consultant still serves 200)",
+  "https://careers.kissflow.com/solution-advisor -> 200, no JobPosting JSON-LD"
+ ],
+ "notes": "Home list shows only 2 openings; sitemap is stale and unreliable. Tool did not expose card hrefs/CSS selectors; selectors must be confirmed when writing the adapter. No location field seen."
+}

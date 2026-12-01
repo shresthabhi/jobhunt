@@ -1,501 +1,739 @@
 company_name,sector,discovery_status,detected_platform,adapter,status,jobs_returned,last_success_at,error,note,duration_s,checked_at
+3M,"Robotics, automation and engineering",OK,Workday,workday,FAILED,,,AdapterError: HTTP 429 from POST https://3m.wd1.myworkdayjobs.com/wday/cxs/3m/Search/jobs,,,2026-12-01T07:12:56
+3Pillar Global,IT services and business process technology,OK,Lever,lever,OK,0,2026-12-01T14:24:51,,,,2026-12-01T14:24:51
 5paisa,Fintech and financial infrastructure,BLOCKED,,,NO_ADAPTER,,,"bot protection page (title: 'Access Denied', HTTP 403)",,,
-ABB India,"Robotics, automation and engineering",NEEDS_BROWSER,Phenom,phenom,OK,147,2026-11-28T13:44:55,,qcountry=India: 147 listed; 147 jobs,,2026-11-28T13:44:55
-ACKO,Fintech and financial infrastructure,NEEDS_BROWSER,Kula,kula,OK,22,2026-11-28T13:44:55,,22 jobs on https://careers.kula.ai/acko (no server-side country filter),,2026-11-28T13:44:55
-AMD,"Electronics, semiconductors and telecom",FAILED,Workday,workday,FAILED,,,AdapterError: HTTP 422 from POST https://amd.wd1.myworkdayjobs.com/wday/cxs/amd/AMD/jobs,,,2026-11-28T13:44:55
+6sense,"AI, analytics and data infrastructure",OK,Greenhouse,greenhouse,OK,36,2026-12-01T14:25:52,,,,2026-12-01T14:25:52
+ABB India,"Robotics, automation and engineering",NEEDS_BROWSER,Phenom,phenom,OK,104,2026-12-01T14:21:45,,qcountry=India: 104 listed; 104 jobs,,2026-12-01T14:21:45
+ACKO,Fintech and financial infrastructure,NEEDS_BROWSER,Kula,kula,OK,26,2026-12-01T14:16:39,,26 jobs on https://careers.kula.ai/acko (no server-side country filter),,2026-12-01T14:16:39
+AMD,"Electronics, semiconductors and telecom",FAILED,Workday,workday,FAILED,,,AdapterError: HTTP 422 from POST https://amd.wd1.myworkdayjobs.com/wday/cxs/amd/AMD/jobs,,,2026-11-30T08:53:37
 ANI Technologies (Ola Consumer),Consumer internet and digital marketplaces,NEEDS_BROWSER,TurboHire,,NO_ADAPTER,,,platform detected but its jobs JSON endpoint was not captured,,,
-AXISCADES,"Robotics, automation and engineering",NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
+AXISCADES,"Robotics, automation and engineering",NO_CAREERS_PAGE,,html_cards,OK,2,2026-12-01T14:16:39,,2 jobs from 3 cards matching 'div.jobcard-body' on https://www.axiscades.com/jobs/,,2026-12-01T14:16:39
 Aarav Unmanned Systems (Aereo),"Space, drones and geospatial technology",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-Accenture,IT services and business process technology,OK,Workday,workday,FAILED,,,AdapterError: HTTP 429 from POST https://accenture.wd103.myworkdayjobs.com/wday/cxs/accenture/AccentureCareers/jobs,,,2026-11-28T13:44:55
-Access Healthcare,IT services and business process technology,NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 6 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"6 job links on https://www.accesshealthcare.com/careers; 0 pages with schema.org JobPosting, 6 links skipped (no structured job data)",,2026-11-28T13:44:55
+Abnormal AI (Abnormal Security),"AI, analytics and data infrastructure",NEEDS_BROWSER,Greenhouse,greenhouse,NOT_RUN,,,,,,
+Acceldata,"AI, analytics and data infrastructure",OK,Lever,lever,OK,41,2026-12-01T14:25:52,,,,2026-12-01T14:25:52
+Accelya,Enterprise software and SaaS,FAILED,Workday,workday,FAILED,,,AdapterError: HTTP 429 from POST https://accelya.wd103.myworkdayjobs.com/wday/cxs/accelya/Careers/jobs,,,2026-12-01T07:12:56
+Accenture,IT services and business process technology,OK,Workday,workday,FAILED,,,TimeoutError: ,country facet ['locationCountry']; 2000 jobs listed,,2026-11-30T08:53:37
+Access Healthcare,IT services and business process technology,NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 6 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"6 job links on https://www.accesshealthcare.com/careers; 0 pages with schema.org JobPosting, 6 links skipped (no structured job data)",,2026-11-30T08:53:37
 Adda247,Education technology,NEEDS_BROWSER,Custom (HTML),,NO_ADAPTER,,,,,,
 Addverb,"Robotics, automation and engineering",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-Adobe,Enterprise software and SaaS,OK,Workday,workday,OK,56,2026-11-28T13:44:55,,country facet ['locationCountry']; 56 jobs listed,,2026-11-28T13:44:55
-Affle,Enterprise software and SaaS,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://affle.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed | No other source: own careers page only links to Darwinbox (triage 2026-11-28),,,2026-11-28T13:44:55
+Adobe,Enterprise software and SaaS,OK,Workday,workday,FAILED,,2026-11-29T10:24:24,AdapterError: HTTP 429 from POST https://adobe.wd5.myworkdayjobs.com/wday/cxs/adobe/external_experienced/jobs,,,2026-11-30T08:53:37
+Adyen,Fintech and financial infrastructure,OK,Greenhouse,greenhouse,OK,237,2026-12-01T14:25:52,,,,2026-12-01T14:25:52
+Aera Technology,"AI, analytics and data infrastructure",OK,Lever,lever,OK,19,2026-12-01T14:25:52,,,,2026-12-01T14:25:52
+Affle,Enterprise software and SaaS,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://affle.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-11-30T08:53:37
 AgNext Technologies,Agritech and food supply chains,EXTERNAL_BOARD_ONLY,,,NO_ADAPTER,,,no own job board found; links only to external job boards,,,
 Agnikul Cosmos,"Space, drones and geospatial technology",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-AgroStar,Agritech and food supply chains,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://agrostar.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed | No other source: own careers page only links to Darwinbox (triage 2026-11-28),,,2026-11-28T13:44:55
-Amagi,Enterprise software and SaaS,OK,Workable,workable,OK,0,2026-11-28T13:44:55,,,,2026-11-28T13:44:55
+Agoda,Consumer internet and digital marketplaces,BLOCKED,,,NO_ADAPTER,,,"bot protection page (title: 'Just a moment...', HTTP 200)",,,
+AgroStar,Agritech and food supply chains,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://agrostar.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-11-30T08:53:37
+Airbnb,Consumer internet and digital marketplaces,NEEDS_BROWSER,Greenhouse,greenhouse,NOT_RUN,,,,,,
+Allianz Technology,Fintech and financial infrastructure,NEEDS_BROWSER,Phenom,phenom,OK,58,2026-12-01T14:25:52,,qcountry=India: 58 listed; 58 jobs,,2026-12-01T14:25:52
+Amagi,Enterprise software and SaaS,OK,Workable,workable,OK,0,2026-12-01T14:16:39,,,,2026-12-01T14:16:39
 Amara Raja Energy & Mobility,"Climate tech, energy and electric mobility",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-Amazon (India marketplace and AWS),Consumer internet and digital marketplaces,OK,Custom (JSON API),custom_json,OK,1999,2026-11-28T13:44:55,,1999 items (API total 1999),,2026-11-28T13:44:55
+Amazon (India marketplace and AWS),Consumer internet and digital marketplaces,OK,Custom (JSON API),custom_json,OK,1991,2026-12-01T14:16:39,,1991 items (API total 1991),,2026-12-01T14:16:39
 Amber Enterprises India,"Electronics, semiconductors and telecom",EXTERNAL_BOARD_ONLY,,,NO_ADAPTER,,,no own job board found; links only to external job boards,,,
-Amdocs,Enterprise software and SaaS,OK,Eightfold,eightfold,OK,10,2026-11-28T13:44:55,,location='India': 10 listed; 10 unique positions,,2026-11-28T13:44:55
+Amdocs,Enterprise software and SaaS,OK,Eightfold,eightfold,OK,9,2026-12-01T14:16:39,,location='India': 9 listed; 9 unique positions,,2026-12-01T14:16:39
+American Express,Fintech and financial infrastructure,NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
+Ameriprise Financial,Fintech and financial infrastructure,OK,Workday,workday,FAILED,,,TimeoutError: ,country facet ['locationCountry']; 32 jobs listed,,2026-12-01T07:12:56
+Analog Devices,"Electronics, semiconductors and telecom",OK,Workday,workday,FAILED,,,AdapterError: HTTP 429 from POST https://analogdevices.wd1.myworkdayjobs.com/wday/cxs/analogdevices/External/jobs,,,2026-12-01T07:12:56
 Ananth Technologies,"Space, drones and geospatial technology",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
+Anchanto,Logistics and supply chain technology,FAILED,Greenhouse,greenhouse,FAILED,,,AdapterError: HTTP 404 from https://boards-api.greenhouse.io/v1/boards/anchanto/jobs?content=true,,,2026-12-01T14:16:39
 Angel One,Fintech and financial infrastructure,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-Apna,Consumer internet and digital marketplaces,NEEDS_BROWSER,Workable,workable,OK,124,2026-11-28T20:32:07,,,,2026-11-28T20:32:07
+Anthropic,"AI, analytics and data infrastructure",OK,Greenhouse,greenhouse,OK,630,2026-12-01T14:25:52,,,,2026-12-01T14:25:52
+Apna,Consumer internet and digital marketplaces,NEEDS_BROWSER,Workable,workable,OK,124,2026-12-01T14:21:45,,,,2026-12-01T14:21:45
 Appknox,"AI, analytics and data infrastructure",NEEDS_BROWSER,Custom (HTML),,NO_ADAPTER,,,,,,
-Apple,"Electronics, semiconductors and telecom",NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 68 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"68 job links on https://www.apple.com/careers/in/; 0 pages with schema.org JobPosting, 68 links skipped (no structured job data)",,2026-11-28T13:44:55
+Apple,"Electronics, semiconductors and telecom",NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 17 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"17 job links on https://www.apple.com/careers/in/; 0 pages with schema.org JobPosting, 17 links skipped (no structured job data)",,2026-11-30T08:53:37
+Applied Materials,"Electronics, semiconductors and telecom",OK,Workday,workday,FAILED,,,AdapterError: HTTP 429 from POST https://amat.wd1.myworkdayjobs.com/wday/cxs/amat/External/jobs,,,2026-12-01T07:12:56
 Appsmith,"AI, analytics and data infrastructure",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
 Aprecomm,"Electronics, semiconductors and telecom",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-Aquaconnect,Agritech and food supply chains,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
+Aquaconnect,Agritech and food supply chains,FAILED,,html_cards,OK,4,2026-12-01T14:18:24,,4 jobs from 4 cards matching '#open-positions .accordion-body' on https://aquaconnect.blue/careers.html,,2026-12-01T14:18:24
+Arctera (ex-Veritas InfoScale/Insight),Enterprise software and SaaS,FAILED,,,NO_ADAPTER,,,discovery timed out after 300s,,,
 Arista Networks,"Electronics, semiconductors and telecom",BLOCKED,,,NO_ADAPTER,,,"bot protection page (title: 'Client Challenge', HTTP 200)",,,
-Arm,"Electronics, semiconductors and telecom",NEEDS_BROWSER,iCIMS,generic_browser,OK,446,2026-11-28T20:32:07,,446 job links on https://careers.arm.com/search-jobs (+30 more list pages); 446 pages with schema.org JobPosting,,2026-11-28T20:32:07
+Arm,"Electronics, semiconductors and telecom",NEEDS_BROWSER,iCIMS,generic_browser,OK,422,2026-12-01T14:21:45,,422 job links on https://careers.arm.com/search-jobs (+29 more list pages); 422 pages with schema.org JobPosting,,2026-12-01T14:21:45
 Arya.ag,Agritech and food supply chains,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
 Arya.ai,"AI, analytics and data infrastructure",EXTERNAL_BOARD_ONLY,,,NO_ADAPTER,,,no own job board found; links only to external job boards,,,
-Aspire Systems,IT services and business process technology,NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 10 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"10 job links on https://www.aspiresys.com/openings; 0 pages with schema.org JobPosting, 10 links skipped (no structured job data)",,2026-11-28T13:44:55
-Asteria Aerospace,"Space, drones and geospatial technology",OK,Keka,keka,OK,3,2026-11-28T13:44:55,,3 active jobs (no server-side location filter); salary hidden on portal,,2026-11-28T13:44:55
+Aspire Systems,IT services and business process technology,NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 10 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"10 job links on https://www.aspiresys.com/openings; 0 pages with schema.org JobPosting, 10 links skipped (no structured job data)",,2026-11-30T08:53:37
+Asteria Aerospace,"Space, drones and geospatial technology",OK,Keka,keka,OK,4,2026-12-01T14:18:24,,4 active jobs (no server-side location filter); salary hidden on portal,,2026-12-01T14:18:24
 Astra Microwave Products,"Space, drones and geospatial technology",FAILED,,,NO_ADAPTER,,,discovery timed out after 300s,,,
-Astrome,"Electronics, semiconductors and telecom",OK,Workable,workable,OK,8,2026-11-28T13:44:55,,,,2026-11-28T13:44:55
+Astrome,"Electronics, semiconductors and telecom",OK,Workable,workable,OK,10,2026-12-01T14:18:24,,,,2026-12-01T14:18:24
 Ather Energy,"Climate tech, energy and electric mobility",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-Ati Motors,"Robotics, automation and engineering",NEEDS_BROWSER,Keka,keka,FAILED,,,AdapterError: Keka tenant 'atimotors' does not exist (https://atimotors.keka.com/careers/Content/TenantNotFound.html),,,2026-11-28T13:44:55
-Atlan,"AI, analytics and data infrastructure",OK,Ashby,ashby,OK,8,2026-11-28T13:44:55,,,,2026-11-28T13:44:55
-Atlassian,Enterprise software and SaaS,NEEDS_BROWSER,iCIMS,custom_json,OK,218,2026-11-28T20:32:07,,218 items,,2026-11-28T20:32:07
-Attero,"Climate tech, energy and electric mobility",OK,Keka,keka,OK,104,2026-11-28T13:44:55,,104 active jobs (no server-side location filter); salary hidden on portal,,2026-11-28T13:44:55
+Ati Motors,"Robotics, automation and engineering",NEEDS_BROWSER,Keka,keka,FAILED,,,AdapterError: Keka tenant 'atimotors' does not exist (https://atimotors.keka.com/careers/Content/TenantNotFound.html),,,2026-11-30T08:53:37
+Atlan,"AI, analytics and data infrastructure",OK,Ashby,ashby,OK,8,2026-12-01T14:18:24,,,,2026-12-01T14:18:24
+Atlassian,Enterprise software and SaaS,NEEDS_BROWSER,iCIMS,custom_json,OK,225,2026-12-01T14:18:24,,225 items,,2026-12-01T14:18:24
+Attero,"Climate tech, energy and electric mobility",OK,Keka,keka,OK,106,2026-12-01T14:18:24,,106 active jobs (no server-side location filter); salary hidden on portal,,2026-12-01T14:18:24
 Aurionpro Solutions,IT services and business process technology,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
+Autodesk,Enterprise software and SaaS,FAILED,,,NO_ADAPTER,,,discovery timed out after 300s,,,
+AutomationEdge,"AI, analytics and data infrastructure",NEEDS_BROWSER,Custom (HTML),html_cards,NOT_RUN,,,,,,
+Avalara,Enterprise software and SaaS,NEEDS_BROWSER,CareerPuck,custom_json,NOT_RUN,,,platform detected but its jobs JSON endpoint was not captured,,,
 Avalon Technologies,"Electronics, semiconductors and telecom",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
 "AvenuesAI (CCAvenue, formerly Infibeam Avenues)",Fintech and financial infrastructure,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-Axtria,"AI, analytics and data infrastructure",NEEDS_BROWSER,JazzHR,jazzhr,OK,48,2026-11-28T19:56:25,,,,2026-11-28T19:56:25
+Axtria,"AI, analytics and data infrastructure",NEEDS_BROWSER,JazzHR,jazzhr,OK,50,2026-12-01T14:18:24,,,,2026-12-01T14:18:24
 Aye Finance,Fintech and financial infrastructure,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
+BMC Software,Enterprise software and SaaS,NEEDS_BROWSER,Custom (HTML),html_cards,NOT_RUN,,,,,,
+BNY,Fintech and financial infrastructure,OK,Oracle HCM,oracle_hcm,OK,116,2026-12-01T16:38:52,,location facet India=116 of 1190 on board,,2026-12-01T16:38:52
+Bajaj Finserv,Fintech and financial infrastructure,NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
 Banyan Nation,"Climate tech, energy and electric mobility",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
+Barclays,Fintech and financial infrastructure,FAILED,,,NO_ADAPTER,,,discovery timed out after 300s,,,
 Battery Smart,"Climate tech, energy and electric mobility",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
 Bellatrix Aerospace,"Space, drones and geospatial technology",NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
 Bharat Electronics,"Space, drones and geospatial technology",NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
-BharatPe,Fintech and financial infrastructure,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://bharatpe.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed | No other source: own careers page only links to Darwinbox (triage 2026-11-28),,,2026-11-28T13:44:55
+BharatPe,Fintech and financial infrastructure,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://bharatpe.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-11-30T08:53:37
 Bharti Airtel,"Electronics, semiconductors and telecom",FAILED,,,NO_ADAPTER,,,careers page link failed to load (https://www.airtel.in/careers/?icid=footer: navigation timeout after 30s),,,
-BigBasket,Consumer internet and digital marketplaces,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://bigbasket.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed | No other source: own careers page only links to Darwinbox (triage 2026-11-28),,,2026-11-28T13:44:55
+BigBasket,Consumer internet and digital marketplaces,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://bigbasket.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-11-30T08:53:37
 BigHaat,Agritech and food supply chains,NEEDS_BROWSER,Custom (HTML),,NO_ADAPTER,,,,,,
+Bijak,Agritech and food supply chains,,,,NO_ADAPTER,,,,,,
 BillDesk,Fintech and financial infrastructure,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-Birlasoft,IT services and business process technology,NEEDS_BROWSER,SAP SuccessFactors,successfactors,OK,534,2026-11-28T13:44:55,,search pages: 590 listed; 534 after country filter on list location,,2026-11-28T13:44:55
+Birlasoft,IT services and business process technology,NEEDS_BROWSER,SAP SuccessFactors,successfactors,OK,478,2026-12-01T14:21:45,,search pages: 514 listed; 478 after country filter on list location,,2026-12-01T14:21:45
+Bitwise,IT services and business process technology,OK,Custom (JSON API),,NO_ADAPTER,,,,,,
 Bizom,Enterprise software and SaaS,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
 Bizongo,Consumer internet and digital marketplaces,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-Black Box,IT services and business process technology,OK,Oracle HCM,oracle_hcm,OK,143,2026-11-28T13:44:55,,location facet India=143 of 383 on board,,2026-11-28T13:44:55
+Black Box,IT services and business process technology,OK,Oracle HCM,oracle_hcm,OK,133,2026-12-01T14:21:45,,location facet India=133 of 372 on board,,2026-12-01T14:21:45
 BlackBuck (Zinka Logistics),Logistics and supply chain technology,NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
-Bolt.Earth,"Climate tech, energy and electric mobility",OK,Keka,keka,OK,4,2026-11-28T13:44:55,,4 active jobs (no server-side location filter); salary hidden on portal,,2026-11-28T13:44:55
-Bosch India,"Robotics, automation and engineering",OK,Custom (JSON API),custom_json,FAILED,,,AdapterError: HTTP 401 from https://bosch-i3-caas-api.e-spirit.cloud/bosch-i3-prod/bosch-de.jobs.content/?count&filter=%7B%22location.country%22%3A%22in%22%7D&page={page}&pagesize=100,,,2026-11-28T13:44:55
+BlackRock,Fintech and financial infrastructure,NEEDS_BROWSER,Workday,workday,OK,40,2026-12-01T14:46:41,,"3 location facet values matching ['India']; first run: details for all jobs; 40 jobs listed, 40 fetched, 40 kept; 35 without details (HTTP 429)",,2026-12-01T14:46:41
+Blowhorn,Logistics and supply chain technology,,,,NO_ADAPTER,,,,,,
+Boeing,"Robotics, automation and engineering",FAILED,,,NO_ADAPTER,,,discovery timed out after 300s,,,
+Bolt.Earth,"Climate tech, energy and electric mobility",OK,Keka,keka,OK,4,2026-12-01T14:18:24,,4 active jobs (no server-side location filter); salary hidden on portal,,2026-12-01T14:18:24
+Bosch India,"Robotics, automation and engineering",OK,Custom (JSON API),custom_json,FAILED,,,AdapterError: HTTP 401 from https://bosch-i3-caas-api.e-spirit.cloud/bosch-i3-prod/bosch-de.jobs.content/?count&filter=%7B%22location.country%22%3A%22in%22%7D&page={page}&pagesize=100,,,2026-11-30T08:53:37
 Brillio,IT services and business process technology,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-BrowserStack,Enterprise software and SaaS,OK,Workday,workday,FAILED,,2026-11-27T20:56:38,AdapterError: HTTP 429 from POST https://browserstack.wd3.myworkdayjobs.com/wday/cxs/browserstack/External/jobs,,,2026-11-28T13:44:55
-C5i (formerly Course5 Intelligence),"AI, analytics and data infrastructure",OK,Custom (JSON API),custom_json,FAILED,,,AdapterError: HTTP 400 from https://www.c5i.ai/wp-admin/admin-ajax.php,,,2026-11-28T13:44:55
-CARS24,Consumer internet and digital marketplaces,OK,Keka,keka,OK,7,2026-11-28T13:44:55,,7 active jobs (no server-side location filter); salary hidden on portal,,2026-11-28T13:44:55
+Broadcom,"Electronics, semiconductors and telecom",OK,Workday,workday,FAILED,,,TimeoutError: ,5 location facet values matching ['India']; 74 jobs listed,,2026-12-01T07:12:56
+BrowserStack,Enterprise software and SaaS,OK,Workday,workday,OK,28,2026-11-30T08:53:37,,4 location facet values matching ['India']; 28 jobs listed,,2026-11-30T08:53:37
+Bureau,Fintech and financial infrastructure,,Ashby,ashby,OK,19,2026-12-01T14:18:24,,,,2026-12-01T14:18:24
+C5i (formerly Course5 Intelligence),"AI, analytics and data infrastructure",OK,Custom (JSON API),custom_json,FAILED,,,AdapterError: HTTP 400 from https://www.c5i.ai/wp-admin/admin-ajax.php,,,2026-11-30T08:53:37
+CARS24,Consumer internet and digital marketplaces,OK,Keka,keka,OK,10,2026-12-01T14:18:24,,10 active jobs (no server-side location filter); salary hidden on portal,,2026-12-01T14:18:24
+CCTech,"Robotics, automation and engineering",OK,Zoho Recruit,zoho_recruit,OK,11,2026-12-01T14:25:52,,11 jobs on https://cctech.zohorecruit.in/jobs/Careers (0 detail pages fetched; no server-side country filter),,2026-12-01T14:25:52
 CE Info Systems (MapmyIndia),"Space, drones and geospatial technology",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
 CG Power and Industrial Solutions,"Electronics, semiconductors and telecom",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-CRED,Fintech and financial infrastructure,OK,Lever,lever,OK,10,2026-11-28T13:44:55,,,,2026-11-28T13:44:55
-Cadence Design Systems,"Electronics, semiconductors and telecom",OK,Workday,workday,FAILED,,2026-11-27T20:56:38,TimeoutError: ,country facet ['Location_Country']; 209 jobs listed,,2026-11-28T13:44:55
-Capgemini,IT services and business process technology,OK,Custom (JSON API),custom_json,OK,826,2026-11-28T13:44:55,,826 items (API total 826),,2026-11-28T13:44:55
-Capillary Technologies,Enterprise software and SaaS,NEEDS_BROWSER,Trakstar Hire,recruiterbox,OK,2,2026-11-28T19:56:25,,,,2026-11-28T19:56:25
-Captain Fresh,Agritech and food supply chains,NEEDS_BROWSER,Zoho Recruit,zoho_recruit,OK,0,2026-11-28T13:44:55,,0 jobs on https://captainfresh.zohorecruit.com/jobs/Careers (0 detail pages fetched; no server-side country filter),,2026-11-28T13:44:55
-CarDekho Group,Consumer internet and digital marketplaces,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://cardekho.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed | No other source: own careers page only links to Darwinbox (triage 2026-11-28),,,2026-11-28T13:44:55
+CRED,Fintech and financial infrastructure,OK,Lever,lever,OK,12,2026-12-01T14:18:24,,,,2026-12-01T14:18:24
+Cadence Design Systems,"Electronics, semiconductors and telecom",OK,Workday,workday,FAILED,,2026-11-27T20:56:38,AdapterError: HTTP 429 from POST https://cadence.wd1.myworkdayjobs.com/wday/cxs/cadence/External_Careers/jobs,,,2026-11-30T08:53:37
+Calsoft,IT services and business process technology,OK,Custom (JSON API),,NO_ADAPTER,,,,,,
+Capgemini,IT services and business process technology,OK,Custom (JSON API),custom_json,OK,781,2026-12-01T14:18:24,,782 items (API total 782),,2026-12-01T14:18:24
+Capillary Technologies,Enterprise software and SaaS,NEEDS_BROWSER,Trakstar Hire,recruiterbox,OK,2,2026-12-01T14:18:24,,,,2026-12-01T14:18:24
+Captain Fresh,Agritech and food supply chains,NEEDS_BROWSER,Zoho Recruit,zoho_recruit,OK,0,2026-12-01T14:18:24,,0 jobs on https://captainfresh.zohorecruit.com/jobs/Careers (0 detail pages fetched; no server-side country filter),,2026-12-01T14:18:24
+CarDekho Group,Consumer internet and digital marketplaces,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://cardekho.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-11-30T08:53:37
 CarTrade Tech,Consumer internet and digital marketplaces,NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
-Carbon Clean,"Climate tech, energy and electric mobility",OK,Workable,workable,OK,4,2026-11-28T13:44:55,,,,2026-11-28T13:44:55
-Cashfree Payments,Fintech and financial infrastructure,NEEDS_BROWSER,Kula,kula,OK,34,2026-11-28T13:44:55,,34 jobs on https://careers.kula.ai/cashfree (no server-side country filter),,2026-11-28T13:44:55
+Carbon Clean,"Climate tech, energy and electric mobility",OK,Workable,workable,OK,4,2026-12-01T14:18:24,,,,2026-12-01T14:18:24
+Cashfree Payments,Fintech and financial infrastructure,NEEDS_BROWSER,Kula,kula,OK,35,2026-12-01T14:18:24,,35 jobs on https://careers.kula.ai/cashfree (no server-side country filter),,2026-12-01T14:18:24
+Caterpillar,"Robotics, automation and engineering",OK,Workday,workday,FAILED,,,AdapterError: HTTP 429 from POST https://cat.wd5.myworkdayjobs.com/wday/cxs/cat/CaterpillarCareers/jobs,,,2026-12-01T14:46:41
 Centum Electronics,"Electronics, semiconductors and telecom",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
 Chalo,Consumer internet and digital marketplaces,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
 ChargeZone,"Climate tech, energy and electric mobility",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
 Chargebee,Enterprise software and SaaS,FAILED,,,NO_ADAPTER,,,discovery timed out after 300s,,,
-Cisco,"Electronics, semiconductors and telecom",NEEDS_BROWSER,Phenom,phenom,OK,318,2026-11-28T13:44:55,,qcountry=India: 318 listed; 318 jobs,,2026-11-28T13:44:55
-CitiusTech,IT services and business process technology,OK,RippleHire,ripplehire,OK,34,2026-11-28T19:56:25,,,,2026-11-28T19:56:25
+Ciena,"Electronics, semiconductors and telecom",OK,Workday,workday,OK,11,2026-12-01T07:12:56,,country facet ['Location_Country']; 11 jobs listed,,2026-12-01T07:12:56
+Cisco,"Electronics, semiconductors and telecom",NEEDS_BROWSER,Phenom,phenom,OK,348,2026-12-01T14:49:01,,qcountry=India: 348 listed; 348 jobs,,2026-12-01T14:49:01
+Citi,Fintech and financial infrastructure,OK,Eightfold,,NO_ADAPTER,,,,,,
+CitiusTech,IT services and business process technology,OK,RippleHire,ripplehire,OK,34,2026-12-01T14:18:24,,,,2026-12-01T14:18:24
+CityMall,Consumer internet and digital marketplaces,NEEDS_BROWSER,Custom (HTML),,NO_ADAPTER,,,,,,
+Clarivate,"AI, analytics and data infrastructure",FAILED,,,NO_ADAPTER,,,discovery timed out after 300s,,,
 Classplus,Education technology,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-CleanMax,"Climate tech, energy and electric mobility",OK,Keka,keka,OK,38,2026-11-28T13:44:55,,38 active jobs (no server-side location filter); salary hidden on portal,,2026-11-28T13:44:55
-Clear,Enterprise software and SaaS,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://clear.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed | No other source: own careers page only links to Darwinbox (triage 2026-11-28),,,2026-11-28T13:44:55
-CleverTap,Enterprise software and SaaS,NEEDS_BROWSER,Kula,kula,OK,23,2026-11-28T13:44:55,,23 jobs on https://careers.kula.ai/clevertap (no server-side country filter),,2026-11-28T13:44:55
-CloudSEK,"AI, analytics and data infrastructure",OK,Greenhouse,greenhouse,OK,18,2026-11-28T13:44:55,,,,2026-11-28T13:44:55
-Cloudflare,"AI, analytics and data infrastructure",OK,Greenhouse,greenhouse,OK,532,2026-11-28T13:44:55,,,,2026-11-28T13:44:55
-CoRover,"AI, analytics and data infrastructure",NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 4 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"4 job links on https://corover.ai/company/careers; 0 pages with schema.org JobPosting, 4 links skipped (no structured job data)",,2026-11-28T13:44:55
-Coforge (including Encora and Cigniti),IT services and business process technology,FAILED,Zwayam,zwayam,OK,146,2026-11-28T20:32:07,,,,2026-11-28T20:32:07
-Cognizant,IT services and business process technology,NEEDS_BROWSER,Custom (HTML),generic_browser,OK,10,2026-11-28T13:44:55,,"11 job links on https://careers.cognizant.com/india-en/jobs/; 10 pages with schema.org JobPosting, 1 links skipped (no structured job data)",,2026-11-28T13:44:55
+CleanMax,"Climate tech, energy and electric mobility",OK,Keka,keka,OK,38,2026-12-01T14:18:24,,38 active jobs (no server-side location filter); salary hidden on portal,,2026-12-01T14:18:24
+Clear,Enterprise software and SaaS,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://clear.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-11-30T08:53:37
+CleverTap,Enterprise software and SaaS,NEEDS_BROWSER,Kula,kula,OK,23,2026-12-01T14:18:24,,23 jobs on https://careers.kula.ai/clevertap (no server-side country filter),,2026-12-01T14:18:24
+Cloud Software Group (TIBCO),Enterprise software and SaaS,OK,Workday,workday,OK,1,2026-12-01T07:12:56,,country facet ['locationCountry']; 1 jobs listed,,2026-12-01T07:12:56
+CloudSEK,"AI, analytics and data infrastructure",OK,Greenhouse,greenhouse,OK,18,2026-12-01T14:18:24,,,,2026-12-01T14:18:24
+Cloudflare,"AI, analytics and data infrastructure",OK,Greenhouse,greenhouse,OK,536,2026-12-01T17:54:27,,,,2026-12-01T17:54:27
+Cloudphysician,Healthtech and medical devices,,,,NO_ADAPTER,,,,,,
+CoRover,"AI, analytics and data infrastructure",NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 4 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"4 job links on https://corover.ai/company/careers; 0 pages with schema.org JobPosting, 4 links skipped (no structured job data)",,2026-11-30T08:53:37
+Coding Ninjas,Education technology,NEEDS_BROWSER,Keka,keka,OK,0,2026-12-01T14:25:52,,0 active jobs (no server-side location filter); salary hidden on portal,,2026-12-01T14:25:52
+Coditas,IT services and business process technology,NEEDS_BROWSER,Custom (HTML),custom_json,NOT_RUN,,,,,,
+Coforge (including Encora and Cigniti),IT services and business process technology,FAILED,Zwayam,zwayam,OK,144,2026-12-01T14:18:24,,,,2026-12-01T14:18:24
+Cognizant,IT services and business process technology,NEEDS_BROWSER,Custom (HTML),generic_browser,OK,10,2026-12-01T14:49:01,,"11 job links on https://careers.cognizant.com/india-en/jobs/; 10 pages with schema.org JobPosting, 1 links skipped (no structured job data)",,2026-12-01T14:49:01
 Cohesity,"AI, analytics and data infrastructure",BLOCKED,,,NO_ADAPTER,,,"bot protection page (title: 'Access Denied', HTTP 403)",,,
 CoinDCX,Fintech and financial infrastructure,BLOCKED,,,NO_ADAPTER,,,"bot protection page (title: 'Just a moment...', HTTP 403)",,,
-CoinSwitch,Fintech and financial infrastructure,NEEDS_BROWSER,Recruiterflow,recruiterflow,OK,6,2026-11-28T19:56:27,,,,2026-11-28T19:56:27
+CoinSwitch,Fintech and financial infrastructure,NEEDS_BROWSER,Recruiterflow,recruiterflow,OK,6,2026-12-01T14:18:24,,,,2026-12-01T14:18:24
+Collegedunia,Education technology,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
+Composio,"AI, analytics and data infrastructure",,Ashby,ashby,OK,29,2026-12-01T14:18:24,,,,2026-12-01T14:18:24
 Comviva,Enterprise software and SaaS,NEEDS_BROWSER,Ceipal,,NO_ADAPTER,,,platform detected but its jobs JSON endpoint was not captured,,,
-Cropin,Agritech and food supply chains,NEEDS_BROWSER,Keka,keka,OK,0,2026-11-28T13:44:55,,0 active jobs (no server-side location filter); salary hidden on portal,,2026-11-28T13:44:55
-CrowdStrike,"AI, analytics and data infrastructure",OK,Workday,workday,OK,24,2026-11-28T13:44:55,,country facet ['locationCountry']; 24 jobs listed,,2026-11-28T13:44:55
+Country Delight,Agritech and food supply chains,NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
+Coupa,Enterprise software and SaaS,OK,Lever,lever,OK,38,2026-12-01T14:25:52,,,,2026-12-01T14:25:52
+Coupang,Consumer internet and digital marketplaces,NEEDS_BROWSER,Greenhouse,greenhouse,NOT_RUN,,,,,,
+Credgenics,Fintech and financial infrastructure,,,,NO_ADAPTER,,,,,,
+Crest Data,"AI, analytics and data infrastructure",OK,Custom (JSON API),,NO_ADAPTER,,,,,,
+Cropin,Agritech and food supply chains,NEEDS_BROWSER,Keka,keka,OK,0,2026-12-01T14:18:24,,0 active jobs (no server-side location filter); salary hidden on portal,,2026-12-01T14:18:24
+CrowdStrike,"AI, analytics and data infrastructure",OK,Workday,workday,OK,24,2026-11-30T08:53:37,,country facet ['locationCountry']; 24 jobs listed,,2026-11-30T08:53:37
 CtrlS Datacenters,IT services and business process technology,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-Cyient,"Robotics, automation and engineering",FAILED,Zwayam,zwayam,OK,247,2026-11-28T20:32:07,,,,2026-11-28T20:32:07
-Cyient DLM,"Electronics, semiconductors and telecom",NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 63 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"63 job links on https://careers.cyientdlm.com/jobs/Careers; 0 pages with schema.org JobPosting, 63 links skipped (no structured job data)",,2026-11-28T13:44:55
-CynLr,"Robotics, automation and engineering",NEEDS_BROWSER,Freshteam,freshteam,OK,1,2026-11-28T19:56:25,,,,2026-11-28T19:56:25
-Darwinbox,Enterprise software and SaaS,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://dbx.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed | No other source: own careers page only links to Darwinbox (triage 2026-11-28),,,2026-11-28T13:44:55
+Cuemath,Education technology,,,,NO_ADAPTER,,,,,,
+Cult.fit,Consumer internet and digital marketplaces,,,,NO_ADAPTER,,,,,,
+Cummins,"Robotics, automation and engineering",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
+Cvent,Enterprise software and SaaS,NEEDS_BROWSER,iCIMS,custom_json,NOT_RUN,,,platform detected but its jobs JSON endpoint was not captured,,,
+Cybage Software,IT services and business process technology,NEEDS_BROWSER,Custom (HTML),html_cards,NOT_RUN,,,,,,
+Cyient,"Robotics, automation and engineering",FAILED,Zwayam,zwayam,OK,212,2026-12-01T14:19:31,,,,2026-12-01T14:19:31
+Cyient DLM,"Electronics, semiconductors and telecom",NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 64 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"64 job links on https://careers.cyientdlm.com/jobs/Careers; 0 pages with schema.org JobPosting, 64 links skipped (no structured job data)",,2026-11-30T08:53:37
+CynLr,"Robotics, automation and engineering",NEEDS_BROWSER,Freshteam,freshteam,OK,1,2026-12-01T14:19:31,,,,2026-12-01T14:19:31
+Darwinbox,Enterprise software and SaaS,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://dbx.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-11-30T08:53:37
 Dassault Systèmes,Enterprise software and SaaS,FAILED,,,NO_ADAPTER,,,discovery timed out after 300s,,,
-Data Patterns,"Space, drones and geospatial technology",OK,Own site,html_table,OK,13,2026-11-28T23:34:20,,13 rows in table#alternatecolor on https://www.datapatternsindia.com/careers/current-openings.php,,2026-11-28T23:34:20
-Databricks,"AI, analytics and data infrastructure",OK,Greenhouse,greenhouse,OK,889,2026-11-28T13:44:55,,,,2026-11-28T13:44:55
+Data Patterns,"Space, drones and geospatial technology",OK,Own site,html_table,OK,7,2026-12-01T14:19:31,,7 rows in table#alternatecolor on https://www.datapatternsindia.com/careers/current-openings.php,,2026-12-01T14:19:31
+Databricks,"AI, analytics and data infrastructure",OK,Greenhouse,greenhouse,OK,884,2026-12-01T17:54:30,,,,2026-12-01T17:54:30
 Datamatics,IT services and business process technology,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-DeHaat,Agritech and food supply chains,OK,Workable,workable,OK,0,2026-11-28T13:44:55,,,,2026-11-28T13:44:55
+DeHaat,Agritech and food supply chains,OK,Workable,workable,OK,0,2026-12-01T14:19:31,,,,2026-12-01T14:19:31
 Decentro,Fintech and financial infrastructure,EXTERNAL_BOARD_ONLY,,,NO_ADAPTER,,,no own job board found; links only to external job boards,,,
-DeepTek,Healthtech and medical devices,NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 3 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"3 job links on https://www.deeptek.ai/careers; 0 pages with schema.org JobPosting, 3 links skipped (no structured job data)",,2026-11-28T13:44:55
-Delhivery,Logistics and supply chain technology,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://delhivery.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed | No other source: own careers page only links to Darwinbox (triage 2026-11-28),,,2026-11-28T13:44:55
-Dell Technologies,"Electronics, semiconductors and telecom",FAILED,Workday,workday,FAILED,,,AdapterError: HTTP 422 from POST https://dell.wd1.myworkdayjobs.com/wday/cxs/dell/External/jobs,,,2026-11-28T13:44:55
-Delta Electronics India,"Robotics, automation and engineering",NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 10 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"10 job links on https://www.deltaelectronicsindia.com/en-IN/career/career; 0 pages with schema.org JobPosting, 10 links skipped (no structured job data)",,2026-11-28T13:44:55
-Detect Technologies,"Robotics, automation and engineering",OK,Greenhouse,greenhouse,OK,1,2026-11-28T13:44:55,,,,2026-11-28T13:44:55
-Dezerv,Fintech and financial infrastructure,OK,Custom (JSON API),custom_json,OK,19,2026-11-28T13:44:55,,19 items,,2026-11-28T13:44:55
-Dhan,Fintech and financial infrastructure,OK,Keka,keka,OK,32,2026-11-28T13:44:55,,32 active jobs (no server-side location filter); salary hidden on portal,,2026-11-28T13:44:55
+DeepTek,Healthtech and medical devices,NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 3 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"3 job links on https://www.deeptek.ai/careers; 0 pages with schema.org JobPosting, 3 links skipped (no structured job data)",,2026-11-30T08:53:37
+Delhivery,Logistics and supply chain technology,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://delhivery.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-11-30T08:53:37
+Dell Technologies,"Electronics, semiconductors and telecom",FAILED,Workday,workday,FAILED,,,AdapterError: HTTP 429 from POST https://dell.wd1.myworkdayjobs.com/wday/cxs/dell/External/jobs,,,2026-11-30T08:53:37
+Delta Electronics India,"Robotics, automation and engineering",NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 10 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"10 job links on https://www.deltaelectronicsindia.com/en-IN/career/career; 0 pages with schema.org JobPosting, 10 links skipped (no structured job data)",,2026-11-30T08:53:37
+Detect Technologies,"Robotics, automation and engineering",OK,Greenhouse,greenhouse,OK,2,2026-12-01T17:54:30,,,,2026-12-01T17:54:30
+Deutsche Bank,Fintech and financial infrastructure,OK,Workday,workday,FAILED,,,AdapterError: HTTP 429 from POST https://db.wd3.myworkdayjobs.com/wday/cxs/db/DBWebsite/jobs,,,2026-12-01T07:12:56
+Deutsche Telekom Digital Labs,"Electronics, semiconductors and telecom",FAILED,,,NO_ADAPTER,,,could not load any page (https://dt-dl.in: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://dt-dl.in/; https://www.dt-dl.in: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.dt-dl.in/),,,
+DevRev,Enterprise software and SaaS,,Greenhouse,greenhouse,OK,2,2026-12-01T14:19:31,,,,2026-12-01T14:19:31
+Dezerv,Fintech and financial infrastructure,OK,Custom (JSON API),custom_json,OK,19,2026-12-01T14:19:31,,19 items,,2026-12-01T14:19:31
+Dhan,Fintech and financial infrastructure,OK,Keka,keka,OK,33,2026-12-01T14:19:31,,33 active jobs (no server-side location filter); salary hidden on portal,,2026-12-01T14:19:31
 Dhruva Space,"Space, drones and geospatial technology",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-Digantara,"Space, drones and geospatial technology",NEEDS_BROWSER,Kula,kula,OK,42,2026-11-28T13:44:55,,42 jobs on https://careers.kula.ai/digantara (no server-side country filter),,2026-11-28T13:44:55
-Dixon Technologies,"Electronics, semiconductors and telecom",OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://dixon.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed | No other source: own careers page only links to Darwinbox (triage 2026-11-28),,,2026-11-28T13:44:55
-Doceree,Healthtech and medical devices,NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 24 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"24 job links on https://doceree.com/careers; 0 pages with schema.org JobPosting, 24 links skipped (no structured job data)",,2026-11-28T13:44:55
-Dozee,Healthtech and medical devices,OK,Lever,lever,OK,32,2026-11-28T13:44:55,,,,2026-11-28T13:44:55
+Digantara,"Space, drones and geospatial technology",NEEDS_BROWSER,Kula,kula,OK,47,2026-12-01T14:19:31,,47 jobs on https://careers.kula.ai/digantara (no server-side country filter),,2026-12-01T14:19:31
+Dixon Technologies,"Electronics, semiconductors and telecom",OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://dixon.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-11-30T08:53:37
+Doceree,Healthtech and medical devices,NEEDS_BROWSER,Own site,html_cards,OK,24,2026-12-01T14:19:31,,"24 jobs from 24 cards matching 'a[class*=""roleCard""]' on https://doceree.com/careers",,2026-12-01T14:19:31
+Dozee,Healthtech and medical devices,OK,Lever,lever,OK,34,2026-12-01T17:54:41,,,,2026-12-01T17:54:41
+Dream Sports,Consumer internet and digital marketplaces,,,,NO_ADAPTER,,,,,,
 Drip Capital,Fintech and financial infrastructure,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-Druva,Enterprise software and SaaS,OK,Greenhouse,greenhouse,OK,24,2026-11-28T13:44:55,,,,2026-11-28T13:44:55
-E2E Networks,IT services and business process technology,NEEDS_BROWSER,Custom (HTML),generic_browser,OK,8,2026-11-28T13:44:55,,"16 job links on https://www.e2enetworks.com/careers/jobs/all; 8 pages with schema.org JobPosting, 8 links skipped (no structured job data)",,2026-11-28T13:44:55
+Druva,Enterprise software and SaaS,OK,Greenhouse,greenhouse,OK,17,2026-12-01T17:54:41,,,,2026-12-01T17:54:41
+E2E Networks,IT services and business process technology,NEEDS_BROWSER,Custom (HTML),generic_browser,OK,8,2026-12-01T14:21:45,,"16 job links on https://www.e2enetworks.com/careers/jobs/all; 8 pages with schema.org JobPosting, 8 links skipped (no structured job data)",,2026-12-01T14:21:45
+E42.ai,"AI, analytics and data infrastructure",NEEDS_BROWSER,Custom (HTML),custom_json,NOT_RUN,,,,,,
 EKA Mobility,"Climate tech, energy and electric mobility",NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
 EPAM Systems,IT services and business process technology,OK,Custom (JSON API),,NO_ADAPTER,,,,,,
 ESDS Software Solution,IT services and business process technology,BLOCKED,,,NO_ADAPTER,,,"bot protection page (title: 'Just a moment...', HTTP 403)",,,
-EXL,IT services and business process technology,OK,Oracle HCM,oracle_hcm,OK,2053,2026-11-28T13:44:55,,location facet India=2053 of 2490 on board,,2026-11-28T13:44:55
+EXL,IT services and business process technology,OK,Oracle HCM,oracle_hcm,OK,1901,2026-12-01T14:51:07,,location facet India=1901 of 2330 on board,,2026-12-01T14:51:07
+Easebuzz,Fintech and financial infrastructure,NEEDS_BROWSER,Trakstar Hire,recruiterbox,OK,35,2026-12-01T14:25:52,,,,2026-12-01T14:25:52
 Easy Trip Planners (EaseMyTrip),Consumer internet and digital marketplaces,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-Ecozen,Agritech and food supply chains,NEEDS_BROWSER,Own site,generic_browser,OK,31,2026-11-28T22:47:44,,31 job links on https://www.ecozensolutions.com/careers (+3 more list pages); 31 pages with schema.org JobPosting,,2026-11-28T22:47:44
-Educational Initiatives,Education technology,FAILED,Zoho Recruit,zoho_recruit,OK,2,2026-11-28T20:32:07,,2 jobs on https://talent.ei-india.com/jobs/Careers (2 detail pages fetched; no server-side country filter),,2026-11-28T20:32:07
-Eka Care,Healthtech and medical devices,OK,Keka,keka,OK,23,2026-11-28T13:44:55,,23 active jobs (no server-side location filter); salary hidden on portal,,2026-11-28T13:44:55
-Elastic,"AI, analytics and data infrastructure",OK,Greenhouse,greenhouse,OK,369,2026-11-28T13:44:55,,,,2026-11-28T13:44:55
-ElasticRun,Consumer internet and digital marketplaces,FAILED,PeopleStrong,peoplestrong,OK,0,2026-11-28T20:32:07,,,,2026-11-28T20:32:07
-Emeritus,Education technology,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://emeritus.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-11-28T13:44:55
-Emerson,"Robotics, automation and engineering",FAILED,Workday,workday,FAILED,,,AdapterError: HTTP 422 from POST https://emerson.wd1.myworkdayjobs.com/wday/cxs/emerson/emersoncareers/jobs,,,2026-11-28T13:44:55
-Ericsson,"Electronics, semiconductors and telecom",OK,Eightfold,eightfold,OK,94,2026-11-28T13:44:55,,location='India': 94 listed; 94 unique positions,,2026-11-28T13:44:55
+Eaton,"Robotics, automation and engineering",BLOCKED,,,NO_ADAPTER,,,"bot protection page (title: 'Access Denied', HTTP 403)",,,
+Ecom Express,Logistics and supply chain technology,,,,NO_ADAPTER,,,,,,
+Ecozen,Agritech and food supply chains,NEEDS_BROWSER,Own site,generic_browser,OK,27,2026-12-01T14:51:07,,27 job links on https://www.ecozensolutions.com/careers (+3 more list pages); 27 pages with schema.org JobPosting,,2026-12-01T14:51:07
+Educational Initiatives,Education technology,FAILED,Zoho Recruit,zoho_recruit,OK,2,2026-12-01T14:19:31,,2 jobs on https://talent.ei-india.com/jobs/Careers (2 detail pages fetched; no server-side country filter),,2026-12-01T14:19:31
+Eka Care,Healthtech and medical devices,OK,Keka,keka,OK,23,2026-12-01T14:19:31,,23 active jobs (no server-side location filter); salary hidden on portal,,2026-12-01T14:19:31
+Elastic,"AI, analytics and data infrastructure",OK,Greenhouse,greenhouse,OK,364,2026-12-01T17:54:43,,,,2026-12-01T17:54:43
+ElasticRun,Consumer internet and digital marketplaces,FAILED,PeopleStrong,peoplestrong,OK,0,2026-12-01T14:19:31,,,,2026-12-01T14:19:31
+Ema,"AI, analytics and data infrastructure",OK,Ashby,ashby,OK,39,2026-12-01T14:25:52,,,,2026-12-01T14:25:52
+Emeritus,Education technology,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://emeritus.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-11-30T08:53:37
+Emerson,"Robotics, automation and engineering",FAILED,Workday,workday,FAILED,,,AdapterError: HTTP 422 from POST https://emerson.wd1.myworkdayjobs.com/wday/cxs/emerson/emersoncareers/jobs,,,2026-11-30T08:53:37
+Equinix,"Electronics, semiconductors and telecom",OK,Workday,workday,FAILED,,,AdapterError: HTTP 429 from POST https://equinix.wd1.myworkdayjobs.com/wday/cxs/equinix/External/jobs,,,2026-12-01T07:12:56
+Ericsson,"Electronics, semiconductors and telecom",OK,Eightfold,eightfold,OK,93,2026-12-01T14:19:31,,location='India': 93 listed; 93 unique positions,,2026-12-01T14:19:31
 Eternal (Zomato and Blinkit),Consumer internet and digital marketplaces,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
 Euler Motors,"Climate tech, energy and electric mobility",NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
+Evalueserve,"AI, analytics and data infrastructure",NEEDS_BROWSER,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://lighthouse.darwinbox.com/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-12-01T07:12:56
+Even Healthcare,Healthtech and medical devices,,,,NO_ADAPTER,,,,,,
 Exide Industries,"Climate tech, energy and electric mobility",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-Exotel,Enterprise software and SaaS,NEEDS_BROWSER,Trakstar Hire,recruiterbox,OK,39,2026-11-28T19:56:25,,,,2026-11-28T19:56:25
-Exponent Energy,"Climate tech, energy and electric mobility",OK,Keka,keka,OK,1,2026-11-28T13:44:55,,1 active jobs (no server-side location filter); salary hidden on portal,,2026-11-28T13:44:55
+Exotel,Enterprise software and SaaS,NEEDS_BROWSER,Trakstar Hire,recruiterbox,OK,39,2026-12-01T14:19:31,,,,2026-12-01T14:19:31
+Expedia Group,Consumer internet and digital marketplaces,EXTERNAL_BOARD_ONLY,,,NO_ADAPTER,,,no own job board found; links only to external job boards,,,
+Exponent Energy,"Climate tech, energy and electric mobility",OK,Keka,keka,OK,1,2026-12-01T14:19:31,,1 active jobs (no server-side location filter); salary hidden on portal,,2026-12-01T14:19:31
 FANUC India,"Robotics, automation and engineering",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-FarEye,Enterprise software and SaaS,NEEDS_BROWSER,Darwinbox,darwinbox,FAILED,,,AdapterError: HTTP 500 from https://fareye.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main,,,2026-11-28T13:44:55
+FIS,Fintech and financial infrastructure,BLOCKED,,,NO_ADAPTER,,,"bot protection page (title: 'Access Denied', HTTP 403)",,,
+FamPay,Fintech and financial infrastructure,OK,Lever,lever,OK,12,2026-12-01T14:25:52,,,,2026-12-01T14:25:52
+FarEye,Enterprise software and SaaS,NEEDS_BROWSER,Darwinbox,darwinbox,FAILED,,,AdapterError: HTTP 500 from https://fareye.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main,,,2026-11-30T08:53:37
 FarMart,Agritech and food supply chains,EXTERNAL_BOARD_ONLY,,,NO_ADAPTER,,,no own job board found; links only to external job boards,,,
+Fareportal,Consumer internet and digital marketplaces,NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
 Fasal,Agritech and food supply chains,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-Fi Money,Fintech and financial infrastructure,OK,Lever,lever,OK,0,2026-11-28T13:44:55,,,,2026-11-28T13:44:55
-Fibe,Fintech and financial infrastructure,OK,Custom (JSON API),custom_json,OK,6,2026-11-28T13:44:55,,6 items,,2026-11-28T13:44:55
-FinBox,Fintech and financial infrastructure,OK,Custom (JSON API),custom_json,OK,1,2026-11-28T13:44:55,,1 items,,2026-11-28T13:44:55
+Fi Money,Fintech and financial infrastructure,OK,Lever,lever,OK,0,2026-12-01T14:19:31,,,,2026-12-01T14:19:31
+Fibe,Fintech and financial infrastructure,OK,Custom (JSON API),custom_json,OK,6,2026-12-01T14:19:31,,6 items,,2026-12-01T14:19:31
+Fidelity International,Fintech and financial infrastructure,OK,Workday,workday,FAILED,,,AdapterError: HTTP 429 from POST https://fil.wd3.myworkdayjobs.com/wday/cxs/fil/001/jobs,,,2026-12-01T14:46:41
+Fidelity Investments (FMR),Fintech and financial infrastructure,OK,Workday,workday,FAILED,,,AdapterError: HTTP 429 from POST https://fmr.wd1.myworkdayjobs.com/wday/cxs/fmr/FidelityCareers/jobs,,,2026-12-01T14:46:41
+FinBox,Fintech and financial infrastructure,OK,Custom (JSON API),custom_json,OK,1,2026-12-01T14:19:31,,1 items,,2026-12-01T14:19:31
 FirstCry,Consumer internet and digital marketplaces,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-Firstsource Solutions,IT services and business process technology,NEEDS_BROWSER,SAP SuccessFactors,successfactors,OK,69,2026-11-28T13:44:55,,search pages: 176 listed; 69 after country filter on list location,,2026-11-28T13:44:55
-Fiserv,Enterprise software and SaaS,OK,Workday,workday,OK,58,2026-11-28T13:44:55,,5 location facet values matching ['India']; 58 jobs listed,,2026-11-28T13:44:55
+Firstsource Solutions,IT services and business process technology,NEEDS_BROWSER,SAP SuccessFactors,successfactors,OK,51,2026-12-01T14:19:31,,search pages: 143 listed; 51 after country filter on list location,,2026-12-01T14:19:31
+Fiserv,Enterprise software and SaaS,OK,Workday,workday,OK,57,2026-11-30T08:53:37,,5 location facet values matching ['India']; 57 jobs listed,,2026-11-30T08:53:37
+Fivetran,"AI, analytics and data infrastructure",OK,Greenhouse,greenhouse,OK,185,2026-12-01T14:25:52,,,,2026-12-01T14:25:52
 Fleetx,Enterprise software and SaaS,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-Flex,"Electronics, semiconductors and telecom",OK,Workday,workday,OK,39,2026-11-28T13:44:55,,country facet ['Location_Country']; 39 jobs listed,,2026-11-28T13:44:55
-FlexiLoans,Fintech and financial infrastructure,NEEDS_BROWSER,Klimb,klimb,OK,3,2026-11-28T19:56:27,,,,2026-11-28T19:56:27
+Flex,"Electronics, semiconductors and telecom",OK,Workday,workday,OK,27,2026-11-30T08:53:37,,country facet ['Location_Country']; 27 jobs listed,,2026-11-30T08:53:37
+FlexiLoans,Fintech and financial infrastructure,NEEDS_BROWSER,Klimb,klimb,OK,3,2026-12-01T14:19:31,,,,2026-12-01T14:19:31
 Flipkart (including Myntra and Cleartrip),Consumer internet and digital marketplaces,NEEDS_BROWSER,TurboHire,,NO_ADAPTER,,,platform detected but its jobs JSON endpoint was not captured,,,
-Forbes Marshall,"Robotics, automation and engineering",NEEDS_BROWSER,Custom (HTML),generic_browser,OK,3,2026-11-28T13:44:55,,3 job links on https://www.forbesmarshall.com/career-demo/; 3 pages with schema.org JobPosting,,2026-11-28T13:44:55
+Forbes Marshall,"Robotics, automation and engineering",NEEDS_BROWSER,Custom (HTML),generic_browser,OK,3,2026-12-01T16:38:52,,3 job links on https://www.forbesmarshall.com/career-demo/; 3 pages with schema.org JobPosting,,2026-12-01T16:38:52
 Fortinet,"AI, analytics and data infrastructure",BLOCKED,,,NO_ADAPTER,,,robots.txt: Disallow rule in https://www.fortinet.com/robots.txt,,,
 Forus Health,Healthtech and medical devices,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
 Fourth Partner Energy,"Climate tech, energy and electric mobility",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
 Foxconn,"Electronics, semiconductors and telecom",NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
-Fractal Analytics,"AI, analytics and data infrastructure",OK,Workday,workday,OK,72,2026-11-28T13:44:55,,8 location facet values matching ['India']; 72 jobs listed,,2026-11-28T13:44:55
+Fractal Analytics,"AI, analytics and data infrastructure",OK,Workday,workday,OK,68,2026-11-30T08:53:37,,8 location facet values matching ['India']; 68 jobs listed,,2026-11-30T08:53:37
 Freight Tiger,Logistics and supply chain technology,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-Freshworks,Enterprise software and SaaS,BLOCKED,SmartRecruiters,smartrecruiters,OK,36,2026-11-28T13:44:55,,36 job links reachable without the API,,2026-11-28T13:44:55
-Fynd,Enterprise software and SaaS,OK,Custom (JSON API),custom_json,OK,63,2026-11-28T13:44:55,,63 items,,2026-11-28T13:44:55
+Freshworks,Enterprise software and SaaS,BLOCKED,SmartRecruiters,smartrecruiters,OK,34,2026-12-01T14:20:17,,34 job links reachable without the API; closing skipped: adapter result marked partial,,2026-12-01T14:20:17
+Fynd,Enterprise software and SaaS,OK,Custom (JSON API),custom_json,OK,61,2026-12-01T14:20:17,,61 items,,2026-12-01T14:20:17
+GE HealthCare,Healthtech and medical devices,OK,Workday,workday,OK,165,2026-12-01T16:29:10,,"22 location facet values matching ['India']; first run: details for all jobs; 165 jobs listed, 165 fetched, 165 kept; 135 without details (HTTP 429)",,2026-12-01T16:29:10
 GPS Renewables,"Climate tech, energy and electric mobility",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
+GS Lab (GAVS),IT services and business process technology,BLOCKED,,,NO_ADAPTER,,,"bot protection page (title: 'Just a moment...', HTTP 429)",,,
 GUVI,Education technology,NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
-GalaxEye,"Space, drones and geospatial technology",NEEDS_BROWSER,Zoho Recruit,zoho_recruit,OK,54,2026-11-28T13:44:55,,54 jobs on https://galaxeye-pranitgalaxeyespace.zohorecruit.in/jobs/Careers (54 detail pages fetched; no server-side country filter),,2026-11-28T13:44:55
-Garuda Aerospace,"Space, drones and geospatial technology",OK,Custom (JSON API),custom_json,OK,43,2026-11-28T13:44:55,,43 items,,2026-11-28T13:44:55
+GalaxEye,"Space, drones and geospatial technology",NEEDS_BROWSER,Zoho Recruit,zoho_recruit,OK,54,2026-12-01T14:20:17,,54 jobs on https://galaxeye-pranitgalaxeyespace.zohorecruit.in/jobs/Careers (54 detail pages fetched; no server-side country filter),,2026-12-01T14:20:17
+Games24x7,Consumer internet and digital marketplaces,,Darwinbox,,NO_ADAPTER,,,,,,
+Gartner,"AI, analytics and data infrastructure",NEEDS_BROWSER,Workday,workday,OK,39,2026-12-01T17:24:21,,"country facet ['locationCountry']; first run: details for all jobs; 39 jobs listed, 39 fetched, 39 kept; 37 without details (HTTP 429)",,2026-12-01T17:24:21
+Garuda Aerospace,"Space, drones and geospatial technology",OK,Custom (JSON API),custom_json,OK,43,2026-12-01T14:20:17,,43 items,,2026-12-01T14:20:17
+GeeksforGeeks,Education technology,OK,Custom (JSON API),,NO_ADAPTER,,,,,,
 Genesys International,"Space, drones and geospatial technology",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-Genpact,IT services and business process technology,OK,Workday,workday,FAILED,,,AdapterError: HTTP 429 from POST https://genpact.wd108.myworkdayjobs.com/wday/cxs/genpact/External_Careers/jobs,,,2026-11-28T13:44:55
-Genrobotics,"Robotics, automation and engineering",OK,PyjamaHR,pyjamahr,OK,21,2026-11-28T19:56:27,,,,2026-11-28T19:56:27
-GlobalLogic,IT services and business process technology,NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 13 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"13 job links on https://www.globallogic.com/career-search-page/; 0 pages with schema.org JobPosting, 13 links skipped (no structured job data)",,2026-11-28T13:44:55
-Gnani.ai,"AI, analytics and data infrastructure",OK,Custom (JSON API),custom_json,OK,25,2026-11-28T13:44:55,,25 items,,2026-11-28T13:44:55
+Genpact,IT services and business process technology,OK,Workday,workday,FAILED,,,TimeoutError: ,53 location facet values matching ['India']; 943 jobs listed,,2026-11-30T08:53:37
+Genrobotics,"Robotics, automation and engineering",OK,PyjamaHR,pyjamahr,OK,21,2026-12-01T14:20:17,,,,2026-12-01T14:20:17
+GitLab,Enterprise software and SaaS,OK,Greenhouse,greenhouse,OK,241,2026-12-01T14:25:52,,,,2026-12-01T14:25:52
+Glean,"AI, analytics and data infrastructure",OK,Greenhouse,greenhouse,OK,119,2026-12-01T14:25:52,,,,2026-12-01T14:25:52
+GlobalLogic,IT services and business process technology,NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 13 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"13 job links on https://www.globallogic.com/career-search-page/; 0 pages with schema.org JobPosting, 13 links skipped (no structured job data)",,2026-11-30T08:53:37
+Gnani.ai,"AI, analytics and data infrastructure",OK,Custom (JSON API),custom_json,OK,22,2026-12-01T14:20:17,,22 items,,2026-12-01T14:20:17
 Go Digit General Insurance,Fintech and financial infrastructure,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-GoComet,Logistics and supply chain technology,NEEDS_BROWSER,Keka,keka,OK,4,2026-11-28T13:44:55,,4 active jobs (no server-side location filter); salary hidden on portal,,2026-11-28T13:44:55
+GoComet,Logistics and supply chain technology,NEEDS_BROWSER,Keka,keka,OK,4,2026-12-01T14:20:17,,4 active jobs (no server-side location filter); salary hidden on portal,,2026-12-01T14:20:17
 GoFrugal,Enterprise software and SaaS,NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
-Google,Enterprise software and SaaS,NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 37 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"37 job links on https://www.google.com/about/careers/applications/jobs/results?location=India; 0 pages with schema.org JobPosting, 4 links skipped (no structured job data)",,2026-11-28T13:44:55
-Great Learning,Education technology,NEEDS_BROWSER,Custom (HTML),generic_browser,OK,4,2026-11-28T13:44:55,,4 job links on https://www.mygreatlearning.com/careers; 4 pages with schema.org JobPosting,,2026-11-28T13:44:55
+Goldman Sachs,Fintech and financial infrastructure,OK,Custom (JSON API),,NO_ADAPTER,,,,,,
+Google,Enterprise software and SaaS,NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 37 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"37 job links on https://www.google.com/about/careers/applications/jobs/results?location=India; 0 pages with schema.org JobPosting, 4 links skipped (no structured job data)",,2026-11-30T08:53:37
+Grab,Consumer internet and digital marketplaces,BLOCKED,,,NO_ADAPTER,,,HTTP 403 with no page content,,,
+Gramophone,Agritech and food supply chains,,,,NO_ADAPTER,,,,,,
+Great Learning,Education technology,NEEDS_BROWSER,Custom (HTML),generic_browser,OK,4,2026-12-01T14:51:07,,4 job links on https://www.mygreatlearning.com/careers; 4 pages with schema.org JobPosting,,2026-12-01T14:51:07
 GreyOrange,"Robotics, automation and engineering",OK,Custom (JSON API),,NO_ADAPTER,,,,,,
-Groww,Fintech and financial infrastructure,OK,Greenhouse,greenhouse,OK,9,2026-11-28T13:44:55,,,,2026-11-28T13:44:55
+Groww,Fintech and financial infrastructure,OK,Greenhouse,greenhouse,OK,9,2026-12-01T17:54:43,,,,2026-12-01T17:54:43
 Gupshup,Enterprise software and SaaS,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
 HCLTech,IT services and business process technology,FAILED,,,NO_ADAPTER,,,could not load any page (https://www.hcltech.com/careers/careers-in-india: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.hcltech.com/careers/careers-in-india; https://hcltech.com: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://hcltech.com/),,,
-HFCL,"Electronics, semiconductors and telecom",OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://hifi.darwinbox.in/ms/candidateapi/job/alljobs?companyId=604761d854807; not bypassed | No other source: own careers page only links to Darwinbox (triage 2026-11-28),,,2026-11-28T13:44:55
-HP Inc.,"Electronics, semiconductors and telecom",OK,Workday,workday,OK,96,2026-11-28T13:44:55,,country facet ['Location_Country']; 96 jobs listed,,2026-11-28T13:44:55
-Haber,"Robotics, automation and engineering",OK,Keka,keka,OK,9,2026-11-28T13:44:55,,9 active jobs (no server-side location filter); salary hidden on portal,,2026-11-28T13:44:55
-HackerEarth,Enterprise software and SaaS,NEEDS_BROWSER,JazzHR,jazzhr,OK,5,2026-11-28T19:56:25,,,,2026-11-28T19:56:25
-HackerRank,Enterprise software and SaaS,OK,Greenhouse,greenhouse,OK,32,2026-11-28T13:44:55,,,,2026-11-28T13:44:55
+HFCL,"Electronics, semiconductors and telecom",OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://hifi.darwinbox.in/ms/candidateapi/job/alljobs?companyId=604761d854807; not bypassed,,,2026-11-30T08:53:37
+HP Inc.,"Electronics, semiconductors and telecom",OK,Workday,workday,OK,96,2026-11-30T08:53:37,,country facet ['Location_Country']; 96 jobs listed,,2026-11-30T08:53:37
+HSBC Technology India,Fintech and financial infrastructure,NEEDS_BROWSER,SAP SuccessFactors,successfactors,OK,295,2026-12-01T16:41:45,,"search pages: 1375 listed; 1060 after country filter on list location, 765 dropped by job-page country; 11 job pages unavailable/unparsed",,2026-12-01T16:41:45
+Haber,"Robotics, automation and engineering",OK,Keka,keka,OK,6,2026-12-01T14:20:17,,6 active jobs (no server-side location filter); salary hidden on portal,,2026-12-01T14:20:17
+HackerEarth,Enterprise software and SaaS,NEEDS_BROWSER,JazzHR,jazzhr,OK,5,2026-12-01T14:20:17,,,,2026-12-01T14:20:17
+HackerRank,Enterprise software and SaaS,OK,Greenhouse,greenhouse,OK,33,2026-12-01T17:54:44,,,,2026-12-01T17:54:44
 Happiest Minds Technologies,IT services and business process technology,BLOCKED,,,NO_ADAPTER,,,robots.txt: Disallow rule in https://careers.happiestminds.com/robots.txt,,,
-Haptik,Enterprise software and SaaS,NEEDS_BROWSER,Freshteam,freshteam,OK,16,2026-11-28T19:56:25,,,,2026-11-28T19:56:25
-Hasura,"AI, analytics and data infrastructure",NEEDS_BROWSER,Gem,gem,OK,5,2026-11-28T19:56:25,,,,2026-11-28T19:56:25
-HealthPlix,Healthtech and medical devices,NO_CAREERS_PAGE,Zoho Recruit,zoho_recruit,OK,1,2026-11-28T20:32:07,,1 jobs on https://recruit.healthplix.com/jobs/Careers (1 detail pages fetched; no server-side country filter),,2026-11-28T20:32:07
+Haptik,Enterprise software and SaaS,NEEDS_BROWSER,Freshteam,freshteam,OK,16,2026-12-01T14:20:17,,,,2026-12-01T14:20:17
+Harbinger Group,IT services and business process technology,NEEDS_BROWSER,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://harbingergroup.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-12-01T07:12:56
+Harness,Enterprise software and SaaS,OK,Greenhouse,greenhouse,OK,69,2026-12-01T14:25:52,,,,2026-12-01T14:25:52
+Hasura,"AI, analytics and data infrastructure",NEEDS_BROWSER,Gem,gem,OK,5,2026-12-01T14:20:17,,,,2026-12-01T14:20:17
+Headout,Consumer internet and digital marketplaces,OK,Ashby,ashby,OK,15,2026-12-01T14:25:52,,,,2026-12-01T14:25:52
+HealthKart,Consumer internet and digital marketplaces,BLOCKED,,,NO_ADAPTER,,,"bot protection page (title: 'Access denied | www.healthkart.com used Cloudflare to restri', HTTP 403)",,,
+HealthPlix,Healthtech and medical devices,NO_CAREERS_PAGE,Zoho Recruit,zoho_recruit,OK,1,2026-12-01T14:20:17,,1 jobs on https://recruit.healthplix.com/jobs/Careers (1 detail pages fetched; no server-side country filter),,2026-12-01T14:20:17
+Healthians,Healthtech and medical devices,,,,NO_ADAPTER,,,,,,
 HealthifyMe,Healthtech and medical devices,BLOCKED,,,NO_ADAPTER,,,"bot protection page (title: 'Access Denied', HTTP 403)",,,
-Hevo Data,"AI, analytics and data infrastructure",OK,Lever,lever,OK,42,2026-11-28T13:44:55,,,,2026-11-28T13:44:55
-Hexaware Technologies,IT services and business process technology,OK,Oracle HCM,oracle_hcm,OK,93,2026-11-28T13:44:55,,location facet India=93 of 244 on board,,2026-11-28T13:44:55
+Helpshift (Keywords Studios),Enterprise software and SaaS,OK,Workable,workable,OK,239,2026-12-01T16:42:48,,,,2026-12-01T16:42:48
+Hevo Data,"AI, analytics and data infrastructure",OK,Lever,lever,OK,42,2026-12-01T14:20:17,,,,2026-12-01T14:20:17
+Hewlett Packard Enterprise,"Electronics, semiconductors and telecom",OK,Workday,workday,FAILED,,,AdapterError: HTTP 429 from POST https://hpe.wd5.myworkdayjobs.com/wday/cxs/hpe/Jobsathpe/jobs,,,2026-12-01T16:29:10
+Hexaware Technologies,IT services and business process technology,OK,Oracle HCM,oracle_hcm,OK,83,2026-12-01T14:53:13,,location facet India=83 of 220 on board,,2026-12-01T14:53:13
 Hinduja Global Solutions,IT services and business process technology,NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
 Hindustan Aeronautics,"Space, drones and geospatial technology",FAILED,,,NO_ADAPTER,,,could not load any page (https://hal-india.co.in: navigation timeout after 30s),,,
-Honeywell Automation India,"Robotics, automation and engineering",FAILED,Workday,workday,FAILED,,,AdapterError: HTTP 429 from POST https://honeywell.wd5.myworkdayjobs.com/wday/cxs/honeywell/Honeywell/jobs,,,2026-11-28T13:44:55
-IBM,IT services and business process technology,NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 30 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,30 job links on https://www.ibm.com/in-en/careers/search; 0 pages with schema.org JobPosting,,2026-11-28T13:44:55
-IDS Next,Enterprise software and SaaS,NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 5 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"5 job links on https://idsnext.com/careers/; 0 pages with schema.org JobPosting, 5 links skipped (no structured job data)",,2026-11-28T13:44:55
+Hitachi,IT services and business process technology,FAILED,,,NO_ADAPTER,,,discovery timed out after 300s,,,
+Honasa Consumer (Mamaearth),Consumer internet and digital marketplaces,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
+Honeywell Automation India,"Robotics, automation and engineering",FAILED,Workday,workday,FAILED,,,AdapterError: HTTP 422 from POST https://honeywell.wd5.myworkdayjobs.com/wday/cxs/honeywell/Honeywell/jobs,,,2026-11-30T08:53:37
+Hughes Systique,IT services and business process technology,NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
+HyperVerge,Fintech and financial infrastructure,,Own site,html_cards,BLOCKED,,2026-11-29T11:25:21,robots.txt disallows https://hyperverge.co/careers/,,,2026-11-30T08:53:37
+IBM,IT services and business process technology,NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 30 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,30 job links on https://www.ibm.com/in-en/careers/search; 0 pages with schema.org JobPosting,,2026-11-30T08:53:37
+"ICE (Intercontinental Exchange, Mortgage Technology)",Fintech and financial infrastructure,NEEDS_BROWSER,iCIMS,custom_json,OK,303,2026-12-01T14:16:39,,303 items (API total 303),,2026-12-01T14:16:39
+IDS Next,Enterprise software and SaaS,NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 5 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"5 job links on https://idsnext.com/careers/; 0 pages with schema.org JobPosting, 5 links skipped (no structured job data)",,2026-11-30T08:53:37
 IDfy,Fintech and financial infrastructure,NEEDS_BROWSER,TurboHire,,NO_ADAPTER,,,platform detected but its jobs JSON endpoint was not captured,,,
 INDmoney,Fintech and financial infrastructure,NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
 ITI Limited,"Electronics, semiconductors and telecom",FAILED,,,NO_ADAPTER,,,could not load any page (https://itiltd.in/careers: host unreachable: ConnectTimeout: ; https://www.itiltd.in/careers: host unreachable: ConnectTimeout: ),,,
-Icertis,Enterprise software and SaaS,OK,Oracle HCM,oracle_hcm,OK,16,2026-11-28T13:44:55,,location facet India=16 of 46 on board,,2026-11-28T13:44:55
-Ignitarium,"Robotics, automation and engineering",NEEDS_BROWSER,Custom (HTML),generic_browser,OK,32,2026-11-28T20:32:07,,32 job links on https://www.neurealm.com/about-us/openings/; 32 pages with schema.org JobPosting,,2026-11-28T20:32:07
-InCore Semiconductors,"Electronics, semiconductors and telecom",NEEDS_BROWSER,Zoho Recruit,zoho_recruit,OK,2,2026-11-28T13:44:55,,2 jobs on https://incoresemi.zohorecruit.com/jobs/Careers (0 detail pages fetched; no server-side country filter),,2026-11-28T13:44:55
+Icertis,Enterprise software and SaaS,OK,Oracle HCM,oracle_hcm,OK,14,2026-12-01T14:20:17,,location facet India=14 of 44 on board,,2026-12-01T14:20:17
+Ignitarium,"Robotics, automation and engineering",NEEDS_BROWSER,Custom (HTML),generic_browser,OK,14,2026-12-01T14:53:13,,"14 job links on https://www.neurealm.com/about-us/openings/; 14 pages with schema.org JobPosting; closing skipped: fetched 14 vs 32 active before (<50%); looks like a broken fetch, not closures",,2026-12-01T14:53:13
+InCore Semiconductors,"Electronics, semiconductors and telecom",NEEDS_BROWSER,Zoho Recruit,zoho_recruit,OK,2,2026-12-01T14:20:17,,2 jobs on https://incoresemi.zohorecruit.com/jobs/Careers (0 detail pages fetched; no server-side country filter),,2026-12-01T14:20:17
 InCred,Fintech and financial infrastructure,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-InMobi,Enterprise software and SaaS,NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 63 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"63 job links on https://www.inmobi.com/company/careers; 0 pages with schema.org JobPosting, 63 links skipped (no structured job data)",,2026-11-28T13:44:55
+InMobi,Enterprise software and SaaS,NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 63 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"63 job links on https://www.inmobi.com/company/careers; 0 pages with schema.org JobPosting, 63 links skipped (no structured job data)",,2026-11-30T08:53:37
 Incedo,IT services and business process technology,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-Indegene,Healthtech and medical devices,NEEDS_BROWSER,SAP SuccessFactors,successfactors,OK,45,2026-11-28T13:44:55,,sitemap.xml (search results are rendered client-side via robots-disallowed /services/): 45 listed; 45 after country filter on list location,,2026-11-28T13:44:55
-IndiaMART,Consumer internet and digital marketplaces,FAILED,Klimb,klimb,OK,306,2026-11-28T20:32:07,,,,2026-11-28T20:32:07
-Indusface,"AI, analytics and data infrastructure",NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 7 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"7 job links on https://www.indusface.com/careers/; 0 pages with schema.org JobPosting, 7 links skipped (no structured job data)",,2026-11-28T13:44:55
-Infineon Technologies,"Electronics, semiconductors and telecom",FAILED,Eightfold,eightfold,OK,183,2026-11-28T20:32:07,,"location='India': 184 listed, 1 dropped (no India location); 183 unique positions",,2026-11-28T20:32:07
+Indegene,Healthtech and medical devices,NEEDS_BROWSER,SAP SuccessFactors,successfactors,OK,44,2026-12-01T14:20:17,,sitemap.xml (search results are rendered client-side via robots-disallowed /services/): 44 listed; 44 after country filter on list location,,2026-12-01T14:20:17
+IndiaMART,Consumer internet and digital marketplaces,FAILED,Klimb,klimb,OK,303,2026-12-01T14:20:17,,,,2026-12-01T14:20:17
+Indifi Technologies,Fintech and financial infrastructure,NEEDS_BROWSER,HROne,html_cards,OK,7,2026-12-01T14:16:39,,7 jobs from 7 cards matching '#accordion-careers div.panel.panel-default' on https://www.indifi.com/careers,,2026-12-01T14:16:39
+Indusface,"AI, analytics and data infrastructure",NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 7 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"7 job links on https://www.indusface.com/careers/; 0 pages with schema.org JobPosting, 7 links skipped (no structured job data)",,2026-11-30T08:53:37
+Infineon Technologies,"Electronics, semiconductors and telecom",FAILED,Eightfold,eightfold,OK,180,2026-12-01T14:53:13,,"location='India': 181 listed, 1 dropped (no India location); 180 unique positions",,2026-12-01T14:53:13
+Infinite Uptime,"Robotics, automation and engineering",OK,Keka,keka,OK,2,2026-12-01T14:25:52,,2 active jobs (no server-side location filter); salary hidden on portal,,2026-12-01T14:25:52
 Info Edge,Consumer internet and digital marketplaces,EXTERNAL_BOARD_ONLY,,,NO_ADAPTER,,,no own job board found; links only to external job boards,,,
+Infogain,IT services and business process technology,OK,Custom (JSON API),,NO_ADAPTER,,,,,,
 Infosys,IT services and business process technology,BLOCKED,,,NO_ADAPTER,,,"bot protection page (title: 'Access Denied', HTTP 403)",,,
-Infra.Market,Consumer internet and digital marketplaces,NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 16 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"16 job links on https://infra.market/careers/; 0 pages with schema.org JobPosting, 16 links skipped (no structured job data)",,2026-11-28T13:44:55
-Innovaccer,Healthtech and medical devices,NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 4 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"4 job links on https://innovaccer.com/careers; 0 pages with schema.org JobPosting, 4 links skipped (no structured job data)",,2026-11-28T13:44:55
-Innoviti,Fintech and financial infrastructure,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://myinnoviti.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-11-28T13:44:55
-Intel,"Electronics, semiconductors and telecom",OK,Workday,workday,FAILED,,,AdapterError: HTTP 429 from POST https://intel.wd1.myworkdayjobs.com/wday/cxs/intel/External/jobs,,,2026-11-28T13:44:55
+Infra.Market,Consumer internet and digital marketplaces,NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 16 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"16 job links on https://infra.market/careers/; 0 pages with schema.org JobPosting, 16 links skipped (no structured job data)",,2026-11-30T08:53:37
+Innefu Labs,"AI, analytics and data infrastructure",OK,Zoho Recruit,zoho_recruit,OK,25,2026-12-01T14:25:52,,25 jobs on https://innefu.zohorecruit.in/jobs/Careers (0 detail pages fetched; no server-side country filter),,2026-12-01T14:25:52
+Innovaccer,Healthtech and medical devices,NEEDS_BROWSER,Workable,workable,OK,85,2026-12-01T14:53:13,,,,2026-12-01T14:53:13
+Innoviti,Fintech and financial infrastructure,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://myinnoviti.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-11-30T08:53:37
+Inshorts,Consumer internet and digital marketplaces,NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
+Intangles,Logistics and supply chain technology,OK,Keka,keka,FAILED,,,AdapterError: HTTP 404 from https://cdn.keka.com/careers/api/jobs/default/active,,,2026-12-01T14:16:39
+Intel,"Electronics, semiconductors and telecom",OK,Workday,workday,FAILED,,2026-11-29T10:24:24,ConnectTimeout: ,2 location facet values matching ['India']; 112 jobs listed,,2026-11-30T08:53:37
 Intellect Design Arena,Enterprise software and SaaS,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
 Internshala,Consumer internet and digital marketplaces,NEEDS_BROWSER,Custom (HTML),,NO_ADAPTER,,,,,,
-Intugine,Logistics and supply chain technology,NEEDS_BROWSER,Freshteam,freshteam,OK,17,2026-11-28T19:56:25,,,,2026-11-28T19:56:25
-Inventurus Knowledge Solutions,IT services and business process technology,OK,Oracle HCM,oracle_hcm,OK,11,2026-11-28T13:44:55,,location facet India=11 of 11 on board,,2026-11-28T13:44:55
+Intugine,Logistics and supply chain technology,NEEDS_BROWSER,Freshteam,freshteam,OK,17,2026-12-01T14:20:17,,,,2026-12-01T14:20:17
+Intuit,Enterprise software and SaaS,NEEDS_BROWSER,Custom (HTML),html_cards,OK,15,2026-12-01T14:16:39,,15 jobs from 15 cards matching 'ul.search-list > li' on https://jobs.intuit.com/location/india-jobs/27595/1269750/2,,2026-12-01T14:16:39
+Inventurus Knowledge Solutions,IT services and business process technology,OK,Oracle HCM,oracle_hcm,OK,12,2026-12-01T14:20:17,,location facet India=12 of 12 on board,,2026-12-01T14:20:17
 IoTechWorld Avigation,"Space, drones and geospatial technology",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
+Iris Software,IT services and business process technology,NEEDS_BROWSER,SAP SuccessFactors,successfactors,OK,2,2026-12-01T14:16:39,,search pages: 2 listed; 2 after country filter on list location,,2026-12-01T14:16:39
 JBM Auto,"Climate tech, energy and electric mobility",NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
-Jabil,"Electronics, semiconductors and telecom",FAILED,Workday,workday,FAILED,,,AdapterError: HTTP 422 from POST https://jabil.wd1.myworkdayjobs.com/wday/cxs/jabil/Jabil_Careers/jobs,,,2026-11-28T13:44:55
+Jabil,"Electronics, semiconductors and telecom",FAILED,Workday,workday,FAILED,,,AdapterError: HTTP 429 from POST https://jabil.wd1.myworkdayjobs.com/wday/cxs/jabil/Jabil_Careers/jobs,,,2026-11-30T08:53:37
 Janitri,Healthtech and medical devices,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
+Jar,Fintech and financial infrastructure,,JazzHR,jazzhr,OK,7,2026-12-01T14:20:17,,,,2026-12-01T14:20:17
 Jio Platforms,"Electronics, semiconductors and telecom",FAILED,,,NO_ADAPTER,,,could not load any page (https://jio.com: navigation timeout after 30s; https://www.jio.com: navigation timeout after 30s),,,
+John Deere India Technology Centre,"Robotics, automation and engineering",NEEDS_BROWSER,SAP SuccessFactors,successfactors,OK,2,2026-12-01T16:43:56,,"search pages: 319 listed; 128 after country filter on list location, 126 dropped by job-page country",,2026-12-01T16:43:56
+Johnson Controls,"Robotics, automation and engineering",OK,Workday,workday,OK,153,2026-12-01T16:29:10,,"23 location facet values matching ['India']; first run: details for all jobs; 153 jobs listed, 153 fetched, 153 kept; 129 without details (HTTP 429)",,2026-12-01T16:29:10
+Josh Technology Group,IT services and business process technology,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
 Jumbotail,Consumer internet and digital marketplaces,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-Jupiter,Fintech and financial infrastructure,OK,Keka,keka,OK,8,2026-11-28T13:44:55,,8 active jobs (no server-side location filter); salary hidden on portal,,2026-11-28T13:44:55
+Junglee Games,Consumer internet and digital marketplaces,NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
+Jupiter,Fintech and financial infrastructure,OK,Keka,keka,OK,8,2026-12-01T14:20:17,,8 active jobs (no server-side location filter); salary hidden on portal,,2026-12-01T14:20:17
 Juspay,Fintech and financial infrastructure,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
 K7 Computing,"AI, analytics and data infrastructure",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
 KPIT Technologies,"Robotics, automation and engineering",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
 KUKA,"Robotics, automation and engineering",NEEDS_BROWSER,Custom (HTML),,NO_ADAPTER,,,,,,
+Kapture CX,Enterprise software and SaaS,OK,Keka,keka,OK,29,2026-12-01T14:25:52,,29 active jobs (no server-side location filter); salary hidden on portal,,2026-12-01T14:25:52
+Kawa Space,"Space, drones and geospatial technology",,,,NO_ADAPTER,,,,,,
 Kaynes Technology,"Electronics, semiconductors and telecom",NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
-Kazam,"Climate tech, energy and electric mobility",OK,Custom (JSON API),custom_json,OK,10,2026-11-28T13:44:55,,10 items,,2026-11-28T13:44:55
-Keka,Enterprise software and SaaS,OK,Keka,keka,OK,47,2026-11-28T13:44:55,,47 active jobs (no server-side location filter); salary hidden on portal,,2026-11-28T13:44:55
+Kazam,"Climate tech, energy and electric mobility",OK,Custom (JSON API),custom_json,OK,10,2026-12-01T14:20:17,,10 items,,2026-12-01T14:20:17
+Keka,Enterprise software and SaaS,OK,Keka,keka,OK,47,2026-12-01T14:20:17,,47 active jobs (no server-side location filter); salary hidden on portal,,2026-12-01T14:20:17
 Kellton,IT services and business process technology,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
+Keysight Technologies,"Electronics, semiconductors and telecom",BLOCKED,,,NO_ADAPTER,,,"bot protection page (title: 'Access Denied', HTTP 403)",,,
 Khatabook,Enterprise software and SaaS,OK,TurboHire,,NO_ADAPTER,,,,,,
-KreditBee,Fintech and financial infrastructure,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://kreditbee.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed | No other source: own careers page only links to Darwinbox (triage 2026-11-28),,,2026-11-28T13:44:55
+Kissflow,Enterprise software and SaaS,,Own site,html_cards,OK,2,2026-12-01T14:22:37,,2 jobs from 2 cards matching '.job_list_box .career-link' on https://careers.kissflow.com/,,2026-12-01T14:22:37
+KreditBee,Fintech and financial infrastructure,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://kreditbee.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-11-30T08:53:37
 Krutrim,"AI, analytics and data infrastructure",NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
 Kuku FM,Consumer internet and digital marketplaces,NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
 L&T Technology Services,"Robotics, automation and engineering",BLOCKED,,,NO_ADAPTER,,,"bot protection page (title: 'Access Denied', HTTP 403)",,,
 LEAD Group,Education technology,FAILED,,,NO_ADAPTER,,,"could not load any page (https://leadgroup.in: host unreachable: ConnectError: [Errno 8] nodename nor servname provided, or not known; https://www.leadgroup.in: host unreachable: ConnectError: [Errno 8] nodename nor servname provided, or not known)",,,
-LTM (formerly LTIMindtree),IT services and business process technology,OK,RippleHire,ripplehire,OK,1329,2026-11-28T19:56:25,,,,2026-11-28T19:56:25
-LatentView Analytics,"AI, analytics and data infrastructure",NEEDS_BROWSER,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://latentview.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed | No other source: own careers page only links to Darwinbox (triage 2026-11-28),,,2026-11-28T13:44:55
-Lava International,"Electronics, semiconductors and telecom",OK,Custom (JSON API),custom_json,OK,39,2026-11-28T13:44:55,,39 items,,2026-11-28T13:44:55
-Le Travenues Technology (ixigo),Consumer internet and digital marketplaces,BLOCKED,SmartRecruiters,smartrecruiters,OK,8,2026-11-28T13:44:55,,8 job links reachable without the API,,2026-11-28T13:44:55
-LeadSquared,Enterprise software and SaaS,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://leadsquaredhrms.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed | No other source: own careers page only links to Darwinbox (triage 2026-11-28),,,2026-11-28T13:44:55
-Leena AI,Enterprise software and SaaS,OK,Workable,workable,OK,12,2026-11-28T13:44:55,,,,2026-11-28T13:44:55
+LTM (formerly LTIMindtree),IT services and business process technology,OK,RippleHire,ripplehire,OK,1334,2026-12-01T14:53:13,,,,2026-12-01T14:53:13
+LatentView Analytics,"AI, analytics and data infrastructure",NEEDS_BROWSER,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://latentview.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-11-30T08:53:37
+Lava International,"Electronics, semiconductors and telecom",OK,Custom (JSON API),custom_json,OK,39,2026-12-01T14:22:37,,39 items,,2026-12-01T14:22:37
+Le Travenues Technology (ixigo),Consumer internet and digital marketplaces,BLOCKED,SmartRecruiters,smartrecruiters,OK,7,2026-12-01T14:22:37,,7 job links reachable without the API; closing skipped: adapter result marked partial,,2026-12-01T14:22:37
+LeadSquared,Enterprise software and SaaS,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://leadsquaredhrms.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-11-30T08:53:37
+Lean Technologies,Fintech and financial infrastructure,OK,Ashby,ashby,OK,7,2026-12-01T14:25:52,,,,2026-12-01T14:25:52
+Leena AI,Enterprise software and SaaS,OK,Workable,workable,OK,12,2026-12-01T14:22:37,,,,2026-12-01T14:22:37
 Lendingkart,Fintech and financial infrastructure,BLOCKED,,,NO_ADAPTER,,,"bot protection page (title: 'Access Denied', HTTP 403)",,,
-Lenovo,"Electronics, semiconductors and telecom",FAILED,Workday,workday,FAILED,,,AdapterError: HTTP 401 from POST https://lenovo.wd1.myworkdayjobs.com/wday/cxs/lenovo/LenovoCareers/jobs,,,2026-11-28T13:44:55
+Lenovo,"Electronics, semiconductors and telecom",FAILED,Workday,workday,FAILED,,,AdapterError: HTTP 401 from POST https://lenovo.wd1.myworkdayjobs.com/wday/cxs/lenovo/LenovoCareers/jobs,,,2026-11-30T08:53:37
 Lenskart,Consumer internet and digital marketplaces,OK,Custom (JSON API),,NO_ADAPTER,,,,,,
 Lentra,Fintech and financial infrastructure,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
 LetsTransport,Logistics and supply chain technology,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-Livspace,Consumer internet and digital marketplaces,FAILED,Zwayam,zwayam,OK,86,2026-11-28T20:32:07,,,,2026-11-28T20:32:07
-Locus,Enterprise software and SaaS,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://locus.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed | No other source: own careers page only links to Darwinbox (triage 2026-11-28),,,2026-11-28T13:44:55
-LogicLadder,"Climate tech, energy and electric mobility",NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 9 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"9 job links on https://careers.logicladder.com/jobs/Careers; 0 pages with schema.org JobPosting, 9 links skipped (no structured job data)",,2026-11-28T13:44:55
-Lohum,"Climate tech, energy and electric mobility",OK,Custom (JSON API),custom_json,OK,10,2026-11-28T13:44:55,,10 items,,2026-11-28T13:44:55
-Magenta Mobility,"Climate tech, energy and electric mobility",FAILED,Keka,keka,OK,8,2026-11-28T20:32:07,,8 active jobs (no server-side location filter); salary shown on portal,,2026-11-28T20:32:07
+Leverage Edu,Education technology,,,,NO_ADAPTER,,,,,,
+Licious,Consumer internet and digital marketplaces,,Own site,custom_json,OK,36,2026-12-01T14:22:37,,36 items,,2026-12-01T14:22:37
+Livspace,Consumer internet and digital marketplaces,FAILED,Zwayam,zwayam,OK,81,2026-12-01T14:22:37,,,,2026-12-01T14:22:37
+LoadShare Networks,Logistics and supply chain technology,,,,NO_ADAPTER,,,,,,
+Locus,Enterprise software and SaaS,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://locus.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-11-30T08:53:37
+Log9 Materials,"Climate tech, energy and electric mobility",,,,NO_ADAPTER,,,,,,
+Logic Fruit Technologies,"Electronics, semiconductors and telecom",OK,Custom (JSON API),,NO_ADAPTER,,,,,,
+LogicLadder,"Climate tech, energy and electric mobility",NEEDS_BROWSER,Zoho Recruit,zoho_recruit,OK,7,2026-12-01T14:22:37,,7 jobs on https://careers.logicladder.com/jobs/Careers (0 detail pages fetched; no server-side country filter),,2026-12-01T14:22:37
+Lohum,"Climate tech, energy and electric mobility",OK,Custom (JSON API),custom_json,OK,10,2026-12-01T14:22:37,,10 items,,2026-12-01T14:22:37
+London Stock Exchange Group (LSEG),Fintech and financial infrastructure,OK,Workday,workday,FAILED,,,AdapterError: HTTP 429 from POST https://lseg.wd3.myworkdayjobs.com/wday/cxs/lseg/Careers/jobs,,,2026-12-01T17:24:21
+Lowe's,Consumer internet and digital marketplaces,OK,Workday,workday,FAILED,,,AdapterError: HTTP 429 from POST https://lowes.wd5.myworkdayjobs.com/wday/cxs/lowes/LWS_External_CS/jobs,,,2026-12-01T17:24:21
+M2P Fintech,Fintech and financial infrastructure,,,,NO_ADAPTER,,,,,,
+Macquarie Group,Fintech and financial infrastructure,NEEDS_BROWSER,Custom (HTML),html_cards,OK,555,2026-12-01T14:16:39,,555 jobs from 556 cards matching 'article.article--result' on https://recruitment.macquarie.com/en_US/careers/SearchJobs/?jobRecordsPerPage=9&jobOffset=0 (+62 more list pages),,2026-12-01T14:16:39
+Magenta Mobility,"Climate tech, energy and electric mobility",FAILED,Keka,keka,OK,8,2026-12-01T14:22:37,,8 active jobs (no server-side location filter); salary shown on portal,,2026-12-01T14:22:37
 Magicbricks,Consumer internet and digital marketplaces,NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
 MakeMyTrip (including Goibibo and redBus),Consumer internet and digital marketplaces,FAILED,,,NO_ADAPTER,,,could not load any page (https://makemytrip.com: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://makemytrip.com/; https://www.makemytrip.com: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.makemytrip.com/),,,
 Manastu Space,"Space, drones and geospatial technology",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-Marut Dronetech,"Space, drones and geospatial technology",NO_CAREERS_PAGE,Keka,keka,OK,23,2026-11-28T20:32:07,,23 active jobs (no server-side location filter); salary hidden on portal,,2026-11-28T20:32:07
-Mastek,IT services and business process technology,NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 3 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"3 job links on https://www.mastek.com/careers/; 0 pages with schema.org JobPosting, 3 links skipped (no structured job data)",,2026-11-28T13:44:55
+Marut Dronetech,"Space, drones and geospatial technology",NO_CAREERS_PAGE,Keka,keka,OK,23,2026-12-01T14:22:37,,23 active jobs (no server-side location filter); salary hidden on portal,,2026-12-01T14:22:37
+Marvell Technology,"Electronics, semiconductors and telecom",OK,Workday,workday,OK,52,2026-12-01T17:24:21,,"country facet ['Country']; first run: details for all jobs; 52 jobs listed, 52 fetched, 52 kept; 51 without details (HTTP 429)",,2026-12-01T17:24:21
+Masai School,Education technology,,PyjamaHR,pyjamahr,OK,29,2026-12-01T14:22:37,,"closing skipped: fetched 29 vs 74 active before (<50%); looks like a broken fetch, not closures",,2026-12-01T14:22:37
+Mastek,IT services and business process technology,NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 3 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"3 job links on https://www.mastek.com/careers/; 0 pages with schema.org JobPosting, 3 links skipped (no structured job data)",,2026-11-30T08:53:37
+Mastercard,Fintech and financial infrastructure,NEEDS_BROWSER,Phenom,phenom,OK,104,2026-12-01T07:12:56,,qcountry=India: 104 listed; 104 jobs,,2026-12-01T07:12:56
 MedGenome,Healthtech and medical devices,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-MediBuddy,Healthtech and medical devices,NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 17 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"17 job links on https://hire.medibuddy.in/careers/; 0 pages with schema.org JobPosting, 17 links skipped (no structured job data)",,2026-11-28T13:44:55
-MediaTek,"Electronics, semiconductors and telecom",OK,Custom (JSON API),custom_json,OK,240,2026-11-28T13:44:55,,240 items,,2026-11-28T13:44:55
-Meesho,Consumer internet and digital marketplaces,OK,Lever,lever,OK,63,2026-11-28T13:44:55,,,,2026-11-28T13:44:55
-Meril Life Sciences,Healthtech and medical devices,NEEDS_BROWSER,Zoho Recruit,zoho_recruit,OK,15,2026-11-28T13:44:55,,15 jobs on https://merillife.zohorecruit.in/jobs/merilcareer (0 detail pages fetched; no server-side country filter),,2026-11-28T13:44:55
-Micron Technology,"Electronics, semiconductors and telecom",OK,Workday,workday,FAILED,,2026-11-27T17:26:18,AdapterError: HTTP 429 from POST https://micron.wd1.myworkdayjobs.com/wday/cxs/micron/External/jobs,,,2026-11-28T13:44:55
-Microsoft,Enterprise software and SaaS,OK,Eightfold,eightfold,OK,213,2026-11-28T13:44:55,,location='India': 213 listed; 213 unique positions,,2026-11-28T13:44:55
-Mindgrove Technologies,"Electronics, semiconductors and telecom",NEEDS_BROWSER,Zoho Recruit,zoho_recruit,OK,2,2026-11-28T13:44:55,,2 jobs on https://mindgrovetech.zohorecruit.in/jobs/Careers (0 detail pages fetched; no server-side country filter),,2026-11-28T13:44:55
-Mindtickle,Enterprise software and SaaS,OK,Lever,lever,OK,17,2026-11-28T13:44:55,,,,2026-11-28T13:44:55
+MediBuddy,Healthtech and medical devices,NEEDS_BROWSER,Own site,custom_json,OK,100,2026-12-01T14:22:37,,100 items (API total 100),,2026-12-01T14:22:37
+MediaTek,"Electronics, semiconductors and telecom",OK,Custom (JSON API),custom_json,OK,633,2026-12-01T14:22:37,,633 items,,2026-12-01T14:22:37
+Meesho,Consumer internet and digital marketplaces,OK,Lever,lever,OK,65,2026-12-01T14:22:37,,,,2026-12-01T14:22:37
+Mercedes-Benz Research and Development India,"Robotics, automation and engineering",OK,Custom (JSON API),,NO_ADAPTER,,,,,,
+Mercer Mettl,Enterprise software and SaaS,OK,SmartRecruiters,smartrecruiters,OK,8,2026-12-01T07:12:56,,8 job links reachable without the API,,2026-12-01T07:12:56
+Meril Life Sciences,Healthtech and medical devices,NEEDS_BROWSER,Zoho Recruit,zoho_recruit,OK,15,2026-12-01T14:22:37,,15 jobs on https://merillife.zohorecruit.in/jobs/merilcareer (0 detail pages fetched; no server-side country filter),,2026-12-01T14:22:37
+Microchip Technology,"Electronics, semiconductors and telecom",OK,Workday,workday,OK,60,2026-12-01T18:35:03,,"country facet ['locationCountry']; stopped paging at 60/100: HTTP 429; first run: details for all jobs; 100 jobs listed, 60 fetched, 60 kept; 60 without details (HTTP 429)",,2026-12-01T18:35:03
+Micron Technology,"Electronics, semiconductors and telecom",OK,Workday,workday,FAILED,,2026-11-27T17:26:18,AdapterError: HTTP 429 from POST https://micron.wd1.myworkdayjobs.com/wday/cxs/micron/External/jobs,,,2026-11-30T08:53:37
+Microsoft,Enterprise software and SaaS,OK,Eightfold,eightfold,OK,189,2026-12-01T14:54:33,,location='India': 189 listed; 189 unique positions,,2026-12-01T14:54:33
+Mindgrove Technologies,"Electronics, semiconductors and telecom",NEEDS_BROWSER,Zoho Recruit,zoho_recruit,OK,2,2026-12-01T14:22:37,,2 jobs on https://mindgrovetech.zohorecruit.in/jobs/Careers (0 detail pages fetched; no server-side country filter),,2026-12-01T14:22:37
+Mindtickle,Enterprise software and SaaS,OK,Lever,lever,OK,17,2026-12-01T14:22:37,,,,2026-12-01T14:22:37
 Mintifi,Fintech and financial infrastructure,BLOCKED,,,NO_ADAPTER,,,"bot protection page (title: '403 Forbidden', HTTP 403)",,,
-MoEngage,Enterprise software and SaaS,NEEDS_BROWSER,Kula,kula,OK,37,2026-11-28T13:44:55,,37 jobs on https://careers.kula.ai/moengage (no server-side country filter),,2026-11-28T13:44:55
-MobiKwik,Fintech and financial infrastructure,NEEDS_BROWSER,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://mobikwik.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed | No other source: own careers page only links to Darwinbox (triage 2026-11-28),,,2026-11-28T13:44:55
+MoEngage,Enterprise software and SaaS,NEEDS_BROWSER,Kula,kula,OK,38,2026-12-01T14:22:37,,38 jobs on https://careers.kula.ai/moengage (no server-side country filter),,2026-12-01T14:22:37
+MobiKwik,Fintech and financial infrastructure,NEEDS_BROWSER,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://mobikwik.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-11-30T08:53:37
+Modulr,Fintech and financial infrastructure,OK,Greenhouse,greenhouse,OK,21,2026-12-01T07:12:56,,,,2026-12-01T07:12:56
 Moglix,Consumer internet and digital marketplaces,NEEDS_BROWSER,Custom (HTML),,NO_ADAPTER,,,,,,
 Molbio Diagnostics,Healthtech and medical devices,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-Moneyview,Fintech and financial infrastructure,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://moneyview.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed | No other source: own careers page only links to Darwinbox (triage 2026-11-28),,,2026-11-28T13:44:55
-MongoDB,"AI, analytics and data infrastructure",OK,Greenhouse,greenhouse,OK,424,2026-11-28T13:44:55,,,,2026-11-28T13:44:55
+Moneyview,Fintech and financial infrastructure,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://moneyview.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-11-30T08:53:37
+MongoDB,"AI, analytics and data infrastructure",OK,Greenhouse,greenhouse,OK,425,2026-12-01T17:54:46,,,,2026-12-01T17:54:46
 Montra Electric,"Climate tech, energy and electric mobility",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-MosChip,"Robotics, automation and engineering",FAILED,Keka,keka,OK,29,2026-11-28T20:32:07,,29 active jobs (no server-side location filter); salary hidden on portal,,2026-11-28T20:32:07
-Movate,IT services and business process technology,NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 5 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"5 job links on https://www.movate.com/careers/job-listing-explore-career-openings-at-movate/; 0 pages with schema.org JobPosting, 5 links skipped (no structured job data)",,2026-11-28T13:44:55
-Mphasis,IT services and business process technology,OK,RippleHire,ripplehire,OK,291,2026-11-28T19:56:25,,,,2026-11-28T19:56:25
+Morgan Stanley,Fintech and financial infrastructure,OK,Workday,workday,FAILED,,,AdapterError: HTTP 429 from POST https://ms.wd5.myworkdayjobs.com/wday/cxs/ms/External/jobs,,,2026-12-01T18:13:00
+MosChip,"Robotics, automation and engineering",FAILED,Keka,keka,OK,29,2026-12-01T14:22:37,,29 active jobs (no server-side location filter); salary hidden on portal,,2026-12-01T14:22:37
+Motorola Solutions,"Electronics, semiconductors and telecom",OK,Workday,workday,FAILED,,,AdapterError: HTTP 429 from POST https://motorolasolutions.wd5.myworkdayjobs.com/wday/cxs/motorolasolutions/Careers/jobs,,,2026-12-01T18:02:59
+Movate,IT services and business process technology,NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 5 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"5 job links on https://www.movate.com/careers/job-listing-explore-career-openings-at-movate/; 0 pages with schema.org JobPosting, 5 links skipped (no structured job data)",,2026-11-30T08:53:37
+Mphasis,IT services and business process technology,OK,RippleHire,ripplehire,OK,290,2026-12-01T14:54:33,,,,2026-12-01T14:54:33
 Mu Sigma,"AI, analytics and data infrastructure",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
 Murf AI,"AI, analytics and data infrastructure",NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
+MyOperator,Enterprise software and SaaS,NEEDS_BROWSER,Zoho Recruit,zoho_recruit,OK,19,2026-12-01T14:16:39,,19 jobs on https://careers.myoperator.com/jobs/Careers (0 detail pages fetched; no server-side country filter),,2026-12-01T14:16:39
 Mylab Discovery Solutions,Healthtech and medical devices,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-NIRAMAI,Healthtech and medical devices,NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 3 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"3 job links on https://niramai.com/careers/; 0 pages with schema.org JobPosting, 3 links skipped (no structured job data)",,2026-11-28T13:44:55
-NTT DATA,IT services and business process technology,NEEDS_BROWSER,Phenom,phenom,OK,1029,2026-11-28T13:44:55,,qcountry=India: 1029 listed; 1029 jobs,,2026-11-28T13:44:55
-NVIDIA,"Electronics, semiconductors and telecom",OK,Workday,workday,FAILED,,,TimeoutError: ,7 location facet values matching ['India']; 233 jobs listed,,2026-11-28T13:44:55
-NXP Semiconductors,"Electronics, semiconductors and telecom",FAILED,Workday,workday,FAILED,,,AdapterError: HTTP 422 from POST https://nxp.wd3.myworkdayjobs.com/wday/cxs/nxp/careers/jobs,,,2026-11-28T20:32:07
-Nagarro,IT services and business process technology,BLOCKED,SmartRecruiters,smartrecruiters,OK,22,2026-11-28T13:44:55,,22 job links reachable without the API,,2026-11-28T13:44:55
+NICE (incl. Actimize),Enterprise software and SaaS,OK,Greenhouse,greenhouse,OK,140,2026-12-01T07:12:56,,,,2026-12-01T07:12:56
+NIRAMAI,Healthtech and medical devices,NEEDS_BROWSER,Custom (HTML),generic_browser,BLOCKED,,,robots.txt disallows https://niramai.com/careers/,,,2026-11-30T08:53:37
+NTT DATA,IT services and business process technology,NEEDS_BROWSER,Phenom,phenom,OK,301,2026-12-01T14:54:33,,"qcountry=India: 301 listed; 301 jobs; closing skipped: fetched 301 vs 1024 active before (<50%); looks like a broken fetch, not closures",,2026-12-01T14:54:33
+NVIDIA,"Electronics, semiconductors and telecom",OK,Workday,workday,FAILED,,,TimeoutError: ,7 location facet values matching ['India']; 232 jobs listed,,2026-11-30T08:53:37
+NXP Semiconductors,"Electronics, semiconductors and telecom",FAILED,Workday,workday,FAILED,,,AdapterError: HTTP 422 from POST https://nxp.wd3.myworkdayjobs.com/wday/cxs/nxp/careers/jobs,,,2026-11-30T08:53:37
+Nagarro,IT services and business process technology,BLOCKED,SmartRecruiters,smartrecruiters,OK,22,2026-12-01T14:22:37,,22 job links reachable without the API,,2026-12-01T14:22:37
 Namma Yatri (Moving Tech),Consumer internet and digital marketplaces,NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
+NatWest Group,Fintech and financial infrastructure,BLOCKED,,,NO_ADAPTER,,,"bot protection page (title: 'Just a moment...', HTTP 403)",,,
+Navi Technologies,Fintech and financial infrastructure,BLOCKED,,,NO_ADAPTER,,,"bot protection page (title: 'Just a moment...', HTTP 403)",,,
 Nazara Technologies,Consumer internet and digital marketplaces,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-Netcore Cloud,Enterprise software and SaaS,OK,Custom (JSON API),custom_json,OK,28,2026-11-28T13:44:55,,28 items,,2026-11-28T13:44:55
+Netcore Cloud,Enterprise software and SaaS,OK,Custom (JSON API),custom_json,OK,28,2026-12-01T14:22:37,,28 items,,2026-12-01T14:22:37
+Netradyne,"AI, analytics and data infrastructure",,Greenhouse,greenhouse,OK,37,2026-12-01T14:22:37,,,,2026-12-01T14:22:37
+Netskope,Enterprise software and SaaS,OK,Greenhouse,greenhouse,OK,123,2026-12-01T07:12:56,,,,2026-12-01T07:12:56
 Netweb Technologies,"Electronics, semiconductors and telecom",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
+New Relic,Enterprise software and SaaS,OK,Greenhouse,greenhouse,OK,39,2026-12-01T07:12:56,,,,2026-12-01T07:12:56
 NewSpace India Limited,"Space, drones and geospatial technology",NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
 Newgen Software,Enterprise software and SaaS,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-Ninjacart,Agritech and food supply chains,FAILED,Freshteam,freshteam,OK,23,2026-11-28T20:32:07,,,,2026-11-28T20:32:07
-Niyo,Fintech and financial infrastructure,NO_CAREERS_PAGE,Keka,keka,OK,13,2026-11-28T20:32:07,,13 active jobs (no server-side location filter); salary hidden on portal,,2026-11-28T20:32:07
+Newton School,Education technology,,,,NO_ADAPTER,,,,,,
+Ninjacart,Agritech and food supply chains,FAILED,Freshteam,freshteam,OK,23,2026-12-01T14:22:37,,,,2026-12-01T14:22:37
+Nitor Infotech (Ascendion),IT services and business process technology,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
+Nium,Fintech and financial infrastructure,OK,Lever,lever,OK,37,2026-12-01T07:12:56,,,,2026-12-01T07:12:56
+Niyo,Fintech and financial infrastructure,NO_CAREERS_PAGE,Keka,keka,OK,12,2026-12-01T14:22:37,,12 active jobs (no server-side location filter); salary hidden on portal,,2026-12-01T14:22:37
 NoBroker,Consumer internet and digital marketplaces,EXTERNAL_BOARD_ONLY,,,NO_ADAPTER,,,no own job board found; links only to external job boards,,,
-Noise,"Electronics, semiconductors and telecom",NEEDS_BROWSER,Freshteam,freshteam,OK,35,2026-11-28T19:56:25,,,,2026-11-28T19:56:25
-Nokia,"Electronics, semiconductors and telecom",OK,Oracle HCM,oracle_hcm,OK,158,2026-11-28T13:44:55,,location facet India=158 of 574 on board,,2026-11-28T13:44:55
-Nucleus Software,IT services and business process technology,NEEDS_BROWSER,Zoho Recruit,zoho_recruit,OK,22,2026-11-28T13:44:55,,22 jobs on https://nucleussoftware.zohorecruit.in/jobs/Careers (0 detail pages fetched; no server-side country filter),,2026-11-28T13:44:55
-Nutanix,Enterprise software and SaaS,FAILED,Workday,workday,FAILED,,,AdapterError: HTTP 422 from POST https://nutanix.wd1.myworkdayjobs.com/wday/cxs/nutanix/Nutanix_Careers/jobs,,,2026-11-28T13:44:55
+Noise,"Electronics, semiconductors and telecom",NEEDS_BROWSER,Freshteam,freshteam,OK,35,2026-12-01T14:23:17,,,,2026-12-01T14:23:17
+Nokia,"Electronics, semiconductors and telecom",OK,Oracle HCM,oracle_hcm,OK,144,2026-12-01T14:54:33,,location facet India=144 of 558 on board,,2026-12-01T14:54:33
+Northern Trust,Fintech and financial infrastructure,FAILED,,,NO_ADAPTER,,,could not load any page (https://www.northerntrust.com: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.northerntrust.com/),,,
+Nucleus Software,IT services and business process technology,NEEDS_BROWSER,Zoho Recruit,zoho_recruit,OK,22,2026-12-01T14:23:17,,22 jobs on https://nucleussoftware.zohorecruit.in/jobs/Careers (0 detail pages fetched; no server-side country filter),,2026-12-01T14:23:17
+Nurix AI,"AI, analytics and data infrastructure",OK,Keka,keka,OK,7,2026-12-01T07:12:56,,7 active jobs (no server-side location filter); salary hidden on portal,,2026-12-01T07:12:56
+Nutanix,Enterprise software and SaaS,FAILED,Workday,workday,FAILED,,,AdapterError: HTTP 429 from POST https://nutanix.wd1.myworkdayjobs.com/wday/cxs/nutanix/Nutanix_Careers/jobs,,,2026-11-30T08:53:37
 NxtGen Datacenter and Cloud Technologies,IT services and business process technology,NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
 Nykaa,Consumer internet and digital marketplaces,FAILED,,,NO_ADAPTER,,,could not load any page (https://www.nykaa.com/careers: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.nykaa.com/careers; https://nykaa.com: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://nykaa.com/),,,
-Observe.AI,"AI, analytics and data infrastructure",OK,Greenhouse,greenhouse,OK,10,2026-11-28T13:44:55,,,,2026-11-28T13:44:55
+Observe.AI,"AI, analytics and data infrastructure",OK,Greenhouse,greenhouse,OK,10,2026-12-01T17:54:46,,,,2026-12-01T17:54:46
+Octro,Consumer internet and digital marketplaces,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
 OfBusiness,Fintech and financial infrastructure,NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
+Okta,Enterprise software and SaaS,NEEDS_BROWSER,Greenhouse,greenhouse,OK,361,2026-12-01T14:16:39,,,,2026-12-01T14:16:39
 Ola Electric,"Climate tech, energy and electric mobility",NEEDS_BROWSER,TurboHire,,NO_ADAPTER,,,platform detected but its jobs JSON endpoint was not captured,,,
 Olectra Greentech,"Climate tech, energy and electric mobility",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-One97 Communications (Paytm),Fintech and financial infrastructure,OK,Lever,lever,OK,198,2026-11-28T13:44:55,,,,2026-11-28T13:44:55
+One97 Communications (Paytm),Fintech and financial infrastructure,OK,Lever,lever,OK,190,2026-12-01T17:54:48,,,,2026-12-01T17:54:48
 OneCard (FPL Technologies),Fintech and financial infrastructure,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-Open Financial Technologies,Fintech and financial infrastructure,NEEDS_BROWSER,Keka,keka,OK,0,2026-11-28T13:44:55,,0 active jobs (no server-side location filter); salary hidden on portal,,2026-11-28T13:44:55
+Onit,Enterprise software and SaaS,OK,Lever,lever,OK,28,2026-12-01T07:12:56,,,,2026-12-01T07:12:56
+Onix (incl. Datametica),"AI, analytics and data infrastructure",OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://onixnet.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-12-01T07:12:56
+Opcito Technologies,IT services and business process technology,NEEDS_BROWSER,Custom (HTML),html_cards,OK,5,2026-12-01T14:16:39,,5 jobs from 5 cards matching 'div.views-row' on https://www.opcito.com/life-at-opcito,,2026-12-01T14:16:39
+Open Financial Technologies,Fintech and financial infrastructure,NEEDS_BROWSER,Keka,keka,OK,0,2026-12-01T14:23:17,,0 active jobs (no server-side location filter); salary hidden on portal,,2026-12-01T14:23:17
 Optiemus Infracom,"Electronics, semiconductors and telecom",FAILED,,,NO_ADAPTER,,,discovery timed out after 300s,,,
-Oracle,Enterprise software and SaaS,OK,Oracle HCM,oracle_hcm,OK,396,2026-11-28T13:44:55,,location facet India=397 of 2897 on board,,2026-11-28T13:44:55
+Optum (UnitedHealth Group),Healthtech and medical devices,NEEDS_BROWSER,Taleo,generic_browser,OK,204,2026-12-01T14:21:45,,"206 job links on https://careers.unitedhealthgroup.com/search-jobs/India/34088/2/1269750/22/79/50/2 (+14 more list pages); 204 pages with schema.org JobPosting, 2 links skipped (no structured job data)",,2026-12-01T14:21:45
+Oracle,Enterprise software and SaaS,OK,Oracle HCM,oracle_hcm,OK,426,2026-12-01T14:57:28,,location facet India=427 of 2934 on board,,2026-12-01T14:57:28
 PB Fintech (Policybazaar),Fintech and financial infrastructure,BLOCKED,,,NO_ADAPTER,,,"bot protection page (title: 'Access Denied', HTTP 403)",,,
 PG Electroplast,"Electronics, semiconductors and telecom",FAILED,,,NO_ADAPTER,,,discovery timed out after 300s,,,
 PRISM (OYO),Consumer internet and digital marketplaces,NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
-Palo Alto Networks,"AI, analytics and data infrastructure",OK,Workday,workday,OK,143,2026-11-28T13:44:55,,11 location facet values matching ['India']; 143 jobs listed,,2026-11-28T13:44:55
-Pando,Logistics and supply chain technology,NEEDS_BROWSER,Zoho Recruit,zoho_recruit,OK,2,2026-11-28T13:44:55,,2 jobs on https://pando.zohorecruit.com/jobs/Careers (0 detail pages fetched; no server-side country filter),,2026-11-28T13:44:55
-Paras Defence and Space Technologies,"Space, drones and geospatial technology",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
+PTC,Enterprise software and SaaS,OK,Workday,workday,OK,27,2026-12-01T18:21:30,,"2 location facet values matching ['India']; first run: details for all jobs; 27 jobs listed, 27 fetched, 27 kept; 26 without details (HTTP 429)",,2026-12-01T18:21:30
+Palo Alto Networks,"AI, analytics and data infrastructure",OK,Workday,workday,FAILED,,2026-11-29T10:24:24,AdapterError: HTTP 429 from POST https://paloaltonetworks.wd5.myworkdayjobs.com/wday/cxs/paloaltonetworks/panwexternalcareers/jobs,,,2026-11-30T08:53:37
+Pando,Logistics and supply chain technology,NEEDS_BROWSER,Zoho Recruit,zoho_recruit,OK,2,2026-12-01T14:23:17,,2 jobs on https://pando.zohorecruit.com/jobs/Careers (0 detail pages fetched; no server-side country filter),,2026-12-01T14:23:17
+Paras Defence and Space Technologies,"Space, drones and geospatial technology",FAILED,Own site,html_cards,BLOCKED,,2026-11-29T10:24:24,robots.txt disallows https://parasdefence.com/career,,,2026-11-30T08:53:37
 Park+,Consumer internet and digital marketplaces,NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
-PayU India,Fintech and financial infrastructure,NEEDS_BROWSER,SAP SuccessFactors,successfactors,OK,148,2026-11-28T13:44:55,,search pages: 149 listed; 148 after country filter on list location,,2026-11-28T13:44:55
+PayPal,Fintech and financial infrastructure,OK,Workday,workday,FAILED,,,AdapterError: HTTP 429 from POST https://paypal.wd1.myworkdayjobs.com/wday/cxs/paypal/jobs/jobs,,,2026-12-01T07:12:56
+PayU India,Fintech and financial infrastructure,NEEDS_BROWSER,SAP SuccessFactors,successfactors,OK,149,2026-12-01T14:57:28,,search pages: 150 listed; 149 after country filter on list location,,2026-12-01T14:57:28
 Peer Robotics,"Robotics, automation and engineering",NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
 PeopleStrong,Enterprise software and SaaS,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-Perfios,Fintech and financial infrastructure,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://perfios.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed | No other source: own careers page only links to Darwinbox (triage 2026-11-28),,,2026-11-28T13:44:55
+Perfios,Fintech and financial infrastructure,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://perfios.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-11-30T08:53:37
 Persistent Systems,IT services and business process technology,NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
-Petpooja,Enterprise software and SaaS,OK,Klimb,klimb,OK,164,2026-11-28T19:56:27,,,,2026-11-28T19:56:27
-PharmEasy,Healthtech and medical devices,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://myhr.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed | No other source: own careers page only links to Darwinbox (triage 2026-11-28),,,2026-11-28T13:44:55
-PhonePe,Fintech and financial infrastructure,BLOCKED,SmartRecruiters,smartrecruiters,OK,16,2026-11-28T13:44:55,,16 job links reachable without the API,,2026-11-28T13:44:55
-PhysicsWallah,Education technology,NEEDS_BROWSER,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://pwhr.darwinbox.in/ms/candidateapi/job/alljobs?companyId=a62d7a6e288992; not bypassed | No other source: own careers page only links to Darwinbox (triage 2026-11-28),,,2026-11-28T13:44:55
-PierSight,"Space, drones and geospatial technology",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
+Petpooja,Enterprise software and SaaS,OK,Klimb,klimb,OK,160,2026-12-01T14:23:17,,,,2026-12-01T14:23:17
+PharmEasy,Healthtech and medical devices,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://myhr.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-11-30T08:53:37
+Philips,Healthtech and medical devices,FAILED,,,NO_ADAPTER,,,discovery timed out after 300s,,,
+PhonePe,Fintech and financial infrastructure,BLOCKED,SmartRecruiters,smartrecruiters,OK,16,2026-12-01T14:23:17,,16 job links reachable without the API; closing skipped: adapter result marked partial,,2026-12-01T14:23:17
+PhysicsWallah,Education technology,NEEDS_BROWSER,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://pwhr.darwinbox.in/ms/candidateapi/job/alljobs?companyId=a62d7a6e288992; not bypassed,,,2026-11-30T08:53:37
+PierSight,"Space, drones and geospatial technology",FAILED,GoHire,html_cards,OK,10,2026-12-01T14:23:17,,10 jobs from 10 cards matching 'a.gohire-job' on https://jobs.gohire.io/piersight-rfd9c90d/,,2026-12-01T14:23:17
 Pine Labs,Fintech and financial infrastructure,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
+Pitney Bowes,Logistics and supply chain technology,OK,Workday,workday,FAILED,,,AdapterError: HTTP 429 from POST https://pitneybowes.wd1.myworkdayjobs.com/wday/cxs/pitneybowes/PBCareers/jobs,,,2026-12-01T07:12:56
 Pixis,"AI, analytics and data infrastructure",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-Pixxel,"Space, drones and geospatial technology",OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://pixxel.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-11-28T13:44:55
-Pocket FM,Consumer internet and digital marketplaces,OK,Lever,lever,OK,14,2026-11-28T13:44:55,,,,2026-11-28T13:44:55
+Pixxel,"Space, drones and geospatial technology",OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://pixxel.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-11-30T08:53:37
+Plivo,Enterprise software and SaaS,,Lever (board 'plivo' returns 404),,NO_ADAPTER,,,,,,
+Plum (Plum Benefits),Fintech and financial infrastructure,NEEDS_BROWSER,Kula,kula,OK,29,2026-12-01T07:12:56,,29 jobs on https://careers.kula.ai/plumhq (no server-side country filter),,2026-12-01T07:12:56
+Pocket FM,Consumer internet and digital marketplaces,OK,Lever,lever,OK,14,2026-12-01T17:54:49,,,,2026-12-01T17:54:49
 Porter,Logistics and supply chain technology,BLOCKED,,,NO_ADAPTER,,,"bot protection page (title: 'Access Denied', HTTP 403)",,,
 Portkey,"AI, analytics and data infrastructure",NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
-Postman,Enterprise software and SaaS,OK,Workday,workday,OK,18,2026-11-28T13:44:55,,2 location facet values matching ['India']; 18 jobs listed,,2026-11-28T13:44:55
-Practo,Healthtech and medical devices,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
+Postman,Enterprise software and SaaS,OK,Workday,workday,FAILED,,2026-11-29T10:24:24,AdapterError: HTTP 429 from POST https://postman.wd108.myworkdayjobs.com/wday/cxs/postman/careers/jobs,,,2026-11-30T08:53:37
+Practo,Healthtech and medical devices,FAILED,Zwayam,zwayam,OK,35,2026-12-01T14:23:17,,,,2026-12-01T14:23:17
 Pratilipi,Consumer internet and digital marketplaces,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-Premier Energies,"Climate tech, energy and electric mobility",FAILED,PeopleStrong,peoplestrong,OK,1,2026-11-28T20:32:07,,,,2026-11-28T20:32:07
-Qualcomm,"Electronics, semiconductors and telecom",FAILED,Workday,workday,FAILED,,,AdapterError: HTTP 422 from POST https://qualcomm.wd5.myworkdayjobs.com/wday/cxs/qualcomm/External/jobs,,,2026-11-28T13:44:55
-Quantiphi,IT services and business process technology,OK,Workday,workday,OK,27,2026-11-28T13:44:55,,5 location facet values matching ['India']; 27 jobs listed,,2026-11-28T13:44:55
-Quest Global,"Robotics, automation and engineering",NEEDS_BROWSER,Phenom,phenom,OK,1162,2026-11-28T13:44:55,,qcountry=India: 1162 listed; 1162 jobs,,2026-11-28T13:44:55
-Quick Heal Technologies,"AI, analytics and data infrastructure",OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://lifecycleqhtl.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed | No other source: own careers page only links to Darwinbox (triage 2026-11-28),,,2026-11-28T13:44:55
-Qure.ai,Healthtech and medical devices,NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 10 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"10 job links on https://career.qure.ai/jobs/Careers; 0 pages with schema.org JobPosting, 10 links skipped (no structured job data)",,2026-11-28T13:44:55
+Premier Energies,"Climate tech, energy and electric mobility",FAILED,PeopleStrong,peoplestrong,OK,1,2026-12-01T14:23:17,,,,2026-12-01T14:23:17
+Principal Global Services,Fintech and financial infrastructure,NEEDS_BROWSER,iCIMS,custom_json,OK,19,2026-12-01T14:16:39,,19 items (API total 19),,2026-12-01T14:16:39
+Pristyn Care,Healthtech and medical devices,,,,NO_ADAPTER,,,,,,
+PubMatic,Consumer internet and digital marketplaces,NEEDS_BROWSER,Greenhouse,greenhouse,OK,80,2026-12-01T14:16:39,,,,2026-12-01T14:16:39
+Publicis Sapient,IT services and business process technology,NEEDS_BROWSER,iCIMS,custom_json,OK,28,2026-12-01T14:16:39,,28 items (API total 28),,2026-12-01T14:16:39
+Qualcomm,"Electronics, semiconductors and telecom",FAILED,Workday,workday,FAILED,,,AdapterError: HTTP 429 from POST https://qualcomm.wd5.myworkdayjobs.com/wday/cxs/qualcomm/External/jobs,,,2026-11-30T08:53:37
+Qualys,Enterprise software and SaaS,OK,Workday,workday,FAILED,,,AdapterError: HTTP 429 from POST https://qualys.wd5.myworkdayjobs.com/wday/cxs/qualys/Careers/jobs,,,2026-12-01T07:12:56
+Quantiphi,IT services and business process technology,OK,Workday,workday,FAILED,,2026-11-28T13:44:55,AdapterError: HTTP 429 from POST https://quantiphi.wd1.myworkdayjobs.com/wday/cxs/quantiphi/Careers_at_Quantiphi/jobs,,,2026-11-30T08:53:37
+Quest Global,"Robotics, automation and engineering",NEEDS_BROWSER,Phenom,phenom,OK,1158,2026-12-01T14:57:28,,qcountry=India: 1158 listed; 1158 jobs,,2026-12-01T14:57:28
+Quick Heal Technologies,"AI, analytics and data infrastructure",OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://lifecycleqhtl.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-11-30T08:53:37
+Qure.ai,Healthtech and medical devices,NEEDS_BROWSER,Zoho Recruit,zoho_recruit,OK,10,2026-12-01T14:23:17,,10 jobs on https://career.qure.ai/jobs/Careers (0 detail pages fetched; no server-side country filter),,2026-12-01T14:23:17
 R Systems,IT services and business process technology,EXTERNAL_BOARD_ONLY,,,NO_ADAPTER,,,no own job board found; links only to external job boards,,,
-RMSI,"Space, drones and geospatial technology",NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 10 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"10 job links on https://www.rmsi.com/careers/opportunities/; 0 pages with schema.org JobPosting, 10 links skipped (no structured job data)",,2026-11-28T13:44:55
+R1 RCM,Healthtech and medical devices,BLOCKED,,,NO_ADAPTER,,,"bot protection page (title: 'Access Denied', HTTP 403)",,,
+"REA India (Housing.com, PropTiger)",Consumer internet and digital marketplaces,BLOCKED,,,NO_ADAPTER,,,"bot protection page (title: 'Just a moment...', HTTP 429)",,,
+RMSI,"Space, drones and geospatial technology",NEEDS_BROWSER,Zoho Recruit,zoho_recruit,OK,21,2026-12-01T14:23:17,,21 jobs on https://rmsi.zohorecruit.com/jobs/Careers (21 detail pages fetched; no server-side country filter),,2026-12-01T14:23:17
 RailTel,"Electronics, semiconductors and telecom",FAILED,,,NO_ADAPTER,,,could not load any page (https://www.railtel.in/careers.html: host unreachable: ConnectTimeout: ; https://railtel.in: host unreachable: ConnectTimeout: ),,,
-Ramco Systems,Enterprise software and SaaS,NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 4 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"4 job links on https://www.ramco.com/careers; 0 pages with schema.org JobPosting, 4 links skipped (no structured job data)",,2026-11-28T13:44:55
-Rapido,Consumer internet and digital marketplaces,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://rapido.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed | No other source: own careers page only links to Darwinbox (triage 2026-11-28),,,2026-11-28T13:44:55
-RateGain,Enterprise software and SaaS,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://rategain.darwinbox.com/ms/candidateapi/job/alljobs?companyId=main; not bypassed | No other source: own careers page only links to Darwinbox (triage 2026-11-28),,,2026-11-28T13:44:55
-Razorpay,Fintech and financial infrastructure,OK,Greenhouse,greenhouse,OK,23,2026-11-28T13:44:55,,,,2026-11-28T13:44:55
+Ramco Systems,Enterprise software and SaaS,NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 4 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"4 job links on https://www.ramco.com/careers; 0 pages with schema.org JobPosting, 4 links skipped (no structured job data)",,2026-11-30T08:53:37
+Raphe mPhibr,"Space, drones and geospatial technology",BLOCKED,,,NO_ADAPTER,,,captcha challenge,,,
+Rapid7,Enterprise software and SaaS,NEEDS_BROWSER,Custom (HTML),,NO_ADAPTER,,,,,,
+Rapido,Consumer internet and digital marketplaces,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://rapido.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-11-30T08:53:37
+RateGain,Enterprise software and SaaS,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://rategain.darwinbox.com/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-11-30T08:53:37
+Razorpay,Fintech and financial infrastructure,OK,Greenhouse,greenhouse,OK,21,2026-12-01T17:54:49,,,,2026-12-01T17:54:49
+ReNew,"Climate tech, energy and electric mobility",NEEDS_BROWSER,SAP SuccessFactors,successfactors,OK,53,2026-12-01T07:12:56,,search pages: 53 listed; 53 after country filter on list location,,2026-12-01T07:12:56
 Recykal,"Climate tech, energy and electric mobility",EXTERNAL_BOARD_ONLY,,,NO_ADAPTER,,,no own job board found; links only to external job boards,,,
-Redington,"Electronics, semiconductors and telecom",NEEDS_BROWSER,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://hrpulserlgroup.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-11-28T13:44:55
-Renesas Electronics,"Electronics, semiconductors and telecom",FAILED,,generic_browser,OK,106,2026-11-28T20:32:07,,106 job links on https://jobs.renesas.com/jobs?options=659&page=1 (+9 more list pages); 106 pages with schema.org JobPosting,,2026-11-28T20:32:07
-Restroworks,Enterprise software and SaaS,NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 9 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"9 job links on https://careers.restroworks.com/jobs/careers; 0 pages with schema.org JobPosting, 9 links skipped (no structured job data)",,2026-11-28T13:44:55
-River,"Climate tech, energy and electric mobility",OK,Custom (JSON API),custom_json,OK,13,2026-11-28T13:44:55,,13 items,,2026-11-28T13:44:55
-Rocketlane,Enterprise software and SaaS,NEEDS_BROWSER,Kula,kula,OK,39,2026-11-28T13:44:55,,39 jobs on https://careers.kula.ai/rocketlane (no server-side country filter),,2026-11-28T13:44:55
-Rockwell Automation,"Robotics, automation and engineering",OK,Workday,workday,OK,68,2026-11-28T13:44:55,,country facet ['locationCountry']; 68 jobs listed,,2026-11-28T13:44:55
-Route Mobile,Enterprise software and SaaS,NEEDS_BROWSER,Phenom,phenom,OK,16,2026-11-28T13:44:55,,qcountry=IND: 16 listed; kept 16/16 with company='Route Mobile'; 16 jobs,,2026-11-28T13:44:55
-Rubrik,"AI, analytics and data infrastructure",OK,Greenhouse,greenhouse,OK,231,2026-11-28T13:44:55,,,,2026-11-28T13:44:55
+Red Hat,Enterprise software and SaaS,OK,Workday,workday,FAILED,,,AdapterError: HTTP 429 from POST https://redhat.wd5.myworkdayjobs.com/wday/cxs/redhat/jobs/jobs,,,2026-12-01T07:12:56
+Redcliffe Labs,Healthtech and medical devices,,,,NO_ADAPTER,,,,,,
+Redington,"Electronics, semiconductors and telecom",NEEDS_BROWSER,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://hrpulserlgroup.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-11-30T08:53:37
+Renesas Electronics,"Electronics, semiconductors and telecom",FAILED,,generic_browser,OK,106,2026-12-01T14:57:28,,106 job links on https://jobs.renesas.com/jobs?options=659&page=1 (+9 more list pages); 106 pages with schema.org JobPosting,,2026-12-01T14:57:28
+Restroworks,Enterprise software and SaaS,NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 9 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"9 job links on https://careers.restroworks.com/jobs/careers; 0 pages with schema.org JobPosting, 9 links skipped (no structured job data)",,2026-11-30T08:53:37
+Ripik.ai,"AI, analytics and data infrastructure",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
+Rippling,Enterprise software and SaaS,OK,Custom (JSON API),,NO_ADAPTER,,,,,,
+River,"Climate tech, energy and electric mobility",OK,Custom (JSON API),custom_json,OK,13,2026-12-01T14:23:17,,13 items,,2026-12-01T14:23:17
+Rocketlane,Enterprise software and SaaS,NEEDS_BROWSER,Kula,kula,OK,37,2026-12-01T14:23:17,,37 jobs on https://careers.kula.ai/rocketlane (no server-side country filter),,2026-12-01T14:23:17
+Rockwell Automation,"Robotics, automation and engineering",OK,Workday,workday,FAILED,,2026-11-29T10:24:24,AdapterError: HTTP 429 from POST https://rockwellautomation.wd1.myworkdayjobs.com/wday/cxs/rockwellautomation/External_Rockwell_Automation/jobs,,,2026-11-30T08:53:37
+Route Mobile,Enterprise software and SaaS,NEEDS_BROWSER,Phenom,phenom,OK,16,2026-12-01T14:23:17,,qcountry=IND: 16 listed; kept 16/16 with company='Route Mobile'; 16 jobs,,2026-12-01T14:23:17
+Rubrik,"AI, analytics and data infrastructure",OK,Greenhouse,greenhouse,OK,233,2026-12-01T17:54:50,,,,2026-12-01T17:54:50
+Rupeek,Fintech and financial infrastructure,,,,NO_ADAPTER,,,,,,
+S&P Global,"AI, analytics and data infrastructure",BLOCKED,,,NO_ADAPTER,,,"bot protection page (title: 'Access Denied', HTTP 403)",,,
 SAP,Enterprise software and SaaS,BLOCKED,,,NO_ADAPTER,,,robots.txt: Disallow rule in https://jobs.sap.com/robots.txt,,,
+SAS,"AI, analytics and data infrastructure",NEEDS_BROWSER,iCIMS,html_cards,OK,21,2026-12-01T14:16:39,,21 jobs from 21 cards matching 'ul.iCIMS_JobsTable li.iCIMS_JobCardItem' on https://global-sas.icims.com/jobs/search?ss=1&searchLocation=13228--&in_iframe=1 (+2 more list pages),,2026-12-01T14:16:39
 SEDEMAC,"Robotics, automation and engineering",EXTERNAL_BOARD_ONLY,,,NO_ADAPTER,,,no own job board found; links only to external job boards,,,
-SISA,"AI, analytics and data infrastructure",FAILED,Keka,keka,OK,45,2026-11-28T20:32:07,,45 active jobs (no server-side location filter); salary hidden on portal,,2026-11-28T20:32:07
+SISA,"AI, analytics and data infrastructure",FAILED,Keka,keka,OK,43,2026-12-01T14:23:17,,43 active jobs (no server-side location filter); salary hidden on portal,,2026-12-01T14:23:17
 SPEL Semiconductor,"Electronics, semiconductors and telecom",FAILED,,,NO_ADAPTER,,,"could not load any page (https://spel.com: host unreachable: ConnectError: [Errno 8] nodename nor servname provided, or not known; https://www.spel.com: host unreachable: ConnectError: [Errno 8] nodename nor servname provided, or not known)",,,
-SS Innovations,Healthtech and medical devices,NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
+SS Innovations,Healthtech and medical devices,NO_CAREERS_PAGE,Own site,custom_json,OK,42,2026-12-01T14:23:17,,42 items,,2026-12-01T14:23:17
 STMicroelectronics,"Electronics, semiconductors and telecom",FAILED,,,NO_ADAPTER,,,could not load any page (https://www.st.com/content/st_com/en/about/careers.html: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.st.com/content/st_com/en/about/careers.html; https://st.com: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://st.com/),,,
 SUN Mobility,"Climate tech, energy and electric mobility",EXTERNAL_BOARD_ONLY,,,NO_ADAPTER,,,no own job board found; links only to external job boards,,,
-Safe Security,"AI, analytics and data infrastructure",OK,Lever,lever,OK,20,2026-11-28T13:44:55,,,,2026-11-28T13:44:55
-Sagility,IT services and business process technology,OK,Workday,workday,OK,91,2026-11-28T13:44:55,,6 location facet values matching ['India']; 91 jobs listed,,2026-11-28T13:44:55
+Saama,"AI, analytics and data infrastructure",OK,Workable,workable,OK,0,2026-12-01T07:12:56,,,,2026-12-01T07:12:56
+Sabre,Enterprise software and SaaS,FAILED,,,NO_ADAPTER,,,discovery timed out after 300s,,,
+Safe Security,"AI, analytics and data infrastructure",OK,Lever,lever,OK,16,2026-12-01T14:23:17,,,,2026-12-01T14:23:17
+Sagility,IT services and business process technology,OK,Workday,workday,FAILED,,2026-11-28T13:44:55,AdapterError: HTTP 429 from POST https://sagility.wd1.myworkdayjobs.com/wday/cxs/sagility/Sagility_Careers_IND/jobs,,,2026-11-30T08:53:37
 Sahasra Electronic Solutions,"Electronics, semiconductors and telecom",FAILED,,,NO_ADAPTER,,,could not load any page (https://sahasraelectronics.com/career.php: HTTP 500 ('' at https://sahasraelectronics.com/career.php); https://www.sahasraelectronics.com/career.php: HTTP 500 ('' at https://www.sahasraelectronics.com/career.php)),,,
-Salesforce,Enterprise software and SaaS,OK,Workday,workday,OK,109,2026-11-28T13:44:55,,country facet ['CF_-_REC_-_LRV_-_Job_Posting_Anchor_-_Country_from_Job_Posting_Location_Extended']; 109 jobs listed,,2026-11-28T13:44:55
-Samsung Electronics,"Electronics, semiconductors and telecom",OK,Workday,workday,FAILED,,2026-11-27T20:56:38,AdapterError: HTTP 429 from POST https://sec.wd3.myworkdayjobs.com/wday/cxs/sec/Samsung_Careers/jobs,,,2026-11-28T13:44:55
-Sarvam AI,"AI, analytics and data infrastructure",OK,Ashby,ashby,OK,35,2026-11-28T13:44:55,,,,2026-11-28T13:44:55
+Salesforce,Enterprise software and SaaS,OK,Workday,workday,FAILED,,2026-11-28T13:44:55,AdapterError: HTTP 429 from POST https://salesforce.wd12.myworkdayjobs.com/wday/cxs/salesforce/External_Career_Site/jobs,,,2026-11-30T08:53:37
+Samsara,Enterprise software and SaaS,NEEDS_BROWSER,Greenhouse,greenhouse,OK,306,2026-12-01T14:16:39,,,,2026-12-01T14:16:39
+Samsung Electronics,"Electronics, semiconductors and telecom",OK,Workday,workday,OK,29,2026-11-30T08:53:37,,country facet ['Location_Country']; 29 jobs listed,,2026-11-30T08:53:37
+Sarvam AI,"AI, analytics and data infrastructure",OK,Ashby,ashby,OK,38,2026-12-01T14:23:17,,,,2026-12-01T14:23:17
 Sasken Technologies,IT services and business process technology,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-SatSure,"Space, drones and geospatial technology",OK,Keka,keka,OK,30,2026-11-28T13:44:55,,30 active jobs (no server-side location filter); salary hidden on portal,,2026-11-28T13:44:55
-Scaler,Education technology,NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 6 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,6 job links on https://www.scaler.com/careers/; 0 pages with schema.org JobPosting,,2026-11-28T13:44:55
-Schneider Electric,"Robotics, automation and engineering",FAILED,Workday,workday,FAILED,,,AdapterError: HTTP 422 from POST https://schneider.wd3.myworkdayjobs.com/wday/cxs/schneider/careers/jobs,,,2026-11-28T20:32:07
-Scrut Automation,Enterprise software and SaaS,OK,Keka,keka,OK,13,2026-11-28T13:44:55,,13 active jobs (no server-side location filter); salary hidden on portal,,2026-11-28T13:44:55
+Sastra Robotics,"Robotics, automation and engineering",,WordPress careers on sister/parent site sgbi.us,,NO_ADAPTER,,,,,,
+SatSure,"Space, drones and geospatial technology",OK,Keka,keka,OK,30,2026-12-01T14:23:17,,30 active jobs (no server-side location filter); salary hidden on portal,,2026-12-01T14:23:17
+Scaler,Education technology,NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 6 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,6 job links on https://www.scaler.com/careers/; 0 pages with schema.org JobPosting,,2026-11-30T08:53:37
+Schneider Electric,"Robotics, automation and engineering",FAILED,Workday,workday,FAILED,,,AdapterError: HTTP 422 from POST https://schneider.wd3.myworkdayjobs.com/wday/cxs/schneider/careers/jobs,,,2026-11-30T08:53:37
+Scrut Automation,Enterprise software and SaaS,OK,Keka,keka,OK,12,2026-12-01T14:23:17,,12 active jobs (no server-side location filter); salary hidden on portal,,2026-12-01T14:23:17
 Searce,IT services and business process technology,EXTERNAL_BOARD_ONLY,,,NO_ADAPTER,,,no own job board found; links only to external job boards,,,
+Securonix,Enterprise software and SaaS,,Own site,custom_json,OK,32,2026-12-01T14:24:00,,32 items,,2026-12-01T14:24:00
+Seekho,Education technology,,,,NO_ADAPTER,,,,,,
 Sequretek,"AI, analytics and data infrastructure",NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
-ServiceNow,Enterprise software and SaaS,NEEDS_BROWSER,Avature,generic_browser,OK,894,2026-11-28T21:11:45,,964 job links on https://careers.servicenow.com/jobs/ (+49 more list pages); 964 pages with schema.org JobPosting,,2026-11-28T21:11:45
+ServiceNow,Enterprise software and SaaS,NEEDS_BROWSER,Avature,generic_browser,OK,880,2026-12-01T15:19:10,,949 job links on https://careers.servicenow.com/jobs/ (+48 more list pages); 949 pages with schema.org JobPosting,,2026-12-01T15:19:10
 Shadowfax,Logistics and supply chain technology,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
 ShareChat (Mohalla Tech),Consumer internet and digital marketplaces,OK,Custom (JSON API),,NO_ADAPTER,,,,,,
-Shiprocket,Logistics and supply chain technology,NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 6 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"6 job links on https://careers.shiprocket.in/; 0 pages with schema.org JobPosting, 6 links skipped (no structured job data)",,2026-11-28T13:44:55
-Shipsy,Enterprise software and SaaS,NEEDS_BROWSER,Custom (HTML),generic_browser,OK,15,2026-11-28T13:44:55,,15 job links on https://www.shipsy.ai/careers; 15 pages with schema.org JobPosting,,2026-11-28T13:44:55
-Siemens,"Robotics, automation and engineering",NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 18 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"18 job links on https://jobs.siemens.com/en_US/externaljobs/SearchJobs; 0 pages with schema.org JobPosting, 18 links skipped (no structured job data)",,2026-11-28T13:44:55
+Shell,"Climate tech, energy and electric mobility",FAILED,,,NO_ADAPTER,,,discovery timed out after 300s,,,
+Shiprocket,Logistics and supply chain technology,NEEDS_BROWSER,Own site,html_cards,OK,6,2026-12-01T14:24:00,,6 jobs from 6 cards matching 'section#jobs div.job' on https://careers.shiprocket.in/,,2026-12-01T14:24:00
+Shipsy,Enterprise software and SaaS,NEEDS_BROWSER,Custom (HTML),generic_browser,OK,15,2026-12-01T15:19:10,,15 job links on https://www.shipsy.ai/careers; 15 pages with schema.org JobPosting,,2026-12-01T15:19:10
+Siemens,"Robotics, automation and engineering",NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 18 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"18 job links on https://jobs.siemens.com/en_US/externaljobs/SearchJobs; 0 pages with schema.org JobPosting, 18 links skipped (no structured job data)",,2026-11-30T08:53:37
 Sify Technologies,IT services and business process technology,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
 SigTuple,Healthtech and medical devices,NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
-Sigmoid,"AI, analytics and data infrastructure",OK,Greenhouse,greenhouse,OK,43,2026-11-28T13:44:55,,,,2026-11-28T13:44:55
+Sigmoid,"AI, analytics and data infrastructure",OK,Greenhouse,greenhouse,OK,44,2026-12-01T14:24:00,,,,2026-12-01T14:24:00
 Signalchip,"Electronics, semiconductors and telecom",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-Signzy,Fintech and financial infrastructure,OK,Keka,keka,OK,15,2026-11-28T13:44:55,,15 active jobs (no server-side location filter); salary hidden on portal,,2026-11-28T13:44:55
+Signzy,Fintech and financial infrastructure,OK,Keka,keka,OK,13,2026-12-01T14:24:00,,13 active jobs (no server-side location filter); salary hidden on portal,,2026-12-01T14:24:00
+Simple Energy,"Climate tech, energy and electric mobility",,,,NO_ADAPTER,,,,,,
 Simplilearn,Education technology,FAILED,,,NO_ADAPTER,,,discovery timed out after 300s,,,
-Skyroot Aerospace,"Space, drones and geospatial technology",NEEDS_BROWSER,Zoho Recruit,zoho_recruit,OK,41,2026-11-28T13:44:55,,41 jobs on https://skyroot.zohorecruit.in/jobs/Careers (41 detail pages fetched; no server-side country filter),,2026-11-28T13:44:55
-Snowflake,"AI, analytics and data infrastructure",FAILED,Workday,workday,FAILED,,,AdapterError: HTTP 422 from POST https://snowflake.wd1.myworkdayjobs.com/wday/cxs/snowflake/Snowflake/jobs,,,2026-11-28T13:44:55
-SolarSquare,"Climate tech, energy and electric mobility",OK,Keka,keka,OK,181,2026-11-28T13:44:55,,181 active jobs (no server-side location filter); salary hidden on portal,,2026-11-28T13:44:55
-Sonata Software,IT services and business process technology,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://sonataone.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed | No other source: own careers page only links to Darwinbox (triage 2026-11-28),,,2026-11-28T13:44:55
-Spinny,Consumer internet and digital marketplaces,OK,Darwinbox,darwinbox,BLOCKED,,,robots.txt disallows the careers API www.spinny.com/api/careers/jobs/ (12 jobs seen in browser); Darwinbox tenant is behind Cloudflare bot wall (triage 2026-11-28),,,2026-11-28T13:44:55
-Sprinto,Enterprise software and SaaS,OK,Lever,lever,OK,29,2026-11-28T13:44:55,,,,2026-11-28T13:44:55
+Skyroot Aerospace,"Space, drones and geospatial technology",NEEDS_BROWSER,Zoho Recruit,zoho_recruit,OK,48,2026-12-01T14:24:00,,48 jobs on https://skyroot.zohorecruit.in/jobs/Careers (48 detail pages fetched; no server-side country filter),,2026-12-01T14:24:00
+Smallest.ai,"AI, analytics and data infrastructure",OK,Ashby,ashby,OK,2,2026-12-01T07:12:56,,,,2026-12-01T07:12:56
+Snapdeal (AceVector Group),Consumer internet and digital marketplaces,NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
+Snowflake,"AI, analytics and data infrastructure",FAILED,Workday,workday,FAILED,,,AdapterError: HTTP 429 from POST https://snowflake.wd1.myworkdayjobs.com/wday/cxs/snowflake/Snowflake/jobs,,,2026-11-30T08:53:37
+SolarSquare,"Climate tech, energy and electric mobility",OK,Keka,keka,OK,181,2026-12-01T14:24:00,,181 active jobs (no server-side location filter); salary hidden on portal,,2026-12-01T14:24:00
+Sonata Software,IT services and business process technology,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://sonataone.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-11-30T08:53:37
+Sopra Steria,IT services and business process technology,OK,SmartRecruiters,smartrecruiters,OK,0,2026-12-01T07:12:56,,0 job links reachable without the API,,2026-12-01T07:12:56
+Spice Money,Fintech and financial infrastructure,FAILED,,,NO_ADAPTER,,,could not load any page (https://www.spicemoney.com/career/: navigation timeout after 30s; https://www.spicemoney.com: navigation timeout after 30s),,,
+Spinny,Consumer internet and digital marketplaces,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://spinzone.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-11-30T08:53:37
+SpotDraft,Enterprise software and SaaS,OK,Ashby,ashby,OK,11,2026-12-01T07:12:56,,,,2026-12-01T07:12:56
+Sprinklr,Enterprise software and SaaS,,Workday,workday,FAILED,,,AdapterError: HTTP 429 from POST https://sprinklr.wd1.myworkdayjobs.com/wday/cxs/sprinklr/careers/jobs,,,2026-11-30T08:53:37
+Sprinto,Enterprise software and SaaS,OK,Lever,lever,OK,29,2026-12-01T14:24:00,,,,2026-12-01T14:24:00
+Spyne,"AI, analytics and data infrastructure",OK,Keka,keka,OK,9,2026-12-01T07:12:56,,9 active jobs (no server-side location filter); salary hidden on portal,,2026-12-01T07:12:56
+SquadStack,"AI, analytics and data infrastructure",OK,Keka,keka,OK,15,2026-12-01T07:12:56,,15 active jobs (no server-side location filter); salary hidden on portal,,2026-12-01T07:12:56
 Square Yards,Consumer internet and digital marketplaces,BLOCKED,,,NO_ADAPTER,,,"bot protection page (title: 'Access Denied', HTTP 403)",,,
+Stashfin,Fintech and financial infrastructure,BLOCKED,,,NO_ADAPTER,,,"bot protection page (title: 'Attention Required! | Cloudflare', HTTP 403)",,,
+State Street,Fintech and financial infrastructure,OK,Workday,workday,FAILED,,,AdapterError: HTTP 429 from POST https://statestreet.wd1.myworkdayjobs.com/wday/cxs/statestreet/Global/jobs,,,2026-12-01T07:12:56
 Statiq,"Climate tech, energy and electric mobility",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
 Stellapps,Agritech and food supply chains,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-Sterlite Technologies,"Electronics, semiconductors and telecom",OK,RippleHire,ripplehire,OK,97,2026-11-28T19:56:25,,,,2026-11-28T19:56:25
+Sterlite Technologies,"Electronics, semiconductors and telecom",OK,RippleHire,ripplehire,OK,97,2026-12-01T14:24:00,,,,2026-12-01T14:24:00
 Straive,IT services and business process technology,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
 Strand Life Sciences,Healthtech and medical devices,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-Subex,Enterprise software and SaaS,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://subex.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed | No other source: own careers page only links to Darwinbox (triage 2026-11-28),,,2026-11-28T13:44:55
+Stripe,Fintech and financial infrastructure,NEEDS_BROWSER,Greenhouse,greenhouse,OK,764,2026-12-01T14:16:39,,,,2026-12-01T14:16:39
+Subex,Enterprise software and SaaS,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://subex.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-11-30T08:53:37
 SuperGaming,Consumer internet and digital marketplaces,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-Swiggy,Consumer internet and digital marketplaces,FAILED,,custom_json,OK,152,2026-11-28T20:32:07,,152 items,,2026-11-28T20:32:07
-Synopsys,"Electronics, semiconductors and telecom",FAILED,Workday,workday,FAILED,,,AdapterError: HTTP 422 from POST https://synopsys.wd1.myworkdayjobs.com/wday/cxs/synopsys/Synopsys/jobs,,,2026-11-28T13:44:55
-Syrma SGS Technology,"Electronics, semiconductors and telecom",FAILED,,generic_browser,OK,7,2026-11-28T20:32:07,,7 job links on https://syrmasgs.com/job-listing/; 7 pages with schema.org JobPosting,,2026-11-28T20:32:07
+Swiggy,Consumer internet and digital marketplaces,FAILED,,custom_json,OK,155,2026-12-01T14:24:00,,155 items,,2026-12-01T14:24:00
+Synechron,IT services and business process technology,OK,Workday,workday,FAILED,,,ConnectTimeout: ,,,2026-12-01T07:12:56
+Synopsys,"Electronics, semiconductors and telecom",FAILED,Workday,workday,FAILED,,,AdapterError: HTTP 429 from POST https://synopsys.wd1.myworkdayjobs.com/wday/cxs/synopsys/Synopsys/jobs,,,2026-11-30T08:53:37
+Syrma SGS Technology,"Electronics, semiconductors and telecom",FAILED,,generic_browser,OK,7,2026-12-01T15:19:10,,7 job links on https://syrmasgs.com/job-listing/; 7 pages with schema.org JobPosting,,2026-12-01T15:19:10
 Systemantics,"Robotics, automation and engineering",FAILED,,,NO_ADAPTER,,,discovery timed out after 300s,,,
 TAC Security,"AI, analytics and data infrastructure",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
+TO THE NEW,IT services and business process technology,NEEDS_BROWSER,Custom (HTML),html_cards,OK,17,2026-12-01T14:16:39,,17 jobs from 17 cards matching 'div.co-card' on https://www.tothenew.com/careers,,2026-12-01T14:16:39
 TakeMe2Space,"Space, drones and geospatial technology",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
+Talentica Software,IT services and business process technology,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
 Tally Solutions,Enterprise software and SaaS,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
 Tanla Platforms,Enterprise software and SaaS,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-Tata 1mg,Healthtech and medical devices,NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
+Target,Consumer internet and digital marketplaces,OK,Workday,workday,FAILED,,,ConnectTimeout: ,,,2026-12-01T07:12:56
+Tata 1mg,Healthtech and medical devices,NO_CAREERS_PAGE,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://1mg.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-11-30T08:53:37
 Tata Communications,"Electronics, semiconductors and telecom",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
 Tata Consultancy Services,IT services and business process technology,BLOCKED,,,NO_ADAPTER,,,"bot protection page (title: 'Access Denied', HTTP 403)",,,
-Tata Electronics,"Electronics, semiconductors and telecom",NEEDS_BROWSER,SAP SuccessFactors,successfactors,OK,106,2026-11-28T13:44:55,,search pages: 106 listed; 106 after country filter on list location,,2026-11-28T13:44:55
-Tata Elxsi,"Robotics, automation and engineering",NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 13 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"13 job links on https://www.tataelxsi.com/careers/job-openings; 0 pages with schema.org JobPosting, 13 links skipped (no structured job data)",,2026-11-28T13:44:55
-Tata Technologies,"Robotics, automation and engineering",OK,RippleHire,ripplehire,OK,328,2026-11-28T19:56:25,,,,2026-11-28T19:56:25
-Teachmint,Education technology,OK,Keka,keka,OK,41,2026-11-28T13:44:55,,41 active jobs (no server-side location filter); salary hidden on portal,,2026-11-28T13:44:55
-Team Computers,IT services and business process technology,NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 9 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"9 job links on https://teamcomputers.com/career-work/; 0 pages with schema.org JobPosting, 9 links skipped (no structured job data)",,2026-11-28T13:44:55
-Tech Mahindra,IT services and business process technology,NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 3 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"3 job links on https://careers.techmahindra.com/; 0 pages with schema.org JobPosting, 3 links skipped (no structured job data)",,2026-11-28T13:44:55
-Tejas Networks,"Electronics, semiconductors and telecom",OK,Oracle HCM,oracle_hcm,OK,29,2026-11-28T13:44:55,,location facet India=29 of 29 on board,,2026-11-28T13:44:55
-Tessolve,"Robotics, automation and engineering",OK,Phenom,phenom,OK,58,2026-11-28T22:49:37,,qcountry=India: 58 listed; 58 jobs,,2026-11-28T22:49:37
-TestMu AI (formerly LambdaTest),Enterprise software and SaaS,OK,Custom (JSON API),custom_json,OK,11,2026-11-28T13:44:55,,11 items,,2026-11-28T13:44:55
-Testbook,Education technology,NEEDS_BROWSER,Trakstar Hire,recruiterbox,OK,99,2026-11-28T19:56:25,,,,2026-11-28T19:56:25
-Testsigma,Enterprise software and SaaS,OK,Keka,keka,OK,6,2026-11-28T13:44:55,,6 active jobs (no server-side location filter); salary hidden on portal,,2026-11-28T13:44:55
-Texas Instruments,"Electronics, semiconductors and telecom",OK,Oracle HCM,oracle_hcm,OK,128,2026-11-28T13:44:55,,location facet India=128 of 927 on board,,2026-11-28T13:44:55
-TheMathCompany,"AI, analytics and data infrastructure",FAILED,PeopleStrong,peoplestrong,OK,21,2026-11-28T20:32:07,,,,2026-11-28T20:32:07
-Thoughtworks,IT services and business process technology,OK,Custom (JSON API),custom_json,OK,31,2026-11-28T13:44:55,,31 items,,2026-11-28T13:44:55
-Tiger Analytics,"AI, analytics and data infrastructure",OK,Workable,workable,OK,174,2026-11-28T13:44:55,,,,2026-11-28T13:44:55
-Travel Boutique Online (TBO Tek),Consumer internet and digital marketplaces,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://tbo.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed | No other source: own careers page only links to Darwinbox (triage 2026-11-28),,,2026-11-28T13:44:55
-Tredence,"AI, analytics and data infrastructure",OK,RippleHire,ripplehire,OK,58,2026-11-28T19:56:25,,,,2026-11-28T19:56:25
-Tricog Health,Healthtech and medical devices,OK,Zoho Recruit,zoho_recruit,OK,6,2026-11-28T13:44:55,,6 jobs on https://tricog.zohorecruit.com/jobs/Careers (6 detail pages fetched; no server-side country filter),,2026-11-28T13:44:55
-TrueFoundry,"AI, analytics and data infrastructure",NEEDS_BROWSER,Greenhouse,greenhouse,OK,21,2026-11-28T19:56:25,,,,2026-11-28T19:56:25
+Tata Electronics,"Electronics, semiconductors and telecom",NEEDS_BROWSER,SAP SuccessFactors,successfactors,OK,99,2026-12-01T14:24:00,,search pages: 99 listed; 99 after country filter on list location,,2026-12-01T14:24:00
+Tata Elxsi,"Robotics, automation and engineering",NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 13 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"13 job links on https://www.tataelxsi.com/careers/job-openings; 0 pages with schema.org JobPosting, 13 links skipped (no structured job data)",,2026-11-30T08:53:37
+Tata Motors,"Climate tech, energy and electric mobility",NEEDS_BROWSER,SAP SuccessFactors,successfactors,OK,144,2026-12-01T14:16:39,,search pages: 144 listed; 144 after country filter on list location,,2026-12-01T14:16:39
+Tata Technologies,"Robotics, automation and engineering",OK,RippleHire,ripplehire,OK,337,2026-12-01T16:30:47,,,,2026-12-01T16:30:47
+Teachmint,Education technology,OK,Keka,keka,OK,42,2026-12-01T14:24:00,,42 active jobs (no server-side location filter); salary hidden on portal,,2026-12-01T14:24:00
+Team Computers,IT services and business process technology,NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 9 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"9 job links on https://teamcomputers.com/career-work/; 0 pages with schema.org JobPosting, 9 links skipped (no structured job data)",,2026-11-30T08:53:37
+Tech Mahindra,IT services and business process technology,NEEDS_BROWSER,Custom (HTML),generic_browser,FAILED,,,AdapterError: 3 candidate links but none carried schema.org JobPosting data; needs reviewed CSS selectors in the config,"3 job links on https://careers.techmahindra.com/; 0 pages with schema.org JobPosting, 3 links skipped (no structured job data)",,2026-11-30T08:53:37
+Tejas Networks,"Electronics, semiconductors and telecom",OK,Oracle HCM,oracle_hcm,OK,31,2026-12-01T14:24:00,,location facet India=31 of 31 on board,,2026-12-01T14:24:00
+Tekion,Enterprise software and SaaS,OK,Ashby,ashby,OK,84,2026-12-01T07:12:56,,,,2026-12-01T07:12:56
+Tenstorrent,"Electronics, semiconductors and telecom",OK,Greenhouse,greenhouse,OK,146,2026-12-01T07:12:56,,,,2026-12-01T07:12:56
+Tesco,Consumer internet and digital marketplaces,BLOCKED,,,NO_ADAPTER,,,"bot protection page (title: 'Access Denied', HTTP 403)",,,
+Tessolve,"Robotics, automation and engineering",OK,Phenom,phenom,OK,64,2026-12-01T14:24:00,,qcountry=India: 64 listed; 64 jobs,,2026-12-01T14:24:00
+TestMu AI (formerly LambdaTest),Enterprise software and SaaS,OK,Custom (JSON API),custom_json,OK,12,2026-12-01T14:24:00,,12 items,,2026-12-01T14:24:00
+Testbook,Education technology,NEEDS_BROWSER,Trakstar Hire,recruiterbox,OK,99,2026-12-01T14:24:00,,,,2026-12-01T14:24:00
+Testsigma,Enterprise software and SaaS,OK,Keka,keka,OK,5,2026-12-01T14:24:00,,5 active jobs (no server-side location filter); salary hidden on portal,,2026-12-01T14:24:00
+Texas Instruments,"Electronics, semiconductors and telecom",OK,Oracle HCM,oracle_hcm,OK,111,2026-12-01T16:30:47,,location facet India=111 of 887 on board,,2026-12-01T16:30:47
+Thales,"Electronics, semiconductors and telecom",NEEDS_BROWSER,Phenom,phenom,OK,97,2026-12-01T07:12:56,,qcountry=India: 97 listed; 97 jobs,,2026-12-01T07:12:56
+TheMathCompany,"AI, analytics and data infrastructure",FAILED,PeopleStrong,peoplestrong,OK,5,2026-12-01T14:24:00,,"closing skipped: fetched 5 vs 21 active before (<50%); looks like a broken fetch, not closures",,2026-12-01T14:24:00
+Thermo Fisher Scientific,Healthtech and medical devices,OK,Workday,workday,FAILED,,,ConnectTimeout: ,,,2026-12-01T07:12:56
+Thomson Reuters,Enterprise software and SaaS,FAILED,,,NO_ADAPTER,,,discovery timed out after 300s,,,
+Thoughtworks,IT services and business process technology,OK,Custom (JSON API),custom_json,OK,31,2026-12-01T14:24:00,,31 items,,2026-12-01T14:24:00
+Tietoevry,IT services and business process technology,OK,SmartRecruiters,smartrecruiters,OK,0,2026-12-01T07:12:56,,0 job links reachable without the API,,2026-12-01T07:12:56
+Tiger Analytics,"AI, analytics and data infrastructure",OK,Workable,workable,OK,177,2026-12-01T16:30:47,,,,2026-12-01T16:30:47
+Times Internet,Consumer internet and digital marketplaces,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
+TraceLink,Enterprise software and SaaS,BLOCKED,,,NO_ADAPTER,,,"bot protection page (title: 'Just a moment...', HTTP 200)",,,
+Tracxn Technologies,"AI, analytics and data infrastructure",NEEDS_BROWSER,Custom (HTML),html_cards,OK,40,2026-12-01T14:16:39,,40 jobs from 40 cards matching 'div.collection-list-19 div.w-dyn-item' on https://w.tracxn.com/careers,,2026-12-01T14:16:39
+Travel Boutique Online (TBO Tek),Consumer internet and digital marketplaces,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://tbo.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-11-30T08:53:37
+Tredence,"AI, analytics and data infrastructure",OK,RippleHire,ripplehire,OK,59,2026-12-01T14:24:00,,,,2026-12-01T14:24:00
+Tricog Health,Healthtech and medical devices,OK,Zoho Recruit,zoho_recruit,OK,6,2026-12-01T14:24:00,,6 jobs on https://tricog.zohorecruit.com/jobs/Careers (6 detail pages fetched; no server-side country filter),,2026-12-01T14:24:00
+TrueFoundry,"AI, analytics and data infrastructure",NEEDS_BROWSER,Greenhouse,greenhouse,OK,21,2026-12-01T14:24:00,,,,2026-12-01T14:24:00
+Truecaller,Consumer internet and digital marketplaces,OK,Greenhouse,greenhouse,OK,33,2026-12-01T07:12:56,,,,2026-12-01T07:12:56
+Truechip Solutions,"Electronics, semiconductors and telecom",FAILED,,,NO_ADAPTER,,,discovery timed out after 300s,,,
+Truemeds,Healthtech and medical devices,,,,NO_ADAPTER,,,,,,
 Turtlemint,Fintech and financial infrastructure,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
+UBS,Fintech and financial infrastructure,NEEDS_BROWSER,Custom (HTML),,NO_ADAPTER,,,,,,
 UST,IT services and business process technology,BLOCKED,,,NO_ADAPTER,,,"bot protection page (title: 'Attention Required! | Cloudflare', HTTP 403)",,,
-Uber India,Consumer internet and digital marketplaces,NEEDS_BROWSER,Oracle HCM,oracle_hcm,OK,32,2026-11-28T13:44:55,,location facet India=32 of 849 on board,,2026-11-28T13:44:55
+Uber India,Consumer internet and digital marketplaces,NEEDS_BROWSER,Oracle HCM,oracle_hcm,OK,37,2026-12-01T14:24:00,,location facet India=37 of 852 on board,,2026-12-01T14:24:00
 Udaan,Consumer internet and digital marketplaces,NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
-Ultrahuman,Healthtech and medical devices,NEEDS_BROWSER,Zoho Recruit,zoho_recruit,OK,0,2026-11-28T13:44:55,,0 jobs on https://ultrahuman.zohorecruit.in/jobs/Careers (0 detail pages fetched; no server-side country filter),,2026-11-28T13:44:55
-Ultraviolette Automotive,"Climate tech, energy and electric mobility",NO_CAREERS_PAGE,Zoho Recruit,zoho_recruit,OK,35,2026-11-28T20:32:07,,35 jobs on https://ultraviolette.zohorecruit.in/jobs/Careers (35 detail pages fetched; no server-side country filter),,2026-11-28T20:32:07
-Unbox Robotics,"Robotics, automation and engineering",OK,Custom (JSON API),custom_json,OK,18,2026-11-28T13:44:55,,18 items,,2026-11-28T13:44:55
+Ultrahuman,Healthtech and medical devices,NEEDS_BROWSER,Zoho Recruit,zoho_recruit,OK,0,2026-12-01T14:24:00,,0 jobs on https://ultrahuman.zohorecruit.in/jobs/Careers (0 detail pages fetched; no server-side country filter),,2026-12-01T14:24:00
+Ultraviolette Automotive,"Climate tech, energy and electric mobility",NO_CAREERS_PAGE,Zoho Recruit,zoho_recruit,OK,20,2026-12-01T14:24:00,,20 jobs on https://ultraviolette.zohorecruit.in/jobs/Careers (20 detail pages fetched; no server-side country filter),,2026-12-01T14:24:00
+Unbox Robotics,"Robotics, automation and engineering",OK,Custom (JSON API),custom_json,OK,24,2026-12-01T14:24:00,,24 items,,2026-12-01T14:24:00
 Unicommerce,Enterprise software and SaaS,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-Uniphore,Enterprise software and SaaS,OK,Workday,workday,OK,5,2026-11-28T13:44:55,,2 location facet values matching ['India']; 5 jobs listed,,2026-11-28T13:44:55
-Universal Robots,"Robotics, automation and engineering",NEEDS_BROWSER,SAP SuccessFactors,successfactors,OK,16,2026-11-28T13:44:55,,search pages: 39 listed; 16 after country filter on list location,,2026-11-28T13:44:55
-Upstox,Fintech and financial infrastructure,OK,Own site,custom_json,OK,12,2026-11-28T23:34:19,,12 items embedded in https://upstox.com/careers/,,2026-11-28T23:34:19
+Uniphore,Enterprise software and SaaS,OK,Workday,workday,OK,5,2026-11-30T08:53:37,,2 location facet values matching ['India']; 5 jobs listed,,2026-11-30T08:53:37
+United Airlines (Business Services India),Logistics and supply chain technology,NEEDS_BROWSER,Phenom,phenom,OK,16,2026-12-01T07:12:56,,qcountry=India: 16 listed; 16 jobs,,2026-12-01T07:12:56
+Universal Robots,"Robotics, automation and engineering",NEEDS_BROWSER,SAP SuccessFactors,successfactors,OK,16,2026-12-01T14:24:51,,search pages: 38 listed; 16 after country filter on list location,,2026-12-01T14:24:51
+Unstop,Education technology,,,,NO_ADAPTER,,,,,,
+Upstox,Fintech and financial infrastructure,OK,Own site,custom_json,OK,6,2026-12-01T14:24:51,,6 items embedded in https://upstox.com/careers/,,2026-12-01T14:24:51
 Urban Company,Consumer internet and digital marketplaces,OK,Custom (JSON API),,NO_ADAPTER,,,,,,
-UrbanPiper,Enterprise software and SaaS,OK,Keka,keka,OK,2,2026-11-28T13:44:55,,2 active jobs (no server-side location filter); salary hidden on portal,,2026-11-28T13:44:55
+UrbanPiper,Enterprise software and SaaS,OK,Keka,keka,OK,2,2026-12-01T14:24:51,,2 active jobs (no server-side location filter); salary hidden on portal,,2026-12-01T14:24:51
+VOIS (Vodafone Intelligent Solutions),"Electronics, semiconductors and telecom",NEEDS_BROWSER,SAP SuccessFactors,successfactors,OK,356,2026-12-01T07:12:56,,search pages: 789 listed; 356 after country filter on list location,,2026-12-01T07:12:56
 VVDN Technologies,"Robotics, automation and engineering",FAILED,,,NO_ADAPTER,,,discovery timed out after 300s,,,
+Vahak,Logistics and supply chain technology,,,,NO_ADAPTER,,,,,,
 ValueLabs,IT services and business process technology,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-Varaha,"Climate tech, energy and electric mobility",OK,Custom (JSON API),custom_json,FAILED,,,AdapterError: HTTP 401 from https://core.pitchnhire.com/client/jobs?page={page}&take=100,,,2026-11-28T13:44:55
+Varaha,"Climate tech, energy and electric mobility",OK,Custom (JSON API),custom_json,FAILED,,,AdapterError: HTTP 401 from https://core.pitchnhire.com/client/jobs?page={page}&take=100,,,2026-11-30T08:53:37
 Vedantu,Education technology,EXTERNAL_BOARD_ONLY,,,NO_ADAPTER,,,no own job board found; links only to external job boards,,,
-VerSe Innovation,Consumer internet and digital marketplaces,NEEDS_BROWSER,SAP SuccessFactors,successfactors,OK,2,2026-11-28T13:44:55,,search pages: 2 listed; 2 after country filter on list location,,2026-11-28T13:44:55
-Vikram Solar,"Climate tech, energy and electric mobility",OK,Oracle HCM,oracle_hcm,OK,18,2026-11-28T13:44:55,,location facet India=18 of 18 on board,,2026-11-28T13:44:55
+Veersa Technologies,Healthtech and medical devices,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
+Vegrow,Agritech and food supply chains,,,,NO_ADAPTER,,,,,,
+Velotio Technologies,IT services and business process technology,OK,Workable,workable,OK,0,2026-12-01T07:12:56,,,,2026-12-01T07:12:56
+VerSe Innovation,Consumer internet and digital marketplaces,NEEDS_BROWSER,SAP SuccessFactors,successfactors,OK,2,2026-12-01T14:24:51,,search pages: 2 listed; 2 after country filter on list location,,2026-12-01T14:24:51
+Vertiv,"Electronics, semiconductors and telecom",FAILED,,,NO_ADAPTER,,,TypeError: 'NoneType' object is not subscriptable,,,
+Vikram Solar,"Climate tech, energy and electric mobility",OK,Oracle HCM,oracle_hcm,OK,14,2026-12-01T14:24:51,,location facet India=14 of 14 on board,,2026-12-01T14:24:51
 Vinculum Group,Enterprise software and SaaS,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
 Virtusa,IT services and business process technology,BLOCKED,,,NO_ADAPTER,,,"bot protection page (title: 'Access Denied', HTTP 403)",,,
-Vivriti Capital,Fintech and financial infrastructure,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://vivriti.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-11-28T13:44:55
-Vodafone Idea,"Electronics, semiconductors and telecom",NEEDS_BROWSER,SAP SuccessFactors,successfactors,OK,363,2026-11-28T13:44:55,,search pages: 363 listed; 363 after country filter on list location,,2026-11-28T13:44:55
-Vyapar,Enterprise software and SaaS,OK,Keka,keka,OK,78,2026-11-28T13:44:55,,78 active jobs (no server-side location filter); salary hidden on portal,,2026-11-28T13:44:55
+Visa,Fintech and financial infrastructure,OK,Workday,workday,FAILED,,,ConnectTimeout: ,,,2026-12-01T07:12:56
+Visit Health,Healthtech and medical devices,OK,Keka,keka,OK,55,2026-12-01T14:21:45,,55 active jobs (no server-side location filter); salary hidden on portal,,2026-12-01T14:21:45
+Vivriti Capital,Fintech and financial infrastructure,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://vivriti.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-11-30T08:53:37
+Vodafone Idea,"Electronics, semiconductors and telecom",NEEDS_BROWSER,SAP SuccessFactors,successfactors,OK,345,2026-12-01T16:30:47,,search pages: 345 listed; 345 after country filter on list location,,2026-12-01T16:30:47
+Vyapar,Enterprise software and SaaS,OK,Keka,keka,OK,79,2026-12-01T14:24:51,,79 active jobs (no server-side location filter); salary hidden on portal,,2026-12-01T14:24:51
 Waaree Energies,"Climate tech, energy and electric mobility",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-WebEngage,Enterprise software and SaaS,OK,Keka,keka,OK,26,2026-11-28T13:44:55,,26 active jobs (no server-side location filter); salary hidden on portal,,2026-11-28T13:44:55
-Whatfix,Enterprise software and SaaS,NEEDS_BROWSER,Trakstar Hire,recruiterbox,OK,27,2026-11-28T19:56:25,,,,2026-11-28T19:56:25
-Wingify (VWO),Enterprise software and SaaS,OK,Keka,keka,OK,28,2026-11-28T13:44:55,,28 active jobs (no server-side location filter); salary hidden on portal,,2026-11-28T13:44:55
-Wipro,IT services and business process technology,NEEDS_BROWSER,SAP SuccessFactors,successfactors,OK,5503,2026-11-28T13:44:55,,"sitemap.xml (search results are rendered client-side via robots-disallowed /services/): 6543 listed; 6543 after country filter on list location, 1037 dropped by job-page country; 3 job pages unavailable/unparsed; numeric dates proven mdy for this site",,2026-11-28T13:44:55
-WorkIndia,Consumer internet and digital marketplaces,OK,Custom (JSON API),custom_json,OK,33,2026-11-28T13:44:55,,33 items,,2026-11-28T13:44:55
+Walmart Global Tech,Consumer internet and digital marketplaces,OK,Custom (JSON API),,NO_ADAPTER,,,,,,
+WayCool,Agritech and food supply chains,,,,NO_ADAPTER,,,,,,
+WebEngage,Enterprise software and SaaS,OK,Keka,keka,OK,24,2026-12-01T14:24:51,,24 active jobs (no server-side location filter); salary hidden on portal,,2026-12-01T14:24:51
+Wells Fargo,Fintech and financial infrastructure,OK,Workday,workday,FAILED,,,ConnectTimeout: ,,,2026-12-01T07:12:56
+Western Union,Fintech and financial infrastructure,OK,Workday,workday,FAILED,,,ConnectTimeout: ,,,2026-12-01T07:12:56
+Whatfix,Enterprise software and SaaS,NEEDS_BROWSER,Trakstar Hire,recruiterbox,OK,27,2026-12-01T14:24:51,,,,2026-12-01T14:24:51
+WinZO,Consumer internet and digital marketplaces,NEEDS_BROWSER,Keka,keka,OK,0,2026-12-01T14:21:45,,0 active jobs (no server-side location filter); salary hidden on portal,,2026-12-01T14:21:45
+Wingify (VWO),Enterprise software and SaaS,OK,Keka,keka,OK,27,2026-12-01T14:24:51,,27 active jobs (no server-side location filter); salary hidden on portal,,2026-12-01T14:24:51
+Wiom,"Electronics, semiconductors and telecom",NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
+Wipro,IT services and business process technology,NEEDS_BROWSER,SAP SuccessFactors,successfactors,OK,5217,2026-12-01T16:37:30,,sitemap.xml (search results are rendered client-side via robots-disallowed /services/): 6188 listed; 5253 after country filter on list location (935 skipped by the country code in the job URL); 36 job pages unavailable/unparsed; numeric dates proven mdy for this site,,2026-12-01T16:37:30
+Wolters Kluwer,Enterprise software and SaaS,BLOCKED,,,NO_ADAPTER,,,"bot protection page (title: 'Attention Required! | Cloudflare', HTTP 403)",,,
+WorkIndia,Consumer internet and digital marketplaces,OK,Custom (JSON API),custom_json,OK,34,2026-12-01T14:24:51,,34 items,,2026-12-01T14:24:51
 Wysa,Healthtech and medical devices,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-XDLINX Space Labs,"Space, drones and geospatial technology",FAILED,,,NO_ADAPTER,,,discovery timed out after 300s,,,
+XDLINX Space Labs,"Space, drones and geospatial technology",FAILED,Own site,generic_browser,OK,7,2026-12-01T16:38:52,,7 job links on https://xdlinx.space/careers/; 7 pages with schema.org JobPosting,,2026-12-01T16:38:52
+Xceedance,IT services and business process technology,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
+Xebia,IT services and business process technology,OK,Greenhouse,greenhouse,OK,1,2026-12-01T14:21:45,,,,2026-12-01T14:21:45
+Xoriant,IT services and business process technology,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
 Xpressbees,Logistics and supply chain technology,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-YASH Technologies,IT services and business process technology,NEEDS_BROWSER,SAP SuccessFactors,successfactors,FAILED,,,AdapterError: career10.successfactors.com is a SuccessFactors-hosted career site whose robots.txt disallows crawling (no company RMK site known),,,2026-11-28T13:44:55
+YASH Technologies,IT services and business process technology,NEEDS_BROWSER,SAP SuccessFactors,successfactors,FAILED,,,AdapterError: career10.successfactors.com is a SuccessFactors-hosted career site whose robots.txt disallows crawling (no company RMK site known),,,2026-11-30T08:53:37
 Yaskawa India,"Robotics, automation and engineering",FAILED,,,NO_ADAPTER,,,could not load any page (https://www.yaskawaindia.in/career.php: host unreachable: ConnectTimeout: ; https://yaskawaindia.in: host unreachable: ConnectTimeout: ),,,
-Yellow.ai,Enterprise software and SaaS,OK,Zoho Recruit,zoho_recruit,OK,1,2026-11-28T13:44:55,,1 jobs on https://yellow.zohorecruit.in/jobs/Careers (0 detail pages fetched; no server-side country filter),,2026-11-28T13:44:55
-Yotta Data Services,IT services and business process technology,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://yotta.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed | No other source: own careers page only links to Darwinbox (triage 2026-11-28),,,2026-11-28T13:44:55
-Yubi,Fintech and financial infrastructure,NEEDS_BROWSER,Zoho Recruit,zoho_recruit,OK,275,2026-11-28T13:44:55,,275 jobs on https://go-yubi.zohorecruit.in/jobs/Careers (275 detail pages fetched; no server-side country filter),,2026-11-28T13:44:55
-Yulu,Consumer internet and digital marketplaces,OK,Custom (JSON API),custom_json,OK,1,2026-11-28T13:44:55,,1 items,,2026-11-28T13:44:55
-Zensar Technologies,IT services and business process technology,OK,Oracle HCM,oracle_hcm,OK,236,2026-11-28T13:44:55,,location facet India=236 of 253 on board,,2026-11-28T13:44:55
+Yellow.ai,Enterprise software and SaaS,OK,Zoho Recruit,zoho_recruit,OK,1,2026-12-01T14:24:51,,1 jobs on https://yellow.zohorecruit.in/jobs/Careers (0 detail pages fetched; no server-side country filter),,2026-12-01T14:24:51
+Yotta Data Services,IT services and business process technology,OK,Darwinbox,darwinbox,BLOCKED,,,AdapterError: Darwinbox API blocked by Cloudflare bot protection (HTTP 403) at https://yotta.darwinbox.in/ms/candidateapi/job/alljobs?companyId=main; not bypassed,,,2026-11-30T08:53:37
+Yubi,Fintech and financial infrastructure,NEEDS_BROWSER,Zoho Recruit,zoho_recruit,OK,275,2026-12-01T16:38:52,,275 jobs on https://go-yubi.zohorecruit.in/jobs/Careers (275 detail pages fetched; no server-side country filter),,2026-12-01T16:38:52
+Yulu,Consumer internet and digital marketplaces,OK,Custom (JSON API),custom_json,OK,11,2026-12-01T14:24:51,,11 items,,2026-12-01T14:24:51
+ZS Associates,"AI, analytics and data infrastructure",NEEDS_BROWSER,Custom (HTML),custom_json,OK,51,2026-12-01T14:16:39,,51 items (API total 51),,2026-12-01T14:16:39
+Zenoti,Enterprise software and SaaS,,Greenhouse,greenhouse,OK,49,2026-12-01T14:24:51,,,,2026-12-01T14:24:51
+Zensar Technologies,IT services and business process technology,OK,Oracle HCM,oracle_hcm,OK,210,2026-12-01T16:38:52,,location facet India=210 of 222 on board,,2026-12-01T16:38:52
 Zepto,Consumer internet and digital marketplaces,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-Zerodha,Fintech and financial infrastructure,OK,Custom (JSON API),custom_json,OK,2,2026-11-28T13:44:55,,2 items,,2026-11-28T13:44:55
-Zeta,Fintech and financial infrastructure,OK,Lever,lever,OK,38,2026-11-28T13:44:55,,,,2026-11-28T13:44:55
-Zetwerk,Consumer internet and digital marketplaces,NEEDS_BROWSER,Custom (HTML),generic_browser,OK,35,2026-11-28T13:44:55,,"36 job links on https://www.zetwerk.com/careers/; 35 pages with schema.org JobPosting, 1 links skipped (no structured job data)",,2026-11-28T13:44:55
-Zinier,Enterprise software and SaaS,OK,Greenhouse,greenhouse,OK,26,2026-11-28T13:44:55,,,,2026-11-28T13:44:55
-Zluri,Enterprise software and SaaS,OK,Keka,keka,OK,14,2026-11-28T13:44:55,,14 active jobs (no server-side location filter); salary hidden on portal,,2026-11-28T13:44:55
-Zoho,Enterprise software and SaaS,OK,Zoho Recruit,zoho_recruit,OK,4,2026-11-28T13:44:55,,4 jobs on https://us-careers.zohorecruit.in/jobs/Careers (0 detail pages fetched; no server-side country filter),,2026-11-28T13:44:55
+Zerodha,Fintech and financial infrastructure,OK,Custom (JSON API),custom_json,OK,2,2026-12-01T14:24:51,,2 items,,2026-12-01T14:24:51
+Zeta,Fintech and financial infrastructure,OK,Lever,lever,OK,37,2026-12-01T14:24:51,,,,2026-12-01T14:24:51
+Zetwerk,Consumer internet and digital marketplaces,NEEDS_BROWSER,Custom (HTML),generic_browser,OK,35,2026-12-01T16:38:52,,"36 job links on https://www.zetwerk.com/careers/; 35 pages with schema.org JobPosting, 1 links skipped (no structured job data)",,2026-12-01T16:38:52
+Zinier,Enterprise software and SaaS,OK,Greenhouse,greenhouse,OK,26,2026-12-01T14:24:51,,,,2026-12-01T14:24:51
+Zluri,Enterprise software and SaaS,OK,Keka,keka,OK,15,2026-12-01T14:24:51,,15 active jobs (no server-side location filter); salary hidden on portal,,2026-12-01T14:24:51
+Zoho,Enterprise software and SaaS,OK,Zoho Recruit,zoho_recruit,OK,4,2026-12-01T14:24:51,,4 jobs on https://us-careers.zohorecruit.in/jobs/Careers (0 detail pages fetched; no server-side country filter),,2026-12-01T14:24:51
+Zolve,Fintech and financial infrastructure,NEEDS_BROWSER,Freshteam,freshteam,OK,19,2026-12-01T14:21:45,,,,2026-12-01T14:21:45
 Zopper,Fintech and financial infrastructure,EXTERNAL_BOARD_ONLY,,,NO_ADAPTER,,,no own job board found; links only to external job boards,,,
-Zscaler,"AI, analytics and data infrastructure",OK,Greenhouse,greenhouse,OK,385,2026-11-28T13:44:55,,,,2026-11-28T13:44:55
+Zscaler,"AI, analytics and data infrastructure",OK,Greenhouse,greenhouse,OK,389,2026-12-01T14:24:51,,,,2026-12-01T14:24:51
+Zupee,Consumer internet and digital marketplaces,,,,NO_ADAPTER,,,,,,
+Zycus,Enterprise software and SaaS,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
+Zypp Electric,"Climate tech, energy and electric mobility",,,,NO_ADAPTER,,,,,,
 boAt (Imagine Marketing),"Electronics, semiconductors and telecom",FAILED,,,NO_ADAPTER,,,discovery timed out after 300s,,,
 diFACTO Robotics and Automation,"Robotics, automation and engineering",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
-eClerx,IT services and business process technology,OK,Oracle HCM,oracle_hcm,OK,337,2026-11-28T13:44:55,,location facet India=337 of 631 on board,,2026-11-28T13:44:55
-eInfochips,"Robotics, automation and engineering",BLOCKED,SmartRecruiters,smartrecruiters,OK,8,2026-11-28T13:44:55,,8 job links reachable without the API,,2026-11-28T13:44:55
-greytHR,Enterprise software and SaaS,OK,Custom (JSON API),custom_json,OK,30,2026-11-28T13:44:55,,30 items,,2026-11-28T13:44:55
-ideaForge Technology,"Space, drones and geospatial technology",OK,Custom (JSON API),custom_json,FAILED,,,AdapterError: HTTP 500 from https://appapi.webbtree.com/candidate/jobs/getjobs,,,2026-11-28T13:44:55
-slice,Fintech and financial infrastructure,NEEDS_BROWSER,Kula,kula,OK,38,2026-11-28T13:44:55,,38 jobs on https://careers.kula.ai/slice (no server-side country filter),,2026-11-28T13:44:55
-smallcase,Fintech and financial infrastructure,OK,PyjamaHR,pyjamahr,OK,0,2026-11-28T19:56:27,,,,2026-11-28T19:56:27
+eClerx,IT services and business process technology,OK,Oracle HCM,oracle_hcm,OK,346,2026-12-01T16:38:52,,location facet India=346 of 639 on board,,2026-12-01T16:38:52
+eInfochips,"Robotics, automation and engineering",BLOCKED,SmartRecruiters,smartrecruiters,OK,8,2026-12-01T14:24:51,,8 job links reachable without the API,,2026-12-01T14:24:51
+greytHR,Enterprise software and SaaS,OK,Custom (JSON API),custom_json,OK,31,2026-12-01T14:24:51,,31 items,,2026-12-01T14:24:51
+ideaForge Technology,"Space, drones and geospatial technology",OK,Custom (JSON API),custom_json,OK,56,2026-12-01T14:24:51,,56 items embedded in https://app.webbtree.com/company/ideaforge/jobs,,2026-12-01T14:24:51
+slice,Fintech and financial infrastructure,NEEDS_BROWSER,Kula,kula,OK,38,2026-12-01T14:24:51,,38 jobs on https://careers.kula.ai/slice (no server-side country filter),,2026-12-01T14:24:51
+smallcase,Fintech and financial infrastructure,OK,PyjamaHR,pyjamahr,OK,0,2026-12-01T14:24:51,,,,2026-12-01T14:24:51
 upGrad (including Unacademy),Education technology,NEEDS_BROWSER,Custom (HTML),,NO_ADAPTER,,,,,,

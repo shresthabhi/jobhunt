@@ -5,7 +5,7 @@
       "name": "backend",
       "runtimeExecutable": "make",
       "runtimeArgs": ["backend"],
-      "port": 8010
+      "port": 8427
     },
     {
       "name": "frontend",

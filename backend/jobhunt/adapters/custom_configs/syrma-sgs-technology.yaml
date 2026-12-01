@@ -5,4 +5,3 @@ evidence: >-
 list_url: https://syrmasgs.com/job-listing/
 render_list: false
 job_link_regex: ^https://syrmasgs\.com/jobs/[^/?#]+/?$
-max_jobs: 200

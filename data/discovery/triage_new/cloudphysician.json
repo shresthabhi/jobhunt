@@ -1,0 +1,16 @@
+{
+ "company": "Cloudphysician",
+ "slug": "cloudphysician",
+ "verdict": "UNREACHABLE",
+ "platform": null,
+ "board_token": null,
+ "careers_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.cloudphysician.net/careers and / -> robots.txt unreachable (ReadTimeout), treated as disallow-all by tool"
+ ],
+ "notes": "Could not read robots.txt (timeout). Retry later."
+}

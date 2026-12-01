@@ -28,9 +28,15 @@ JOBY = re.compile(r"/(jobs?|careers?|openings?|positions?|vacanc|requisition|app
 
 def _short(o, depth=0):
     if isinstance(o, dict):
-        return {k: _short(v, depth + 1) for k, v in list(o.items())[:40] if v not in (None, "", [], {})}
+        return {
+            k: _short(v, depth + 1) for k, v in list(o.items())[:40] if v not in (None, "", [], {})
+        }
     if isinstance(o, list):
-        return ([_short(o[0], depth + 1), f"...{len(o)} items"] if len(o) > 1 else [_short(o[0])]) if o else []
+        return (
+            ([_short(o[0], depth + 1), f"...{len(o)} items"] if len(o) > 1 else [_short(o[0])])
+            if o
+            else []
+        )
     if isinstance(o, str):
         return o[:120]
     return o
@@ -88,7 +94,9 @@ async def get_json(url: str, post: dict | None, form: dict | None) -> None:
         except RobotsDisallowed as e:
             print("ROBOTS DISALLOWED:", e)
             return
-        print(f"status={r.status_code} final={r.url} type={r.headers.get('content-type')} bytes={len(r.text)}")
+        print(
+            f"status={r.status_code} final={r.url} type={r.headers.get('content-type')} bytes={len(r.text)}"
+        )
         try:
             print(json.dumps(_short(r.json()), indent=1, ensure_ascii=False)[:4000])
         except ValueError:
@@ -133,7 +141,10 @@ async def render(url: str) -> None:
             print(f"     body: {h.post_data[:400]}")
         print(f"     at {h.json_path}: {h.items} items, total={h.total}, keys={h.sample_keys[:25]}")
     if obs.job_api_calls:
-        print("job-API-looking calls (body unread):", [f"{m} {u[:160]}" for m, u, _ in obs.job_api_calls[:8]])
+        print(
+            "job-API-looking calls (body unread):",
+            [f"{m} {u[:160]}" for m, u, _ in obs.job_api_calls[:8]],
+        )
     ll = listing_links(obs)
     joby = [(h, x) for h, x in obs.links if JOBY.search(h + "/")]
     print(f"listing links: {ll[:8]}")

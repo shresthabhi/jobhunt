@@ -1,0 +1,21 @@
+{
+ "company": "ZS Associates",
+ "slug": "zs-associates",
+ "verdict": "CUSTOM_JSON",
+ "platform": null,
+ "board_token": null,
+ "careers_url": "https://jobs.zs.com/jobs",
+ "api": "https://jobs.zs.com/api/jobs?page=1&limit=100&country=India",
+ "html": null,
+ "jobs_seen": 273,
+ "india_jobs_seen": 51,
+ "evidence": [
+  "https://www.zs.com/careers -> 200, links to https://jobs.zs.com/jobs",
+  "https://jobs.zs.com/jobs -> 200, iCIMS Jibe career site (JIBE_* strings, apply on incareers-zs.icims.com)",
+  "https://jobs.zs.com/robots.txt -> Allow: /, crawl-delay: 5",
+  "https://jobs.zs.com/api/jobs?page=1&limit=100&country=India -> 200 JSON, totalCount 51 (Pune 40/Gurgaon 29/Bengaluru 19/Noida 4/Chennai 1 per facet, multi-location)",
+  "https://jobs.zs.com/api/jobs?page=1&limit=1 -> totalCount 273 globally",
+  "dry run (no DB): custom_json -> 51 jobs, country India, posted/closing dates, description"
+ ],
+ "notes": "Config is zs-associates.yaml (India-filtered). Honour crawl-delay 5 on jobs.zs.com. Jibe /api/jobs is a generic iCIMS Jibe pattern, could become a reusable adapter."
+}

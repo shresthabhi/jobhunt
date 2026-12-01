@@ -1,0 +1,36 @@
+{
+ "company": "Masai School",
+ "slug": "masai-school",
+ "verdict": "EXISTING_ATS",
+ "platform": "PyjamaHR",
+ "board_token": "6D17219E10",
+ "careers_url": "https://www.masaischool.com/openings",
+ "api": {
+  "method": "GET",
+  "url": "https://api.pyjamahr.com/api/career/jobs/?company_uuid=6D17219E10&page=1&is_careers_page=true",
+  "body": null,
+  "items_path": "$.results",
+  "total_path": "$.count",
+  "paging": "page=N until next is null",
+  "sample_item": {
+   "id": 433793,
+   "slug": "founder-s-office-strategy",
+   "title": "Founder's Office - Sales & Marketing",
+   "min_experience": 3.0,
+   "max_experience": 5.0,
+   "country": "India",
+   "location": "Bengaluru, Karnataka, India",
+   "workplace_type": "ON_SITE"
+  }
+ },
+ "html": null,
+ "jobs_seen": 74,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.masaischool.com/careers -> 200, links to /openings",
+  "https://www.masaischool.com/openings -> 200, iframe https://app.pyjamahr.com/careers?company=Masai&company_uuid=6D17219E10&isHeaderVisible=true&is_careers_page=true",
+  "render of that URL -> GET https://api.pyjamahr.com/api/career/jobs/?company_uuid=6D17219E10&page=1&is_careers_page=true: 10 items, count 74",
+  "json fetch of same API -> 200 application/json"
+ ],
+ "notes": "PyjamaHR; board token = company_uuid 6D17219E10 (company name Masai). Paged via 'next' / page=N, 10 per page. Job page: app.pyjamahr.com/careers?company=Masai&job_id={id}&company_uuid=6D17219E10. Existing overrides use jobs.pyjamahr.com/{company-slug}/{job slug} style."
+}

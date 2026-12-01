@@ -1,0 +1,14 @@
+type: cards
+# Radancy/TalentBrew site. robots.txt disallows /search-jobs/ (the paged AJAX search), so this reads the
+# allowed India location page from the sitemap. It shows the first 15 of the India results only
+# (2026-12-01: 26 India jobs); page 2 is only reachable via /search-jobs/.
+list_url: https://jobs.intuit.com/location/india-jobs/27595/1269750/2
+card: ul.search-list > li
+fields:
+  job_id: {attr: data-intuit-jobid}
+  role_title: a.sr-item h2
+  department: {attr: data-category}
+  location: span.job-location
+  source_url: {css: a.sr-item, attr: href}
+detail:
+  description: section#job-detail-pull

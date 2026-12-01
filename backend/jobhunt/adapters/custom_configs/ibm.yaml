@@ -2,5 +2,4 @@ type: browser
 auto_generated: true
 list_url: https://www.ibm.com/in-en/careers/search
 job_link_regex: ^https://careers\.ibm\.com/en_IN/careers/[^?#]+
-max_jobs: 200
 evidence: 30 links matched on the rendered page during discovery

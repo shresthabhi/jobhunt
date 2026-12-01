@@ -1,6 +1,21 @@
-type: browser
-auto_generated: true
+type: cards
+evidence: >-
+  careers.shiprocket.in lists openings as cards (section#jobs div.job: h5 title, .years / .location
+  values, "View Job" link). Each job page has labelled values (Department, Job posted on, Employee
+  Type, Experience range) and the description in .jobContent; no JSON-LD. Found by triage 2026-11-28.
+source_platform: Own site (HTML cards)
 list_url: https://careers.shiprocket.in/
-job_link_regex: ^https://careers\.shiprocket\.in/jobs/[^?#]+
-max_jobs: 200
-evidence: 6 links matched on the rendered page during discovery
+card: section#jobs div.job
+fields:
+  role_title: h5
+  experience: .meta .years small
+  location: .meta .location small
+  source_url: {css: "a[href]", attr: href}
+detail:
+  description: .jobContent
+  label_css: small
+  labels:
+    department: Department
+    posted_date: Job posted on
+    employment_type: Employee Type
+date_formats: {posted_date: human}

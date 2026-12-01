@@ -1,0 +1,29 @@
+type: json
+evidence: >-
+  careers.publicissapient.com links job search to careers.publicisgroupe.com, an iCIMS Jibe site
+  shared by every Publicis Groupe brand. Its public API /api/jobs filters by brand (tags2=Publicis
+  Sapient) and country; 28 India jobs on 2026-12-01 (Gurgaon 17, Bengaluru 6, Noida 2, Pune,
+  Hyderabad, Mumbai 1 each). Items carry title, city/state/country, posted_date (ISO), category
+  tags and the full description as plain text. Found by triage 2026-12-01.
+source_platform: iCIMS Jibe (careers.publicisgroupe.com)
+request:
+  method: GET
+  url: https://careers.publicisgroupe.com/api/jobs?page={page}&limit=100&sortBy=posted_date&descending=true&internal=false&country=India&tags2=Publicis%20Sapient
+pagination: {kind: page, start: 1, size: 100, max_pages: 10, total_path: totalCount}
+items_path: jobs
+fields:
+  job_id: data.req_id
+  role_title: data.title
+  department: data.tags[0]
+  team: data.tags1[0]
+  location: [data.city, data.state, data.country]
+  city: data.city
+  state: data.state
+  country: data.country
+  workplace_type: data.tags6[0]
+  employment_type: data.employment_type
+  posted_date: data.posted_date
+  description_text: data.description
+  apply_url: data.apply_url
+  source_url: data.meta_data.canonical_url
+date_formats: {posted_date: iso}

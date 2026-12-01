@@ -109,7 +109,7 @@ class DarwinboxAdapter:
                     continue
                 detail = None
                 d_url = f"https://{host}/ms/candidateapi/job/{jid}?companyId={cid}"
-                d = await client.get(d_url)
+                d = await client.get(d_url, detail=True)
                 if d.status_code == 200 and d.is_json:
                     detail = ((d.json() or {}).get("message") or {}).get("job")
                 out.append(

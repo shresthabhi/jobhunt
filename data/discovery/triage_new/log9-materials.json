@@ -1,0 +1,16 @@
+{
+ "company": "Log9 Materials",
+ "slug": "log9-materials",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "careers_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.log9materials.com -> 200 (redirects https://log9materials.com/), page is a 'Launching Soon' placeholder with Contact only"
+ ],
+ "notes": "Site is a placeholder; no careers link."
+}

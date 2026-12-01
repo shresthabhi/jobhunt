@@ -75,7 +75,7 @@ class PyjamaHRAdapter:
         out = []
         for i, j in enumerate(listing, 1):
             progress.stage(f"fetching job details {i}/{len(listing)}")
-            dr = await client.get(f"{API}/{j['id']}/?company_uuid={uuid}")
+            dr = await client.get(f"{API}/{j['id']}/?company_uuid={uuid}", detail=True)
             detail = dr.json() if dr.status_code == 200 else None
             src = (f"https://jobs.pyjamahr.com/{company.board_token}/{j['slug']}"
                    if company.board_token and j.get("slug") else careers)  # fmt: skip

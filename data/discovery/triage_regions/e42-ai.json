@@ -1,0 +1,19 @@
+{
+ "company": "E42.ai",
+ "slug": "e42-ai",
+ "verdict": "CUSTOM_JSON",
+ "platform": "Custom (JSON API)",
+ "board_token": null,
+ "careers_url": "https://e42.ai/careers/",
+ "api": "https://e42.ai/wp-json/wp/v2/career?per_page=100",
+ "html": "https://e42.ai/careers/",
+ "jobs_seen": 6,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://e42.ai/careers/ -> 200, WordPress/Elementor; 6 job links to /career/{slug}/",
+  "GET https://e42.ai/wp-json/wp/v2/career?per_page=100 -> 200 JSON list of 6 posts (same 6 titles as page), content.rendered holds the full JD",
+  "https://e42.ai/robots.txt -> no rule blocking /wp-json or /career",
+  "Dry run custom_json: 6 items, 6 jobs"
+ ],
+ "notes": "No location anywhere (page, API, JD text) so india_jobs_seen unknown (company is India-based, but default_country left unset). One post is titled 'Business Analyst - Copy' (live on the site as-is). Two posts date from 2022/2024 but are still listed."
+}

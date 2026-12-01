@@ -1,6 +1,0 @@
-type: browser
-auto_generated: true
-list_url: https://careers.logicladder.com/jobs/Careers
-job_link_regex: ^https://careers\.logicladder\.com/jobs/[^?#]+
-max_jobs: 200
-evidence: 8 links matched on the rendered page during discovery

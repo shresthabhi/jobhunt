@@ -235,10 +235,18 @@ function ScrapeBar({
       )}
       <span className="text-gray-500">
         {schedule.data?.enabled
-          ? `Daily scrape at ${schedule.data.daily_time} ${schedule.data.timezone ?? ''}${
-              schedule.data.next_run_at ? ` · next ${new Date(schedule.data.next_run_at).toLocaleString()}` : ''
-            }`
-          : 'Daily scrape is off (JOBHUNT_SCHEDULER_ENABLED)'}
+          ? `Scrape queue ${schedule.data.window_start}–${schedule.data.window_end} ${
+              schedule.data.timezone ?? ''
+            } · ${schedule.data.due_now} companies left today (~${Math.round(schedule.data.due_minutes)} min; ${
+              schedule.data.lanes.fast ?? 0
+            } fast, ${schedule.data.lanes.slow ?? 0} slow, run side by side)${
+              Object.keys(schedule.data.skipped).length
+                ? ` · held back: ${Object.entries(schedule.data.skipped)
+                    .map(([k, n]) => `${n} ${k}`)
+                    .join(', ')}`
+                : ''
+            }${schedule.data.next_run_at ? ` · next ${new Date(schedule.data.next_run_at).toLocaleString()}` : ''}`
+          : 'Scheduled scraping is off (JOBHUNT_SCHEDULER_ENABLED)'}
       </span>
       <span className="ml-auto flex gap-2">
         {onRunAdapter && (

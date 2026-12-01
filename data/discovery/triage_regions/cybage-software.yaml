@@ -1,0 +1,12 @@
+type: cards
+# Drupal views table on the open-positions page; each row links to a server-rendered job page
+list_url: https://www.cybage.com/careers/open-positions
+card: table.views-table tbody tr
+fields:
+  role_title: td.views-field-title a
+  source_url: {css: "td.views-field-title a", attr: href}
+  department: td.views-field-field-department
+  location: td.views-field-field-location
+  experience: td.views-field-field-work-experience
+detail:
+  description: div.job-description

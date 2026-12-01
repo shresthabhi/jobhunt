@@ -8,6 +8,10 @@ Folder layout (relative to data_dir):
                                   page.html           rendered/fetched page (HTML-scraped jobs)
                                   attachments/...     JD files linked from the posting, as-is
 
+updated_at: set when a job is created, its content changes, it closes or it reopens; NOT when it
+is merely seen again. GET /feed/jobs pages through jobs by (updated_at, id) so a downstream
+service (resume matching) can sync only what changed.
+
 Closing rule: jobs missing from a run are marked is_active=False only when that company's fetch
 succeeded AND was complete (adapter not flagged partial) AND didn't collapse to <50% of the jobs
 active before (a sudden collapse is more likely a broken fetch than mass closures).
@@ -33,7 +37,7 @@ from jobhunt.util import utcnow
 
 log = logging.getLogger("jobhunt.storage")
 
-# Normalised fields copied onto the DB row on every run (tracking fields are never overwritten).
+# Normalised fields copied onto the DB row on every run.
 SOURCE_FIELDS = [
     "role_title", "department", "team", "posted_date", "posted_date_raw", "closing_date",
     "closing_date_raw", "location_raw", "city", "state", "country", "workplace_type",
@@ -41,6 +45,11 @@ SOURCE_FIELDS = [
     "salary_raw", "salary_min", "salary_max", "salary_currency", "salary_period",
     "description_text", "description_html", "apply_url", "source_platform", "source_url",
 ]  # fmt: skip
+# Filled from a per-job detail request that an adapter may skip in a run (rate limits, caps):
+# an empty value never replaces one already stored.
+KEEP_IF_MISSING = {
+    "description_text", "description_html", "posted_date", "closing_date", "closing_date_raw",
+}  # fmt: skip
 COLLAPSE_RATIO = 0.5
 COLLAPSE_MIN_ACTIVE = 10
 
@@ -84,9 +93,9 @@ def _write_files(folder: Path, job: Job, raw: RawJob, row: JobRow) -> None:
         attachments=row.attachments or [],
     )
     (folder / "job.json").write_text(json.dumps(doc, indent=1, ensure_ascii=False))
-    for name, value in (
-        ("description.txt", job.description_text),
-        ("description.html", job.description_html),
+    for name, value in (  # row values: storage may have kept an earlier description
+        ("description.txt", row.description_text),
+        ("description.html", row.description_html),
     ):
         p = folder / name
         if value:
@@ -103,6 +112,17 @@ def _write_files(folder: Path, job: Job, raw: RawJob, row: JobRow) -> None:
     )
     if raw.page_html:
         (folder / "page.html").write_text(raw.page_html)
+
+
+def _touch_job_json(data_dir: Path, row: JobRow) -> None:
+    """Update last_seen_at / is_active in an existing job.json without rewriting the rest."""
+    path = data_dir / row.files_dir / "job.json" if row.files_dir else None
+    if path is None or not path.exists():
+        return
+    doc = json.loads(path.read_text())
+    doc.update(last_seen_at=row.last_seen_at.isoformat(timespec="seconds"), is_active=True)
+    doc.pop("closed_detected_at", None)
+    path.write_text(json.dumps(doc, indent=1, ensure_ascii=False))
 
 
 def persist_company(
@@ -125,6 +145,7 @@ def persist_company(
         }
         active_before = sum(1 for r in existing.values() if r.is_active)
         seen: set[str] = set()
+        touched: list[JobRow] = []  # rows whose updated_at moves (see module docstring)
         for job, raw in zip(jobs, raws, strict=True):
             if job.job_id in seen:
                 res.duplicates += 1
@@ -141,22 +162,34 @@ def persist_company(
                     first_seen_at=now,
                     last_seen_at=now,
                     is_active=True,
-                    track_status="new",
                 )
                 s.add(row)
+                touched.append(row)
                 res.new += 1
                 res.new_ids.append(job.job_id)
             else:
                 if not row.is_active:
                     res.reactivated += 1
+                    touched.append(row)  # reopened: downstream consumers must hear about it
+                if raw.listing_only:
+                    # no detail this run: keep the stored version, just mark it seen
+                    res.unchanged += 1
+                    row.last_seen_at = now
+                    row.is_active = True
+                    _touch_job_json(data_dir, row)
+                    continue
                 if row.content_hash == h:
                     res.unchanged += 1
                 else:
                     res.updated += 1
+                    touched.append(row)
                 row.last_seen_at = now
                 row.is_active = True
             for f in SOURCE_FIELDS:
-                setattr(row, f, getattr(job, f))
+                val = getattr(job, f)
+                if val is None and f in KEEP_IF_MISSING and not is_new:
+                    continue
+                setattr(row, f, val)
             row.content_hash = h
             if job.job_id in attachments:
                 row.attachments = attachments[job.job_id]
@@ -181,6 +214,7 @@ def persist_company(
             else:
                 for r in missing:
                     r.is_active = False
+                    touched.append(r)
                     res.closed += 1
                     folder = data_dir / r.files_dir if r.files_dir else None
                     if folder and (folder / "job.json").exists():
@@ -200,5 +234,11 @@ def persist_company(
             )
         company = s.get(Company, company_id)
         company.last_job_count = len(seen)
+        # Stamp at the very end, after a flush has taken SQLite's write lock: no other writer can
+        # commit in between, so the feed's (updated_at, id) order matches commit order.
+        s.flush()
+        stamp = utcnow()
+        for r in touched:
+            r.updated_at = stamp
         s.commit()
     return res

@@ -1,0 +1,18 @@
+{
+ "company": "TO THE NEW",
+ "slug": "to-the-new",
+ "verdict": "CUSTOM_CARDS",
+ "platform": null,
+ "board_token": null,
+ "careers_url": "https://www.tothenew.com/careers",
+ "api": null,
+ "html": "https://www.tothenew.com/careers",
+ "jobs_seen": 17,
+ "india_jobs_seen": 13,
+ "evidence": [
+  "https://www.tothenew.com/careers -> 200, 17 server-rendered div.co-card job cards (title, type, location, experience); 'Load more' only un-hides collapsed cards",
+  "https://www.tothenew.com/careers/data_engineer -> 200, description in .jobDescription",
+  "dry run (no DB): html_cards -> 17 jobs, 13 Noida India, 1 US, 1 Australia, 2 without location"
+ ],
+ "notes": "Config is to-the-new.yaml. job_id is the URL slug (no numeric id)."
+}

@@ -1,0 +1,15 @@
+{
+ "company": "SS Innovations", "slug": "ss-innovations",
+ "verdict": "JSON_API",
+ "platform": "custom (careers.ssistudios.com)", "board_token": null,
+ "careers_url": "https://ssinnovations.com/careers/",
+ "api": {"method": "GET", "url": "https://careers.ssistudios.com/api/public/jobs", "body": null, "items_path": "jobs", "total_path": null, "paging": "none - all jobs in one response",
+  "sample_item": {"id": "shpk7z6k", "title": "Sr. Hardware Design Engineer", "department": "R&D", "location": "Gurgaon", "type": "Full-time", "mode": "On-site", "experience": "5+ years", "summary": "The PCB Design Engineer (Mid-Level) is responsible for ...", "responsibilities": ["Key Responsibilities:", "..."], "requirements": ["Knowledge & Skills: Required Skills & Competencies", "..."], "postedAt": "2026-11-28T02:30:46.704Z"}},
+ "html": null,
+ "jobs_seen": 23, "india_jobs_seen": true,
+ "evidence": [
+  "render https://ssinnovations.com/careers/ -> 200, XHR GET https://careers.ssistudios.com/api/public/jobs, 23 items at $.jobs; no per-job links on the page",
+  "json https://careers.ssistudios.com/api/public/jobs -> 200, success:true, 23 jobs, e.g. 'Sr. Hardware Design Engineer' R&D Gurgaon On-site, postedAt 2026-11-28T02:30:46.704Z"
+ ],
+ "notes": "Confirms earlier triage. Description = summary + responsibilities[] + requirements[] (some items also have 'nice'). No per-job URL; use https://ssinnovations.com/careers/ as source_url. postedAt is ISO."
+}

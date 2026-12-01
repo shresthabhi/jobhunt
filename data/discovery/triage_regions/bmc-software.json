@@ -1,0 +1,21 @@
+{
+ "company": "BMC Software",
+ "slug": "bmc-software",
+ "verdict": "NEEDS_BROWSER_CONFIG",
+ "platform": "Avature",
+ "board_token": null,
+ "careers_url": "https://jobs.bmc.com/Careers/SearchJobs",
+ "api": null,
+ "html": "https://jobs.bmc.com/Careers/SearchJobs/?jobRecordsPerPage=6&jobOffset={offset}",
+ "jobs_seen": 75,
+ "india_jobs_seen": null,
+ "evidence": [
+  "curl https://jobs.bmc.com/ -> TLS 'internal error' alert + connection reset; same URL via httpx (same UA) -> 200 (Avature portal markup)",
+  "https://jobs.bmc.com/robots.txt -> allows /Careers",
+  "https://jobs.bmc.com/Careers/SearchJobs -> 200, '75 results', server-rendered article.article--result cards (title link /Careers/JobDetail/<slug>/<id>, .list-item-location, .list-item-posted, .list-item-department); 6 per page, jobRecordsPerPage=20/50/100 ignored",
+  "https://jobs.bmc.com/Careers/SearchJobs/feed/ -> 200 RSS, capped at 20 items (no location)",
+  "https://jobs.bmc.com/Careers/sitemap.xml -> 200, 150 JobDetail URLs",
+  "https://jobs.bmc.com/Careers/JobDetail/Assembler-Developer/47834 -> 200, no JSON-LD; labelled fields (Country/State/City/Date Published/Job ID) in .article__content__view__field"
+ ],
+ "notes": "Not browser-only: plain GET works, but 75 jobs over 13 offset pages (step 6). html_cards has no pagination; generic_browser paging only formats {page}=2,3,... (no offset step) and needs selectors since pages lack JSON-LD. Needs offset paging support (or sitemap mode) in an adapter, or an Avature adapter. India count not established (1 Pune job among first 6)."
+}

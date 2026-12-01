@@ -27,6 +27,9 @@ class CompanyRef(BaseModel):
     board_token: str | None = None
     api_endpoint: str | None = None
     careers_url: str | None = None
+    # incremental-scrape hints (filled by scrape.run_company for adapters that use them)
+    last_success_at: datetime | None = None  # end of this company's last OK run, UTC
+    known_ids: frozenset[str] = frozenset()  # job ids already stored with a description
 
 
 class RawJob(BaseModel):
@@ -38,6 +41,9 @@ class RawJob(BaseModel):
     detail: dict[str, Any] | None = None
     page_html: str | None = None  # for HTML-scraped postings
     attachments: list[str] = Field(default_factory=list)  # URLs of linked JD files
+    # True when only the list entry was read (no detail): storage then leaves an existing
+    # row's fields and files as they are and only marks it seen
+    listing_only: bool = False
 
 
 class Job(BaseModel):
@@ -158,11 +164,11 @@ def parse_date(value: Any, *, epoch_ms: bool = False) -> date | None:
 
 
 _DMY_MONTH = re.compile(
-    r"^(\d{1,2})[\s-]+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[\s,-]+(\d{4})$",
+    r"^(\d{1,2})(?:st|nd|rd|th)?[\s-]+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[\s,-]+(\d{4})$",
     re.I,
 )
 _MDY_MONTH = re.compile(
-    r"^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2}),?\s+(\d{4})$",
+    r"^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})$",
     re.I,
 )
 _MONTHS = {
@@ -267,10 +273,14 @@ def parse_location(raw: str | None, workplace: str | None = None) -> Location:
     loc = Location(raw=clean(raw), workplace_type=workplace or workplace_from_text(raw))
     if not loc.raw:
         return loc
-    first = re.split(r"\s*(?:;|\||/| or |\+\s*\d+ more)\s*", loc.raw)[0]  # multi-location
+    # multi-location: "A; B", "A | B", "A / B", "A or B", "A +2 more", "Delhi&Mumbai"
+    first = re.split(r"\s*(?:;|\||/| or |\+\s*\d+ more|(?<=[a-z])&(?=[A-Z]))\s*", loc.raw)[0]
     first = re.sub(r"\s*\((?:remote|hybrid|on-?site|wfh)\)\s*$", "", first, flags=re.I)
     parts = [p.strip() for p in re.split(r"\s*,\s*|\s+-\s+", first) if p.strip()]
     for i, p in enumerate(parts):
+        # "India Remote", "Remote India", "Bengaluru Hybrid": the place without the workplace word
+        p = re.sub(r"^(?:remote|hybrid|on-?site|wfh)\s+|\s+(?:remote|hybrid|on-?site|wfh)$", "", p,
+                   flags=re.I) or p  # fmt: skip
         low = p.lower()
         if i == 0 and low in INDIAN_CITIES and loc.city is None:  # "New Delhi", "Goa": city first
             loc.city = p.title() if p.islower() or p.isupper() else p
@@ -293,6 +303,12 @@ def parse_location(raw: str | None, workplace: str | None = None) -> Location:
             low not in COUNTRIES
             and low not in INDIAN_STATES
             and not re.search(r"remote|hybrid|multiple|various|anywhere|location|\d", low)
+            # regions are not cities ("North East, India", "South Zone", "Pan India")
+            and not re.fullmatch(
+                r"(north|south|east|west|central|north ?east|north ?west|south ?east|south ?west)"
+                r"( (india|zone|region|coast))?|.*\b(region|zone|circle|cluster)|(pan|all)[- ]?india",
+                low,
+            )
             and len(parts) >= 2
         ):
             loc.city = cand
@@ -305,6 +321,7 @@ def parse_location(raw: str | None, workplace: str | None = None) -> Location:
 _NOT_EMPLOYMENT_TYPES = {
     "all", "any", "other", "others", "n/a", "na", "none", "select",
     "remote", "onsite", "on site", "hybrid", "offshore", "onsite offshore", "wfh", "office",
+    "walk in", "walkin",  # a hiring event, not a type of employment
 }  # fmt: skip
 
 

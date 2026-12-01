@@ -1,0 +1,16 @@
+{
+ "company": "Redcliffe Labs",
+ "slug": "redcliffe-labs",
+ "verdict": "BLOCKED_BOT_WALL",
+ "platform": null,
+ "board_token": null,
+ "careers_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://redcliffelabs.com/careers and / -> 403 Cloudflare 'Just a moment...' challenge"
+ ],
+ "notes": "Cloudflare managed challenge; not bypassed."
+}

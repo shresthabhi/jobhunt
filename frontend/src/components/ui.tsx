@@ -1,43 +1,5 @@
 import type { ReactNode } from 'react'
-import { TRACK_STATUSES, type TrackStatus } from '../lib/api'
 import { utc } from '../lib/lastVisit'
-
-export const STATUS_STYLE: Record<TrackStatus, string> = {
-  new: 'bg-gray-100 text-gray-700',
-  saved: 'bg-sky-100 text-sky-800',
-  applied: 'bg-indigo-100 text-indigo-800',
-  interviewing: 'bg-amber-100 text-amber-800',
-  rejected: 'bg-rose-100 text-rose-800',
-  offer: 'bg-emerald-100 text-emerald-800',
-}
-
-export function StatusSelect({
-  value,
-  onChange,
-  disabled,
-  className = '',
-}: {
-  value: TrackStatus
-  onChange: (s: TrackStatus) => void
-  disabled?: boolean
-  className?: string
-}) {
-  return (
-    <select
-      aria-label="Tracking status"
-      value={value}
-      disabled={disabled}
-      onChange={(e) => onChange(e.target.value as TrackStatus)}
-      className={`rounded border-0 px-2 py-1 text-xs font-medium ${STATUS_STYLE[value]} ${className}`}
-    >
-      {TRACK_STATUSES.map((s) => (
-        <option key={s} value={s}>
-          {s}
-        </option>
-      ))}
-    </select>
-  )
-}
 
 export function Badge({ children, className = '' }: { children: ReactNode; className?: string }) {
   return <span className={`inline-block rounded px-1.5 py-0.5 text-xs ${className}`}>{children}</span>

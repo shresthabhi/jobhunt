@@ -19,7 +19,7 @@ def test_progress_hooks_are_noops_outside_a_scrape():
     progress.note("anything")
 
 
-def test_snapshot_tracks_running_and_finished_companies(monkeypatch):
+def test_snapshot_tracks_running_and_finished_companies(monkeypatch, no_run_history):
     names = ["LiveCo A", "LiveCo B", "LiveCo C"]
     with SessionLocal() as s:
         for n in names:
@@ -27,7 +27,7 @@ def test_snapshot_tracks_running_and_finished_companies(monkeypatch):
         s.commit()
     seen_mid_run = {}
 
-    async def fake_run_company(client, c, run_id, live_progress=None):
+    async def fake_run_company(client, c, run_id, live_progress=None, timeout_s=None):
         live_progress.start(c.name, "greenhouse", "Greenhouse")
         progress.request_sent(f"https://boards.example/{c.name}")
         progress.response(f"https://boards.example/{c.name}", 429)
@@ -42,7 +42,6 @@ def test_snapshot_tracks_running_and_finished_companies(monkeypatch):
                 "new": 2, "updated": 1, "unchanged": 2, "closed": 0, "duration_s": 0.1}  # fmt: skip
 
     monkeypatch.setattr(scrape, "run_company", fake_run_company)
-    monkeypatch.setattr(scrape, "save", lambda rows, run_id: None)
     args = Namespace(
         company=names, adapter=None, concurrency=3, cache_ttl=0, trigger="test", exact=True
     )

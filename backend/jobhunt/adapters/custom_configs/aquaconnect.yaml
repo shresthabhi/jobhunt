@@ -1,0 +1,23 @@
+type: cards
+evidence: >-
+  aquaconnect.blue/careers.html (link supplied by the user 2026-11-29) lists openings under "Open
+  Positions": a title line, then "Type | Experience | Location | Posted on: <date>", and an
+  "Apply Now" link to a per-job page (<Title>_jd.html) holding the department and the description
+  sections (.container.roles). "Walk-In" in the type slot is a hiring mode, so it becomes null.
+  The commented-out card in the HTML is ignored by the parser.
+source_platform: Own site (HTML cards)
+list_url: https://aquaconnect.blue/careers.html
+card: "#open-positions .accordion-body"
+fields:
+  role_title: ".flex-fill p.mb-0"
+  employment_type: {css: ".flex-fill p:nth-of-type(2)", regex: '^\s*([^|]+?)\s*\|'}
+  experience: {css: ".flex-fill p:nth-of-type(2)", regex: '(?i)\|\s*([^|]*?(?:years?|yrs?))\s*\|'}
+  location: {css: ".flex-fill p:nth-of-type(2)", regex: '^[^|]*\|[^|]*\|\s*([^|]+?)\s*\|'}
+  posted_date: {css: ".flex-fill p:nth-of-type(2)", regex: 'Posted on:\s*(.+?)\s*$'}
+  source_url: {css: "a[href]", attr: href}
+detail:
+  description: .container.roles
+  description_all: true
+  fields:
+    department: ".description p.fs-5"
+date_formats: {posted_date: human}

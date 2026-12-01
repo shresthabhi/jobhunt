@@ -1,0 +1,17 @@
+{
+ "company": "M2P Fintech",
+ "slug": "m2p-fintech",
+ "verdict": "NO_OPEN_JOBS",
+ "platform": null,
+ "board_token": null,
+ "careers_url": "https://careers.m2pfintech.com/view-jobs/",
+ "api": null,
+ "html": null,
+ "jobs_seen": 0,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://m2pfintech.com/careers -> 200 redirects to https://careers.m2pfintech.com/view-jobs/",
+  "render: 'No Jobs Found Keep exploring this space.', 0 job JSON, no ATS signals"
+ ],
+ "notes": "Own careers site renders no jobs at time of check; platform unknown. Recheck later."
+}

@@ -1,0 +1,19 @@
+{
+ "company": "PubMatic",
+ "slug": "pubmatic",
+ "verdict": "KNOWN_ATS",
+ "platform": "Greenhouse",
+ "board_token": "pubmatic",
+ "careers_url": "https://pubmatic.com/careers/india-jobs/",
+ "api": "https://boards-api.greenhouse.io/v1/boards/pubmatic/jobs",
+ "html": null,
+ "jobs_seen": 80,
+ "india_jobs_seen": 29,
+ "evidence": [
+  "https://pubmatic.com/careers/india-jobs/ -> 403 CloudFront 'Request blocked' to our UA (discovery got 200 with a browser earlier)",
+  "https://boards-api.greenhouse.io/v1/boards/pubmatic/jobs -> 200, 80 jobs; absolute_url https://pubmatic.com/job/?gh_jid={id}; Pune 18, Gurugram 7 + others in India",
+  "https://api.smartrecruiters.com/v1/companies/PubMatic/postings -> 200, totalFound 0 (CSV's SmartRecruiters guess is stale)",
+  "Dry run of greenhouse adapter (no DB write) -> 80 jobs, 29 country India"
+ ],
+ "notes": "Own site blocks plain HTTP but the Greenhouse board API is public and is the source the site renders from."
+}

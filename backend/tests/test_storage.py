@@ -1,4 +1,4 @@
-"""Storage rules: dedupe, folders, new/updated/closed tracking, tracking fields preserved."""
+"""Storage rules: dedupe, folders, new/updated/closed tracking, feed timestamps."""
 
 import json
 
@@ -69,14 +69,12 @@ def test_first_run_inserts_and_writes_folders(company):
         assert s.scalar(select(NewJobEvent).where(NewJobEvent.job_pk == r["1"].id)) is not None
 
 
-def test_second_run_tracks_new_updated_closed_and_keeps_my_fields(company):
+def test_second_run_tracks_new_updated_closed_and_feed_stamps(company):
     cid, ref = company
     persist(cid, ref, [make(ref, "1"), make(ref, "2"), make(ref, "3")])
-    with SessionLocal() as s:
-        row = s.scalar(select(JobRow).where(JobRow.company_name == ref.name, JobRow.job_id == "1"))
-        row.track_status, row.notes = "applied", "called recruiter"
-        first_seen = row.first_seen_at
-        s.commit()
+    before = rows(ref)
+    first_seen = before["1"].first_seen_at
+    assert all(r.updated_at is not None for r in before.values())
     res = persist(
         cid, ref, [make(ref, "1", title="Senior Engineer"), make(ref, "2"), make(ref, "4")]
     )
@@ -84,11 +82,10 @@ def test_second_run_tracks_new_updated_closed_and_keeps_my_fields(company):
     r = rows(ref)
     assert r["3"].is_active is False and r["4"].is_active is True
     assert r["1"].role_title == "Senior Engineer"
-    assert (r["1"].track_status, r["1"].notes, r["1"].first_seen_at) == (
-        "applied",
-        "called recruiter",
-        first_seen,
-    )
+    assert r["1"].first_seen_at == first_seen
+    # updated_at moves for edited / closed / new jobs, not for jobs merely seen again
+    assert r["1"].updated_at > before["1"].updated_at and r["3"].updated_at > before["3"].updated_at
+    assert r["2"].updated_at == before["2"].updated_at
     closed_doc = json.loads((get_settings().data_dir / r["3"].files_dir / "job.json").read_text())
     assert closed_doc["is_active"] is False and "closed_detected_at" in closed_doc
     # job reappears -> reactivated, not duplicated
@@ -115,3 +112,17 @@ def test_job_dir_names_are_safe_and_unique():
     a, b = job_dir_name("a/b"), job_dir_name("a?b")
     assert "/" not in a and a != b
     assert len(job_dir_name("x" * 300)) <= 90
+
+
+def test_listing_only_keeps_stored_fields_and_files(company):
+    cid, ref = company
+    persist(cid, ref, [make(ref, "1")])
+    thin, raw = make(ref, "1", title="Engineer (list)", desc=None)
+    raw.listing_only = True
+    res = persist(cid, ref, [(thin, raw)])
+    assert (res.new, res.unchanged, res.closed) == (0, 1, 0)
+    r = rows(ref)["1"]
+    assert r.role_title == "Engineer" and r.description_text == "Build things" and r.is_active
+    folder = get_settings().data_dir / r.files_dir
+    assert (folder / "description.html").read_text() == "<p>Build things</p>"
+    assert json.loads((folder / "job.json").read_text())["role_title"] == "Engineer"

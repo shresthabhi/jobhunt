@@ -1,0 +1,20 @@
+{
+ "company": "Intuit",
+ "slug": "intuit",
+ "verdict": "CUSTOM_CARDS",
+ "platform": "Own site (HTML)",
+ "board_token": null,
+ "careers_url": "https://jobs.intuit.com",
+ "api": null,
+ "html": "https://jobs.intuit.com/location/india-jobs/27595/1269750/2",
+ "jobs_seen": 592,
+ "india_jobs_seen": 26,
+ "evidence": [
+  "https://jobs.intuit.com/robots.txt -> Disallow: /search-jobs/ (the paged search used by discovery)",
+  "https://jobs.intuit.com/sitemap.xml -> 200, 1662 URLs incl. 592 /job/ pages (= search total 592) and /location/india-jobs/27595/1269750/2",
+  "https://jobs.intuit.com/location/india-jobs/27595/1269750/2 -> 200, data-total-results=26, 15 per page (all Bangalore)",
+  "Job page /job/petah-tikva/.../104022792624 -> 200 with JSON-LD JobPosting; apply goes to intuit.avature.net (TLS handshake refused to our client)",
+  "Dry run html_cards: 15 jobs, India 15, descriptions from section#job-detail-pull"
+ ],
+ "notes": "PARTIAL: config gets only the first 15 of 26 India jobs; page 2 is only reachable via the robots-disallowed /search-jobs/. Full coverage would need a sitemap+JSON-LD reader (592 job URLs in sitemap.xml), which no adapter does today. Radancy/TalentBrew site, Avature ATS behind it."
+}

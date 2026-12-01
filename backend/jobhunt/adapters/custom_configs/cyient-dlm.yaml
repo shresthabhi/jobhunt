@@ -2,5 +2,4 @@ type: browser
 auto_generated: true
 list_url: https://careers.cyientdlm.com/jobs/Careers
 job_link_regex: ^https://careers\.cyientdlm\.com/jobs/Careers/[^?#]+
-max_jobs: 200
 evidence: 61 links matched on the rendered page during discovery

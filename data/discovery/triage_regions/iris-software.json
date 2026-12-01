@@ -1,0 +1,18 @@
+{
+ "company": "Iris Software",
+ "slug": "iris-software",
+ "verdict": "KNOWN_ATS",
+ "platform": "SAP SuccessFactors",
+ "board_token": null,
+ "careers_url": "https://careers.irissoftware.com/",
+ "api": null,
+ "html": "https://careers.irissoftware.com/",
+ "jobs_seen": 2,
+ "india_jobs_seen": 2,
+ "evidence": [
+  "https://www.irissoftware.com/careers/ -> 200, links to https://careers.irissoftware.com/",
+  "https://careers.irissoftware.com/ -> 200, SuccessFactors RMK site (rmkcdn.successfactors.com, career44.sapsf.com, jobs2web)",
+  "Dry run successfactors adapter with careers_url=https://careers.irissoftware.com/: 'search pages: 2 listed; 2 after country filter', e.g. Senior Business Analyst, Pune (id 61648744)"
+ ],
+ "notes": "Adapter derives the site from careers_url (no board_token needed). Only 2 jobs listed today, both Pune."
+}

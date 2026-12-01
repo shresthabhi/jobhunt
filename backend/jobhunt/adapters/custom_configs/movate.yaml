@@ -2,5 +2,4 @@ type: browser
 auto_generated: true
 list_url: https://www.movate.com/careers/job-listing-explore-career-openings-at-movate/
 job_link_regex: ^https://www\.movate\.com/jobs/[^?#]+
-max_jobs: 200
 evidence: 5 links matched on the rendered page during discovery

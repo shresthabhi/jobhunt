@@ -1,0 +1,18 @@
+{
+ "company": "AutomationEdge",
+ "slug": "automationedge",
+ "verdict": "CUSTOM_CARDS",
+ "platform": null,
+ "board_token": null,
+ "careers_url": "https://automationedge.com/careers",
+ "api": null,
+ "html": "https://automationedge.com/careers",
+ "jobs_seen": 6,
+ "india_jobs_seen": 6,
+ "evidence": [
+  "https://automationedge.com/careers -> 200, WP Job Openings (awsm) grid, data-listings=6, 6 .awsm-job-listing-item cards linking /careers/jobs/<slug>/",
+  "https://automationedge.com/careers/jobs/business-analyst-pune-mumbai/ -> 200, description in .awsm-job-entry-content, JobPosting JSON-LD present",
+  "Dry run (html_cards, config from triage_regions/automationedge.yaml, no DB write): 6 jobs, all country India, descriptions filled"
+ ],
+ "notes": "Proposed config: triage_regions/automationedge.yaml. Multi-city cards give location_raw 'Mumbai Pune' (parse_location can't split space-joined cities), so city is null on 5 jobs; country set via default_country (filter offers only Mumbai/Pune)."
+}

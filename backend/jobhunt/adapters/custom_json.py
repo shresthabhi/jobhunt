@@ -11,7 +11,7 @@ import json
 import re
 from pathlib import Path
 from typing import Any
-from urllib.parse import urljoin
+from urllib.parse import quote, urljoin
 
 import yaml
 
@@ -31,9 +31,12 @@ from jobhunt.adapters.base import (
     parse_location,
     parse_salary_text,
 )  # fmt: skip
+from jobhunt.crawl import progress
 from jobhunt.crawl.polite import PoliteClient
 
 CONFIG_DIR = Path(__file__).parent / "custom_configs"
+PAGE_GUARD = 1000
+_PLACEHOLDERS = {"NA", "N/A", "N.A.", "-", "--", "TBD", "NULL", "NONE"}
 
 
 def load_config(slug: str, kind: str) -> dict | None:
@@ -144,6 +147,9 @@ class CustomJsonAdapter:
         if page.status_code != 200:
             raise AdapterError(f"HTTP {page.status_code} from {emb['url']}")
         text = page.text
+        if emb.get("unescape") == "angular_state":  # Angular TransferState: &q; = ", &a; = & ...
+            for k, v in (("&q;", '"'), ("&s;", "'"), ("&l;", "<"), ("&g;", ">"), ("&a;", "&")):
+                text = text.replace(k, v)
         if emb.get("next_rsc"):
             chunks = re.findall(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)', text)
             text = "".join(json.loads(c) for c in chunks)
@@ -155,6 +161,29 @@ class CustomJsonAdapter:
         except json.JSONDecodeError as e:
             raise AdapterError(f"embedded JSON after {emb['marker']!r} did not parse") from e
         return value
+
+    async def _details(self, client: PoliteClient, det: dict, items: list[dict]) -> None:
+        """Per-job detail request (e.g. the full description): the response's `item_path` value is
+        stored on the item as `_detail`, so fields can map `_detail.<key>`. A failed detail call
+        leaves `_detail` unset (those fields stay null) and is counted in the note."""
+        failed = 0
+        for i, it in enumerate(items, 1):
+            progress.stage(f"fetching job details {i}/{len(items)}")
+            vals = {p: as_text(get_path(it, p)) for p in re.findall(r"\{([\w.]+)\}", det["url"])}
+            if any(v is None for v in vals.values()):
+                failed += 1
+                continue
+            url = re.sub(r"\{([\w.]+)\}", lambda m, v=vals: quote(v[m[1]], safe=""), det["url"])
+            r = await client.get(url, detail=True)
+            try:
+                body = r.json() if r.status_code == 200 else None
+            except json.JSONDecodeError:
+                body = None
+            if body is None:
+                failed += 1
+                continue
+            it["_detail"] = get_path(body, det["item_path"]) if det.get("item_path") else body
+        self.detail_failed = failed
 
     async def fetch_jobs(self, company: CompanyRef, client: PoliteClient) -> list[RawJob]:
         cfg = load_config(company.slug, "json")
@@ -184,7 +213,7 @@ class CustomJsonAdapter:
         kind = pag.get("kind")
         size = int(pag.get("size", 0) or 0)
         start = int(pag.get("start", 1 if kind == "page" else 0))
-        max_pages = int(pag.get("max_pages", 100))
+        max_pages = PAGE_GUARD  # stops on an empty page / total; guard against endless paging
         items: list[dict] = []
         total = None
         self.partial = bool(kind)  # cleared below once paging ends on a natural stop
@@ -216,8 +245,13 @@ class CustomJsonAdapter:
             if total is not None and len(items) >= int(total):
                 self.partial = False
                 break
-        self.last_note = f"{len(items)} items" + (
-            f" (API total {total})" if total is not None else ""
+        self.detail_failed = 0
+        if det := cfg.get("detail"):
+            await self._details(client, det, items)
+        self.last_note = (
+            f"{len(items)} items"
+            + (f" (API total {total})" if total is not None else "")
+            + (f"; {self.detail_failed} detail requests failed" if self.detail_failed else "")
         )
         id_key = (cfg.get("fields") or {}).get("job_id")
         id_rx = re.compile(cfg["job_id_regex"]) if cfg.get("job_id_regex") else None
@@ -257,10 +291,18 @@ class CustomJsonAdapter:
             html = "\n".join(p for p in parts if p) or None
         else:
             html = as_text(g("description_html"))
+        if html and html.strip().upper() in _PLACEHOLDERS:
+            html = None  # "NA" / "N/A" / "-": the source has no description
         text = as_text(g("description_text")) or html_to_text(html)
-        loc = parse_location(
-            as_text(g("location")), normalize_workplace(as_text(g("workplace_type")))
-        )
+        if text and text.strip().upper() in _PLACEHOLDERS:
+            text = None
+        lpath = f.get("location")
+        if isinstance(lpath, list):  # location split over fields (city, state, ...): join in order
+            loc_text = ", ".join(dict.fromkeys(
+                p for p in (as_text(get_path(it, x)) for x in lpath) if p)) or None  # fmt: skip
+        else:
+            loc_text = as_text(g("location"))
+        loc = parse_location(loc_text, normalize_workplace(as_text(g("workplace_type"))))
         loc.country = loc.country or as_text(g("country"))
         loc.city = loc.city or as_text(g("city"))
         loc.state = loc.state or as_text(g("state"))

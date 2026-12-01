@@ -143,7 +143,7 @@ class ZohoRecruitAdapter:
             url = f"{base}/{jid}"
             detail = None
             if "Job_Description" not in rec:
-                d = await client.get_html(url)
+                d = await client.get_html(url, detail=True)
                 details += 1
                 if d.status_code == 200:
                     detail = _detail_record(d.text)

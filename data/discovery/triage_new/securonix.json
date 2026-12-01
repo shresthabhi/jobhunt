@@ -1,0 +1,37 @@
+{
+ "company": "Securonix",
+ "slug": "securonix",
+ "verdict": "JSON_API",
+ "platform": "BambooHR (no project adapter)",
+ "board_token": "securonix",
+ "careers_url": "https://www.securonix.com/company/careers/",
+ "api": {
+  "method": "GET",
+  "url": "https://securonix.bamboohr.com/careers/list",
+  "body": null,
+  "items_path": "result",
+  "total_path": "meta.totalCount",
+  "paging": "none seen (all 32 returned)",
+  "sample_item": {
+   "id": "1656",
+   "jobOpeningName": "SIEM Engineer I",
+   "departmentLabel": "3005 - Professional Services",
+   "employmentStatusLabel": "Full-Time",
+   "atsLocation": {
+    "country": "India",
+    "province": "MH",
+    "city": "Mumbai"
+   },
+   "locationType": "1"
+  }
+ },
+ "html": null,
+ "jobs_seen": 32,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.securonix.com/company/careers/ (render) -> 200, embeds securonix.bamboohr.com job links /careers/<id>",
+  "https://securonix.bamboohr.com/jobs/embed2.php?version=1.0.0&format=json -> 200, departments[].positions[] {id,name,url,location} (embed shows 6 in first dept)",
+  "https://securonix.bamboohr.com/careers/list -> 200, meta.totalCount=32, result[] with atsLocation country/city"
+ ],
+ "notes": "BambooHR is not in the adapter list; fits custom_json with GET /careers/list. Job URL = https://securonix.bamboohr.com/careers/<id>. Per-job detail not fetched. Country in atsLocation.country (some entries have empty location)."
+}

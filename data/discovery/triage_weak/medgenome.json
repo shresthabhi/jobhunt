@@ -1,0 +1,36 @@
+{
+ "company": "MedGenome",
+ "slug": "medgenome",
+ "verdict": "HTML_CUSTOM",
+ "platform": null,
+ "board_token": null,
+ "careers_url": "https://www.signiosbio.com/careers/",
+ "api": null,
+ "html": {
+  "list_url": "https://www.signiosbio.com/careers/",
+  "needs_render": false,
+  "job_link_regex": "^https?://(www\\.)?signiosbio\\.com/careers-[a-z0-9-]+/?$",
+  "job_link_example": "https://www.signiosbio.com/careers-ngs-research-associate/",
+  "paging": "none; static WordPress/Elementor page",
+  "job_page_has_jsonld": false,
+  "labelled_fields": {
+   "card": "Elementor widgets, no stable card class; sequence of .elementor-button-text (category, location, 'Full-time') then h3.elementor-heading-title > a (title, href = JD PDF) then h6.elementor-heading-title (summary) then a.elementor-button-link 'Apply now' (job page)",
+   "title": "h3.elementor-heading-title a (text)",
+   "location": "unlabelled .elementor-button-text, e.g. 'Foster City, CA' / 'Foster City, CA / Remote'",
+   "employment_type": "unlabelled .elementor-button-text 'Full-time'",
+   "department": "unlabelled .elementor-button-text, e.g. 'Lab & Science', 'Bioinformatics'",
+   "description": "h6 summary on list; full JD as PDF linked from title",
+   "job_link": "a.elementor-button-link text 'Apply now'"
+  }
+ },
+ "jobs_seen": 4,
+ "india_jobs_seen": 0,
+ "evidence": [
+  "https://www.medgenome.com/careers/ (fetch and render) -> 403, empty body ('BLOCKED: HTTP 403 with no page content')",
+  "https://medgenome.com/ (fetch) -> redirects to https://www.signiosbio.com/ (200)",
+  "https://www.medgenome.co.in/ -> robots.txt unreachable (TLS unrecognized name) -> treated as disallow",
+  "https://www.signiosbio.com/careers/ (fetch) -> 200, 4 'Apply now' links: careers-associate-project-manager (Lab & Science, Foster City, CA), careers-ngs-research-associate (Foster City, CA), careers-business-development-manager-multiomics (Foster City, CA / Remote), careers-sales-enablement-specialist (Foster City, CA); all Full-time",
+  "https://www.signiosbio.com/careers-ngs-research-associate/ (fetch) -> 200, no JobPosting JSON-LD"
+ ],
+ "notes": "Only reachable board is MedGenome's US arm, now Signios Bio (medgenome.com redirects there); all 4 jobs are US (Foster City, CA). MedGenome India careers (medgenome.com/careers/) returns 403 to both fetch and real browser, so India jobs are not reachable. Elementor markup has no labels or card wrapper; an adapter would be brittle. Probably not worth adding for an India-focused search."
+}

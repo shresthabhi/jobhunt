@@ -2,5 +2,4 @@ type: browser
 auto_generated: true
 list_url: https://www.e2enetworks.com/careers/jobs/all
 job_link_regex: ^https://www\.e2enetworks\.com/careers/jobs/[^?#]+
-max_jobs: 200
 evidence: 16 links matched on the rendered page during discovery

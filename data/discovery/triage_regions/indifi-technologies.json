@@ -1,0 +1,18 @@
+{
+ "company": "Indifi Technologies",
+ "slug": "indifi-technologies",
+ "verdict": "CUSTOM_CARDS",
+ "platform": "Own site (HTML)",
+ "board_token": null,
+ "careers_url": "https://www.indifi.com/careers",
+ "api": null,
+ "html": "https://www.indifi.com/careers",
+ "jobs_seen": 7,
+ "india_jobs_seen": 7,
+ "evidence": [
+  "https://www.indifi.com/careers -> 200, 7 accordion panels in #accordion-careers, each with title, location span, full JD and an HROne apply link (pid=...)",
+  "app.hrone.cloud/apply-job?... -> redirects to HROne login (discovery capture), so HROne itself is not readable",
+  "Dry run html_cards: 7 jobs from 7 cards, all Gurugram ('Gurgram, India' / 'Gurgaon, India')"
+ ],
+ "notes": "job_id taken from the HROne pid query param. Site spells 'Gurgram', which the city parser keeps as-is; may need a city alias. No posted dates."
+}

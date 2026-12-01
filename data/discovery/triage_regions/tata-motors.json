@@ -1,0 +1,18 @@
+{
+ "company": "Tata Motors",
+ "slug": "tata-motors",
+ "verdict": "KNOWN_ATS",
+ "platform": "SAP SuccessFactors",
+ "board_token": null,
+ "careers_url": "https://careers.tatamotors.com",
+ "api": null,
+ "html": "https://careers.tatamotors.com/search/?q=&startrow=0",
+ "jobs_seen": 144,
+ "india_jobs_seen": 25,
+ "evidence": [
+  "https://careers.tatamotors.com/search/?q=&startrow=0 -> 200, SuccessFactors RMK table, 'Results 1 to 25 of 144'",
+  "https://careers.tatamotors.com/robots.txt -> allows /search and /job (disallows /services/, /applybutton/ etc.)",
+  "offline: successfactors.parse_list_page on that page -> 25 rows, total 144; _site -> ('https://careers.tatamotors.com','')"
+ ],
+ "notes": "Set platform='SAP SuccessFactors', careers_url=https://careers.tatamotors.com (board_token not needed). Page 1: all 25 in India (Pune, Lucknow, Ahmedabad); total 144 likely all India. Full adapter run not done (would fetch ~144 job pages)."
+}

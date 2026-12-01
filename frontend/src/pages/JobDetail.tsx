@@ -1,10 +1,9 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import DOMPurify from 'dompurify'
 import { api, type JobDetail as JobDetailT } from '../lib/api'
-import { useJobPatch } from '../lib/hooks'
-import { ErrorBox, Field, Loading, StatusSelect, fmtDate, fmtDateTime } from '../components/ui'
+import { ErrorBox, Field, Loading, fmtDate, fmtDateTime } from '../components/ui'
 
 DOMPurify.addHook('afterSanitizeAttributes', (node) => {
   if (node.tagName === 'A') {
@@ -114,7 +113,6 @@ export default function JobDetail() {
         </article>
 
         <aside className="space-y-4">
-          <TrackingPanel key={`${job.id}:${job.notes ?? ''}`} job={job} />
           <section className="rounded border bg-white p-4 text-sm">
             <h2 className="text-xs font-semibold uppercase tracking-wide text-gray-500">Stored files</h2>
             {job.files.length ? (
@@ -157,53 +155,5 @@ export default function JobDetail() {
         </aside>
       </div>
     </div>
-  )
-}
-
-function TrackingPanel({ job }: { job: JobDetailT }) {
-  const patch = useJobPatch()
-  const [notes, setNotes] = useState(job.notes ?? '')  // remounted (key) when saved notes change
-  const dirty = notes !== (job.notes ?? '')
-  return (
-    <section className="rounded border bg-white p-4 text-sm">
-      <h2 className="text-xs font-semibold uppercase tracking-wide text-gray-500">Tracking</h2>
-      <div className="mt-2 flex items-center justify-between">
-        <span>Status</span>
-        <StatusSelect
-          value={job.track_status}
-          disabled={patch.isPending}
-          onChange={(s) => patch.mutate({ id: job.id, patch: { track_status: s } })}
-        />
-      </div>
-      <label className="mt-3 flex items-center justify-between gap-2">
-        <span>Applied on</span>
-        <input
-          type="date"
-          className="rounded border px-2 py-1"
-          value={job.applied_on ?? ''}
-          onChange={(e) => patch.mutate({ id: job.id, patch: { applied_on: e.target.value || null } })}
-        />
-      </label>
-      <label className="mt-3 block">
-        <span>Notes</span>
-        <textarea
-          className="mt-1 h-32 w-full rounded border px-2 py-1"
-          value={notes}
-          onChange={(e) => setNotes(e.target.value)}
-          placeholder="Referral, recruiter, interview prep…"
-        />
-      </label>
-      <div className="mt-1 flex items-center gap-2">
-        <button
-          className="rounded bg-gray-900 px-3 py-1 text-white disabled:opacity-40"
-          disabled={!dirty || patch.isPending}
-          onClick={() => patch.mutate({ id: job.id, patch: { notes: notes.trim() ? notes : null } })}
-        >
-          Save notes
-        </button>
-        {patch.isError && <span className="text-xs text-rose-700">{String(patch.error)}</span>}
-        {patch.isSuccess && !dirty && <span className="text-xs text-gray-500">Saved</span>}
-      </div>
-    </section>
   )
 }

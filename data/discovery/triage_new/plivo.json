@@ -1,0 +1,18 @@
+{
+ "company": "Plivo",
+ "slug": "plivo",
+ "verdict": "NO_OPEN_JOBS",
+ "platform": "Lever (board 'plivo' returns 404)",
+ "board_token": "plivo",
+ "careers_url": "https://www.plivo.com/jobs/",
+ "api": null,
+ "html": null,
+ "jobs_seen": 0,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.plivo.com/careers/ -> 404; link to /jobs/",
+  "https://www.plivo.com/jobs/ (render) -> 200, 'OPEN POSITIONS 0 ROLES ... No open positions match your filters'; page calls api.lever.co/v0/postings/plivo?mode=json",
+  "https://api.lever.co/v0/postings/plivo?mode=json -> 404 'Document not found'; api.eu.lever.co same 404"
+ ],
+ "notes": "Lever page signal present but board is empty/non-existent now. Re-check later; if jobs return, use Lever token plivo."
+}

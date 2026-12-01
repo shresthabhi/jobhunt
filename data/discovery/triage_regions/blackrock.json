@@ -1,0 +1,18 @@
+{
+ "company": "BlackRock",
+ "slug": "blackrock",
+ "verdict": "KNOWN_ATS",
+ "platform": "Workday",
+ "board_token": "blackrock.wd1.myworkdayjobs.com|blackrock|BlackRock_Professional",
+ "careers_url": "https://careers.blackrock.com/search-jobs",
+ "api": "https://blackrock.wd1.myworkdayjobs.com/wday/cxs/blackrock/BlackRock_Professional/jobs",
+ "html": null,
+ "jobs_seen": 231,
+ "india_jobs_seen": 43,
+ "evidence": [
+  "careers.blackrock.com is a Radancy/TalentBrew front end; job page https://careers.blackrock.com/job/edinburgh/servicenow-solutions-engineer-associate/45831/102504457456 -> 200, apply link https://blackrock.wd1.myworkdayjobs.com/BlackRock_Professional/job/.../apply",
+  "POST https://blackrock.wd1.myworkdayjobs.com/wday/cxs/blackrock/BlackRock_Professional/jobs {limit:20} -> 200, total 231 (Bengaluru, Mumbai, Edinburgh...)",
+  "same with searchText 'India' -> 200, total 43"
+ ],
+ "notes": "india_jobs_seen=43 is a free-text 'India' search total (approximate; includes Mumbai). Workday 3s delay applies."
+}

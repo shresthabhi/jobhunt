@@ -1,4 +1,4 @@
-"""/jobs: search + filters, detail, tracking updates, stored files, facets, CSV export."""
+"""/jobs: search + filters, detail, stored files, facets, CSV export (read-only)."""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ from jobhunt.api.query import (
 )
 from jobhunt.db import get_session
 from jobhunt.models import Company, Job
-from jobhunt.schemas import JobDetail, JobFile, JobPage, JobPatch, JobSummary
+from jobhunt.schemas import JobDetail, JobFile, JobPage, JobSummary
 from jobhunt.settings import get_settings
 
 router = APIRouter(tags=["jobs"])
@@ -73,7 +73,6 @@ def job_facets(
         "workplace": group(Job.workplace_type),
         "employment_type": group(Job.employment_type),
         "platform": group(Job.source_platform),
-        "status": group(Job.track_status),
         "company": group(Job.company_name),
     }
 
@@ -96,24 +95,6 @@ def get_job(job_pk: int, session: Session = Depends(get_session)) -> JobDetail:
             if p.is_file()
         ]
     return out
-
-
-@router.patch("/jobs/{job_pk}", response_model=JobDetail)
-def update_job(job_pk: int, patch: JobPatch, session: Session = Depends(get_session)) -> JobDetail:
-    job = session.get(Job, job_pk)
-    if job is None:
-        raise HTTPException(404, "job not found")
-    sent = patch.model_fields_set
-    if "track_status" in sent:
-        if patch.track_status is None:
-            raise HTTPException(422, "track_status cannot be null")
-        job.track_status = patch.track_status
-    if "notes" in sent:
-        job.notes = patch.notes
-    if "applied_on" in sent:
-        job.applied_on = patch.applied_on
-    session.commit()
-    return get_job(job_pk, session)
 
 
 @router.get("/jobs/{job_pk}/files/{name:path}")
@@ -146,7 +127,7 @@ EXPORT_COLUMNS = [
     "workplace_type", "employment_type", "experience_raw", "experience_min_years",
     "experience_max_years", "salary_raw", "salary_min", "salary_max", "salary_currency",
     "salary_period", "apply_url", "source_platform", "source_url", "first_seen_at",
-    "last_seen_at", "is_active", "track_status", "applied_on", "notes",
+    "last_seen_at", "updated_at", "is_active",
 ]  # fmt: skip
 
 

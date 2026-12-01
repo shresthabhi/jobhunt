@@ -88,7 +88,6 @@ def main(force: bool) -> None:
             "auto_generated": True,
             "list_url": best[0],
             "job_link_regex": rx[0],
-            "max_jobs": 200,
             "evidence": f"{rx[1]} links matched on the rendered page during discovery",
             # NOTE: review before trusting: marketplaces / app-store / other-company links have
             # been produced by this heuristic before (removed: apna, internshala, adda247, kuka...)

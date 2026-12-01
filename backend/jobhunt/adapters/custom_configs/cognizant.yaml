@@ -2,5 +2,4 @@ type: browser
 auto_generated: true
 list_url: https://careers.cognizant.com/india-en/jobs/
 job_link_regex: ^https://careers\.cognizant\.com/india\-en/jobs/[^?#]+
-max_jobs: 200
 evidence: 11 links matched on the rendered page during discovery

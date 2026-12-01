@@ -9,6 +9,4 @@ render_list: true
 paging:
   url: https://careers.servicenow.com/jobs/?page={page}
   start: 2
-  max_pages: 80
 job_link_regex: ^https://careers\.servicenow\.com/jobs/\d{9,}/[^/?#]+/?$
-max_jobs: 1500

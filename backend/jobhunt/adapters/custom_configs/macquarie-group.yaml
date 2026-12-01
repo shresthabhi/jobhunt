@@ -1,0 +1,18 @@
+type: cards
+# Avature portal (checked 2026-12-01): server-rendered list, 9 results per page (larger
+# jobRecordsPerPage is ignored), ~556 jobs worldwide over ~62 pages; no India-only URL (filters are
+# JS autocompletes), so all locations are read and the country filter applies downstream.
+list_url: https://recruitment.macquarie.com/en_US/careers/SearchJobs/?jobRecordsPerPage=9&jobOffset=0
+paging: {url: "https://recruitment.macquarie.com/en_US/careers/SearchJobs/?jobRecordsPerPage=9&jobOffset={offset}", start: 2, size: 9}
+card: article.article--result
+fields:
+  role_title: h3 a
+  source_url: {css: h3 a, attr: href}
+  job_id: {css: h3 a, attr: href, regex: 'jobId=(\d+)'}
+  location: {css: 'img[alt="Office Location:"]', parent_text: true, regex: '^\s*(.+?)(?:\s+Office)?\s*$'}
+  posted_date: {css: 'img[alt="Posted Date:"]', parent_text: true}
+  department: {css: 'img[alt="Job Category:"]', parent_text: true}
+date_formats: {posted_date: human}
+detail:
+  description: .article--details
+  description_all: true

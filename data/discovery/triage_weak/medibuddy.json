@@ -1,0 +1,21 @@
+{
+ "company": "MediBuddy", "slug": "medibuddy",
+ "verdict": "JSON_API",
+ "platform": "custom (qwikbuild.com app backing hire.medibuddy.in)", "board_token": null,
+ "careers_url": "https://hire.medibuddy.in/careers/function/all",
+ "api": {"method": "GET", "url": "https://platform.qwikbuild.com/api/apps/v1/07140438-1e20-45f6-be5d-ff49d7bfff78/server/data/public/openings?limit=100&page={page}", "body": null,
+  "items_path": "data", "total_path": "total", "paging": "page (1-based) + limit; limit=100 returned all 98 in one page; page=2&limit=10 returned JOB-0179 onward",
+  "sample_item": {"refCode": "JOB-0192", "jobId": "JOB-0192", "functionName": "Corporate Business", "title": "Manager/Senior Manager Corporate Sales", "location": "GURGAON", "jobType": "full_time", "workMode": "none", "team": "Corporate Business", "slug": "manager-senior-manager-corporate-sales-g4emcg", "summary": "Job Description - Corporate Sales JOB SUMMARY ..."},
+  "detail": {"method": "GET", "url": "https://platform.qwikbuild.com/api/apps/v1/07140438-1e20-45f6-be5d-ff49d7bfff78/server/data/public/openings/{slug}", "item_path": "data", "fields": ["refCode", "title", "location", "jobType", "workMode", "team", "slug", "jobDescription"]},
+  "source_url_template": "https://hire.medibuddy.in/careers/{slug}"},
+ "html": null,
+ "jobs_seen": 98, "india_jobs_seen": true,
+ "evidence": [
+  "render https://hire.medibuddy.in/careers/function/all -> 200, '98 open roles', XHR GET .../server/data/public/openings?limit=10 -> $.data 10 items, total=98",
+  "json .../public/openings?limit=100 -> 200, success:true, total 98, page 1, limit 100, 98 items",
+  "json .../public/openings?limit=10&page=2 -> 200, second page starts JOB-0179",
+  "render https://hire.medibuddy.in/careers/manager-finance-99yuhh -> 200, full JD; XHR .../public/openings/manager-finance-99yuhh",
+  "json .../public/openings/manager-finance-99yuhh -> 200, data.jobDescription (full JD text)"
+ ],
+ "notes": "No posted date in list or detail. workMode is 'none' on the sampled items. Locations are Indian cities (GURGAON, Mumbai, Bengaluru, Indore...). Job page has an invisible reCAPTCHA for the apply form only. Old careers_url was empty in DB."
+}

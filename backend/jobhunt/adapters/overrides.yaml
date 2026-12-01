@@ -185,3 +185,222 @@ Data Patterns:
     Darwinbox (datapatterns.darwinbox.in) is behind Cloudflare's bot wall for us; the company's own
     current-openings.php lists every opening in a table with Job ID / Designation / Department /
     Experience / Location headers, read via custom_configs/data-patterns.yaml. Checked 2026-11-28.
+Innovaccer:
+  platform: Workable
+  board_token: innovaccer-analytics
+  evidence: >-
+    innovaccer.com/careers/jobs lists its openings from Workable account "innovaccer-analytics"
+    (apply.workable.com/api/v1/widget/accounts/innovaccer-analytics, 95 jobs); the "innovaccer"
+    account exists but is empty. Checked 2026-11-28.
+Qure.ai:
+  platform: Zoho Recruit
+  board_token: career.qure.ai
+  careers_url: https://career.qure.ai/jobs/Careers
+  evidence: >-
+    Qure.ai's careers site is Zoho Recruit on its own domain (career.qure.ai/jobs/Careers, 10 jobs),
+    the same setup as HealthPlix. Checked 2026-11-28.
+MediBuddy:
+  platform: Own site
+  board_token: null
+  careers_url: https://hire.medibuddy.in/careers
+  evidence: >-
+    hire.medibuddy.in/careers reads a public Qwikbuild openings API; see custom_configs/medibuddy.yaml.
+    Checked 2026-11-28.
+SS Innovations:
+  platform: Own site
+  board_token: null
+  careers_url: https://ssinnovations.com/careers/
+  evidence: >-
+    The careers page reads careers.ssistudios.com/api/public/jobs; see
+    custom_configs/ss-innovations.yaml. Checked 2026-11-28.
+RMSI:
+  platform: Zoho Recruit
+  board_token: rmsi.zohorecruit.com
+  careers_url: https://rmsi.zohorecruit.com/jobs/Careers
+  evidence: >-
+    rmsi.zohorecruit.com/jobs/Careers lists all 21 openings (the regional portals such as /jobs/India
+    are subsets). Checked 2026-11-28.
+LogicLadder:
+  platform: Zoho Recruit
+  board_token: careers.logicladder.com
+  careers_url: https://careers.logicladder.com/jobs/Careers
+  evidence: >-
+    LogicLadder's careers site is Zoho Recruit on its own domain (careers.logicladder.com/jobs/Careers,
+    7 jobs), the same setup as HealthPlix. Checked 2026-11-28.
+XDLINX Space Labs:
+  platform: Own site
+  board_token: null
+  careers_url: https://xdlinx.space/careers/
+  evidence: >-
+    xdlinx.space/careers/ job pages carry JobPosting JSON-LD; see custom_configs/xdlinx-space-labs.yaml.
+    The Zoho board xdlinx.zohorecruit.com is empty. Checked 2026-11-28.
+Paras Defence and Space Technologies:
+  platform: Own site
+  board_token: null
+  careers_url: https://parasdefence.com/career
+  evidence: >-
+    parasdefence.com/career lists every opening with named data-* attributes; see
+    custom_configs/paras-defence-and-space-technologies.yaml. Checked 2026-11-28.
+Shiprocket:
+  platform: Own site
+  board_token: null
+  careers_url: https://careers.shiprocket.in/
+  evidence: >-
+    careers.shiprocket.in job cards plus labelled job pages; see custom_configs/shiprocket.yaml.
+    Checked 2026-11-28.
+PierSight:
+  platform: GoHire
+  board_token: piersight-rfd9c90d
+  careers_url: https://jobs.gohire.io/piersight-rfd9c90d/
+  evidence: >-
+    PierSight's GoHire board; see custom_configs/piersight.yaml. Checked 2026-11-28.
+Doceree:
+  platform: Own site
+  board_token: null
+  careers_url: https://doceree.com/careers
+  evidence: >-
+    doceree.com/careers role cards plus labelled job pages; see custom_configs/doceree.yaml.
+    Checked 2026-11-28.
+Practo:
+  platform: Zwayam
+  board_token: careers.practo.com/practo
+  careers_url: https://careers.practo.com/practo/
+  evidence: >-
+    careers.practo.com/practo/ is a Zwayam career site: public.zwayam.com/jobs/search with
+    domain=careers.practo.com returns its openings (35 on 2026-11-28). The param.ai board the
+    company site linked to earlier (practo.app.param.ai) is inactive. Pointed out by the user 2026-11-28.
+Tata 1mg:
+  platform: Darwinbox
+  board_token: 1mg.darwinbox.in
+  careers_url: https://1mg.darwinbox.in/ms/candidatev2/main/careers/allJobs
+  evidence: >-
+    Careers portal link supplied by the user 2026-11-29 (it opened in their own browser). For our
+    crawler Darwinbox sits behind Cloudflare's bot wall and asks for single sign-on, so the company
+    is recorded as blocked; no login or bypass is attempted.
+# ---- companies added beyond the original 500 (2026-11-29, at the user's request)
+Netradyne:
+  platform: Greenhouse
+  board_token: netradyne
+  careers_url: https://www.netradyne.com/company/careers
+  evidence: >-
+    www.netradyne.com/company/careers embeds boards.greenhouse.io/embed/job_board/js?for=netradyne;
+    the board API lists Bengaluru and San Diego jobs (checked 2026-11-29).
+Zenoti:
+  platform: Greenhouse
+  board_token: zenoti
+  careers_url: https://www.zenoti.com/company/careers
+  evidence: >-
+    www.zenoti.com/company/careers links job-boards.greenhouse.io/zenoti; the board API lists
+    Hyderabad jobs among others (checked 2026-11-29).
+Bureau:
+  platform: Ashby
+  board_token: bureau
+  careers_url: https://jobs.ashbyhq.com/bureau
+  evidence: >-
+    The Ashby board jobs.ashbyhq.com/bureau lists Bangalore and Mumbai roles whose descriptions open
+    "ABOUT BUREAU  Bureau is a unified risk ..." (the bureau.id identity/fraud company). bureau.id/careers
+    returned 404 on 2026-11-29, so the board link could not be confirmed from the company site.
+Composio:
+  platform: Ashby
+  board_token: composio
+  careers_url: https://jobs.ashbyhq.com/composio
+  evidence: composio.dev/careers redirects to jobs.ashbyhq.com/composio (checked 2026-11-29).
+DevRev:
+  platform: Greenhouse
+  board_token: devrev
+  careers_url: https://devrev.ai/job-openings
+  evidence: >-
+    devrev.ai/careers -> devrev.ai/job-openings lists the same 2 roles (devrev.ai/job/5831999004,
+    /job/6139498004) as the Greenhouse board API for token devrev (checked 2026-11-29).
+Licious:
+  platform: Own site
+  board_token: null
+  evidence: MyNextHire JSON API via custom_configs/licious.yaml (triage 2026-11-29).
+Jar:
+  platform: JazzHR
+  board_token: changejar
+  careers_url: https://changejar.applytojob.com/apply
+  evidence: >-
+    Jar (myjar.app) careers link goes to the JazzHR board changejar.applytojob.com; 8 Bengaluru
+    jobs seen in triage 2026-11-29 (data/discovery/triage_new/jar.json).
+Masai School:
+  platform: PyjamaHR
+  api_endpoint: https://api.pyjamahr.com/api/career/jobs/?company_uuid=6D17219E10
+  careers_url: https://www.masaischool.com/openings
+  evidence: >-
+    www.masaischool.com/openings embeds the PyjamaHR careers widget for company_uuid 6D17219E10;
+    74 jobs seen in triage 2026-11-29 (data/discovery/triage_new/masai-school.json).
+Securonix:
+  platform: Own site
+  board_token: null
+  careers_url: https://securonix.bamboohr.com/careers
+  evidence: BambooHR JSON via custom_configs/securonix.yaml (triage 2026-11-29).
+Sprinklr:
+  platform: Workday
+  board_token: sprinklr.wd1.myworkdayjobs.com|sprinklr|careers
+  careers_url: https://sprinklr.wd1.myworkdayjobs.com/careers
+  evidence: >-
+    Triage 2026-11-29 (data/discovery/triage_new/sprinklr.json): Sprinklr's careers page links
+    sprinklr.wd1.myworkdayjobs.com/careers; the CXS jobs API answered with total=62.
+HyperVerge:
+  platform: Own site
+  board_token: null
+  careers_url: https://hyperverge.co/careers/
+  evidence: Openings listed on its own careers page, read via custom_configs/hyperverge.yaml (2026-11-29).
+Kissflow:
+  platform: Own site
+  board_token: null
+  careers_url: https://careers.kissflow.com/
+  evidence: Openings listed on careers.kissflow.com, read via custom_configs/kissflow.yaml (2026-11-29).
+
+# --- Region triage 2026-12-01 (data/discovery/triage_regions/{slug}.json has the evidence) ---
+Abnormal AI (Abnormal Security):
+  platform: Greenhouse
+  board_token: abnormalsecurity
+  evidence: boards-api.greenhouse.io/v1/boards/abnormalsecurity/jobs -> 86 jobs; job 8036022003 is on abnormal.ai/careers/open-roles. Checked 2026-12-01.
+Airbnb:
+  platform: Greenhouse
+  board_token: airbnb
+  evidence: boards-api.greenhouse.io/v1/boards/airbnb/jobs -> 191 jobs; careers.airbnb.com/positions/7789554 is in the board. Checked 2026-12-01.
+Coupang:
+  platform: Greenhouse
+  board_token: coupang
+  evidence: boards-api.greenhouse.io/v1/boards/coupang/jobs -> 664 jobs; gh_jid 8274425 from coupang.jobs is in the board. Checked 2026-12-01.
+Okta:
+  platform: Greenhouse
+  board_token: okta
+  evidence: boards-api.greenhouse.io/v1/boards/okta/jobs -> 359 jobs; 356 of the ids are on okta.com's job listing page. Checked 2026-12-01.
+PubMatic:
+  platform: Greenhouse
+  board_token: pubmatic
+  evidence: pubmatic.com/careers returns 403 to us; boards-api.greenhouse.io/v1/boards/pubmatic/jobs -> 80 jobs (29 India). Checked 2026-12-01.
+Samsara:
+  platform: Greenhouse
+  board_token: samsara
+  evidence: careers page links carry gh_board=samsara; the board API returns 307 jobs, all on the page. Checked 2026-12-01.
+Stripe:
+  platform: Greenhouse
+  board_token: stripe
+  evidence: boards-api.greenhouse.io/v1/boards/stripe/jobs -> 766 jobs; 714 ids appear in stripe.com/jobs search data. Checked 2026-12-01.
+BlackRock:
+  platform: Workday
+  board_token: blackrock.wd1.myworkdayjobs.com|blackrock|BlackRock_Professional
+  evidence: apply links on careers.blackrock.com go to this Workday site; its CXS jobs API returned 200 (231 jobs). Checked 2026-12-01.
+Gartner:
+  platform: Workday
+  board_token: gartner.wd5.myworkdayjobs.com|gartner|EXT
+  careers_url: https://gartner.wd5.myworkdayjobs.com/EXT
+  evidence: jobs.gartner.com is behind Cloudflare; Gartner's public Workday site EXT holds the same requisitions (799 jobs). Checked 2026-12-01.
+Iris Software:
+  platform: SAP SuccessFactors
+  careers_url: https://careers.irissoftware.com/
+  evidence: careers.irissoftware.com is a SuccessFactors career site (2 jobs, Pune). Checked 2026-12-01.
+Tata Motors:
+  platform: SAP SuccessFactors
+  careers_url: https://careers.tatamotors.com
+  evidence: careers.tatamotors.com/search/ is a SuccessFactors site ("Results 1 to 25 of 144"). Checked 2026-12-01.
+MyOperator:
+  platform: Zoho Recruit
+  board_token: careers.myoperator.com
+  careers_url: https://careers.myoperator.com/jobs/Careers
+  evidence: careers.myoperator.com/jobs/Careers is a Zoho Recruit portal; adapter dry run returned 19 jobs (17 Noida). Checked 2026-12-01.

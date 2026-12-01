@@ -1,4 +1,4 @@
-"""Phase 4 API: search/filters, detail, tracking, files, export, companies, runs, scrape, saved searches."""
+"""API: search/filters, detail, files, export, companies, runs, scrape, schedule, analytics."""
 
 import csv
 import io
@@ -159,7 +159,7 @@ def test_facets(data):
     assert any(x["value"] is None for x in body["country"])
 
 
-# ---------------------------------------------------------------- detail, files, tracking
+# ---------------------------------------------------------------- detail, files, read-only
 
 
 def test_job_detail_lists_files(data):
@@ -181,21 +181,13 @@ def test_files_are_served_inert_and_confined(data):
     assert client.get(f"/jobs/{pk}/files/nope.txt").status_code == 404
 
 
-def test_patch_tracking_fields(data):
+def test_jobs_are_read_only(data):
+    # tracking moved out of the scraper: no PATCH on jobs, no tracking fields in responses
     pk = data["ids"]["de"]
-    r = client.patch(f"/jobs/{pk}", json={"track_status": "applied", "applied_on": "2026-11-20",
-                                          "notes": "referral from A"})  # fmt: skip
-    assert r.status_code == 200
-    assert (r.json()["track_status"], r.json()["applied_on"]) == ("applied", "2026-11-20")
-    # only sent fields change; explicit null clears
-    r = client.patch(f"/jobs/{pk}", json={"applied_on": None})
-    assert r.json()["applied_on"] is None and r.json()["notes"] == "referral from A"
-    assert r.json()["track_status"] == "applied"
-    assert titles(search(status="applied")) == {"Data Engineer"}
-    assert client.patch(f"/jobs/{pk}", json={"track_status": "ghosted"}).status_code == 422
-    assert client.patch(f"/jobs/{pk}", json={"track_status": None}).status_code == 422
-    assert client.patch(f"/jobs/{pk}", json={"role_title": "x"}).status_code == 422
-    assert client.patch("/jobs/987654321", json={"notes": "x"}).status_code == 404
+    assert client.patch(f"/jobs/{pk}", json={"notes": "x"}).status_code == 405
+    body = client.get(f"/jobs/{pk}").json()
+    assert not {"track_status", "notes", "applied_on"} & set(body)
+    assert client.get("/saved-searches").status_code == 404
 
 
 # ---------------------------------------------------------------- export
@@ -245,20 +237,20 @@ class FakeProc:
 
 def test_scrape_start_validates_and_refuses_overlap(data, monkeypatch):
     monkeypatch.setattr(launcher.subprocess, "Popen", FakeProc)
-    monkeypatch.setattr(launcher, "_proc", None)
+    monkeypatch.setattr(launcher, "_procs", {})
     assert client.post("/scrape", json={"companies": ["No Such Co"]}).status_code == 422
     assert client.post("/scrape", json={"adapters": ["nope"]}).status_code == 422
     r = client.post("/scrape", json={"companies": [CO], "adapters": ["greenhouse"]})
     assert r.status_code == 202 and r.json()["running"] and r.json()["pid"] == 4242
     assert FakeProc.args[-5:] == ["--exact", "--company", CO, "--adapter", "greenhouse"]
     assert client.post("/scrape").status_code == 409  # our child still running
-    launcher._proc.done = True
+    launcher._procs[None][0].done = True
     assert client.get("/scrape").json()["running"] is False
 
 
 def test_scrape_refuses_while_another_run_is_running(data, monkeypatch):
     monkeypatch.setattr(launcher.subprocess, "Popen", FakeProc)
-    monkeypatch.setattr(launcher, "_proc", None)
+    monkeypatch.setattr(launcher, "_procs", {})
     with SessionLocal() as s:
         stale = ScrapeRun(kind="scrape", trigger="cli", status="running",
                           started_at=utcnow() - timedelta(days=2))  # fmt: skip
@@ -274,32 +266,79 @@ def test_scrape_refuses_while_another_run_is_running(data, monkeypatch):
     assert client.post("/scrape").status_code == 202  # the 2-day-old 'running' row is stale
 
 
-# ---------------------------------------------------------------- schedule, saved searches
+def test_scheduler_lanes_run_side_by_side(data, monkeypatch):
+    monkeypatch.setattr(launcher.subprocess, "Popen", FakeProc)
+    monkeypatch.setattr(launcher, "_procs", {})
+    with SessionLocal() as s:
+        launcher.start(s, trigger="schedule", companies=[CO], scope="auto slow: 1", lane="slow")
+        # the fast lane may start beside the slow one; a second slow chunk and a manual scrape may not
+        launcher.start(s, trigger="schedule", companies=[CO], scope="auto fast: 1", lane="fast")
+        with pytest.raises(launcher.AlreadyRunning):
+            launcher.start(s, trigger="schedule", companies=[CO], scope="auto slow: 1", lane="slow")
+        with pytest.raises(launcher.AlreadyRunning):
+            launcher.start(s, trigger="api")
+        # a manual run blocks both lanes
+        launcher._procs.clear()
+        launcher.start(s, trigger="api")
+        assert launcher.lane_busy(s, "fast") and launcher.lane_busy(s, "slow")
+    launcher._procs.clear()
 
 
-def test_scheduler_uses_config_time(monkeypatch):
-    cfg = {"schedule": {"daily_scrape_time": "07:30", "timezone": "Asia/Kolkata"}}
+# ---------------------------------------------------------------- schedule
+
+
+def test_scheduler_uses_config_window(monkeypatch):
+    cfg = {"schedule": {"timezone": "America/New_York", "window_start": "09:00",
+                        "window_end": "18:00", "chunk_minutes": 10}}  # fmt: skip
     monkeypatch.setattr(scheduler, "load_user_config", lambda: cfg)
+    monkeypatch.setattr(scheduler, "_make_tick", lambda *a: lambda: None)  # never launch scrapes
     scheduler.start()
     try:
         nxt = scheduler.next_run()
-        assert (nxt.hour, nxt.minute, str(nxt.tzinfo)) == (7, 30, "Asia/Kolkata")
-        # a run missed while the machine slept is caught up, and the clock is re-checked often
-        assert scheduler._scheduler.get_job(scheduler.JOB_ID).misfire_grace_time is None
-        assert scheduler._scheduler.get_job("clock_tick").trigger.interval.total_seconds() == 60
-        assert client.get("/schedule").json()["daily_time"] == "07:30"
+        assert str(nxt.tzinfo) == "America/New_York"
+        # one wall-clock check a minute: copes with macOS sleep; chunks start back to back
+        job = scheduler._scheduler.get_job(scheduler.JOB_ID)
+        assert job.trigger.interval.total_seconds() == 60 and job.misfire_grace_time is None
+        body = client.get("/schedule").json()
+        assert (body["window_start"], body["window_end"], body["chunk_minutes"]) == (
+            "09:00",
+            "18:00",
+            10,
+        )
+        assert isinstance(body["due_now"], int) and isinstance(body["skipped"], dict)
+        assert body["timezone"] == "America/New_York"
     finally:
         scheduler.stop()
     assert scheduler.next_run() is None
 
 
-def test_saved_searches_crud():
-    r = client.post("/saved-searches", json={"name": "py blr", "filters": {"q": "python"}})
-    assert r.status_code == 201
-    sid = r.json()["id"]
-    assert client.post("/saved-searches", json={"name": "py blr", "filters": {}}).status_code == 409
-    r = client.patch(f"/saved-searches/{sid}", json={"filters": {"q": "python", "city": ["Pune"]}})
-    assert r.json()["filters"]["city"] == ["Pune"] and r.json()["name"] == "py blr"
-    assert any(x["id"] == sid for x in client.get("/saved-searches").json())
-    assert client.delete(f"/saved-searches/{sid}").status_code == 204
-    assert client.delete(f"/saved-searches/{sid}").status_code == 404
+# ---------------------------------------------------------------- analytics
+
+
+def _co_jobs(body):
+    return next((r["jobs"] for r in body["concentration"] if r["company"] == CO), 0)
+
+
+def test_analytics_scope_and_date_range(data):
+    today = date.today()
+    body = client.get("/analytics").json()  # default: active jobs in India
+    assert _co_jobs(body) == 2  # py + de; the closed job and the US / unknown-country jobs are out
+    assert body["data_as_of"] is None or body["generated_at"]
+    assert sum(r["jobs"] for r in body["categories"]) == body["jobs"]
+    assert sum(r["jobs"] for r in body["levels"]) == body["jobs"]
+    assert sum(r["jobs"] for r in body["age"]) == body["jobs"]
+
+    week = client.get("/analytics", params={"posted_from": str(today - timedelta(days=5)),
+                                            "posted_to": str(today)}).json()  # fmt: skip
+    assert _co_jobs(week) == 1  # only the job posted today
+    # a date range can't place undated jobs: they are counted as excluded, never guessed into it
+    assert all(r["name"] != "Not stated" or r["jobs"] == 0 for r in week["age"])
+    assert week["jobs_dated"] == week["jobs"]
+
+    everywhere = client.get("/analytics", params={"country": ""}).json()
+    assert _co_jobs(everywhere) == 4  # every active job of the company, any country
+
+
+def test_analytics_rejects_reversed_range():
+    r = client.get("/analytics", params={"posted_from": "2026-12-01", "posted_to": "2026-11-01"})
+    assert r.status_code == 422

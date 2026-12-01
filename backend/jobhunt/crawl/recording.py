@@ -30,10 +30,16 @@ class RecordingClient:
         self.robots = inner.robots
 
     async def request(
-        self, method, url, *, json_body=None, form=None, headers=None, use_cache=True
+        self, method, url, *, json_body=None, form=None, headers=None, use_cache=True, detail=False
     ):
         r = await self.inner.request(
-            method, url, json_body=json_body, form=form, headers=headers, use_cache=use_cache
+            method,
+            url,
+            json_body=json_body,
+            form=form,
+            headers=headers,
+            use_cache=use_cache,
+            detail=detail,
         )
         k = _key(method, url, json_body, (headers or {}).get("Accept", ""), form)
         (self.dir / f"{k}.json").write_text(json.dumps(r.__dict__ | {"from_cache": False}))
@@ -70,7 +76,7 @@ class ReplayClient:
         self.missed: list[str] = []
 
     async def request(
-        self, method, url, *, json_body=None, form=None, headers=None, use_cache=True
+        self, method, url, *, json_body=None, form=None, headers=None, use_cache=True, detail=False
     ):
         k = _key(method, url, json_body, (headers or {}).get("Accept", ""), form)
         p = self.dir / f"{k}.json"

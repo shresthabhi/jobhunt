@@ -1,0 +1,19 @@
+{
+ "company": "Principal Global Services",
+ "slug": "principal-global-services",
+ "verdict": "CUSTOM_JSON",
+ "platform": "iCIMS Jibe",
+ "board_token": null,
+ "careers_url": "https://careers.principal.com/in/jobs",
+ "api": "https://careers.principal.com/api/jobs?page=1&limit=100&internal=false&country=India",
+ "html": null,
+ "jobs_seen": 19,
+ "india_jobs_seen": 19,
+ "evidence": [
+  "data/discovery/raw/principal-global-services.json: page XHR GET https://careers.principal.com/api/jobs?...country=India&tags6=... (not followed by discovery)",
+  "https://careers.principal.com/api/jobs?page=1&limit=100&sortBy=relevance&descending=false&internal=false&country=India -> 200 JSON, totalCount 19, 19 jobs (Pune 13, Hyderabad 6)",
+  "https://careers.principal.com/robots.txt -> Allow: /, crawl-delay 5",
+  "Dry run of custom_json with proposed yaml (no DB write) -> 19 jobs, all India, posted_date, employment type, full description, iCIMS apply_url"
+ ],
+ "notes": "careershk-principal.icims.com is only the Hong Kong iCIMS portal. Jibe description is plain text (already includes responsibilities and qualifications). Pune (13) is the target region; Hyderabad 6 is outside it."
+}

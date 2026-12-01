@@ -1,5 +1,4 @@
 from datetime import date, datetime
-from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -67,9 +66,7 @@ class JobSummary(BaseModel):
     first_seen_at: datetime
     last_seen_at: datetime
     is_active: bool
-    track_status: str
-    notes: str | None
-    applied_on: date | None
+    updated_at: datetime | None = None
     snippet: str | None = None  # search hit context; matches wrapped in ⟦ ⟧
 
 
@@ -96,19 +93,6 @@ class JobPage(BaseModel):
     total: int
     page: int
     page_size: int
-
-
-TrackStatus = Literal["new", "saved", "applied", "interviewing", "rejected", "offer"]
-
-
-class JobPatch(BaseModel):
-    """Only fields present in the request body are changed; send null to clear notes/applied_on."""
-
-    model_config = ConfigDict(extra="forbid")
-
-    track_status: TrackStatus | None = None
-    notes: str | None = None
-    applied_on: date | None = None
 
 
 class RunErrorOut(BaseModel):
@@ -139,6 +123,8 @@ class RunOut(BaseModel):
     jobs_new: int
     jobs_updated: int
     jobs_closed: int
+    heartbeat_at: datetime | None = None  # last sign of life from the run's process
+    resume_count: int = 0  # times the run was picked up again after a stop / crash
 
 
 class RunDetail(RunOut):
@@ -162,34 +148,18 @@ class ScrapeStatus(BaseModel):
     message: str | None = None
 
 
-class SavedSearchIn(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    name: str = Field(min_length=1, max_length=255)
-    filters: dict
-
-
-class SavedSearchPatch(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    name: str | None = Field(None, min_length=1, max_length=255)
-    filters: dict | None = None
-
-
-class SavedSearchOut(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
-    id: int
-    name: str
-    filters: dict
-    created_at: datetime
-
-
 class ScheduleOut(BaseModel):
     enabled: bool
-    daily_time: str | None
+    window_start: str | None  # "HH:MM" in `timezone`
+    window_end: str | None
+    chunk_minutes: float | None
     timezone: str | None
     next_run_at: datetime | None
+    due_now: int = 0  # companies the queue would still run today
+    due_minutes: float = 0.0  # their estimated total time
+    skipped: dict[str, int] = {}  # reason -> companies held back (done today, cooling down...)
+    next_up: list[dict] = []  # first companies in queue order, with the reason and lane
+    lanes: dict[str, int] = {}  # companies due per lane ('fast', 'slow')
 
 
 CompanyDetail.model_rebuild()

@@ -1,0 +1,20 @@
+{
+ "company": "Optum (UnitedHealth Group)",
+ "slug": "optum-unitedhealth-group",
+ "verdict": "NEEDS_BROWSER_CONFIG",
+ "platform": "Own site (Radancy TalentBrew)",
+ "board_token": null,
+ "careers_url": "https://careers.unitedhealthgroup.com/search-jobs/India/34088/2/1269750/22/79/50/2",
+ "api": null,
+ "html": "https://careers.unitedhealthgroup.com/search-jobs/India/34088/2/1269750/22/79/50/2",
+ "jobs_seen": 6469,
+ "india_jobs_seen": 208,
+ "evidence": [
+  "data/discovery/raw/optum-unitedhealth-group.json: guessed Taleo from uhg.taleo.net/careersection/10000/mysubmissions.ftl, which is only a privacy/submissions page",
+  "https://careers.unitedhealthgroup.com/search-jobs -> 200, TalentBrew (tbcdn.talentbrew.com, company 34088), data-total-results=6469; India facet data-id=1269750 count 212 (Karnataka 53, Haryana 50, Telangana 97, Tamil Nadu 31, Maharashtra 11)",
+  "https://careers.unitedhealthgroup.com/search-jobs/India/34088/2/1269750/22/79/50/2 -> 200, data-total-results=208, 14 pages, 15 /job/ links per page; ?p=2 -> 200 with next 15",
+  "https://careers.unitedhealthgroup.com/job/bengaluru/manager-ai-ml-engineering/34088/98431894320 -> 200, schema.org JobPosting JSON-LD (datePosted, address, 6.5k-char description)",
+  "Dry run of generic_browser with proposed yaml (max_jobs 4, no paging, no DB write) -> 4 India jobs with title/date/city/description"
+ ],
+ "notes": "Config is type: browser like arm.yaml but render_list: false, so it is plain HTTP (no Playwright rendering needed) - JSON-LD on job pages. Full run = ~14 list pages + ~208 job pages. robots.txt disallows /search-jobs/ (no longer honoured per 2026-11-30 policy). No Taleo adapter needed."
+}

@@ -1,0 +1,17 @@
+type: cards
+evidence: >-
+  opcito.com/careers redirects to /life-at-opcito, a Drupal page that server-renders each opening
+  as a div.views-row card (title link to /careers/<slug>, then "Full Time | N years | location").
+  Job pages hold labelled Drupal fields (Qualification, Experience, Skills, Location) and the
+  description in the second layout region. 5 jobs on 2026-12-01. Found by triage 2026-12-01.
+source_platform: Own site (HTML cards)
+list_url: https://www.opcito.com/life-at-opcito
+card: div.views-row
+fields:
+  role_title: .title4 a
+  source_url: {css: .title4 a, attr: href}
+  employment_type: .d-flex > div:nth-child(1)
+  experience: .d-flex > div:nth-child(2)
+  location: .d-flex > div:nth-child(3)
+detail:
+  description: .careers-jd .layout__region--second .field--name-body

@@ -1,0 +1,17 @@
+type: cards
+evidence: >-
+  PierSight's careers page points to its GoHire board jobs.gohire.io/piersight-rfd9c90d/, which
+  server-renders the list (a.gohire-job: h3.job-title, p.careers-location, p.date-posted
+  "Posted 18 November, 2026"). Job descriptions render client-side (only a truncated og:description
+  in the HTML), so they are not stored. "Open Applications" is a CV drop, not a job.
+  Found by triage 2026-11-28.
+source_platform: GoHire
+list_url: https://jobs.gohire.io/piersight-rfd9c90d/
+card: a.gohire-job
+skip_title_regex: ^open applications?$
+fields:
+  role_title: h3.job-title
+  location: p.careers-location
+  posted_date: {css: p.date-posted, regex: '^Posted\s+(.+)$'}
+  source_url: {attr: href}
+date_formats: {posted_date: human}

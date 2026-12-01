@@ -1,0 +1,21 @@
+{
+ "company": "Cvent",
+ "slug": "cvent",
+ "verdict": "CUSTOM_JSON",
+ "platform": "Custom (JSON API)",
+ "board_token": null,
+ "careers_url": "https://careers.cvent.com/",
+ "api": "https://careers.cvent.com/api/jobs?page={page}&limit=100&sortBy=posted_date&descending=true&internal=false",
+ "html": null,
+ "jobs_seen": 144,
+ "india_jobs_seen": 38,
+ "evidence": [
+  "https://www.cvent.com/careers -> 302 to https://careers.cvent.com/ (200), iCIMS Jibe site (jibecdn.com assets, jibe.models.jobs)",
+  "GET https://careers.cvent.com/api/jobs?page=1&limit=100&sortBy=relevance&descending=false&internal=false -> 200 JSON, totalCount 144, 100 jobs on page 1",
+  "Page 1 country counts: US 54, India 31 (all Gurugram), UK 8; full dry run: 144 jobs, India 38",
+  "https://careers.cvent.com/robots.txt -> Allow: /, crawl-delay 5",
+  "https://careers.cvent.com/jobs/12492 -> 200 (template for source_url)",
+  "Dry run (custom_json with CONFIG_DIR patched to triage_regions, no DB): 144 items (API total 144), 144 jobs"
+ ],
+ "notes": "iCIMS Jibe front end; the public /api/jobs used by the page returns full descriptions (description + qualifications + responsibilities). apply_url goes to uscareers-cvent.icims.com login. Discovery's 'cdn13.icims.com' board_token is a translations CDN, not a board."
+}

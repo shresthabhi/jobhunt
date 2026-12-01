@@ -1,0 +1,18 @@
+type: cards
+# Avature portal (checked 2026-12-01): server-rendered list, 6 results per page (jobRecordsPerPage
+# larger values are ignored), next pages via jobOffset=6,12,... Job pages have no JSON-LD.
+list_url: https://jobs.bmc.com/Careers/SearchJobs/?jobRecordsPerPage=6&jobOffset=0
+paging: {url: "https://jobs.bmc.com/Careers/SearchJobs/?jobRecordsPerPage=6&jobOffset={offset}", start: 2, size: 6}
+card: article.article--result
+skip_title_regex: talent community
+fields:
+  role_title: h3 a
+  source_url: {css: h3 a, attr: href}
+  job_id: {css: h3 a, attr: href, regex: '/(\d+)/?$'}
+  location: span.list-item-location
+  posted_date: {css: span.list-item-posted, regex: 'Posted\s+(.+)$'}
+  department: span.list-item-department
+date_formats: {posted_date: human}
+detail:
+  description: .article--details
+  description_all: true

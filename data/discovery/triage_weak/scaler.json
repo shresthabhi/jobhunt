@@ -1,0 +1,33 @@
+{
+ "company": "Scaler",
+ "slug": "scaler",
+ "verdict": "HTML_CUSTOM",
+ "platform": null,
+ "board_token": null,
+ "careers_url": "https://www.scaler.com/careers/",
+ "api": null,
+ "html": {
+  "list_url": "https://www.scaler.com/careers/",
+  "needs_render": false,
+  "job_link_regex": "^/careers/[a-z0-9-]+$",
+  "job_link_example": "https://www.scaler.com/careers/tax-manager",
+  "paging": "none; 6 cards server-rendered, render showed no extra XHR job data",
+  "job_page_has_jsonld": null,
+  "labelled_fields": {
+   "card": "div.opening__blocks__one > a[href^='/careers/']",
+   "title": "h3.opening__blocks__heading",
+   "posted_date": "first p.opening__blocks__desc (relative text, e.g. 'Posted 10 months ago', 'Posted over 2 years ago'; no absolute date)",
+   "department_location_type": "div.opening__blocks__bottom p.opening__blocks__desc, unlabelled 'Dept - City - Type', e.g. 'Finance - Bengaluru - Full time'",
+   "job_page": "BLOCKED_ROBOTS (robots.txt 'Disallow: /careers/' with 'Allow: /careers/$')"
+  }
+ },
+ "jobs_seen": 6,
+ "india_jobs_seen": 5,
+ "evidence": [
+  "https://www.scaler.com/careers/ (fetch) -> 200, 6 job links: /careers/entrepreneur-in-residence-eir-gtm (Marketing - Bengaluru - Full time, Posted 10 months ago), /careers/performance-brand-art-director (Design - Bengaluru), /careers/associate-content-marketing-manager-socials (Marketing - Bengaluru, about 1 year ago), /careers/tax-manager (Finance - Bengaluru), /careers/program-manager-sr-program-manager (Instructors - Bengaluru, over 1 year ago), /careers/remote-instructor-python (over 2 years ago)",
+  "https://www.scaler.com/careers/ (render) -> 0 job-like JSON responses, same 6 links",
+  "https://www.scaler.com/careers/tax-manager and /careers/remote-instructor-python (fetch) -> ROBOTS DISALLOWED",
+  "https://www.scaler.com/robots.txt -> 'Disallow: /careers/' and 'Allow: /careers/$'"
+ ],
+ "notes": "Only the list page is allowed; job detail pages are robots-disallowed, so no descriptions/JSON-LD can be read. A small adapter could parse the 6 cards (title, dept, city, type from 'X - Y - Z' text; source_url = card href) but posted dates are only relative ('Posted over 2 years ago') and listings look stale (newest ~10 months old). india_jobs_seen counts the 5 cards labelled Bengaluru; remote-instructor-python's bottom text not captured. Low value."
+}

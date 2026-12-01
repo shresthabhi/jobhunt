@@ -2,5 +2,4 @@ type: browser
 auto_generated: true
 list_url: https://careers.restroworks.com/jobs/careers
 job_link_regex: ^https://careers\.restroworks\.com/jobs/careers/[^?#]+
-max_jobs: 200
 evidence: 9 links matched on the rendered page during discovery

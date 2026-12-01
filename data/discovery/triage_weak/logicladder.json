@@ -1,0 +1,17 @@
+{
+ "company": "LogicLadder",
+ "slug": "logicladder",
+ "verdict": "EXISTING_ATS",
+ "platform": "Zoho Recruit",
+ "board_token": "careers.logicladder.com",
+ "careers_url": "https://careers.logicladder.com/jobs/Careers",
+ "api": null,
+ "html": null,
+ "jobs_seen": 7,
+ "india_jobs_seen": 7,
+ "evidence": [
+  "DB careers_url https://careers.logicladder.com/jobs/Careers; earlier generic_browser error: 9 candidate links like /jobs/Careers/532257000010539220/Business-Development-... but no JobPosting JSON-LD (Zoho record-id URL shape)",
+  "fetch https://careers.logicladder.com/jobs/Careers -> 200, title 'Careers at LogicLadder', 1.8 MB Zoho Recruit career-site page (isOldCareerSite / deployment_DC / zia scripts); embedded jobs list parsed with zoho_recruit._list_records -> 7 jobs, all India (Gurgaon x5, Noida, Mumbai), e.g. 532257000012085279 'ESG/ Sustainability Specialist'"
+ ],
+ "notes": "Zoho Recruit on a custom domain, same pattern as HealthPlix (recruit.healthplix.com) and Educational Initiatives (talent.ei-india.com) in overrides.yaml. Use platform 'Zoho Recruit', board_token 'careers.logicladder.com'; portal 'Careers' (default). No ATS signal was auto-detected because the host is not *.zohorecruit.*."
+}

@@ -1,4 +1,4 @@
-"""Polite HTTP: robots.txt (RFC 9309), per-domain rate limit, disk cache, retries with backoff.
+"""Polite HTTP: robots.txt (RFC 9309, unless config.yaml turns it off), per-domain rate limit, disk cache, retries with backoff.
 
 Shared by discovery and adapters. The same DomainLimiter also gates Playwright navigations.
 """
@@ -14,6 +14,8 @@ import re
 import ssl
 import time
 from dataclasses import dataclass
+from datetime import UTC, datetime
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -22,7 +24,7 @@ import truststore
 from protego import Protego
 
 from jobhunt.crawl import progress
-from jobhunt.settings import get_settings
+from jobhunt.settings import get_settings, load_user_config, respect_robots_txt
 
 log = logging.getLogger(__name__)
 
@@ -30,6 +32,28 @@ ROBOTS_AGENT = "jobhunt-personal"
 MAX_CRAWL_DELAY = 30.0
 # Shared ATS infrastructure that throttles per client IP across all tenants.
 DOMAIN_DELAYS = {"myworkdayjobs.com": 3.0, "myworkdaysite.com": 3.0}
+# Longest pause we sit through for one 429/503. A site asking for more than this is not retried
+# this run (the response is returned as-is and the company is recorded as failed).
+MAX_BACKOFF_S = 300.0
+# Cache headers kept so a stale entry can be revalidated with If-None-Match / If-Modified-Since.
+_KEPT_HEADERS = ("content-type", "etag", "last-modified")
+
+
+def retry_after_seconds(value: str | None, now: datetime | None = None) -> float | None:
+    """Retry-After as seconds: delta-seconds or an HTTP-date (RFC 9110 10.2.3); None if absent
+    or unparseable."""
+    value = (value or "").strip()
+    if not value:
+        return None
+    if value.isdigit():
+        return float(value)
+    try:
+        when = parsedate_to_datetime(value)
+    except (TypeError, ValueError):
+        return None
+    if when.tzinfo is None:
+        when = when.replace(tzinfo=UTC)
+    return max(0.0, (when - (now or datetime.now(UTC))).total_seconds())
 
 
 class RobotsDisallowed(Exception):
@@ -63,14 +87,34 @@ class DomainLimiter:
         self._locks: dict[str, asyncio.Lock] = {}
         self._last: dict[str, float] = {}
         self._custom_delay: dict[str, float] = {k: max(v, delay) for k, v in DOMAIN_DELAYS.items()}
+        self._paused_until: dict[str, float] = {}
 
     def set_delay(self, host: str, delay: float) -> None:
         self._custom_delay[host] = min(max(delay, self.delay), MAX_CRAWL_DELAY)
+
+    def delay_for(self, url: str) -> float:
+        return self._custom_delay.get(rate_key(url), self.delay)
+
+    def throttled(self, url: str, pause_s: float) -> None:
+        """The host said slow down (429/503): every request to it waits `pause_s` (shared by all
+        concurrent companies on that host), and its per-request delay doubles for the rest of
+        the run (capped at MAX_CRAWL_DELAY)."""
+        host = rate_key(url)
+        self._paused_until[host] = max(
+            self._paused_until.get(host, 0.0), time.monotonic() + pause_s
+        )
+        self._custom_delay[host] = min(self.delay_for(url) * 2, MAX_CRAWL_DELAY)
+        from jobhunt.crawl import cooldowns
+
+        cooldowns.record(url, pause_s)  # the scheduler keeps away from this host for a while
 
     async def wait(self, url: str) -> None:
         host = rate_key(url)
         lock = self._locks.setdefault(host, asyncio.Lock())
         async with lock:
+            pause = self._paused_until.get(host, 0.0) - time.monotonic()
+            if pause > 0:
+                await asyncio.sleep(pause)
             delay = self._custom_delay.get(host, self.delay)
             elapsed = time.monotonic() - self._last.get(host, 0.0)
             if elapsed < delay:
@@ -89,8 +133,9 @@ class RobotsCache:
     """RFC 9309: 2xx -> parse (longest match wins); 4xx -> no restrictions; 5xx/unreachable ->
     full disallow. Uses Protego because urllib.robotparser applies first-match, not longest."""
 
-    def __init__(self, client: httpx.AsyncClient, limiter: DomainLimiter):
+    def __init__(self, client: httpx.AsyncClient, limiter: DomainLimiter, enabled: bool = True):
         self._client = client
+        self._enabled = enabled
         self._limiter = limiter
         self._parsers: dict[str, Protego | str] = {}
         self._locks: dict[str, asyncio.Lock] = {}
@@ -119,6 +164,8 @@ class RobotsCache:
         return rp
 
     async def check(self, url: str) -> RobotsVerdict:
+        if not self._enabled:
+            return RobotsVerdict(True, "robots.txt not checked (crawl.respect_robots_txt: false)")
         origin = origin_of(url)
         lock = self._locks.setdefault(origin, asyncio.Lock())
         async with lock:
@@ -155,6 +202,7 @@ class PoliteClient:
         cache_ttl_seconds: float = 12 * 3600,
         max_retries: int = 3,
         limiter: DomainLimiter | None = None,
+        detail_ttl_seconds: float | None = None,
     ):
         s = get_settings()
         self.user_agent = s.user_agent
@@ -167,10 +215,16 @@ class PoliteClient:
             # OS trust store (fills in missing intermediate certs like browsers do); still verifies.
             verify=truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT),
         )
-        self.robots = RobotsCache(self.client, self.limiter)
+        self.robots = RobotsCache(self.client, self.limiter, enabled=respect_robots_txt())
         self.cache_dir = cache_dir or (s.data_dir / "cache" / "http")
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         self.cache_ttl = cache_ttl_seconds
+        # Job detail pages change far less often than listings: reuse them for longer
+        # (config.yaml crawl.detail_cache_hours). Never shorter than the normal TTL.
+        if detail_ttl_seconds is None:
+            hours = (load_user_config().get("crawl") or {}).get("detail_cache_hours", 72)
+            detail_ttl_seconds = float(hours) * 3600
+        self.detail_ttl = max(detail_ttl_seconds, cache_ttl_seconds)
         self.max_retries = max_retries
 
     async def aclose(self) -> None:
@@ -195,7 +249,11 @@ class PoliteClient:
         form: dict | None = None,
         headers: dict[str, str] | None = None,
         use_cache: bool = True,
+        detail: bool = False,
     ) -> CachedResponse:
+        """`detail=True` marks a per-job detail fetch: its cached copy is reused for
+        `detail_ttl` instead of `cache_ttl`. A stale cached copy carrying an ETag or
+        Last-Modified is revalidated; a 304 reuses it without downloading the body again."""
         body = (
             json.dumps(json_body if json_body is not None else form, sort_keys=True)
             if (json_body is not None or form is not None)
@@ -203,10 +261,21 @@ class PoliteClient:
         )
         accept = (headers or {}).get("Accept", "")
         path = self._cache_path(method, url, f"{body or ''}|{accept}")
-        if use_cache and path.exists() and time.time() - path.stat().st_mtime < self.cache_ttl:
+        ttl = self.detail_ttl if detail else self.cache_ttl
+        stale: dict | None = None
+        if use_cache and path.exists():
             d = json.loads(path.read_text())
-            progress.response(url, d["status_code"], cached=True)
-            return CachedResponse(d["url"], d["status_code"], d["headers"], d["text"], True)
+            if time.time() - path.stat().st_mtime < ttl:
+                progress.response(url, d["status_code"], cached=True)
+                return CachedResponse(d["url"], d["status_code"], d["headers"], d["text"], True)
+            if d.get("status_code") == 200:
+                stale = d
+        send_headers = dict(headers or {})
+        if stale is not None:
+            if etag := stale["headers"].get("etag"):
+                send_headers["If-None-Match"] = etag
+            if last_mod := stale["headers"].get("last-modified"):
+                send_headers["If-Modified-Since"] = last_mod
 
         verdict = await self.robots.check(url)
         if not verdict.allowed:
@@ -217,7 +286,7 @@ class PoliteClient:
             await self.limiter.wait(url)
             try:
                 r = await self.client.request(
-                    method, url, json=json_body, data=form, headers=headers
+                    method, url, json=json_body, data=form, headers=send_headers or None
                 )
             except httpx.TransportError as e:
                 last_exc = e
@@ -234,28 +303,43 @@ class PoliteClient:
                 )
             else:
                 progress.response(url, r.status_code)
+                if r.status_code == 304 and stale is not None:
+                    path.touch()  # still current: reuse the stored body for another TTL
+                    return CachedResponse(
+                        stale["url"], stale["status_code"], stale["headers"], stale["text"], True
+                    )
                 if r.status_code == 429 or r.status_code >= 500:
                     last_exc = httpx.HTTPStatusError(
                         f"HTTP {r.status_code}", request=r.request, response=r
                     )
-                    retry_after = r.headers.get("retry-after", "")
-                    if retry_after.isdigit():
-                        wait = float(retry_after)
+                    asked = retry_after_seconds(r.headers.get("retry-after"))
+                    if asked is not None:
+                        wait = asked
                     elif r.status_code == 429:  # rate limited: back off hard (30s, 60s, 120s)
                         wait = 30.0 * 2**attempt
                     else:
                         wait = 2**attempt
+                    if r.status_code in (429, 503):
+                        # the whole host is told to slow down, not just this request
+                        self.limiter.throttled(url, min(wait, MAX_BACKOFF_S))
+                    if asked is not None and asked > MAX_BACKOFF_S:
+                        progress.note(
+                            f"HTTP {r.status_code}: site asks to wait {asked:.0f}s; "
+                            "not retrying this run"
+                        )
+                        break
                     if attempt < self.max_retries:
                         progress.note(
-                            f"HTTP {r.status_code}: backing off {min(wait, 180):.0f}s "
+                            f"HTTP {r.status_code}: backing off {min(wait, MAX_BACKOFF_S):.0f}s "
                             f"(retry {attempt + 1}/{self.max_retries})"
                         )
-                        await asyncio.sleep(min(wait, 180) + random.random())
+                        if r.status_code not in (429, 503):  # 429/503 wait in limiter.wait()
+                            await asyncio.sleep(min(wait, MAX_BACKOFF_S) + random.random())
                     continue
                 resp = CachedResponse(
                     str(r.url),
                     r.status_code,
-                    {k.lower(): v for k, v in r.headers.items() if k.lower() in ("content-type",)},
+                    {k.lower(): v for k, v in r.headers.items() if k.lower() in _KEPT_HEADERS},
                     r.text,
                 )
                 if r.status_code < 300 or r.status_code == 404:
@@ -274,7 +358,7 @@ class PoliteClient:
         return await self.request("GET", url, **kw)
 
     async def download(self, url: str, dest_dir: Path, max_bytes: int = 20_000_000) -> Path:
-        """Save a file (e.g. a PDF job description) as-is. robots.txt + rate limit apply."""
+        """Save a file (e.g. a PDF job description) as-is. robots.txt (if enabled) + rate limit apply."""
         verdict = await self.robots.check(url)
         if not verdict.allowed:
             raise RobotsDisallowed(url, verdict.reason)

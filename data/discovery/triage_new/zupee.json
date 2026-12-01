@@ -1,0 +1,18 @@
+{
+ "company": "Zupee",
+ "slug": "zupee",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "careers_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.zupee.com/careers/ -> 404 (custom not-found page)",
+  "https://www.zupee.com -> 200, no careers link in links; render 0 job-looking links",
+  "sitemaps (theme, posts) contain no career/job URLs"
+ ],
+ "notes": "No careers page found from homepage. Not guessed further."
+}

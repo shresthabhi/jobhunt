@@ -1,0 +1,23 @@
+{
+ "company": "Hindustan Aeronautics", "slug": "hindustan-aeronautics",
+ "verdict": "JSON_API",
+ "platform": "in-house WordPress REST (hal/v1)", "board_token": null,
+ "careers_url": "https://hal-india.co.in/career",
+ "api": {
+  "method": "POST",
+  "url": "https://hal-india.co.in/backend/wp-json/hal/v1/career?lang=en",
+  "body": {},
+  "items_path": "career",
+  "total_path": null,
+  "paging": "none; one call returns all current notices (11 on 2026-11-28)",
+  "sample_item": {"id": "1032", "division_id": "31", "division": "Aircraft Manufacturing Division, Nasik", "title": "Engagement of Endocrinologist as Visiting Consultant for   Industrial Health Centre IHC HAL Aircraft Division Nasik  ", "floated_date": "19-11-2026", "activeupto": "28-11-2026"}
+ },
+ "html": null,
+ "jobs_seen": 11, "india_jobs_seen": 11,
+ "evidence": [
+  "POST https://hal-india.co.in/backend/wp-json/hal/v1/career?lang=en body {} -> 200 application/json, keys ['banner-img','career'], career[] 11 items with id, division_id, division, title, floated_date (dd-mm-yyyy), activeupto (dd-mm-yyyy)",
+  "items include: Avionics Division Korwa BSc-Nursing apprentices (1028), TAD Kanpur degree/diploma apprentices (1029), Corporate Office consultant/experimental test pilot (1036), plus result lists e.g. 'List of Provisionally qualified candidates...' (878), '2nd List of candidates shortlisted for apprenticeship...' (1038, 1039)",
+  "https://hal-india.co.in/career (render, 2 attempts) -> page shell 'Careers ... HAL has several openings', notice table did not appear in this render and no job XHR flagged (earlier triage did see the XHR)"
+ ],
+ "notes": "Items are PSU recruitment notices, not structured job posts: no location field (only division name, which usually contains the city), no description, no per-item URL in the API response (earlier triage: notices link to PDFs under /backend/wp-content/uploads/career/; not re-verified). Several items are result/shortlist lists rather than openings; filter titles starting with 'List of' / '2nd List' / containing 'shortlisted'/'selected'. Use https://hal-india.co.in/career as the job URL and id as the key. custom_json config: POST json body {}, items_path career, title=title, location=division, posted=floated_date (dd-mm-yyyy)."
+}

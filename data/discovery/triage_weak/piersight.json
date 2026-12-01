@@ -1,0 +1,42 @@
+{
+ "company": "PierSight", "slug": "piersight",
+ "verdict": "HTML_CUSTOM",
+ "platform": "GoHire (not supported by the project)", "board_token": "piersight-rfd9c90d (https://jobs.gohire.io/piersight-rfd9c90d/)",
+ "careers_url": "https://piersight.space/company/careers",
+ "api": {
+  "method": "GET",
+  "url": "https://docs.google.com/spreadsheets/d/1cTqENAQ2Maguw68A3hxrhkFF4Vmwp1AW4vCRnlBrZWk/gviz/tq?tqx=out:json",
+  "body": null,
+  "items_path": "table.rows (response is JS: strip the '/*O_o*/ google.visualization.Query.setResponse(' wrapper and trailing ');' first; first row is the header row department_id, department, title, experience, location, link; cells are row.c[i].v)",
+  "total_path": null,
+  "paging": "none",
+  "sample_item": {"department_id": "digital-embedded", "department": "Digital and Embedded", "title": "Sr. Embedded Hardware Engineer", "experience": "3 to 7 years of relevant work experience", "location": "Ahmedabad", "link": "https://jobs.gohire.io/piersight-rfd9c90d/sr-embedded-hardware-engineer-294869/"},
+  "role": "This is what piersight.space's careers page itself reads (alternative source; no dates)."
+ },
+ "html": {
+  "list_url": "https://jobs.gohire.io/piersight-rfd9c90d/",
+  "needs_render": false,
+  "job_link_regex": "^https://jobs\\.gohire\\.io/piersight-rfd9c90d/[a-z0-9-]+-(\\d+)/$",
+  "job_link_example": "https://jobs.gohire.io/piersight-rfd9c90d/aocs-engineer-305383/",
+  "paging": "none seen (9 jobs, no pagination links)",
+  "job_page_has_jsonld": false,
+  "labelled_fields": {
+   "card": "div.job-container > a.gohire-job[href]",
+   "title": "a.gohire-job h3.job-title",
+   "location": "a.gohire-job p.careers-location (e.g. 'Ahmedabad, India')",
+   "posted": "a.gohire-job p.date-posted ('Posted 18 November, 2026')",
+   "id": "trailing number in href (e.g. 305383)",
+   "job_page_fields": "job page labels 'Location', 'Salary', 'Job Type', 'Date Posted' (e.g. Full-time, 'November 16th, 2026') and free-text description"
+  }
+ },
+ "jobs_seen": 9, "india_jobs_seen": 9,
+ "evidence": [
+  "https://piersight.space/company/careers (fetch) -> 200 Next.js page, jobs section 'Find your team' empty in SSR HTML",
+  "https://piersight.space/_next/static/chunks/1xo-ae4sossd-.js -> client code fetches https://docs.google.com/spreadsheets/d/1cTqENAQ2Maguw68A3hxrhkFF4Vmwp1AW4vCRnlBrZWk/gviz/tq?tqx=out:json and groups rows by department_id",
+  "gviz URL (json) -> 200 application/javascript, google.visualization.Query.setResponse({...}) with header row + rows; links point to jobs.gohire.io/piersight-rfd9c90d/<slug>-<id>/",
+  "render https://piersight.space/company/careers -> 8 jobs shown (Sr. Embedded Hardware Engineer, AOCS Engineer, Spacecraft Technical Assistant, Lead/ Sr. Spacecraft Structures Engineer, Sr. Antenna Design Engineer, Satellite Flight Controller, Accounts Executive, Junior Associate - Finance & Accounts; all Ahmedabad)",
+  "https://jobs.gohire.io/piersight-rfd9c90d/ (fetch) -> 200 server-rendered, 'We have 9 open jobs!', 9 a.gohire-job cards incl. 'Embedded & Flight Software QA Engineer' (not on the sheet) and 'Open Applications' (general pool)",
+  "https://jobs.gohire.io/piersight-rfd9c90d/sr-embedded-hardware-engineer-294869/ -> 200, no JSON-LD; Location Ahmedabad, India; Job Type Full-time; Date Posted November 16th, 2026"
+ ],
+ "notes": "Recommended source: the GoHire board (server-rendered, has posting dates, 9 jobs = 8 real + 'Open Applications' which should be skipped). GoHire has no adapter in the project; a small HTML adapter with the selectors above suffices, or use the Google Sheets gviz feed (8 rows, has experience but no dates; needs JS-wrapper stripping, so plain custom_json may not parse it). Sheet and GoHire differ slightly (sheet lacks the QA Engineer role; 'Spacecraft Technical Assistant' is on the sheet but not on GoHire)."
+}

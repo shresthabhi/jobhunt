@@ -2,5 +2,4 @@ type: browser
 auto_generated: true
 list_url: https://www.aspiresys.com/openings
 job_link_regex: ^https://www\.aspiresys\.com/openings/[^?#]+
-max_jobs: 200
 evidence: 10 links matched on the rendered page during discovery

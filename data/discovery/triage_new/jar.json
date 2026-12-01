@@ -1,0 +1,17 @@
+{
+ "company": "Jar",
+ "slug": "jar",
+ "verdict": "EXISTING_ATS",
+ "platform": "JazzHR",
+ "board_token": "changejar",
+ "careers_url": "https://changejar.applytojob.com/apply",
+ "api": null,
+ "html": null,
+ "jobs_seen": 8,
+ "india_jobs_seen": 8,
+ "evidence": [
+  "https://www.myjar.app/careers -> 200, 'See All Open Roles' links to changejar.applytojob.com/apply/job_...",
+  "https://changejar.applytojob.com/apply -> 200, 'Current Openings' lists 8 jobs, all Bengaluru, Karnataka, India"
+ ],
+ "notes": "Careers page also links older job_2025.. ids that may be stale; the board /apply is authoritative."
+}

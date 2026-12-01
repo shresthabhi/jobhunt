@@ -63,7 +63,9 @@ class PeopleStrongAdapter:
             if not code:
                 continue
             progress.stage(f"fetching job details {i}/{len(items)}")
-            dr = await client.get(f"{base}{API}/job/{code}/v2?part=basic,descriprion&isReqId=false")
+            dr = await client.get(
+                f"{base}{API}/job/{code}/v2?part=basic,descriprion&isReqId=false", detail=True
+            )
             resp = (dr.json() or {}).get("response") if dr.status_code == 200 else None
             # keep only public fields from the detail payload
             detail = (

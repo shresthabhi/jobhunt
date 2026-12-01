@@ -1,0 +1,13 @@
+{
+ "company": "Qure.ai", "slug": "qure-ai",
+ "verdict": "EXISTING_ATS",
+ "platform": "Zoho Recruit", "board_token": "career.qure.ai",
+ "careers_url": "https://career.qure.ai/jobs/Careers",
+ "api": null, "html": null,
+ "jobs_seen": 10, "india_jobs_seen": true,
+ "evidence": [
+  "fetch https://career.qure.ai/jobs/Careers -> 200, Zoho Recruit career site markup (zia chatbot, /recruit/v2/ URLs, deployment_DC='IN'); no JSON-LD on list",
+  "render https://career.qure.ai/jobs/Careers -> 200, 10 job links of form /jobs/Careers/<id>/<slug>?source=CareerSite, e.g. https://career.qure.ai/jobs/Careers/102070000003243651/Consultant-Radiologist?source=CareerSite; cards show location (Bengaluru/Mumbai, India; Lima, Peru), experience, type, posted date (e.g. 01/30/2026)"
+ ],
+ "notes": "Zoho Recruit on a custom domain, same pattern as HealthPlix (board_token recruit.healthplix.com) and EI (talent.ei-india.com); portal name 'Careers' is in the URL. Adapter not run here (brief limits us to inspect_site), so the 10-job count is from rendered links. Mostly India roles, plus at least one Peru and one US role."
+}

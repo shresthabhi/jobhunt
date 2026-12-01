@@ -1,0 +1,31 @@
+{
+ "company": "CE Info Systems (MapmyIndia)",
+ "slug": "ce-info-systems-mapmyindia",
+ "verdict": "NO_OPEN_JOBS",
+ "platform": null,
+ "board_token": null,
+ "careers_url": "https://about.mappls.com/careers/",
+ "api": null,
+ "html": {
+  "list_url": "https://about.mappls.com/careers/",
+  "needs_render": false,
+  "job_link_regex": null,
+  "job_link_example": null,
+  "paging": null,
+  "job_page_has_jsonld": false,
+  "labelled_fields": {
+   "title": "section.job-section div.jobCard-wraper.d-none div.jobCard .profile-name h4 (HIDDEN template)",
+   "experience": "div.jobCard .jd div.requirement:nth-of-type(1) p (unlabelled, icon only)",
+   "location": "div.jobCard .jd div.requirement:nth-of-type(2) p (unlabelled, icon only)",
+   "description": "div.jobCard .job-discription p (labelled 'Job Description:', truncated teaser)"
+  }
+ },
+ "jobs_seen": 0,
+ "india_jobs_seen": null,
+ "evidence": [
+  "fetch https://about.mappls.com/careers/ -> 200, no ATS signals, no JSON-LD. The 3 cards (Android Developer, IOS Developer, Inside Sales Executive; all '2-4 Years', 'Delhi NCR') sit inside <div class=\"jobCard-wraper d-none\"> i.e. hidden by Bootstrap d-none; the job search bar above is also 'search-section d-none' with placeholder location options 'option 2', 'option 3'. 'Read more' is href='#', 'Apply now' is a bare <button>.",
+  "render https://about.mappls.com/careers/ -> 200, 0 job-like JSON responses, no ATS iframe; visible page text does NOT contain the job card titles (they are not displayed).",
+  "Page text: 'Drop your CV here or send it to hr@mapmyindia.com. We will consider your profile for future jobs.' (mailto only)"
+ ],
+ "notes": "Earlier triage counted 3 jobs, but they are a hidden static design template (d-none wrapper, dummy filter options, '#' links, no per-job URLs), not live openings. The only real channel is emailing a CV to hr@mapmyindia.com. If one wanted to scrape anyway, the selectors above apply, but it would yield stale placeholder data. Recommend: no adapter; mark no public job board."
+}

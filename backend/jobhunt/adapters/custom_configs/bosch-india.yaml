@@ -7,7 +7,6 @@ pagination:
   kind: page
   start: 1
   size: 100
-  max_pages: 30
   total_path: _size
 items_path: _embedded.rh:doc
 fields:

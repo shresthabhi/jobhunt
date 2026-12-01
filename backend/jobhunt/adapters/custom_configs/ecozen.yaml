@@ -9,6 +9,4 @@ render_list: false
 paging:
   url: https://www.ecozensolutions.com/careers?edb_page={page}
   start: 2
-  max_pages: 15
 job_link_regex: ^https://www\.ecozensolutions\.com/careers\?edb_job=[a-f0-9]+$
-max_jobs: 300

@@ -1,0 +1,21 @@
+type: cards
+evidence: >-
+  automationedge.com/careers server-renders the WP Job Openings (awsm) plugin grid: one
+  .awsm-job-listing-item per job (data-listings="6" on 2026-12-01) with an <a> to
+  /careers/jobs/<slug>/, an h2.awsm-job-post-title and location terms (e.g. "Mumbai" "Pune").
+  Job pages hold the description in .awsm-job-entry-content (also a JobPosting JSON-LD).
+  Every location the filter offers is Mumbai or Pune, so country defaults to India. Found by
+  triage 2026-12-01.
+source_platform: Own site (HTML cards, WP Job Openings)
+list_url: https://automationedge.com/careers
+card: .awsm-job-listings .awsm-job-listing-item
+fields:
+  job_id: {attr: id, regex: 'awsm-grid-item-(\d+)'}
+  role_title: h2.awsm-job-post-title
+  department: .awsm-job-specification-job-category .awsm-job-specification-term
+  location: .awsm-job-specification-job-location
+  source_url: {css: "a.awsm-job-item", attr: href}
+detail:
+  description: .awsm-job-entry-content
+default_country: India
+default_country_reason: the careers page's location filter lists only Mumbai and Pune

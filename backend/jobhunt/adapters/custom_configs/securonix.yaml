@@ -1,0 +1,26 @@
+type: json
+evidence: >-
+  Securonix's careers board is BambooHR (securonix.bamboohr.com/careers). Its public list endpoint
+  /careers/list returns every opening (id, title, department, employment status, atsLocation);
+  the per-job /careers/{id}/detail adds the description and datePosted. "minimumExperience" holds
+  words like "Experienced", not years, so it is not used. Triage 2026-11-29.
+source_platform: BambooHR
+request:
+  method: GET
+  url: https://securonix.bamboohr.com/careers/list
+items_path: result
+detail:
+  url: https://securonix.bamboohr.com/careers/{id}/detail
+  item_path: result.jobOpening
+fields:
+  job_id: id
+  role_title: jobOpeningName
+  department: departmentLabel
+  employment_type: employmentStatusLabel
+  # most openings fill `location` {city, state}; some fill only `atsLocation` {city, state, country}
+  location: [location.city, location.state, atsLocation.city, atsLocation.state, atsLocation.country]
+  posted_date: _detail.datePosted
+  description_html: _detail.description
+templates:
+  source_url: https://securonix.bamboohr.com/careers/{id}
+  apply_url: https://securonix.bamboohr.com/careers/{id}

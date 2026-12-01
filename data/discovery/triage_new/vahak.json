@@ -1,0 +1,17 @@
+{
+ "company": "Vahak",
+ "slug": "vahak",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "careers_url": "https://www.vahak.in/careers",
+ "api": null,
+ "html": null,
+ "jobs_seen": 0,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.vahak.in/careers -> 200, 1.18MB; render shows heading 'Open Positions' but no job entries, no job-like JSON XHRs, no ATS signals, no JobPosting JSON-LD",
+  "page has culture/perks text only"
+ ],
+ "notes": "Open Positions section empty in render (may load lazily or genuinely no openings). Possibly NO_OPEN_JOBS."
+}

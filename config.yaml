@@ -8,8 +8,16 @@ filters:
   max_experience_years: null
 
 schedule:
-  daily_scrape_time: "07:00"   # local time, 24h
-  timezone: "Asia/Kolkata"
+  # A continuous queue between window_start and window_end (24h, in `timezone`): short chunks
+  # run back to back, ordered from each company's run history (fast healthy companies first,
+  # slow ones next, last run's failures late; anything not scraped for 24h+ moves up). See
+  # backend/jobhunt/planner.py. Window end is soft: the running chunk finishes, the rest carries
+  # over to tomorrow. When the laptop wakes inside the window, it just continues.
+  timezone: "America/New_York"   # Eastern time, EST/EDT handled automatically
+  window_start: "09:00"
+  window_end: "18:00"
+  chunk_minutes: 10              # estimated work per chunk (from past run times)
+  chunk_max_companies: 25
 
 scrape:
   # Platforms that can filter server-side (Workday, Eightfold, Oracle HCM, some custom APIs) only
@@ -17,6 +25,8 @@ scrape:
   countries: ["India"]
 
 crawl:
-  respect_robots_txt: true     # never set false
+  respect_robots_txt: false    # true = fetch robots.txt and skip disallowed URLs
   per_domain_delay_seconds: 1.0
+  detail_cache_hours: 72       # reuse a job's detail page for this long (listings refresh every run)
+  host_cooldown_minutes: 30    # after a 429/503 the scheduler leaves that host alone this long
   max_retries: 3

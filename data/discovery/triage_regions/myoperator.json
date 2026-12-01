@@ -1,0 +1,18 @@
+{
+ "company": "MyOperator",
+ "slug": "myoperator",
+ "verdict": "KNOWN_ATS",
+ "platform": "Zoho Recruit",
+ "board_token": "careers.myoperator.com",
+ "careers_url": "https://careers.myoperator.com/jobs/Careers",
+ "api": null,
+ "html": "https://careers.myoperator.com/jobs/Careers",
+ "jobs_seen": 19,
+ "india_jobs_seen": 19,
+ "evidence": [
+  "data/discovery/raw/myoperator.json: myoperator.com/careers links to careers.myoperator.com/jobs/Careers (3 job-like links); no API captured",
+  "https://careers.myoperator.com/jobs/Careers -> 200, Zoho Recruit page with hidden input#jobs JSON: 19 openings (Noida 17, Lucknow 1, Remote-India 1)",
+  "Dry run of zoho_recruit adapter (board_token careers.myoperator.com, no DB write) 2026-12-01 -> 19 jobs, all India, Date_Opened and descriptions present"
+ ],
+ "notes": "Zoho Recruit on a custom domain (like HealthPlix/EI overrides). DB has no careers_url; set it to https://careers.myoperator.com/jobs/Careers. 17 of 19 jobs are in Noida (NCR)."
+}

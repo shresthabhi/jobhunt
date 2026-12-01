@@ -1,0 +1,15 @@
+type: cards
+evidence: >-
+  www.axiscades.com/jobs/ (link supplied by the user 2026-11-29) server-renders each opening as a
+  div.jobcard: published date, h5.jobcard-title, location and job type next to their icons.
+  "Apply Now" opens an on-page popup form, so there is no per-job URL. The "Download Job Description"
+  links all point at an unrelated SEBI disclosure PDF, so they are not used. The date is shown as
+  10/11/2025, which could be day-first or month-first, so it is kept raw only.
+source_platform: Own site (HTML cards)
+list_url: https://www.axiscades.com/jobs/
+card: div.jobcard-body
+fields:
+  role_title: h5.jobcard-title
+  posted_date: {css: "img[alt=Published]", parent_text: true}
+  location: {css: "img[src$='location.svg']", parent_text: true}
+  employment_type: {css: "img[src$='job-type.svg']", parent_text: true}

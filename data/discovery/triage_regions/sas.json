@@ -1,0 +1,21 @@
+{
+ "company": "SAS",
+ "slug": "sas",
+ "verdict": "CUSTOM_CARDS",
+ "platform": null,
+ "board_token": null,
+ "careers_url": "https://global-sas.icims.com/jobs/search?ss=1&searchLocation=13228--&in_iframe=1",
+ "api": null,
+ "html": "https://global-sas.icims.com/jobs/search?ss=1&searchLocation=13228--&in_iframe=1",
+ "jobs_seen": 129,
+ "india_jobs_seen": 21,
+ "evidence": [
+  "https://global-sas.icims.com/jobs/search?ss=1&in_iframe=1 -> 200, server-rendered iCIMS cards (li.iCIMS_JobCardItem), 20/page, 'Page 1 of 7'",
+  "https://global-sas.icims.com/jobs/search?pr=6&in_iframe=1 -> 200, 9 cards (total ~129 global, non-US portal)",
+  "https://global-sas.icims.com/jobs/search?ss=1&searchLocation=13228--&in_iframe=1 -> 200, 20 cards, all IN-Pune/IN-Mumbai/IN-New Delhi, 'Page 1 of 2'",
+  "same with &pr=1 -> 200, 1 card (IN-Mumbai) => 21 India jobs",
+  "https://global-sas.icims.com/jobs/48618/software-developer/job?in_iframe=1 -> 200, description in div.iCIMS_InfoMsg_Job, dt/dd labels (Job Category), JSON-LD datePosted",
+  "dry run (custom_json.CONFIG_DIR patched to triage_regions, no DB): html_cards -> 20 jobs, all country India"
+ ],
+ "notes": "Config is sas.yaml. html_cards has no pagination, so it reads 20 of 21 India jobs (sorted default order); 1 India job on page 2 is missed. Fine unless India openings grow; then needs pagination support (pr=N) or a json/browser variant. US jobs live on a separate SAS iCIMS portal (not investigated; India-only target)."
+}

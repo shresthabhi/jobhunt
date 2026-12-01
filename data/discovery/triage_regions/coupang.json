@@ -1,0 +1,17 @@
+{
+ "company": "Coupang",
+ "slug": "coupang",
+ "verdict": "KNOWN_ATS",
+ "platform": "Greenhouse",
+ "board_token": "coupang",
+ "careers_url": "https://www.coupang.jobs/en/",
+ "api": "https://boards-api.greenhouse.io/v1/boards/coupang/jobs",
+ "html": null,
+ "jobs_seen": 664,
+ "india_jobs_seen": 32,
+ "evidence": [
+  "data/discovery/raw/coupang.json: coupang.jobs links like /en/jobs/8274425/...?gh_jid=8274425",
+  "https://boards-api.greenhouse.io/v1/boards/coupang/jobs -> 200, 664 jobs; id 8274425 present; Bengaluru 27, 'Bengaluru; Hyderabad' 2, 'India' 2, Bengaluru;Hyderabad;Seoul 1, Hyderabad 3"
+ ],
+ "notes": "india_jobs_seen counts Bengaluru-containing + plain 'India' locations (32); 35 incl. Hyderabad-only."
+}

@@ -1,0 +1,29 @@
+{
+ "company": "XDLINX Space Labs", "slug": "xdlinx-space-labs",
+ "verdict": "JSONLD_PAGES",
+ "platform": null, "board_token": null,
+ "careers_url": "https://xdlinx.space/careers/",
+ "api": null,
+ "html": {
+  "list_url": "https://xdlinx.space/careers/",
+  "needs_render": false,
+  "job_link_regex": "^https://xdlinx\\.space/jobs/[a-z0-9-]+/$",
+  "job_link_example": "https://xdlinx.space/jobs/pcb-design-engineer-avionics/",
+  "paging": "none; 7 links on one page",
+  "job_page_has_jsonld": true,
+  "labelled_fields": {
+   "title": "JSON-LD title (HTML entities present, e.g. '&#8211;')",
+   "description": "JSON-LD description (HTML)",
+   "posted": "JSON-LD datePosted, e.g. 2026-09-16T12:36:17+00:00",
+   "location": null
+  }
+ },
+ "jobs_seen": 7, "india_jobs_seen": null,
+ "evidence": [
+  "https://xdlinx.space/careers/ (fetch) -> 200; 7 job links /jobs/<slug>/: pcb-design-engineer-avionics, program-manager, spacecraft-gnc-engineer, optical-design-engineer, propulsion-engineer-satellite-systemsabout-the-role, hardware-design-engineer-2-10-years-experience, dsp-engineer-satellite-comms; also a Zoho Recruit embed rec_embed_js.load({site:'https://xdlinx.zohorecruit.com', page_name:'Careers'})",
+  "https://xdlinx.zohorecruit.com/jobs/Careers (fetch) -> 200, 'Jobs at XDlinx Space Labs', but <input type=hidden id=jobs value=\"[]\"> i.e. ZERO openings on the Zoho board",
+  "https://xdlinx.space/jobs/pcb-design-engineer-avionics/ -> 200, JobPosting JSON-LD (title, description, datePosted 2026-09-16, hiringOrganization XDLINX); no jobLocation; body text says on-site in Hyderabad",
+  "https://xdlinx.space/jobs/dsp-engineer-satellite-comms/ -> 200, JobPosting JSON-LD, datePosted 2026-07-14, no jobLocation"
+ ],
+ "notes": "Earlier triage pointed at Zoho Recruit (xdlinx.zohorecruit.com) but that board is empty; the real openings are WordPress job pages on xdlinx.space, which fit generic_browser (list page links + JSON-LD on each job page). JSON-LD has no jobLocation, so location will be null unless taken from body text (PCB role says Hyderabad; company is India-based but not stated per job in structured data)."
+}

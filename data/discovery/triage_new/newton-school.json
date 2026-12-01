@@ -1,0 +1,17 @@
+{
+ "company": "Newton School",
+ "slug": "newton-school",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "careers_url": "https://careers.newtonschool.co/newtonschool/",
+ "api": null,
+ "html": null,
+ "jobs_seen": 0,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.newtonschool.co/careers -> 200, redirects to https://careers.newtonschool.co/newtonschool/ (Angular SPA, base href /newtonschool/)",
+  "render of that page -> text 'Current Openings Search Reset ... Powered by ' (blank), 0 job-like JSON responses, 0 links"
+ ],
+ "notes": "Own careers subdomain, vendor unidentified ('Powered by' text empty). Openings list rendered empty; likely no open jobs or an API not job-shaped. Not confirmed."
+}

@@ -1,0 +1,19 @@
+{
+ "company": "Okta",
+ "slug": "okta",
+ "verdict": "KNOWN_ATS",
+ "platform": "Greenhouse",
+ "board_token": "okta",
+ "careers_url": "https://www.okta.com/company/careers/job-listing/",
+ "api": "https://boards-api.greenhouse.io/v1/boards/okta/jobs",
+ "html": null,
+ "jobs_seen": 359,
+ "india_jobs_seen": 101,
+ "evidence": [
+  "data/discovery/raw/okta.json: /company/careers/job-listing/ had 172 job-like links, no JSON captured",
+  "https://boards-api.greenhouse.io/v1/boards/okta/jobs -> 200, 359 jobs; absolute_url = https://www.okta.com/company/careers/opportunity/{id}?gh_jid={id}",
+  "https://www.okta.com/company/careers/job-listing/ -> 200; 356 of the 359 Greenhouse job ids appear in the page (it is rendered from the same board)",
+  "Dry run of greenhouse adapter (no DB write) -> 359 jobs, 101 with country India (mostly Bengaluru)"
+ ],
+ "notes": "CSV originally said Greenhouse; discovery missed the token because okta.com renders the board server-side."
+}

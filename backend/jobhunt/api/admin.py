@@ -1,32 +1,27 @@
-"""/companies, /runs, /scrape, /schedule, /saved-searches."""
+"""/companies, /runs, /scrape, /schedule."""
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Response
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import func, or_, select
-from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from jobhunt import live
+from jobhunt import checkpoint, live
 from jobhunt.adapters.registry import ADAPTERS
 from jobhunt.api import launcher, scheduler
 from jobhunt.db import get_session
-from jobhunt.models import Company, Job, RunError, SavedSearch, ScrapeRun
+from jobhunt.models import Company, Job, RunError, ScrapeRun
 from jobhunt.schemas import (
     CompanyDetail,
     CompanyOut,
     RunDetail,
     RunErrorOut,
     RunOut,
-    SavedSearchIn,
-    SavedSearchOut,
-    SavedSearchPatch,
     ScheduleOut,
     ScrapeRequest,
     ScrapeStatus,
 )
 from jobhunt.settings import get_settings
-from jobhunt.util import utcnow
 
 router = APIRouter()
 
@@ -138,7 +133,7 @@ def scrape_live(run_id: int | None = None, session: Session = Depends(get_sessio
         return {"run": None, "source": "none", "state": None, "running": False}
     state = live.read_snapshot(run.id) or live.from_log(run.id, run.started_at, run.finished_at)
     pid, _ = launcher.child()
-    running = run.status == "running" and run.started_at > utcnow() - launcher.STALE_AFTER
+    running = checkpoint.is_alive(run)
     if state and state.get("source") == "live" and state.get("stale"):
         running = False
     return {
@@ -182,63 +177,44 @@ def start_scrape(
     return _status(session, "scrape started")
 
 
+@router.post("/runs/{run_id}/resume", response_model=ScrapeStatus, status_code=202, tags=["runs"])
+def resume_run(run_id: int, session: Session = Depends(get_session)) -> ScrapeStatus:
+    """Continue an interrupted or failed run with only the companies it hadn't finished.
+    (Interrupted runs are resumed automatically within a minute while the API runs.)"""
+    try:
+        launcher.resume(session, run_id)
+    except checkpoint.NotResumable as e:
+        raise HTTPException(409, str(e)) from e
+    except launcher.AlreadyRunning as e:
+        raise HTTPException(409, str(e)) from e
+    return _status(session, f"run {run_id} resumed")
+
+
+@router.post("/runs/{run_id}/cancel", response_model=RunOut, tags=["runs"])
+def cancel_run(run_id: int, session: Session = Depends(get_session)) -> ScrapeRun:
+    """Stop a run for good: it is marked 'cancelled' and never resumed."""
+    try:
+        launcher.cancel(session, run_id)
+    except checkpoint.NotResumable as e:
+        raise HTTPException(404, str(e)) from e
+    session.refresh(run := session.get(ScrapeRun, run_id))
+    return run
+
+
 @router.get("/schedule", response_model=ScheduleOut, tags=["runs"])
 def get_schedule() -> ScheduleOut:
-    at, tz = scheduler.schedule_config()
+    w = scheduler.window_config()
+    q = scheduler.status()
     return ScheduleOut(
         enabled=get_settings().scheduler_enabled,
-        daily_time=at,
-        timezone=tz,
+        window_start=w.start.strftime("%H:%M") if w else None,
+        window_end=w.end.strftime("%H:%M") if w else None,
+        chunk_minutes=w.chunk_minutes if w else None,
+        timezone=str(w.tz) if w else None,
         next_run_at=scheduler.next_run(),
+        due_now=q["due"],
+        due_minutes=q["due_minutes"],
+        skipped=q["skipped"],
+        next_up=q["next"],
+        lanes=q["lanes"],
     )
-
-
-# ---------------------------------------------------------------- saved searches
-
-
-@router.get("/saved-searches", response_model=list[SavedSearchOut], tags=["saved searches"])
-def list_saved(session: Session = Depends(get_session)) -> list[SavedSearch]:
-    return list(session.scalars(select(SavedSearch).order_by(SavedSearch.name)))
-
-
-@router.post(
-    "/saved-searches", response_model=SavedSearchOut, status_code=201, tags=["saved searches"]
-)
-def create_saved(body: SavedSearchIn, session: Session = Depends(get_session)) -> SavedSearch:
-    s = SavedSearch(name=body.name.strip(), filters=body.filters, created_at=utcnow())
-    session.add(s)
-    _commit_unique(session)
-    return s
-
-
-@router.patch("/saved-searches/{search_id}", response_model=SavedSearchOut, tags=["saved searches"])
-def update_saved(
-    search_id: int, body: SavedSearchPatch, session: Session = Depends(get_session)
-) -> SavedSearch:
-    s = session.get(SavedSearch, search_id)
-    if s is None:
-        raise HTTPException(404, "saved search not found")
-    if body.name is not None:
-        s.name = body.name.strip()
-    if body.filters is not None:
-        s.filters = body.filters
-    _commit_unique(session)
-    return s
-
-
-@router.delete("/saved-searches/{search_id}", status_code=204, tags=["saved searches"])
-def delete_saved(search_id: int, session: Session = Depends(get_session)) -> Response:
-    s = session.get(SavedSearch, search_id)
-    if s is None:
-        raise HTTPException(404, "saved search not found")
-    session.delete(s)
-    session.commit()
-    return Response(status_code=204)
-
-
-def _commit_unique(session: Session) -> None:
-    try:
-        session.commit()
-    except IntegrityError as e:
-        session.rollback()
-        raise HTTPException(409, "a saved search with that name already exists") from e

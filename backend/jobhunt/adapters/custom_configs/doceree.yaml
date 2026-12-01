@@ -1,6 +1,19 @@
-type: browser
-auto_generated: true
+type: cards
+evidence: >-
+  doceree.com/careers server-renders role cards linking to /careers/<slug>. Each job page has a
+  labelled facts list (<dt>Department / Location / Job scope / Work setting / Reporting to</dt>) and
+  the description in an <article>; no JSON-LD. Class names carry build hashes (e.g. SB_ckW_roleCard),
+  so selectors match only their stable part. Found by triage 2026-11-28.
+source_platform: Own site (HTML cards)
 list_url: https://doceree.com/careers
-job_link_regex: ^https://doceree\.com/careers/[^?#]+
-max_jobs: 200
-evidence: 25 links matched on the rendered page during discovery
+card: a[class*="roleCard"]
+fields:
+  role_title: {css: '[class*="roleTitle"]', own_text: true}   # without the "New" badge
+  source_url: {attr: href}
+detail:
+  description: article[class*="details"]
+  label_css: dt
+  labels:
+    department: Department
+    location: Location
+    workplace_type: Work setting

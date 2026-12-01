@@ -1,6 +1,26 @@
-type: browser
-auto_generated: true
-list_url: https://hire.medibuddy.in/careers/
-job_link_regex: ^https://hire\.medibuddy\.in/careers/function/[^?#]+
-max_jobs: 200
-evidence: 17 links matched on the rendered page during discovery
+type: json
+evidence: >-
+  hire.medibuddy.in/careers is served from a Qwikbuild app whose public openings API lists every job
+  (refCode, title, location, jobType, workMode, team, slug, summary); the per-job endpoint
+  .../public/openings/{slug} returns the full jobDescription. No posting date in either. Found by
+  triage 2026-11-28.
+source_platform: Qwikbuild (MediBuddy careers)
+request:
+  method: GET
+  url: https://platform.qwikbuild.com/api/apps/v1/07140438-1e20-45f6-be5d-ff49d7bfff78/server/data/public/openings?limit=100&page={page}
+pagination: {kind: page, start: 1, size: 100, total_path: total}
+items_path: data
+detail:
+  url: https://platform.qwikbuild.com/api/apps/v1/07140438-1e20-45f6-be5d-ff49d7bfff78/server/data/public/openings/{slug}
+  item_path: data
+fields:
+  job_id: refCode
+  role_title: title
+  department: team
+  location: location
+  workplace_type: workMode
+  employment_type: jobType
+  description_html: _detail.jobDescription
+templates:
+  source_url: https://hire.medibuddy.in/careers/{slug}
+  apply_url: https://hire.medibuddy.in/careers/{slug}

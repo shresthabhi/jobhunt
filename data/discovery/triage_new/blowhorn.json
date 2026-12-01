@@ -1,0 +1,29 @@
+{
+ "company": "Blowhorn",
+ "slug": "blowhorn",
+ "verdict": "HTML_CUSTOM",
+ "platform": null,
+ "board_token": null,
+ "careers_url": "https://blowhorn.com/careers",
+ "api": null,
+ "html": {
+  "list_url": "https://blowhorn.com/careers",
+  "needs_render": true,
+  "job_link_regex": null,
+  "job_link_example": null,
+  "paging": "'View All' button present",
+  "job_page_has_jsonld": null,
+  "labelled_fields": {
+   "title": "first line of card",
+   "location": "second line of card (city + state)"
+  }
+ },
+ "jobs_seen": 8,
+ "india_jobs_seen": 8,
+ "evidence": [
+  "https://blowhorn.com/careers (render) -> 200 'Join our team to Build Your Career'; Nuxt SPA (#__nuxt shell, 7.7KB plain HTML), jobs rendered client-side under 'Join Our Team / View All'",
+  "Rendered text lists 8 jobs: Senior Executive - Human Resources (Bangalore KA); Inside Sales Manager - Integrated Fulfillment Sales (Bengaluru Karnataka); Ware House Associate - IF 1-2 (Chennai TN); Growth Manager - Operations (Bangalore KA); Manager - Integrated Fulfillment Sales 4 (Bangalore KA); New Business Acquisition- Associate / AM (Kolkata West Bengal); Supply Associate - Hyderabad 1-3yrs (Hyderabad Telangana); Manager - Finance (Order to Cash) 10-15 (Bengaluru Karnataka)",
+  "render reported 0 job-like JSON responses and 0 job links; no ATS signals"
+ ],
+ "notes": "Jobs exist and are all India. Data source (API/XHR) not identified: render's job-like-JSON filter saw nothing and cards have no anchors. Needs needs_render scraping of the careers page cards (title then location text, experience embedded in title) or finding the Nuxt XHR."
+}

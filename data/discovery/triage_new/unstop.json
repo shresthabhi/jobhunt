@@ -1,0 +1,18 @@
+{
+ "company": "Unstop",
+ "slug": "unstop",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "careers_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://unstop.com -> 200, plain fetch returns 34KB cookie/JS wall shell, no links",
+  "https://unstop.com/careers (render) -> 200 but page says 'wrong turn' (404-like); footer lists 'Careers' under Others but its URL not seen",
+  "https://unstop.com/about-us, /careers-at-unstop, /jobs-at-unstop -> same shell on plain fetch"
+ ],
+ "notes": "Careers link exists in footer (Others > Careers) but target URL not exposed by tool; /careers is a 404 page. unstop.com/job is the platform's own job board for third-party employers, not Unstop's own jobs. Site needs render; own openings not found."
+}

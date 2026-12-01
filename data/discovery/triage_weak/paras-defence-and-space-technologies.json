@@ -1,0 +1,35 @@
+{
+ "company": "Paras Defence and Space Technologies", "slug": "paras-defence-and-space-technologies",
+ "verdict": "HTML_CUSTOM",
+ "platform": null, "board_token": null,
+ "careers_url": "https://parasdefence.com/career",
+ "api": null,
+ "html": {
+  "list_url": "https://parasdefence.com/career",
+  "needs_render": false,
+  "job_link_regex": "https://parasdefence\\.com/admin-paras/view-application/(\\d+)",
+  "job_link_example": "https://parasdefence.com/admin-paras/view-application/59",
+  "paging": "none; all 28 jobs in the 'all-jobs' tab pane on one page (category tab panes repeat the same cards)",
+  "job_page_has_jsonld": false,
+  "labelled_fields": {
+   "card": "div.tab-pane.all-jobs div.jobs-card (each card has an 'Apply' link and a details button); dedupe by id",
+   "id": "button[data-bs-target^='#exampleModal-'] attribute data-job-id / the number in data-bs-target '#exampleModal-<id>' (== view-application/<id>)",
+   "title": "button attr data-title",
+   "category": "button attr data-category (e.g. 'Accounts', 'RF & MW')",
+   "location": "button attr data-location (e.g. 'Nerul, Navi Mumbai')",
+   "experience": "button attr data-experience (e.g. '5+', '2 - 5 Years')",
+   "posted": "button attr data-created-at, relative only ('3 months ago'); absolute date only in the page's JSON-LD datePosted",
+   "industry": "button attr data-industry",
+   "description": "button attrs data-description, data-responsibility, data-qualification (HTML-escaped HTML)"
+  },
+  "jsonld_note": "The list page embeds a <script type=application/ld+json> array of JobPosting objects (title, description, datePosted e.g. 2026-08-27, jobLocation.addressLocality, addressCountry IN) but it is INVALID JSON (raw control characters inside strings: json.loads fails at char 8023), so the project's schema_org job_posting() returns None. A lenient parse (json.loads(strict=False)) might work; not tested."
+ },
+ "jobs_seen": 28, "india_jobs_seen": 28,
+ "evidence": [
+  "https://parasdefence.com/career (fetch) -> 200, 764 KB server-rendered; 28 unique /admin-paras/view-application/<id> links (ids 25..59), 56 detail buttons = 28 unique, data attrs title/category/created-at/location/experience/industry/description/responsibility/qualification/job-id",
+  "e.g. id 59 'Sr. Executive Accounts' | Accounts | Nerul, Navi Mumbai | 5+ | 3 months ago; id 55 'HR Executive' | Jakkur, Bangalore; id 25 'Tender Executive' | Navi Mumbai | 1 year ago",
+  "same page: ld+json array of JobPosting -> json.loads error 'Invalid control character at: line 175 column 167'",
+  "https://parasdefence.com/admin-paras/view-application/59 -> ROBOTS DISALLOWED (robots.txt Disallow); detail/apply pages must not be fetched"
+ ],
+ "notes": "Everything needed is on the single list page; do not fetch job pages (robots-disallowed). Use the view-application URL only as the job's URL/id. Many postings are 1 year old but still listed. All locations are in India (Navi Mumbai, Bangalore, Hyderabad, Ambernath)."
+}

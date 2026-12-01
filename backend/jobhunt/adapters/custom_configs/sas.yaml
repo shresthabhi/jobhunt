@@ -1,0 +1,19 @@
+type: cards
+# global-sas.icims.com is SAS's non-US iCIMS portal; searchLocation=13228-- = all India locations.
+# Cards adapter reads one page (20 cards); India had 21 jobs on 2026-12-01 (page 2 had 1).
+list_url: https://global-sas.icims.com/jobs/search?ss=1&searchLocation=13228--&in_iframe=1
+# iCIMS pages are pr=0,1,2... (20 per page); page 2 is pr=1
+paging: {url: "https://global-sas.icims.com/jobs/search?ss=1&searchLocation=13228--&in_iframe=1&pr={offset}", start: 2, size: 1}
+card: ul.iCIMS_JobsTable li.iCIMS_JobCardItem
+fields:
+  job_id: {css: "a.iCIMS_Anchor", attr: href, regex: '/jobs/(\d+)/'}
+  role_title: a.iCIMS_Anchor h3
+  location: {css: ".header.left span:not(.sr-only)"}
+  source_url: {css: "a.iCIMS_Anchor", attr: href}
+detail:
+  description: div.iCIMS_InfoMsg_Job
+  description_all: true
+  label_css: dt
+  labels: {department: Job Category}
+default_country: India
+default_country_reason: list_url is filtered to searchLocation=13228-- (iCIMS country id for India; options India-Mumbai/New Delhi/Pune); cards show "IN-Pune" style codes

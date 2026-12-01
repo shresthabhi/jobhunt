@@ -1,0 +1,18 @@
+{
+ "company": "Opcito Technologies",
+ "slug": "opcito-technologies",
+ "verdict": "CUSTOM_CARDS",
+ "platform": "Own site (HTML cards)",
+ "board_token": null,
+ "careers_url": "https://www.opcito.com/life-at-opcito",
+ "api": null,
+ "html": "https://www.opcito.com/life-at-opcito",
+ "jobs_seen": 5,
+ "india_jobs_seen": 3,
+ "evidence": [
+  "https://www.opcito.com/careers -> 200 after redirect to /life-at-opcito; 5 div.views-row cards linking /careers/<slug> with 'Full Time | N years | location'",
+  "https://www.opcito.com/careers/tech-lead-backend-developer -> 200; labelled Drupal fields (Experience, Location) and description in .careers-jd .layout__region--second .field--name-body; no JobPosting JSON-LD",
+  "Dry run of html_cards with proposed opcito-technologies.yaml (no DB write) -> 5 jobs, 3 located Pune/India; other 2 are 'Work From Home'/remote with no country"
+ ],
+ "notes": "No ATS; Drupal site. No posted date anywhere. Small company, all jobs effectively Pune or India-remote."
+}

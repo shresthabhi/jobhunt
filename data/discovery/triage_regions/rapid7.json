@@ -1,0 +1,20 @@
+{
+ "company": "Rapid7",
+ "slug": "rapid7",
+ "verdict": "BLOCKED",
+ "platform": "Own site (HTML cards)",
+ "board_token": null,
+ "careers_url": "https://careers.rapid7.com/jobs/search?page=1&cities%5B%5D=Pune&query=",
+ "api": null,
+ "html": "https://careers.rapid7.com/jobs/search?page=1&cities%5B%5D=Pune&query=",
+ "jobs_seen": 6,
+ "india_jobs_seen": 6,
+ "evidence": [
+  "https://careers.rapid7.com/rapid7-pune -> 200, 6 Pune job links",
+  "https://careers.rapid7.com/jobs/search?page=1&query= -> 200, 30 tr[data-job-url] rows per page (paged ?page=N); https://boards-api.greenhouse.io/v1/boards/rapid7/jobs -> 404",
+  "https://careers.rapid7.com/jobs/search?page=1&cities%5B%5D=Pune&query= -> 200 at first, 6 rows: Principal AI Engineer R12622, Senior AI Engineer R12625, Senior SWE DevOps/SRE R12594, Senior SWE DevOps R12340, Service Desk Technician R12472, Staff AI Engineer R12624 (all Pune, Hybrid)",
+  "https://careers.rapid7.com/jobs/service-desk-technician-pune-india -> 200, JobPosting JSON-LD + div.job-description",
+  "After ~8 requests: same search URL -> HTTP 202, empty body, header x-amzn-waf-action: challenge (AWS WAF JS challenge); repeated 5s later in curl and in the dry run"
+ ],
+ "notes": "Server-rendered table that html_cards could read (draft rapid7.yaml written, untested end-to-end because of the WAF). AWS WAF began issuing JS challenges after a handful of requests; not worked around. Retry later at low volume; if 200 persists, the draft config should work (1 list page + 6 job pages)."
+}

@@ -22,3 +22,19 @@ def _migrated_db():
     cfg.set_main_option("sqlalchemy.url", os.environ["JOBHUNT_DATABASE_URL"])
     command.upgrade(cfg, "head")
     yield
+
+
+@pytest.fixture
+def no_run_history():
+    """Remove company_runs rows a test created: test_scrape_health expects exactly its own."""
+    from sqlalchemy import delete, func, select
+
+    from jobhunt.db import SessionLocal
+    from jobhunt.models import CompanyRun
+
+    with SessionLocal() as s:
+        before = s.scalar(select(func.max(CompanyRun.id))) or 0
+    yield
+    with SessionLocal() as s:
+        s.execute(delete(CompanyRun).where(CompanyRun.id > before))
+        s.commit()

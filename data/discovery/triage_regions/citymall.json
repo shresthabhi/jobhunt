@@ -1,0 +1,19 @@
+{
+ "company": "CityMall",
+ "slug": "citymall",
+ "verdict": "NO_CAREERS_PAGE",
+ "platform": null,
+ "board_token": null,
+ "careers_url": null,
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://citymall.live/ -> 200 shopping site; no career/job links (discovery's 37 'job links' were /browse?id= product pages)",
+  "https://citymall.live/careers and /jobs -> 404",
+  "api.lever.co/v0/postings/citymall -> 404; api.ashbyhq.com/posting-api/job-board/citymall -> 404; boards-api.greenhouse.io/v1/boards/citymall -> 404; citymall.keka.com -> 'Invalid Tenant'",
+  "Web search: citymall.jo is an unrelated Jordanian mall; Wellfound company page shows 0 jobs; otherwise only aggregators"
+ ],
+ "notes": "No own careers page or ATS board found; hiring appears to happen via LinkedIn/aggregators (not scraped)."
+}

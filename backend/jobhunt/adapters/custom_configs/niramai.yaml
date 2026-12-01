@@ -2,5 +2,4 @@ type: browser
 auto_generated: true
 list_url: https://niramai.com/careers/
 job_link_regex: ^https://niramai\.com/careers/[^?#]+
-max_jobs: 200
 evidence: 3 links matched on the rendered page during discovery

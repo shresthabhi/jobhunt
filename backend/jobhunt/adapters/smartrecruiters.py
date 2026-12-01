@@ -61,7 +61,7 @@ class SmartRecruitersAdapter:
         )
         out = []
         for link in links:
-            page = await client.get_html(link)
+            page = await client.get_html(link, detail=True)
             if page.status_code != 200:
                 continue
             post = job_posting(page.text) or {}

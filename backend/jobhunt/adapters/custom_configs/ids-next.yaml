@@ -2,5 +2,4 @@ type: browser
 auto_generated: true
 list_url: https://idsnext.com/careers/
 job_link_regex: ^https://idsnext\.com/careers/[^?#]+
-max_jobs: 200
 evidence: 5 links matched on the rendered page during discovery

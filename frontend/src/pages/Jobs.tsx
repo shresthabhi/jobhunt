@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { api, send, type Facet, type Facets, type Job, type JobPage } from '../lib/api'
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
+import { api, type Facet, type Facets, type Job, type JobPage } from '../lib/api'
 import { filtersToParams, paramsToFilters, type FilterMap } from '../lib/filters'
 import { isNewSince, markAllSeen, visitBaseline } from '../lib/lastVisit'
-import { useJobPatch } from '../lib/hooks'
-import { ErrorBox, Loading, Pager, Snippet, StatusSelect, ago, fmtDate, fmtDateTime } from '../components/ui'
+import { ErrorBox, Loading, Pager, Snippet, ago, fmtDate, fmtDateTime } from '../components/ui'
 
 const PAGE_SIZE = 25
 
@@ -15,7 +14,6 @@ export default function Jobs() {
   const page = Math.max(1, Number(sp.get('page') || 1))
   const [baseline, setBaseline] = useState<string | null>(() => visitBaseline())
   const [showFilters, setShowFilters] = useState(false)
-  const [notice, setNotice] = useState<string | null>(null)
 
   const setFilters = (next: FilterMap, keepPage = false) => {
     const p = filtersToParams(next)
@@ -44,16 +42,6 @@ export default function Jobs() {
     queryKey: ['jobs', 'new-count', baseline],
     queryFn: () => api<JobPage>(`/jobs?page_size=1&seen_after=${encodeURIComponent(baseline!)}`),
     enabled: baseline !== null,
-  })
-
-  const qc = useQueryClient()
-  const save = useMutation({
-    mutationFn: (name: string) => send('POST', '/saved-searches', { name, filters }),
-    onSuccess: (_, name) => {
-      setNotice(`Saved search “${name}”.`)
-      qc.invalidateQueries({ queryKey: ['saved-searches'] })
-    },
-    onError: (e) => setNotice(String(e instanceof Error ? e.message : e)),
   })
 
   const onlyNew = baseline !== null && filters.seen_after === baseline
@@ -113,28 +101,11 @@ export default function Jobs() {
           </span>
           <span className="ml-auto flex flex-wrap items-center gap-2">
             <SortSelect filters={filters} onChange={setFilters} />
-            <button
-              className="rounded border bg-white px-2 py-1"
-              onClick={() => {
-                const name = window.prompt('Name this search')
-                if (name?.trim()) save.mutate(name.trim())
-              }}
-            >
-              Save search
-            </button>
             <a className="rounded border bg-white px-2 py-1" href={`/api/export?${filtersToParams(filters)}`}>
               Export CSV
             </a>
           </span>
         </div>
-        {notice && (
-          <p className="mt-2 text-sm text-gray-700" role="status">
-            {notice}{' '}
-            <button className="text-gray-400" onClick={() => setNotice(null)} aria-label="Dismiss">
-              ×
-            </button>
-          </p>
-        )}
 
         {jobs.error ? (
           <ErrorBox error={jobs.error} />
@@ -168,7 +139,6 @@ export default function Jobs() {
 }
 
 function JobRow({ job: j, isNew }: { job: Job; isNew: boolean }) {
-  const patch = useJobPatch()
   const where = j.location_raw ?? ([j.city, j.state, j.country].filter(Boolean).join(', ') || null)
   return (
     <li className="flex gap-3 px-3 py-3 hover:bg-gray-50">
@@ -197,11 +167,6 @@ function JobRow({ job: j, isNew }: { job: Job; isNew: boolean }) {
         </div>
       </div>
       <div className="flex shrink-0 flex-col items-end gap-2">
-        <StatusSelect
-          value={j.track_status}
-          disabled={patch.isPending}
-          onChange={(s) => patch.mutate({ id: j.id, patch: { track_status: s } })}
-        />
         {j.apply_url && (
           <a href={j.apply_url} target="_blank" rel="noreferrer noopener" className="text-xs text-blue-700 hover:underline">
             Apply ↗
@@ -216,7 +181,7 @@ function SearchBox({ value, onChange }: { value: string; onChange: (v: string) =
   const [text, setText] = useState(value)
   const [synced, setSynced] = useState(value)
   if (synced !== value) {
-    // the URL changed from elsewhere (clear filters, saved search, back button)
+    // the URL changed from elsewhere (clear filters, back button)
     setSynced(value)
     setText(value)
   }
@@ -308,9 +273,6 @@ function FilterPanel({
         </span>
       </label>
 
-      <Section title="Tracking">
-        <Checks k="status" facet={facets?.status} selected={list('status')} patch={patch} />
-      </Section>
       <Section title="Country">
         <Checks k="country" facet={facets?.country} selected={list('country')} patch={patch} limit={6} unknown />
       </Section>

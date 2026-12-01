@@ -1,0 +1,17 @@
+{
+ "company": "Dream Sports",
+ "slug": "dream-sports",
+ "verdict": "UNCLEAR",
+ "platform": null,
+ "board_token": null,
+ "careers_url": "https://www.dreamsports.group/lifeatdreamsports",
+ "api": null,
+ "html": null,
+ "jobs_seen": null,
+ "india_jobs_seen": null,
+ "evidence": [
+  "https://www.dreamsports.group/careers -> 200 redirects to /lifeatdreamsports, culture/benefits page only; render found 0 job JSON, no ATS signals, no listing links",
+  "https://www.dreamsports.group/sitemap.xml -> 200, only /careers, no job URLs; robots allows all"
+ ],
+ "notes": "No job listings or apply link visible on the group careers page. Brand sites (Dream11, FanCode, DreamSetGo) may host own careers; not investigated (not linked from page)."
+}

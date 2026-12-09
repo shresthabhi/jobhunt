@@ -23,6 +23,7 @@ scrape:
   # Platforms that can filter server-side (Workday, Eightfold, Oracle HCM, some custom APIs) only
   # fetch jobs in these countries. Empty list = fetch everything.
   countries: ["India"]
+  workday_detail_days: 7       # fetch missing details up to 7 days old; null uses the catch-up policy
 
 crawl:
   respect_robots_txt: false    # true = fetch robots.txt and skip disallowed URLs

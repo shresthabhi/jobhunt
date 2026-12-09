@@ -6,6 +6,7 @@ from datetime import UTC, datetime, time, timedelta
 from zoneinfo import ZoneInfo
 
 from jobhunt import planner
+from jobhunt.adapters.workday import PAGING_RETRY_NOTE
 from jobhunt.api import scheduler
 from jobhunt.crawl import cooldowns
 from jobhunt.db import SessionLocal
@@ -81,6 +82,43 @@ def test_next_chunk_fills_budget_and_always_takes_one():
     assert [p.name for p in planner.next_chunk(ps, 350, 25)] == ["c0", "c1"]
     assert [p.name for p in planner.next_chunk(ps[2:], 100, 25)] == ["c2"]  # one even if over
     assert len(planner.next_chunk(ps, 10_000, 2)) == 2
+
+
+def test_partial_workday_can_retry_after_cooldown(monkeypatch):
+    name = "planner-workday-resume"
+    host = "myworkdayjobs.com"
+    finished = NOW_UTC - timedelta(minutes=10)
+    with SessionLocal() as s:
+        c = Company(
+            name=name,
+            slug=name,
+            detected_platform="Workday",
+            status="OK",
+            board_token=f"resume.wd1.{host}|resume|Careers",
+            last_success_at=finished,
+            last_note=PAGING_RETRY_NOTE,
+        )
+        run = ScrapeRun(kind="scrape", started_at=finished, trigger="schedule")
+        s.add_all([c, run])
+        s.flush()
+        s.add(
+            CompanyRun(
+                run_id=run.id,
+                company_id=c.id,
+                company_name=c.name,
+                status="OK",
+                source="run",
+                finished_at=finished,
+                duration_s=9,
+            )
+        )
+        s.commit()
+    monkeypatch.setattr(cooldowns, "active", lambda now: {host: now + timedelta(minutes=20)})
+    _, skipped = planner.plan(NOW, NY)
+    assert any(s.name == name and "cooling down" in s.reason for s in skipped)
+    monkeypatch.setattr(cooldowns, "active", lambda now: {})
+    due, _ = planner.plan(NOW, NY)
+    assert any(p.name == name and p.reason == "unfinished Workday pagination" for p in due)
 
 
 def test_timeout_for():

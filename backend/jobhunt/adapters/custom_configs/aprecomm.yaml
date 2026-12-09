@@ -1,0 +1,14 @@
+type: cards
+evidence: The public current-openings cards point to individual job descriptions.
+list_url: https://aprecomm.ai/culture-career/
+card: 'a.cz_content_box_link:has(.cz_wpe_content p)'
+min_jobs: 1
+fields:
+  job_id: {attr: href, regex: '/([^/]+)/?$'}
+  role_title: .cz_wpe_content > p:first-child
+  experience: {css: .cz_wpe_content > div > p:first-of-type, regex: '\((.+)\)'}
+  source_url: {attr: href}
+  apply_url: {attr: href}
+detail:
+  description: .vc_col-sm-6 .cz_title_content .cz_wpe_content
+  description_all: true

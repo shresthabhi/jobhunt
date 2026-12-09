@@ -25,8 +25,11 @@ Detail extraction order per job page: schema.org JobPosting (JSON-LD / microdata
 
 from __future__ import annotations
 
+import asyncio
 import contextlib
 import re
+from collections.abc import Callable
+from datetime import timedelta
 from urllib.parse import urljoin, urlsplit
 
 from playwright.async_api import Browser, async_playwright
@@ -48,14 +51,30 @@ from jobhunt.adapters.base import (
 )  # fmt: skip
 from jobhunt.adapters.custom_json import load_config
 from jobhunt.adapters.schema_org import job_posting, posting_location
-from jobhunt.crawl.polite import PoliteClient, RobotsDisallowed
+from jobhunt.crawl import progress
+from jobhunt.crawl.polite import PoliteClient, RobotsDisallowed, rate_key, retry_after_seconds
 from jobhunt.discovery.platforms import is_forbidden_host
 from jobhunt.settings import browser_user_agent
+from jobhunt.util import utcnow
 
 PAGE_GUARD = 1000  # list pages; paging normally ends on a page with no new job links
+PAGE_ITEMS = """selector => Array.from(document.querySelectorAll(selector),
+    item => [item.getAttribute('href'), item.textContent.trim()])"""
 
 _PW = None
 _BROWSER: Browser | None = None
+_BROWSER_LOCK = asyncio.Lock()
+
+
+def listing_total(tree: HTMLParser, spec: dict) -> int | None:
+    node = tree.css_first(spec["css"])
+    if node is None:
+        return None
+    value = node.attributes.get(spec["attr"]) if spec.get("attr") else node.text(strip=True)
+    if value and spec.get("regex"):
+        match = re.search(spec["regex"], value)
+        value = match[1] if match else None
+    return int(value) if value and value.isdecimal() else None
 
 
 async def shutdown_browser() -> None:
@@ -79,11 +98,16 @@ class GenericBrowserAdapter:
     def can_handle(self, company: CompanyRef) -> bool:
         return load_config(company.slug, "browser") is not None
 
+    def minimum_timeout_seconds(self, company: CompanyRef) -> int:
+        cfg = load_config(company.slug, "browser") or {}
+        return int(cfg.get("minimum_timeout_seconds", 0))
+
     async def _get_browser(self) -> Browser:
         global _PW, _BROWSER
-        if _BROWSER is None or not _BROWSER.is_connected():
-            _PW = _PW or await async_playwright().start()
-            _BROWSER = await _PW.chromium.launch()
+        async with _BROWSER_LOCK:
+            if _BROWSER is None or not _BROWSER.is_connected():
+                _PW = _PW or await async_playwright().start()
+                _BROWSER = await _PW.chromium.launch()
         return _BROWSER
 
     async def _render(self, client: PoliteClient, url: str) -> tuple[str, str]:
@@ -118,12 +142,165 @@ class GenericBrowserAdapter:
         finally:
             await ctx.close()
 
+    async def _click_through(
+        self,
+        client: PoliteClient,
+        url: str,
+        paging: dict,
+        collect: Callable[[str, str], int],
+    ) -> tuple[int, str | None]:
+        """Collect rendered pages in one session and report any premature stop."""
+        verdict = await client.robots.check(url)
+        if not verdict.allowed:
+            raise RobotsDisallowed(url, verdict.reason)
+        browser = await self._get_browser()
+        ctx = await browser.new_context(
+            user_agent=browser_user_agent(browser.version), locale="en-IN"
+        )
+        pages = 0
+        throttle = None
+        host = rate_key(url)
+        item_selector = paging["item_selector"]
+        page_indicator = paging.get("page_indicator")
+        max_pages = int(paging.get("max_pages", PAGE_GUARD))
+        try:
+            page = await ctx.new_page()
+
+            def check_throttle(response):
+                nonlocal throttle
+                if (
+                    response.status in (429, 503)
+                    and response.request.resource_type in ("document", "xhr", "fetch")
+                    and rate_key(response.url) == host
+                ):
+                    delay = retry_after_seconds(response.headers.get("retry-after"))
+                    client.limiter.throttled(response.url, delay if delay is not None else 30)
+                    throttle = f"HTTP {response.status}"
+
+            async def items_changed(previous):
+                await page.wait_for_function(
+                    f"""([selector, previous]) => {{
+                        const current = ({PAGE_ITEMS})(selector);
+                        return current.length && JSON.stringify(current) !== JSON.stringify(previous);
+                    }}""",
+                    arg=[item_selector, previous],
+                    timeout=20_000,
+                )
+
+            page.on("response", check_throttle)
+            await client.limiter.wait(url)
+            response = await page.goto(url, wait_until="domcontentloaded", timeout=30_000)
+            if response and response.status >= 400:
+                raise AdapterError(f"HTTP {response.status} from list page {url}")
+            await items_changed([])
+            if setup := paging.get("page_size"):
+                select = page.locator(setup["selector"])
+                value = str(setup["value"])
+                if await select.input_value() != value:
+                    await client.limiter.wait(page.url)
+                    await select.select_option(value)
+                    await page.wait_for_function(
+                        """([selector, size]) => document.querySelectorAll(selector).length >= size""",
+                        arg=[item_selector, int(value)],
+                        timeout=20_000,
+                    )
+
+            while pages < max_pages:
+                if throttle:
+                    return pages, throttle
+                if not collect(page.url, await page.content()) and not page_indicator:
+                    return pages, "page contained no new jobs"
+                pages += 1
+                end_selector = paging.get("end_selector")
+                if end_selector and await page.locator(end_selector).count():
+                    return pages, None
+                next_button = page.locator(paging["next_click"]).first
+                if not await next_button.count():
+                    return pages, "Next control missing" if end_selector else None
+                if pages == max_pages:
+                    return pages, f"stopped at the {max_pages}-page guard"
+                progress.stage(f"loading list page {pages + 1}")
+                previous = (
+                    await page.locator(page_indicator).first.text_content()
+                    if page_indicator
+                    else await page.evaluate(PAGE_ITEMS, item_selector)
+                )
+                await client.limiter.wait(page.url)
+                await next_button.click(timeout=15_000)
+                if throttle:
+                    return pages, throttle
+                if page_indicator:
+                    await page.wait_for_function(
+                        """([selector, previous]) => {
+                            const indicator = document.querySelector(selector);
+                            return indicator && indicator.textContent !== previous;
+                        }""",
+                        arg=[page_indicator, previous],
+                        timeout=20_000,
+                    )
+                else:
+                    await items_changed(previous)
+        except PWTimeout as exc:
+            if pages:
+                return pages, throttle or f"page {pages + 1} did not load"
+            raise AdapterError(f"{throttle or 'no job rows loaded'} on {url}") from exc
+        finally:
+            await ctx.close()
+        return pages, f"stopped at the {max_pages}-page guard"
+
     async def fetch_jobs(self, company: CompanyRef, client: PoliteClient) -> list[RawJob]:
         cfg = load_config(company.slug, "browser")
         if cfg is None:
             raise AdapterError(f"no custom_configs/{company.slug}.yaml (type: browser)")
         rx = re.compile(cfg["job_link_regex"])
-        links: list[str] = []
+        links: dict[str, dict] = {}
+        listing_only: dict[str, dict] = {}
+        card = cfg.get("listing_only_links")
+        card_rx = re.compile(card["url_regex"]) if card else None
+        summary_cfg = cfg.get("list_summary") or {}
+        paging = cfg.get("paging") or {}
+        total = None
+        has_next = True
+
+        def collect_links(final: str, page: str) -> int:
+            nonlocal total, has_next
+            before = len(links)
+            tree = HTMLParser(page)
+            if paging.get("total") and not links:
+                total = listing_total(tree, paging["total"])
+            if selector := paging.get("next_selector"):
+                has_next = tree.css_first(selector) is not None
+            for a in tree.css("a[href]"):
+                href = urljoin(final, a.attributes.get("href") or "").split("#")[0]
+                if is_forbidden_host(href) or href in links:
+                    continue
+                if not rx.search(href):
+                    match = card_rx.search(href) if card_rx else None
+                    if match and (title := a.css_first(card["title"])):
+                        posting = {"title": title.text(strip=True), "identifier": match[1]}
+                        if (css := card.get("employment_type")) and (
+                            employment := a.css_first(css)
+                        ):
+                            posting["employmentType"] = employment.text(strip=True)
+                        links[href] = {}
+                        listing_only[href] = posting
+                    continue
+                summary = {}
+                if summary_cfg and a.parent.tag == "h2":
+                    row = a.parent.next
+                    while row is not None and row.tag in ("-text", "#text"):
+                        row = row.next
+                    if row is not None and row.tag == "p":
+                        posted = row.css_first(summary_cfg["date_selector"])
+                        place = row.css_first(summary_cfg["location_selector"])
+                        if date := parse_human_date(posted.text(strip=True) if posted else None):
+                            summary = {"title": a.text(strip=True), "datePosted": date.isoformat()}
+                            if place:
+                                summary["jobLocation"] = {
+                                    "address": {"addressLocality": place.text(strip=True)}
+                                }
+                links[href] = summary
+            return len(links) - before
 
         async def collect(url: str) -> int:
             """Add job links found on one list page; returns how many were new."""
@@ -134,38 +311,102 @@ class GenericBrowserAdapter:
                 if r.status_code != 200:
                     raise AdapterError(f"HTTP {r.status_code} from list page {url}")
                 final, page = r.url, r.text
-            before = len(links)
-            for a in HTMLParser(page).css("a[href]"):
-                href = urljoin(final, a.attributes.get("href") or "").split("#")[0]
-                if rx.search(href) and not is_forbidden_host(href) and href not in links:
-                    links.append(href)
-            return len(links) - before
+            return collect_links(final, page)
 
-        await collect(cfg["list_url"])
-        pages = 1
-        paging = cfg.get("paging") or {}
-        if paging.get("url") and links:
+        stopped = None
+        if paging.get("next_click"):
+            pages, stopped = await self._click_through(
+                client, cfg["list_url"], paging, collect_links
+            )
+        else:
+            await collect(cfg["list_url"])
+            pages = 1
+        if not paging.get("next_click") and paging.get("url") and links:
             # next pages until one adds no new job links
             size = int(paging.get("size", 0) or 0)
             for n in range(int(paging.get("start", 2)), PAGE_GUARD + 1):
+                if not has_next:
+                    break
                 pages += 1
                 url = paging["url"].format(page=n, offset=(n - 1) * size)
-                if await collect(url) == 0:
+                try:
+                    added = await collect(url)
+                except (AdapterError, RobotsDisallowed) as exc:
+                    stopped = str(exc)
                     break
+                if added == 0:
+                    if paging.get("next_selector"):
+                        stopped = f"no new jobs on page {n}"
+                    break
+            else:
+                stopped = "pagination limit reached"
         where = cfg["list_url"] + (f" (+{pages - 1} more list pages)" if pages > 1 else "")
         self.last_note = f"{len(links)} job links on {where}"
+        if paging.get("total"):
+            self.last_note += (
+                f"; {total} advertised" if total is not None else "; count unavailable"
+            )
+            if total != len(links):
+                stopped = stopped or "listing count did not reconcile"
+        if stopped:
+            self.last_note += f"; pagination stopped: {stopped}"
         final_url = cfg["list_url"]
         if not links:
             raise AdapterError(f"no links matching {cfg['job_link_regex']!r} on {final_url}")
         trusted_selectors = bool((cfg.get("selectors") or {}).get("title"))
-        out, rejected, fetch_failed = [], 0, 0
-        for link in links:
+        out, rejected, fetch_failed, summaries = [], 0, 0, 0
+        cutoff = (
+            utcnow().date() - timedelta(days=int(summary_cfg["detail_days"]))
+            if summary_cfg
+            else None
+        )
+        details_paused = bool(summary_cfg and stopped in ("HTTP 429", "HTTP 503"))
+        candidates = links.items()
+        if summary_cfg:
+            candidates = sorted(
+                candidates, key=lambda entry: entry[1].get("datePosted", ""), reverse=True
+            )
+        for link, summary in candidates:
+            if link in listing_only:
+                out.append(RawJob(source_id=None, source_url=link, listing=listing_only[link],
+                                  listing_only=True))  # fmt: skip
+                summaries += 1
+                continue
+            posted = parse_date(summary.get("datePosted"))
+            if details_paused and not summary:
+                fetch_failed += 1
+                continue
+            if summary and (details_paused or (cutoff and posted and posted < cutoff)):
+                out.append(
+                    RawJob(
+                        source_id=None,
+                        source_url=link,
+                        listing=summary,
+                        listing_only=True,
+                        listing_posted_date=posted,
+                    )
+                )
+                summaries += 1
+                continue
             try:
                 if cfg.get("render_detail"):
                     _, page_html = await self._render(client, link)
                 else:
-                    r = await client.get_html(link, detail=True)
+                    r = await client.get_html(link, detail=True, retry_on_throttle=not summary_cfg)
                     if r.status_code != 200:
+                        if summary and r.status_code in (429, 503):
+                            details_paused = True
+                            out.append(
+                                RawJob(
+                                    source_id=None,
+                                    source_url=link,
+                                    listing=summary,
+                                    listing_only=True,
+                                    listing_posted_date=posted,
+                                )
+                            )
+                            summaries += 1
+                            continue
                         fetch_failed += 1
                         continue
                     page_html = r.text
@@ -191,11 +432,15 @@ class GenericBrowserAdapter:
                 )
             )
         self.last_note += (
-            f"; {len(out)} pages with schema.org JobPosting"
+            f"; {len(out) - summaries} pages with schema.org JobPosting"
             + ("/reviewed selectors" if trusted_selectors else "")
             + (f", {rejected} links skipped (no structured job data)" if rejected else "")
+            + (f"; {summaries} jobs saved from the listing" if summaries else "")
+            + ("; job detail requests paused after host throttling" if details_paused else "")
         )
-        self.partial = fetch_failed > 0
+        self.partial = fetch_failed > 0 or bool(
+            cfg.get("partial") or stopped or (paging.get("total") and rejected)
+        )
         if links and not out:
             raise AdapterError(
                 f"{len(links)} candidate links but none carried schema.org JobPosting data; "
@@ -227,6 +472,9 @@ class GenericBrowserAdapter:
         if isinstance(ident, dict):
             ident = ident.get("value")
         org_id = clean(ident) if isinstance(ident, str | int) else None
+        pattern = cfg.get("title_id_regex")
+        if not org_id and title and pattern and (match := re.search(pattern, title)):
+            org_id = match[1]
         path_id = re.search(r"(\d{4,})", urlsplit(raw.source_url or "").path)
         return Job(
             job_id=org_id

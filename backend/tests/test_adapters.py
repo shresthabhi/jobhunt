@@ -9,8 +9,11 @@ from pathlib import Path
 
 import pytest
 
+from jobhunt.adapters import workday
 from jobhunt.adapters.base import CompanyRef, finalize_job
 from jobhunt.adapters.registry import ADAPTERS, adapter_by_name
+from jobhunt.adapters.smartrecruiters import SmartRecruitersAdapter
+from jobhunt.crawl.polite import CachedResponse
 from jobhunt.crawl.recording import ReplayClient
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -36,12 +39,62 @@ def test_every_adapter_has_a_fixture():
 
 
 @pytest.mark.parametrize("name", RECORDED)
-def test_adapter_replays_fixture(name):
+def test_adapter_replays_fixture(name, monkeypatch):
+    if name == "workday":
+        # The recorded full-board crawl predates the configured seven-day detail budget.
+        monkeypatch.setattr(
+            workday, "load_user_config", lambda: {"scrape": {"countries": ["India"]}}
+        )
     expected, adapter, ref, client, jobs = _run(name)
-    assert client.missed == [], f"unrecorded requests: {client.missed[:3]}"
+    if name == "smartrecruiters":
+        # This capture predates pagination. The replay must retain its first page as partial.
+        assert client.missed == [
+            "GET https://careers.smartrecruiters.com/Nagarro1/api/groups?page=1"
+        ]
+        assert adapter.partial
+    else:
+        assert client.missed == [], f"unrecorded requests: {client.missed[:3]}"
     assert adapter.can_handle(ref)
     assert len(jobs) == expected["job_count"] > 0
     assert jobs[0].model_dump(mode="json") == expected["first_job"]
+
+
+@pytest.mark.parametrize("status", [200, 503])
+def test_smartrecruiters_reconciles_location_pages_and_show_more(status):
+    host = "https://careers.smartrecruiters.com"
+    board = f"{host}/Acme/india"
+
+    def link(jid):
+        return f'<a href="https://jobs.smartrecruiters.com/Acme/{jid}-job">Job {jid}</a>'
+
+    first_group = f'<section class="js-group" data-qty="1">{link(1)}</section>'
+    group_page = (
+        f'<section class="js-group" data-qty="2">{link(2)}'
+        '<a class="js-more" data-more="/Acme/india/api/more" data-type="location" '
+        'data-value="Pune%2C%20IN">Show more</a></section>'
+    )
+    pages = {
+        board: (
+            200,
+            '<div class="js-openings-load" data-groups-pages="2" '
+            f'data-more="/Acme/india/api/groups">{first_group}</div>',
+        ),
+        f"{board}/api/groups?page=1": (200, group_page),
+        f"{board}/api/more?type=location&value=Pune%2C%20IN&page=1": (status, link(3)),
+    }
+
+    class Client:
+        async def get_html(self, url, **kwargs):
+            code, body = pages[url]
+            return CachedResponse(url, code, {}, body)
+
+    ref = CompanyRef(name="Acme", slug="acme", platform="SmartRecruiters",
+                     board_token="Acme", careers_url=board)  # fmt: skip
+    adapter = SmartRecruitersAdapter()
+    links = asyncio.run(adapter._listing(ref, Client()))
+    assert list(links) == (["1", "2", "3"] if status == 200 else ["1", "2"])
+    assert "3 advertised" in adapter.last_note
+    assert adapter.partial == (status == 503)
 
 
 @pytest.mark.parametrize("name", RECORDED)
@@ -105,6 +158,120 @@ def test_html_cards_pick_options():
     )  # unmapped
     assert _pick(card, {"css": "img[src*='location-icon']", "parent_text": True}, "") == "Bengaluru"
     assert _pick(card, {"css": "h5", "own_text": True}, "") == "Engineer"
+    table = LexborHTMLParser("<table><tr><td>Job Title</td><td>Engineer</td></tr></table>")
+    assert _pick(table.css_first("table"), {"css": "td", "label": "Job Title"}, "") == "Engineer"
+
+
+@pytest.mark.parametrize("repeat_page", [False, True])
+def test_html_cards_follows_explicit_next_page(monkeypatch, repeat_page):
+    from jobhunt.adapters import html_cards
+    from jobhunt.crawl.polite import CachedResponse
+
+    url = "https://careers.example.com/jobs"
+    config = {
+        "list_url": url,
+        "card": "article",
+        "fields": {"job_id": {"attr": "id"}, "role_title": "h3"},
+        "paging": {"url": url + "?page={page}", "next_selector": ".next"},
+    }
+    monkeypatch.setattr(html_cards, "load_config", lambda *_: config)
+    calls = []
+
+    class Client:
+        async def get_html(self, page_url):
+            calls.append(page_url)
+            first_page = page_url == url
+            job_id = "1" if first_page or repeat_page else "2"
+            next_link = '<a class="next">Next</a>' if first_page else ""
+            html = f'<article id="{job_id}"><h3>Engineer</h3></article>{next_link}'
+            return CachedResponse(page_url, 200, {}, html)
+
+    adapter = html_cards.HtmlCardsAdapter()
+    company = CompanyRef(name="Example", slug="example")
+    jobs = asyncio.run(adapter.fetch_jobs(company, Client()))
+
+    assert calls == [url, url + "?page=2"]
+    assert [job.source_id for job in jobs] == (["1"] if repeat_page else ["1", "2"])
+    assert adapter.partial is repeat_page
+
+
+def test_html_cards_resolves_links_on_rendered_board(monkeypatch):
+    from jobhunt.adapters import html_cards
+
+    url = "https://careers.example.com/"
+    config = {
+        "list_url": url,
+        "render_list": True,
+        "card": "article",
+        "fields": {"role_title": "h3", "source_url": {"css": "a", "attr": "href"}},
+    }
+    monkeypatch.setattr(html_cards, "load_config", lambda *_: config)
+
+    class Client:
+        def rendered(self, page_url):
+            assert page_url == url
+            return url + "openings/", '<article><h3>Engineer</h3><a href="123">View</a></article>'
+
+    adapter = html_cards.HtmlCardsAdapter()
+    company = CompanyRef(name="Example", slug="example")
+    jobs = asyncio.run(adapter.fetch_jobs(company, Client()))
+
+    assert [job.source_url for job in jobs] == [url + "openings/123"]
+
+
+def test_browser_next_pages_keep_older_listings_and_fetch_recent_details_first(monkeypatch):
+    from datetime import datetime
+
+    from jobhunt.adapters import generic_browser
+    from jobhunt.crawl.polite import CachedResponse
+
+    url = "https://careers.example.com/"
+    config = {
+        "list_url": url,
+        "job_link_regex": r"/jobs/\d+$",
+        "title_id_regex": r"\((\d+)\)$",
+        "paging": {"next_click": ".next"},
+        "list_summary": {
+            "date_selector": ".posted",
+            "location_selector": ".city",
+            "detail_days": 7,
+        },
+    }
+    monkeypatch.setattr(generic_browser, "load_config", lambda *_: config)
+    monkeypatch.setattr(generic_browser, "utcnow", lambda: datetime(2026, 12, 2))
+    calls = []
+
+    async def click_through(_, client, board_url, paging, collect):
+        for page in ([(1, "1 Dec 2026"), (2, "1 Nov 2026")], [(3, "2 Dec 2026")]):
+            html = "".join(
+                f'<h2><a href="/jobs/{jid}">Engineer ({jid})</a></h2>'
+                f'<p><span class="posted">{posted}</span><span class="city">Mumbai</span></p>'
+                for jid, posted in page
+            )
+            assert collect(board_url, html) == len(page)
+        return 2, None
+
+    monkeypatch.setattr(generic_browser.GenericBrowserAdapter, "_click_through", click_through)
+
+    class Client:
+        async def get_html(self, job_url, **_):
+            calls.append(job_url)
+            jid = job_url.rsplit("/", 1)[1]
+            posting = {"@type": "JobPosting", "title": f"Engineer ({jid})"}
+            html = f'<script type="application/ld+json">{json.dumps(posting)}</script>'
+            return CachedResponse(job_url, 200, {}, html)
+
+    adapter = generic_browser.GenericBrowserAdapter()
+    company = CompanyRef(name="Example", slug="example")
+    raws = asyncio.run(adapter.fetch_jobs(company, Client()))
+    jobs = [adapter.normalize(raw, company) for raw in raws]
+
+    assert calls == [url + "jobs/3", url + "jobs/1"]
+    assert [job.job_id for job in jobs] == ["3", "1", "2"]
+    assert raws[-1].listing_only
+    assert jobs[-1].posted_date.isoformat() == "2026-11-01"
+    assert jobs[-1].city == "Mumbai"
+    assert not adapter.partial
 
 
 def test_location_variants():
@@ -113,5 +280,9 @@ def test_location_variants():
     assert parse_location("India Remote").country == "India"
     assert parse_location("Bengaluru Hybrid").city == "Bengaluru"
     assert parse_location("Delhi&Mumbai").city == "Delhi"
+    assert parse_location("Manesar").country == "India"
+    assert parse_location("Pollachi").country == "India"
+    assert parse_location("Gandhinagar").country == "India"
+    assert parse_location("PAN India").country == "India"
     assert parse_location("Daman & Diu").city is None
     assert str(parse_human_date("18th Jun 2024")) == "2024-06-18"

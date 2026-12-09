@@ -82,7 +82,7 @@ If a rule blocks closing, nothing is closed, a warning is logged, and the reason
      - A job id already seen in this batch → counted as a duplicate and skipped.
      - **New** → insert a row (`first_seen_at = last_seen_at = now`, active), count it, remember its id.
      - **Existing but inactive** → count as reactivated (and mark for `updated_at`).
-     - **Listing only** (`raw.listing_only`: the adapter read just the list entry this time) → mark it seen and active, touch `job.json`, count as unchanged, and **leave every stored field and file as it is**.
+     - **Listing only** (`raw.listing_only`) → mark the job seen and active, update its tracking fields in `job.json`, and preserve its stored details. If the listing supplies a previously missing posting date, save it and count the job as updated.
      - **Existing** → compare hashes: different = updated (mark for `updated_at`), same = unchanged. Set `last_seen_at = now`, active.
      - Copy `SOURCE_FIELDS` onto the row, except empty `KEEP_IF_MISSING` fields on existing rows. Store `content_hash`, the attachment list (if this run downloaded any), and `files_dir`.
      - Flush (to get the new row's id), add a `NewJobEvent` for new jobs, write the files.

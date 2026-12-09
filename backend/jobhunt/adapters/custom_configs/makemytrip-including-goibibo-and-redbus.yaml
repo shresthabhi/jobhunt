@@ -1,0 +1,23 @@
+type: json
+source_platform: MakeMyTrip Careers
+evidence: The public careers application fetches its jobs list and individual descriptions from these same-origin endpoints.
+base_url: https://careers.makemytrip.com/
+request:
+  url: https://careers.makemytrip.com/api/jobs
+items_path: allJobs
+item_filter: {path: post_on_careers_page, equals: 1}
+detail:
+  url: 'https://careers.makemytrip.com/api/jobDetails?jobId={job_id}'
+  item_path: data
+fields:
+  job_id: job_id
+  role_title: job_title
+  department: department
+  location: location
+  city: location_city
+  country: location_country
+  experience_min: experience_from
+  experience_max: experience_to
+  description_html: _detail.job_decription
+  source_url: _detail.applyUrl
+  apply_url: _detail.applyUrl

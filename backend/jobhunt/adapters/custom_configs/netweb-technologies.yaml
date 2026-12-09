@@ -1,0 +1,15 @@
+type: cards
+evidence: The official page provides individual vacancy accordion IDs, labelled fields and descriptions.
+list_url: https://www.netwebindia.com/career.php
+card: .jobDiscription:has(h4.titleBlk)
+min_jobs: 1
+default_country: India
+default_country_reason: The employer's India careers page lists Faridabad, Ahmedabad, Mumbai, Bangalore and Gurgaon.
+fields:
+  job_id: {css: 'div[id^="collapse"]', attr: id, regex: '^collapse(\d+)$'}
+  role_title: h4.titleBlk
+  location: 'li:has(> img[src$="pin-icon.png"]) > span'
+  experience: 'li:has(> img[src$="work-exprience.png"]) > span'
+  description_html:
+    css: 'div[id^="collapse"]'
+    html: true

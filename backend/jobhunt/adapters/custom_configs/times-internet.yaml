@@ -1,0 +1,5 @@
+type: browser
+evidence: The official job list links individual requisitions with descriptions and JobPosting data.
+list_url: https://timesinternet.in/careers/job-list
+render_list: false
+job_link_regex: '^https://timesinternet\.in/careers/job-detail/[a-f0-9]+/?$'

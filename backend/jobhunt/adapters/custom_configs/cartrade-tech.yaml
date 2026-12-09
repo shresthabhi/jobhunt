@@ -1,0 +1,39 @@
+type: cards
+partial: true
+evidence: CarWale, Shriram Automall and OLX India each publish branded vacancies.
+list_url: https://www.carwale.com/career/
+card: '.career-info__card:has(.career-info__card-title)'
+min_jobs: 1
+fields:
+  role_title: .career-info__card-title
+  location: {css: .career-info__headings, label: 'Location:'}
+  description_html: {css: .career-info__card-body, html: true}
+supplemental_embedded:
+  - name: Shriram Automall
+    id_prefix: 'samil:'
+    url: https://www.samil.in/life-at-shriram-automall
+    marker: 'career_keys : '
+    items_path: result.jobs
+    total_path: result.result_cnt
+    posted_date_format: human
+    fields:
+      job_id: id
+      role_title: title
+      department: department
+      location: location
+      posted_date: PostDate
+      source_url: applicant_url
+  - name: OLX India
+    id_prefix: 'olx:'
+    url: https://www.hirezapp.com/careers/olx_india_jq4d69
+    marker: '"company":'
+    next_rsc: true
+    items_path: jobs
+    total_path: pagination.total
+    url_template: 'https://www.hirezapp.com/jobs/{id}/apply'
+    structured_detail: true
+    fields:
+      job_id: job_id
+      role_title: job_title
+      location: location.city
+      employment_type: employment_type

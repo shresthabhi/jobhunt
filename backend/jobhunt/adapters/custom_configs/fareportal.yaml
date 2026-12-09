@@ -1,0 +1,5 @@
+type: browser
+evidence: The public Fareportal archive links individual postings containing JobPosting structured data.
+list_url: https://www.fareportal.com/jobs/
+render_list: false
+job_link_regex: '^https://www\.fareportal\.com/jobs/[^/?#]+/$'

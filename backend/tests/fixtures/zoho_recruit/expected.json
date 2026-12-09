@@ -7,7 +7,7 @@
   "api_endpoint": "https://tricog.zohorecruit.com/recruit/v2/public/Job_Openings?pagename=Careers&source=CareerSite",
   "careers_url": "https://www.tricog.com/careers"
  },
- "job_count": 6,
+ "job_count": 5,
  "first_job": {
   "job_id": "729596000005953001",
   "company_name": "Tricog Health",

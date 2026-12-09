@@ -1,0 +1,17 @@
+type: cards
+source_platform: Tallite
+evidence: Sify's public Tallite table displays requisition codes, published dates, cities and experience.
+list_url: https://sifycareer.tallite.com/jobs
+card: 'tr:has(td [data-th="Job Code"] .margin)'
+min_jobs: 1
+paging:
+  next_click: 'ul.pagination li:not(.disabled) > a[aria-label="Next"]'
+  item_selector: 'tr td [data-th="Job Code"] .margin'
+  end_selector: 'ul.pagination li.disabled > a[aria-label="Next"]'
+fields:
+  job_id: 'td [data-th="Job Code"] .margin'
+  role_title: 'td [data-th="Job Title"] .margin'
+  location: 'td [data-th="Job Location"] .margin'
+  posted_date: 'td [data-th="Job Posted On"]'
+  experience: 'td [data-th="Experience (Years)"] .margin'
+date_formats: {posted_date: human}

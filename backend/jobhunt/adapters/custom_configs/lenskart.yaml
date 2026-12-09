@@ -1,0 +1,18 @@
+type: json
+evidence: The employer's AI Interviews board and public listing API returned matching job links on 2026-12-01.
+request:
+  url: https://ainterviews.com/api/job_board/lenskart_ho/jobs/
+items_path: jobs
+base_url: https://ainterviews.com
+fields:
+  job_id: id
+  role_title: title
+  department: category
+  location: location
+  employment_type: job_type
+  posted_date: posted_date
+  closing_date: application_deadline
+  description_html: description
+  experience_in_text: description
+  source_url: apply_url
+  apply_url: apply_url

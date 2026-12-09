@@ -29,6 +29,46 @@ default_country: India         # only together with default_country_reason
 ```
 Rules: posted_date only from a field that means posted/published/released (not created/updated);
 a bare-number experience value is stored raw only.
+For paged embedded data, put `{page}` or `{offset}` in `embedded.url` and set `pagination` as for
+an API. Set `total_path` when the source publishes the advertised count. A listing that ends before
+that count is marked partial so it cannot close older jobs.
+A whole-value placeholder such as `pageNumber: "{page}"` preserves the number in a JSON body.
+Use `pagination.count_id_path` when the API totals count unique publication records and several
+of those records can share the same requisition ID used to deduplicate jobs.
+Use `item_filter` with `path` and `equals` to select an employer's jobs from a shared feed.
+Pagination reconciles against the full feed total before applying that filter.
+For a listing split into categories, `categories` provides `url`, `selector` and `attribute` for the
+public category list. Use `{category}` in `request.url` and map `count_path` and `total_path` to the
+per-category and board-wide counts in each response when the site publishes them. Use
+`categories.values` when a visible category has a separate name in the feed's URL.
+Map a JSON string field with
+`{json: field_name, path: '[*].Address'}` to read its decoded data.
+`categories.supplement_requests` can supply extra public filters to try when the categories
+return fewer unique requisitions than the board total.
+
+Set `partial: true` on a browser or cards config when its public listing only covers part of the
+company's board. Such a result can add and update jobs while skipping closure of missing jobs.
+
+For public controls that change pages without a distinct URL, use `paging.next_click` with a CSS
+selector for the enabled Next button and `paging.item_selector` for the job links or ID cells
+that change when the next page loads. An optional `paging.end_selector` identifies the final
+page. The scraper marks results partial if the next page stalls or pagination stops early.
+`paging.page_size` can select a value offered by the site's own page-size dropdown before paging.
+`paging.page_indicator` can track the selected page in a virtualized list where job rows overlap
+during navigation. Use it with a published total to check completeness.
+For a published count, set `paging.total` with `css` and an optional `attr` or `regex` capture.
+A mismatch leaves the run partial.
+
+For a browser list whose job link is inside an `h2` followed by a metadata paragraph, `list_summary`
+can name the date and location selectors within that paragraph. Set `detail_days` to fetch recent
+descriptions first and keep older postings from the list. A browser config can set
+`minimum_timeout_seconds` for unusually long full-board runs, subject to the scrape ceiling.
+`listing_only_links` can map an employer's listing card using a `url_regex` with a stable ID
+capture and CSS selectors for `title` and `employment_type`.
+
+A cards adapter can include a subsidiary's published JSON listing in `supplemental_embedded`.
+Each source provides its name, ID prefix, listing URL, JSON marker, item and count paths, and
+field mappings. An optional `structured_detail` reads the posting description from the job page.
 
 ## type: table
 For a careers page that is only a server-rendered HTML table (no per-job pages we can read).
@@ -54,6 +94,7 @@ source; nothing is read by position. Optional job-page reads take a description 
 ```yaml
 type: cards
 list_url: https://x.com/careers
+render_list: true                         # optional: render cards supplied by a public JS job page
 card: section#jobs div.job               # one element per job (duplicates by job_id/url are merged)
 skip_title_regex: ^open applications?$  # optional: placeholders that aren't jobs
 fields:                                  # field -> "css" | {css, attr | html: true | own_text: true, regex}
@@ -69,10 +110,12 @@ detail:                                  # optional: fetch each source_url
 date_formats: {posted_date: human|iso}   # omitted: kept raw only (e.g. "3 months ago")
 paging: {url: "https://x.com/careers?page={page}", start: 2}   # optional: more list pages until
 #   one adds no new job ({offset} = (page - 1) * size with `size: N`, e.g. Avature jobOffset)
+# Set paging.next_selector when every nonfinal page has an explicit next-page control.
 # also: {css, parent_text: true} reads the text next to an icon (the matched element's parent);
 # detail.description_all: true joins every match of detail.description; detail.fields maps
 # field -> spec (same forms as `fields`) read from the job page.
 # Cards with no job_id/source_url are merged only when every field matches.
+# {css: td, label: Job Title} reads the value immediately after that label within the card.
 # {ancestor: 'div.tab-pane', attr: id, map: {deeplearning: Deep Learning}} reads an enclosing
 # element; `map` turns a value into the label the page shows for it (unmapped -> null).
 ```

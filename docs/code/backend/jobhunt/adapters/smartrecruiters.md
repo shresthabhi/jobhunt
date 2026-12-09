@@ -1,15 +1,13 @@
 # `backend/jobhunt/adapters/smartrecruiters.py`
 
 **Source:** [smartrecruiters.py](../../../../../backend/jobhunt/adapters/smartrecruiters.py)
-**In one sentence:** Reads the SmartRecruiters jobs that are reachable from a company's public careers page (not the API, which robots.txt forbids), and always marks the result as partial.
+**In one sentence:** Reads SmartRecruiters public careers pages and checks their pagination against the published counts.
 
 ## What it does
 
-SmartRecruiters is an ATS (applicant tracking system: the software companies use to post jobs). It has a JSON API, but its `robots.txt` (the file where a site says what automated clients may fetch) disallows every crawler except LinkedIn's. This project respects robots.txt, so the adapter does not use the API.
+The adapter opens `careers.smartrecruiters.com/{company}` and follows the same-site HTML requests declared by its pagination controls. Some boards use location pages and a separate Show more control for longer location lists. Others provide a flat job list that ends with an empty page. The separate host `api.smartrecruiters.com` is excluded by its robots.txt.
 
-Instead it loads the public careers page `careers.smartrecruiters.com/{company}`. That page is server-rendered and contains links to some of the company's jobs; the rest sit behind a "show more" button that calls the forbidden API. The adapter collects the links it can see, then opens each job page and reads its schema.org `JobPosting` data (a standard way websites describe a job in machine-readable form; the module docstring says SmartRecruiters uses microdata, and the shared `job_posting` helper tries JSON-LD first, then microdata).
-
-Because the list is never complete, the adapter sets `partial = True`. Storage then never marks a missing job as closed for these companies. The adapter also counts the job totals the page advertises and writes a note such as "12 job links reachable without the API of 40 advertised" to the run report.
+The adapter records the advertised total for grouped boards and verifies the number of unique requisitions in each location. A missing page, count mismatch, or unreadable job detail keeps the result partial so storage preserves unseen jobs.
 
 ## Where it fits
 
@@ -20,15 +18,13 @@ Because the list is never complete, the adapter sets `partial = True`. Storage t
 ## Functions and classes
 
 ### `SmartRecruitersAdapter`
-- `name = "smartrecruiters"`; class attribute `partial = True`.
-- **`__init__()`:** sets `last_note = None`.
+- `name = "smartrecruiters"`.
+- **`__init__()`:** initializes `last_note` and `partial` for the run.
 - **`can_handle(company)`:** platform `"SmartRecruiters"` and a `board_token`.
+- **`async _listing(company, client)`:** follows the public list and group pages, deduplicates by requisition ID, and records the count and coverage in `last_note`.
 - **`async fetch_jobs(company, client) -> list[RawJob]`:**
-  - GET the careers page as HTML; non-200 raises `AdapterError`.
-  - Find all unique links matching `https://jobs.smartrecruiters.com/{token}/{digits}...` in the raw HTML.
-  - Sum the numbers in elements `.js-more-text`, `.opening-jobs-count` and `h3` whose whole text is "N job(s)", as the advertised total.
-  - Set `last_note`.
-  - For each link, GET the job page (`detail=True`); skip it silently if not 200. Extract the `JobPosting` dict. `source_id` = the first number after the token in the URL.
+  - Read the listing and fetch structured `JobPosting` data from each detail page.
+  - Defer detail requests after a throttling response and mark the run partial.
   - Returns `RawJob(listing=posting dict, page_html=page)`.
 - **`normalize(raw, company) -> Job`:** see mapping below.
 
@@ -45,6 +41,5 @@ Because the list is never complete, the adapter sets `partial = True`. Storage t
 
 ## Gotchas and limits
 
-- Jobs behind "show more" are never fetched. This is deliberate (robots.txt).
-- Because `partial` is always true, jobs that really closed are not marked closed automatically for these companies.
-- The advertised count depends on the page's current markup; if the markup changes, the note just omits the "of N advertised" part.
+- Location totals count a requisition in each location where the board lists it. The scraper checks each location and saves a single record per requisition.
+- Flat boards may publish no count. The adapter then verifies the empty response after the last page.

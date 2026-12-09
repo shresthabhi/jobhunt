@@ -140,6 +140,8 @@ async def run_company(
         row.update(status="NO_ADAPTER", jobs_returned=None, error=c.error)
         return row
     adapter = type(proto)()  # fresh instance: per-company notes, no shared state
+    if minimum_timeout := getattr(adapter, "minimum_timeout_seconds", None):
+        timeout_s = min(max(timeout_s, minimum_timeout(ref)), COMPANY_TIMEOUT_S)
     t0 = time.monotonic()
     try:
         try:

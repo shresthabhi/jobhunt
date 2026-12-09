@@ -1,0 +1,11 @@
+type: cards
+source_platform: Blowhorn Careers
+evidence: Blowhorn's careers homepage renders featured vacancies with titles and locations.
+list_url: https://blowhorn.com/careers
+render_list: true
+partial: true
+card: 'div.rounded-lg.cursor-pointer:has(p.font-medium):has(p.font-normal + p.font-normal)'
+min_jobs: 1
+fields:
+  role_title: p.font-medium
+  location: 'p.font-normal + p.font-normal'

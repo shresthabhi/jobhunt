@@ -1,0 +1,9 @@
+type: cards
+evidence: Chalo exposes the job title, city and team in each public job block.
+list_url: https://chalo.com/jobs
+card: div.job-block[data-city]
+min_jobs: 1
+fields:
+  role_title: h4
+  location: {attr: data-city}
+  department: 'h6:not(.font--grey)'

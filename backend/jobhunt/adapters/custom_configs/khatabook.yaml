@@ -1,0 +1,26 @@
+type: json
+source_platform: TurboHire
+evidence: The public department and Bengaluru filters together match the recruiter endpoint's total.
+categories:
+  url: https://khatabook.com/hiring/
+  selector: .category-item-bar[id]
+  attribute: id
+  total_path: data.Total
+  count_path: data.FilteredCount
+  supplement_requests:
+    - url: 'https://khatabook.com/hiring/recruiter/list?city=bengaluru'
+request:
+  url: 'https://khatabook.com/hiring/recruiter/list?category={category}'
+items_path: data.Jobs
+fields:
+  job_id: JobId
+  role_title: JobTitle
+  department: Department
+  location: {json: Location, path: '[*].Address'}
+  experience_min: Experience.MinExp
+  experience_max: Experience.MaxExp
+  employment_type: JobType
+  posted_date: PublishedDate
+  description_html: [JobDescription, RolesAndResponsibilities, Eligibility]
+  source_url: ApplyUrl
+  apply_url: ApplyUrl

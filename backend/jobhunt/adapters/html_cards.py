@@ -11,8 +11,9 @@ from __future__ import annotations
 
 import re
 from typing import Any
-from urllib.parse import urljoin
+from urllib.parse import quote, urljoin
 
+import httpx
 from selectolax.lexbor import LexborHTMLParser as HTMLParser
 from selectolax.lexbor import LexborNode
 
@@ -32,9 +33,11 @@ from jobhunt.adapters.base import (
     parse_location,
     unescape_html,
 )  # fmt: skip
-from jobhunt.adapters.custom_json import load_config
+from jobhunt.adapters.custom_json import CustomJsonAdapter, as_text, get_path, load_config
+from jobhunt.adapters.generic_browser import GenericBrowserAdapter, listing_total
+from jobhunt.adapters.schema_org import job_posting
 from jobhunt.crawl import progress
-from jobhunt.crawl.polite import PoliteClient
+from jobhunt.crawl.polite import PoliteClient, RobotsDisallowed
 
 _TEXT_FIELDS = ("job_id", "role_title", "department", "location", "workplace_type",
                 "employment_type", "experience", "posted_date")  # fmt: skip
@@ -55,6 +58,8 @@ def _pick(card: LexborNode, spec: Any, base: str) -> str | None:
         return "\n".join(p for p in parts if p) or None
     if isinstance(spec, str):
         spec = {"css": spec}
+    if label := spec.get("label"):
+        return _labelled(card, spec["css"], label)
     if anc := spec.get("ancestor"):  # an enclosing element (e.g. the department tab a card sits in)
         node = card.parent
         while node is not None and not (
@@ -86,7 +91,7 @@ def _pick(card: LexborNode, spec: Any, base: str) -> str | None:
     return val
 
 
-def _labelled(tree: HTMLParser, label_css: str, label: str) -> str | None:
+def _labelled(tree: HTMLParser | LexborNode, label_css: str, label: str) -> str | None:
     """The value element right after the element whose whole text is `label`."""
     for n in tree.css(label_css):
         if _norm(n.text()) == label:
@@ -112,18 +117,23 @@ class HtmlCardsAdapter:
 
     async def fetch_jobs(self, company: CompanyRef, client: PoliteClient) -> list[RawJob]:
         cfg = load_config(company.slug, "cards")
-        self.partial = False
         if cfg is None:
             raise AdapterError(f"no custom_configs/{company.slug}.yaml")
+        self.partial = bool(cfg.get("partial"))
         url = cfg["list_url"]
         fields = cfg.get("fields") or {}
         rows: dict[str, dict] = {}
         n_cards = 0
+        total = None
+        paging = cfg.get("paging") or {}
 
         def add_cards(text: str, page_url: str) -> int:
             """Parse one list page into `rows`; return how many new jobs it added."""
-            nonlocal n_cards
-            cards = HTMLParser(text).css(cfg["card"])
+            nonlocal n_cards, total
+            tree = HTMLParser(text)
+            if paging.get("total") and not rows:
+                total = listing_total(tree, paging["total"])
+            cards = tree.css(cfg["card"])
             n_cards += len(cards)
             before = len(rows)
             for card in cards:
@@ -139,27 +149,56 @@ class HtmlCardsAdapter:
                 rows.setdefault(key, row)
             return len(rows) - before
 
-        r = await client.get_html(url)
-        if r.status_code != 200:
-            raise AdapterError(f"HTTP {r.status_code} from {url}")
-        add_cards(r.text, url)
-        pages = 1
-        paging = cfg.get("paging") or {}
-        if paging.get("url") and rows:
+        async def list_page(page_url: str) -> tuple[str, str]:
+            if cfg.get("render_list"):
+                final_url, html = await GenericBrowserAdapter()._render(client, page_url)
+                return html, final_url
+            response = await client.get_html(page_url)
+            if response.status_code != 200:
+                raise AdapterError(f"HTTP {response.status_code} from {page_url}")
+            return response.text, page_url
+
+        stopped = None
+        if paging.get("next_click"):
+            pages, stopped = await GenericBrowserAdapter()._click_through(
+                client, url, paging, lambda page_url, html: add_cards(html, page_url)
+            )
+            self.partial |= stopped is not None
+        else:
+            try:
+                html, page_url = await list_page(url)
+                add_cards(html, page_url)
+                pages = 1
+            except (AdapterError, RobotsDisallowed, httpx.TransportError) as exc:
+                if not cfg.get("supplemental_embedded"):
+                    raise
+                self.partial = True
+                stopped = str(exc)
+                pages = 0
+        if not paging.get("next_click") and paging.get("url") and rows:
             # next list pages until one adds no new jobs (no cap; PAGE_GUARD stops a site that
             # keeps serving pages forever)
             size = int(paging.get("size", 0) or 0)
+            next_selector = paging.get("next_selector")
             for n in range(int(paging.get("start", 2)), PAGE_GUARD + 1):
-                page_url = paging["url"].format(page=n, offset=(n - 1) * size)
-                rp = await client.get_html(page_url)
-                if rp.status_code != 200:
+                if next_selector and not HTMLParser(html).css_first(next_selector):
+                    break
+                next_url = paging["url"].format(page=n, offset=(n - 1) * size)
+                try:
+                    html, page_url = await list_page(next_url)
+                except AdapterError:
                     self.partial = True
                     break
                 pages += 1
-                if add_cards(rp.text, page_url) == 0:
+                if add_cards(html, page_url) == 0:
+                    if next_selector:
+                        self.partial = True
                     break
-        if not rows and cfg.get("min_jobs", 0) > 0:
-            raise AdapterError(f"no cards matched {cfg['card']!r} on {url}")
+            else:
+                self.partial = True
+        if paging.get("total") and total != len(rows):
+            self.partial = True
+            stopped = stopped or "listing count did not reconcile"
         if det := cfg.get("detail"):
             for i, row in enumerate(rows.values(), 1):
                 if not row.get("source_url"):
@@ -181,7 +220,51 @@ class HtmlCardsAdapter:
         self.last_note = (
             f"{len(rows)} jobs from {n_cards} cards matching {cfg['card']!r} on {url}"
             + (f" (+{pages - 1} more list pages)" if pages > 1 else "")
+            + (f"; {total} advertised" if total is not None else "")
+            + (f"; pagination stopped: {stopped}" if stopped else "")
         )
+        for source in cfg.get("supplemental_embedded", []):
+            name = source["name"]
+            added = []
+            try:
+                payload = await CustomJsonAdapter()._embedded(client, source, {})
+                items = get_path(payload, source["items_path"])
+                count = as_text(get_path(payload, source["total_path"]))
+                if not isinstance(items, list) or not count or not count.isdecimal():
+                    raise AdapterError("unexpected listing data")
+                for item in items:
+                    row = {k: as_text(get_path(item, v)) for k, v in source["fields"].items()}
+                    if (template := source.get("url_template")) and row.get("job_id"):
+                        row["source_url"] = template.format(id=quote(row["job_id"], safe=""))
+                    if not (row.get("job_id") and row.get("role_title") and row.get("source_url")):
+                        continue
+                    jid = f"{source['id_prefix']}{row['job_id']}"
+                    row["job_id"] = jid
+                    row["source_url"] = urljoin(source["url"], row["source_url"])
+                    row["_posted_date_format"] = source.get("posted_date_format")
+                    if jid not in rows:
+                        rows[jid] = row
+                        added.append(row)
+                self.partial |= len(added) != int(count)
+                self.last_note += f"; {name}: {len(added)}/{count} advertised"
+            except (AdapterError, RobotsDisallowed, httpx.TransportError, ValueError) as exc:
+                self.partial = True
+                self.last_note += f"; {name} unavailable: {exc}"
+            if source.get("structured_detail"):
+                for row in added:
+                    try:
+                        detail_page = await client.get_html(
+                            row["source_url"], detail=True, retry_on_throttle=False
+                        )
+                    except (RobotsDisallowed, httpx.TransportError):
+                        continue
+                    if detail_page.status_code in (429, 503):
+                        break
+                    if detail_page.status_code == 200:
+                        posting = job_posting(detail_page.text) or {}
+                        row["_description_html"] = posting.get("description")
+        if not rows and cfg.get("min_jobs", 0) > 0:
+            raise AdapterError(f"no jobs collected on {url}: {self.last_note}")
         return [RawJob(source_id=row.get("job_id"), source_url=row.get("source_url") or url,
                        listing=row) for row in rows.values()]  # fmt: skip
 
@@ -199,7 +282,7 @@ class HtmlCardsAdapter:
             exp_raw, lo, hi = parse_experience(f"{exp} experience")
             exp_raw = exp_raw or exp
         posted_raw = row.get("posted_date")
-        fmt = (cfg.get("date_formats") or {}).get("posted_date")
+        fmt = row.get("_posted_date_format") or (cfg.get("date_formats") or {}).get("posted_date")
         # only absolute dates are parsed; "3 months ago" style values are kept raw
         posted = (parse_human_date(posted_raw) if fmt == "human" else parse_date(posted_raw)
                   if fmt == "iso" else None) if posted_raw else None  # fmt: skip

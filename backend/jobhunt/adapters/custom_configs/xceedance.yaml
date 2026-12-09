@@ -1,0 +1,20 @@
+type: json
+source_platform: Xceedance Careers
+evidence: The public search page embeds the complete list of job summaries and their official detail slugs.
+embedded:
+  url: https://www.xceedance.com/career/current-opportunities
+  marker: '"jobs":'
+  next_rsc: true
+items_path: $
+fields:
+  job_id: id
+  role_title: title
+  department: 'terms.domain[*].label'
+  location: 'terms.location[*].label'
+  employment_type: 'terms.employeeType[*].label'
+  workplace_type: 'terms.jobType[*].label'
+  posted_date: publishedAt
+  description_text: summary
+templates:
+  source_url: 'https://www.xceedance.com/career/current-opportunities/{slug}'
+  apply_url: 'https://www.xceedance.com/career/current-opportunities/{slug}'

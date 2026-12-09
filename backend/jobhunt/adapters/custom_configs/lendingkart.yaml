@@ -1,0 +1,17 @@
+type: cards
+evidence: The company-owned WordPress archive includes full job descriptions and stable application IDs.
+list_url: https://www.lendingkart.com/job/
+card: .job-loop-item
+min_jobs: 1
+paging: {url: 'https://www.lendingkart.com/job/page/{page}', start: 2}
+default_country: India
+default_country_reason: The official employer archive lists Lendingkart's domestic vacancies.
+fields:
+  job_id: {css: 'a[href*="/careers/jobDetails/"]', attr: href, regex: '/jobDetails/([a-z0-9]+)'}
+  role_title: h2.elementor-heading-title
+  department: .elementor-element-193b77d8 .elementor-icon-list-text
+  location: .elementor-element-533deed1 li:nth-child(2) .elementor-icon-list-text
+  experience: .elementor-element-533deed1 li:nth-child(3) .elementor-icon-list-text
+  posted_date: .elementor-post-info__item--type-date
+  description_html: {css: '.job-details .elementor-widget-theme-post-content', html: true}
+  apply_url: {css: 'a[href*="/careers/jobDetails/"]', attr: href}

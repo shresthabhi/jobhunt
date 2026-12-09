@@ -1,0 +1,14 @@
+type: cards
+evidence: FANUC India publishes role cards with location and an individual description link.
+list_url: https://www.fanucindia.com/career/explore-opportunities
+card: '.w-dyn-item:has(a[href^="/explore-opportunities/"])'
+min_jobs: 1
+default_country: India
+default_country_reason: This board is FANUC India's domestic job listings.
+fields:
+  role_title: .headiii
+  department: .category-para
+  location: .location-para
+  source_url: {css: 'a[href^="/explore-opportunities/"]', attr: href}
+detail:
+  description: .w-richtext

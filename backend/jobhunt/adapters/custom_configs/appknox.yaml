@@ -1,0 +1,14 @@
+type: cards
+evidence: The official careers site lists the title, location, experience and external application link.
+list_url: https://www.appknox.com/careers
+card: .openning-details
+min_jobs: 1
+default_country: India
+default_country_reason: The company page labels its openings Bengaluru (Bangalore).
+fields:
+  job_id: {css: 'a.apply-now', attr: href, regex: '-([A-Za-z0-9]+)$'}
+  role_title: .openning_title
+  location: .job_type
+  experience: .experience
+  employment_type: .time
+  apply_url: {css: 'a.apply-now', attr: href}

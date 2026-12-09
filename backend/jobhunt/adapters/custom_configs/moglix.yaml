@@ -1,0 +1,17 @@
+type: cards
+source_platform: Flexiele
+evidence: The rendered public vacancy grid exposes a stable row ID, job fields, and a count.
+list_url: https://moglix.flexiele.com/careers/moglix/jobs
+card: '.MuiDataGrid-row[data-id]:has(h6)'
+min_jobs: 1
+paging:
+  next_click: 'nav.MuiPagination-root button[aria-label="Go to next page"]:not([disabled])'
+  end_selector: 'nav.MuiPagination-root button[aria-label="Go to next page"][disabled]'
+  page_indicator: 'nav.MuiPagination-root button[aria-current="page"]'
+  item_selector: '.MuiDataGrid-row[data-id] h6'
+  total: {css: '.MuiTablePagination-displayedRows', regex: 'of\s+(\d+)\s*$'}
+fields:
+  job_id: {attr: data-id}
+  role_title: h6
+  location: 'p:has(svg) + p:has(svg)'
+  posted_date: {css: '.MuiTypography-caption', regex: 'Date Posted:\s*(.+)'}

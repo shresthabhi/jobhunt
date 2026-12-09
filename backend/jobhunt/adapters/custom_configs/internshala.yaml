@@ -1,0 +1,10 @@
+type: browser
+evidence: The employer's own careers page lists internships and separate full-time roles linked to Internshala's Notion workspace.
+list_url: https://internshala.com/careers/
+render_list: false
+partial: true
+job_link_regex: '^https://internshala\.com/internship/detail/[^/?#]+-at-internshala\d+/?$'
+listing_only_links:
+  url_regex: '^https://app\.notion\.com/p/internshala/[^/?#]+-([a-f0-9]{32})/?$'
+  title: div.h-11-semi-bold
+  employment_type: 'img[alt="type"] + div'

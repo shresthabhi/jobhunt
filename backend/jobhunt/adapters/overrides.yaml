@@ -1,5 +1,131 @@
 # Manual, evidence-backed corrections applied on top of discovery results.
 # Each entry must say why. Keys are exact company names.
+
+Waaree Energies:
+  platform: Zoho Recruit
+  board_token: waaree.zohorecruit.com
+  careers_url: https://waaree.zohorecruit.com/jobs/careers
+  evidence: Waaree's branded Zoho careers page publishes vacancies and readable detail pages.
+
+Grab:
+  platform: SmartRecruiters
+  board_token: Grab
+  careers_url: https://careers.smartrecruiters.com/Grab
+  evidence: Grab's branded public board exposes job counts and pagination by location.
+TraceLink:
+  platform: Greenhouse
+  board_token: tracelinkinc
+  careers_url: https://job-boards.greenhouse.io/tracelinkinc
+  evidence: The branded public Greenhouse feed returned TraceLink requisitions including Pune jobs.
+Expedia Group:
+  platform: Workday
+  board_token: expedia.wd108.myworkdayjobs.com|expedia|search
+  careers_url: https://expedia.wd108.myworkdayjobs.com/search
+  evidence: The employer's Workday board published a country-filtered list of 12 India jobs.
+
+Happiest Minds Technologies:
+  platform: SmartRecruiters
+  board_token: HappiestMindsTechnologies1
+  careers_url: https://careers.smartrecruiters.com/HappiestMindsTechnologies1
+  evidence: The SmartRecruiters board and public feed list five employer-branded India openings.
+
+Autodesk:
+  platform: Workday
+  board_token: autodesk.wd1.myworkdayjobs.com|autodesk|Ext
+  careers_url: https://autodesk.wd1.myworkdayjobs.com/Ext
+  evidence: The public Workday board and India-filtered listing returned successfully on 2026-12-01.
+Xoriant:
+  platform: Phenom
+  careers_url: https://careers.xoriant.com/in/en/xoriant-jobs
+  api_endpoint: https://careers.xoriant.com/in/en/xoriant-jobs
+  evidence: The Xoriant-specific search returned two distinct India pages without sibling brands on 2026-12-01.
+
+FIS:
+  platform: Phenom
+  careers_url: https://careers.fisglobal.com/us/en/search-results
+  evidence: The branded Phenom search returned a working India facet and India jobs on 2026-12-01.
+Philips:
+  platform: Phenom
+  careers_url: https://www.careers.philips.com/in/en/search-results
+  evidence: The branded Phenom India search returned job listings with the India facet on 2026-12-01.
+
+Agoda:
+  platform: Greenhouse
+  board_token: agoda
+  careers_url: https://job-boards.greenhouse.io/agoda
+  evidence: The public Greenhouse list returned Gurugram jobs with descriptions on 2026-12-01.
+American Express:
+  platform: Oracle HCM
+  board_token: egug.fa.us2.oraclecloud.com|CX_1
+  careers_url: https://careers.americanexpress.com/en/sites/CX_1/jobs?location=India
+  evidence: Oracle's India location facet and a public requisition detail returned data on 2026-12-01.
+Arista Networks:
+  platform: SmartRecruiters
+  board_token: AristaNetworks
+  careers_url: https://careers.smartrecruiters.com/AristaNetworks
+  evidence: >-
+    The public board exposes requisition links and flat pagination through its final empty page.
+Sopra Steria:
+  platform: SmartRecruiters
+  board_token: SopraSteria1
+  careers_url: https://careers.smartrecruiters.com/SopraSteria1/soprasteria-in
+  evidence: The dedicated India board publishes location counts and public pagination controls.
+Tietoevry:
+  platform: SmartRecruiters
+  board_token: Tieto2
+  careers_url: https://careers.smartrecruiters.com/Tieto2
+  evidence: The public Tieto board replaces the generic applicant sign-in link and publishes location counts.
+Citi:
+  platform: Eightfold
+  board_token: citi.eightfold.ai|citi.com
+  careers_url: https://citi.eightfold.ai/careers
+  evidence: >-
+    Discovery stored the bare token citi. The host and domain pair returned two distinct India
+    listing pages and a posting description on 2026-12-01.
+Cummins:
+  platform: Oracle HCM
+  board_token: fa-espx-saasfaprod1.fa.ocs.oraclecloud.com|CX_1
+  careers_url: https://fa-espx-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs
+  evidence: Oracle's India location facet and a public requisition detail returned data on 2026-12-01.
+Eaton:
+  platform: Eightfold
+  board_token: eaton.eightfold.ai|eaton.com
+  careers_url: https://eaton.eightfold.ai/careers?domain=eaton.com
+  evidence: Two distinct India listing pages and one posting description returned data on 2026-12-01.
+Fortinet:
+  platform: Oracle HCM
+  board_token: edel.fa.us2.oraclecloud.com|CX_2001
+  careers_url: https://edel.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/jobs
+  evidence: Oracle's India location facet and a public requisition detail returned data on 2026-12-01.
+GreyOrange:
+  platform: Zwayam
+  board_token: careers.greyorange.com/greyorange
+  careers_url: https://www.greyorange.com/company/careers/
+  evidence: >-
+    The public careers page's jobs link to this Zwayam site. Its public listing returned
+    the same advertised job count as the employer search on 2026-12-01.
+L&T Technology Services:
+  platform: SenseHQ
+  careers_url: https://ltts.sensehq.com/careers/jobs?department=LTTS+India
+  evidence: The public LTTS India job list exposes paginated job data in the page on 2026-12-01.
+Park+:
+  platform: Custom (JSON API)
+  careers_url: https://parkplus.io/careers
+  evidence: The employer publishes current jobs as embedded JSON on its public careers page.
+ShareChat (Mohalla Tech):
+  platform: Custom (JSON API)
+  careers_url: https://sharechat.com/careers
+  evidence: The employer-linked MyNextHire endpoint returned public requisitions on 2026-12-01.
+Vertiv:
+  platform: Oracle HCM
+  board_token: egup.fa.us2.oraclecloud.com|CX
+  careers_url: https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/jobs
+  evidence: Oracle's India location facet and a public requisition detail returned data on 2026-12-01.
+Zycus:
+  platform: SenseHQ
+  careers_url: https://zycus.sensehq.com/careers/jobs
+  evidence: The public Zycus job list exposes paginated job data in the page on 2026-12-01.
+
 Leena AI:
   platform: Workable
   board_token: leena-ai

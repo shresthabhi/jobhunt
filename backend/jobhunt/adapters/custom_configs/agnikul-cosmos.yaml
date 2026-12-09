@@ -1,0 +1,10 @@
+type: cards
+evidence: The official openings section includes individual cards with a stable element ID, city and employment type.
+list_url: https://www.agnikul.in/careers/
+card: '.e-con.e-child:has(> .e-con > .elementor-widget-heading h2):has(.elementor-widget-icon-box)'
+min_jobs: 1
+fields:
+  job_id: {attr: data-id}
+  role_title: .elementor-widget-heading h2
+  location: '.elementor-widget-icon-box:has(svg [id="Pin"]) .elementor-icon-box-title'
+  employment_type: '.elementor-widget-icon-box:not(:has(svg [id="Pin"])) .elementor-icon-box-title'

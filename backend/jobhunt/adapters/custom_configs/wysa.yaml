@@ -1,0 +1,9 @@
+type: cards
+source_platform: Wysa Careers
+evidence: The employer's Current Openings section links directly to its vacancy documents.
+list_url: https://www.wysa.com/careers
+card: 'a[data-type="document"][href*=".pdf"]'
+min_jobs: 1
+fields:
+  role_title: {own_text: true}
+  source_url: {attr: href}

@@ -1,0 +1,14 @@
+type: cards
+evidence: The India tab publishes four named job groups with locations, qualifications, and responsibilities.
+list_url: https://difacto.com/careers/
+card: 'main [role=tabpanel][data-tab-index="1"] > .e-con > .e-con:has(> .elementor-widget-heading h3)'
+min_jobs: 1
+default_country: India
+default_country_reason: These job cards are published in the employer's India tab.
+fields:
+  job_id: {attr: data-id}
+  role_title: .elementor-widget-heading h3
+  location:
+    - '.elementor-icon-list-item:nth-child(1):has(svg.e-fas-map-marker-alt) .elementor-icon-list-text'
+    - '.elementor-icon-list-item:nth-child(2):has(svg.e-fas-map-marker-alt) .elementor-icon-list-text'
+  description_html: {css: .elementor-widget-text-editor, html: true}

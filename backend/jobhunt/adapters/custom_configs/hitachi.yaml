@@ -1,0 +1,9 @@
+type: browser
+evidence: The employer's Group Company filter selects HITACHI INDIA PVT LTD and publishes its India job count.
+list_url: 'https://careers.hitachi.com/jobs/page/1?filter%5Bcountry%5D%5B0%5D=India&filter%5Bbrand%5D%5B0%5D=HITACHI%20INDIA%20PVT%20LTD'
+render_list: false
+job_link_regex: '^https://careers\.hitachi\.com/[^/?#]+/job/[^/?#]+/?$'
+paging:
+  url: 'https://careers.hitachi.com/jobs/page/{page}?filter%5Bcountry%5D%5B0%5D=India&filter%5Bbrand%5D%5B0%5D=HITACHI%20INDIA%20PVT%20LTD'
+  next_selector: 'a.page-link-next[aria-disabled="false"]'
+  total: {css: '#hitachi-india-pvt-ltd-count-0'}

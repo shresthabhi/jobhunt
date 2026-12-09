@@ -1,0 +1,21 @@
+type: json
+evidence: The official search returns the 140 subsidiary filter for Mercedes-Benz Research and Development India.
+request:
+  url: https://jobs.api.mercedes-benz.com/search?data=%7B%22LanguageCode%22%3A%22EN%22%2C%22SearchParameters%22%3A%7B%22FirstItem%22%3A{offset}%2C%22CountItem%22%3A20%2C%22Sort%22%3A%5B%7B%22Criterion%22%3A%22PublicationStartDate%22%2C%22Direction%22%3A%22DESC%22%7D%5D%2C%22MatchedObjectDescriptor%22%3A%5B%22ID%22%2C%22PositionID%22%2C%22PositionTitle%22%2C%22PositionURI%22%2C%22ParentOrganizationName%22%2C%22PositionLocation.CityName%22%2C%22PositionLocation.DisplayName%22%2C%22PositionLocation.CountryCode%22%2C%22PublicationStartDate%22%2C%22PositionFormattedDescription.Content%22%2C%22PositionSchedule.Name%22%2C%22JobCategory.Name%22%2C%22ApplyURI%22%5D%7D%2C%22SearchCriteria%22%3A%5B%7B%22CriterionName%22%3A%22ParentOrganization%22%2C%22CriterionValue%22%3A%5B%22140%22%5D%7D%5D%7D
+pagination:
+  kind: offset
+  start: 1
+  size: 20
+  total_path: SearchResult.SearchResultCountAll
+  count_id_path: MatchedObjectDescriptor.ID
+items_path: SearchResult.SearchResultItems
+fields:
+  job_id: MatchedObjectDescriptor.PositionID
+  role_title: MatchedObjectDescriptor.PositionTitle
+  location: ['MatchedObjectDescriptor.PositionLocation[0].CityName', 'MatchedObjectDescriptor.PositionLocation[0].CountryCode']
+  department: MatchedObjectDescriptor.JobCategory[0].Name
+  employment_type: MatchedObjectDescriptor.PositionSchedule[0].Name
+  posted_date: MatchedObjectDescriptor.PublicationStartDate
+  description_html: MatchedObjectDescriptor.PositionFormattedDescription[0].Content
+  source_url: MatchedObjectDescriptor.PositionURI
+  apply_url: MatchedObjectDescriptor.ApplyURI[0]

@@ -121,8 +121,8 @@ every company and writes `data/discovery/adapter_coverage.csv` (+ the Companies 
 | lever | `api.lever.co/v0/postings/{token}?mode=json` (paged) | posted = `createdAt` |
 | ashby | `api.ashbyhq.com/posting-api/job-board/{token}` | structured compensation when published |
 | workable | widget list + `api/v2/accounts/{slug}/jobs/{shortcode}` | numeric widget ids resolved via canonical link |
-| smartrecruiters | public `careers.smartrecruiters.com/{id}` pages + job-page microdata | API is robots-disallowed; only jobs linked without the API are reachable |
-| workday | CXS `POST .../jobs` + per-job detail | country filter via facets; 3 s/request (shared host) |
+| smartrecruiters | public `careers.smartrecruiters.com/{id}` pagination + job-page structured data | compares each location with its published total |
+| workday | CXS `POST .../jobs` + per-job detail | country facets, seven-day detail window, 3 s/request across tenants |
 | keka | `{t}.keka.com/careers/api/jobs/default/active` | only `/careers` is robots-allowed |
 | kula | Next.js data on `careers.kula.ai/{slug}` | `/api/` robots-disallowed |
 | zoho_recruit | hidden JSON on `/jobs/{portal}` + detail pages | JSON API robots-disallowed |
@@ -134,11 +134,26 @@ every company and writes `data/discovery/adapter_coverage.csv` (+ the Companies 
 | custom_json | per-company `custom_configs/{slug}.yaml` (`type: json`) | explicit field mapping, see README_configs.md |
 | generic_browser | per-company `custom_configs/{slug}.yaml` (`type: browser`) | only pages with schema.org JobPosting or reviewed selectors |
 
-Data rules every adapter follows: `null` when a field isn't in the source; `posted_date` only from a
-field meaning posted/published (never created/updated, never "3 days ago"); ambiguous numeric dates
-left null; salary only when stated and shown; experience from structured fields or an explicit
-"N years … experience" phrase. `config.yaml` → `scrape.countries` limits platforms that can filter
-server-side (default India). Manual, evidence-backed corrections live in `adapters/overrides.yaml`.
+Adapters use a published or posted date for `posted_date`. Workday also supports relative posting
+labels such as "Posted 3 Days Ago" by anchoring them to the listing response date. Fields with
+unknown values are left null. Salary is recorded when stated and shown, and experience comes from
+structured fields or an explicit "N years … experience" phrase. `config.yaml` → `scrape.countries`
+limits supported boards to the configured countries (default India). Manual, evidence-backed
+corrections live in `adapters/overrides.yaml`.
+
+### Workday jobs posted in the last seven days
+
+```bash
+make scrape ARGS="--adapter workday --exact --company BrowserStack --company Adobe --company Ciena --concurrency 1"
+curl 'http://localhost:8427/jobs?platform=Workday&posted_within_days=7'
+```
+
+In the Jobs UI, select **Workday** and set **Posted within (days)** to **7**.
+`scrape.workday_detail_days` defaults to 7 in the repo config and controls which missing
+descriptions the scraper fetches, including on a company's first run. The scraper pages through
+the country's listings to track which jobs are still open. If a detail request is throttled, it
+saves the listings and leaves the remaining details for a later run. Set the detail window to
+`null` to use the previous first-run and catch-up policy.
 
 Tests: every adapter replays a recorded real response from `backend/tests/fixtures/<adapter>/`
 (no network). Record / rebuild:
@@ -191,7 +206,7 @@ New and closed jobs:
 - Every job first seen in a run gets a `new_job_events` row and a line in
   `data/scrape/new_jobs/run_{id}.csv`.
 - Jobs that disappear are set `is_active = false` (never deleted), but only when that company's fetch
-  succeeded, was complete (adapter not partial, e.g. SmartRecruiters is always partial), and didn't
+  succeeded, was complete according to the adapter, and didn't
   collapse to under half of the previously active jobs. Otherwise closing is skipped and the reason
   is logged in the coverage note.
 - A job that reappears is reactivated.

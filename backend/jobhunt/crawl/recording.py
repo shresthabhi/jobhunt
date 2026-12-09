@@ -30,7 +30,16 @@ class RecordingClient:
         self.robots = inner.robots
 
     async def request(
-        self, method, url, *, json_body=None, form=None, headers=None, use_cache=True, detail=False
+        self,
+        method,
+        url,
+        *,
+        json_body=None,
+        form=None,
+        headers=None,
+        use_cache=True,
+        detail=False,
+        retry_on_throttle=True,
     ):
         r = await self.inner.request(
             method,
@@ -40,6 +49,7 @@ class RecordingClient:
             headers=headers,
             use_cache=use_cache,
             detail=detail,
+            retry_on_throttle=retry_on_throttle,
         )
         k = _key(method, url, json_body, (headers or {}).get("Accept", ""), form)
         (self.dir / f"{k}.json").write_text(json.dumps(r.__dict__ | {"from_cache": False}))
@@ -60,6 +70,9 @@ class RecordingClient:
     async def post(self, url, **kw):
         return await self.request("POST", url, **kw)
 
+    def discard_cached_post(self, url: str, body: dict) -> None:
+        self.inner.discard_cached_post(url, body)
+
     def save_rendered(self, url: str, final_url: str, html: str) -> None:
         """Browser-rendered pages (Playwright) are recorded too, so tests can replay them."""
         k = _key("RENDER", url, None, "")
@@ -76,7 +89,16 @@ class ReplayClient:
         self.missed: list[str] = []
 
     async def request(
-        self, method, url, *, json_body=None, form=None, headers=None, use_cache=True, detail=False
+        self,
+        method,
+        url,
+        *,
+        json_body=None,
+        form=None,
+        headers=None,
+        use_cache=True,
+        detail=False,
+        retry_on_throttle=True,
     ):
         k = _key(method, url, json_body, (headers or {}).get("Accept", ""), form)
         p = self.dir / f"{k}.json"
@@ -98,6 +120,9 @@ class ReplayClient:
 
     async def post(self, url, **kw):
         return await self.request("POST", url, **kw)
+
+    def discard_cached_post(self, url: str, body: dict) -> None:
+        """Recorded fixtures are immutable."""
 
     def rendered(self, url: str) -> tuple[str, str] | None:
         p = self.dir / f"{_key('RENDER', url, None, '')}.json"

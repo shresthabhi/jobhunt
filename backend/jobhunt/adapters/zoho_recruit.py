@@ -137,6 +137,8 @@ class ZohoRecruitAdapter:
 
         out, details = [], 0
         for rec in records:
+            if rec.get("Publish") is False and rec.get("Is_Locked") is True:
+                continue  # Zoho can keep a filled vacancy visible on the public board.
             jid = clean(rec.get("id"))
             if not jid:
                 continue

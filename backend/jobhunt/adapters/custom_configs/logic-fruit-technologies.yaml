@@ -1,0 +1,17 @@
+type: json
+evidence: The employer's rendered current-openings page uses this published-jobs feed and links to each slug.
+request:
+  url: 'https://api.logic-fruit.com/api/jobs?status=published'
+items_path: data
+fields:
+  job_id: id
+  role_title: title
+  department: department
+  location: location
+  workplace_type: workMode
+  employment_type: type
+  experience: experience
+  description_html: [overview, responsibilities, qualifications]
+templates:
+  source_url: 'https://www.logic-fruit.com/jobs-current-opening/{slug}/'
+  apply_url: 'https://www.logic-fruit.com/jobs-current-opening/{slug}/'

@@ -1,0 +1,16 @@
+type: json
+evidence: The first-party careers site calls this listing endpoint. POST with an empty JSON object returned the full list on 2026-12-01.
+request:
+  method: POST
+  url: https://www.urbanclap.com/api/v2/platform-gateway/getAllJobs
+  json: {}
+items_path: jobs
+fields:
+  job_id: job_id
+  role_title: job_title
+  department: parent_department
+  location: location
+  description_html: job_description
+  experience_in_text: job_description
+  source_url: apply_url
+  apply_url: apply_url

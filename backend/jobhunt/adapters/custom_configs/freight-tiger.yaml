@@ -1,0 +1,18 @@
+type: cards
+evidence: Freight Tiger's current openings link to a job page and show the eligible India offices.
+list_url: https://freighttiger.com/careers/
+card: 'a[href^="/careers/"]:has(h3.t-h5-flat)'
+min_jobs: 1
+default_country: India
+default_country_reason: The career cards list Indian offices for their vacancies.
+fields:
+  role_title: h3
+  department: .t-cap-sm
+  workplace_type: {css: 'p.t-body-flat', regex: '^([^·]+)·'}
+  employment_type: {css: 'p.t-body-flat', regex: '^[^·]+·\s*([^·]+)·'}
+  location: {css: 'p.t-body-flat', regex: '^[^·]+·[^·]+·\s*(.+)$'}
+  source_url: {attr: href}
+detail:
+  description: 'main section:has(h2.t-h3)'
+  fields:
+    apply_url: {css: 'main a[href^="mailto:"]', attr: href}

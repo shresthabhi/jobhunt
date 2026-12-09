@@ -1,0 +1,18 @@
+type: cards
+source_platform: ValueLabs Careers
+evidence: The rendered candidate portal publishes requisition IDs and an explicit result count.
+list_url: https://careers.valuelabs.com/career-listing
+card: 'tr.mat-row:has(.mat-column-rrf_id)'
+min_jobs: 1
+paging:
+  next_click: 'button.mat-paginator-navigation-next:not([disabled])'
+  end_selector: 'button.mat-paginator-navigation-next[disabled]'
+  item_selector: 'tr.mat-row .mat-column-rrf_id'
+  total: {css: '.mat-paginator-range-label', regex: 'of\s+(\d+)\s*$'}
+fields:
+  job_id: .mat-column-rrf_id
+  role_title: .title_heading
+  location: .mat-column-location
+  experience: .mat-column-min_experience
+  posted_date: .title_date
+date_formats: {posted_date: human}

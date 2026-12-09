@@ -42,8 +42,9 @@ class RawJob(BaseModel):
     page_html: str | None = None  # for HTML-scraped postings
     attachments: list[str] = Field(default_factory=list)  # URLs of linked JD files
     # True when only the list entry was read (no detail): storage then leaves an existing
-    # row's fields and files as they are and only marks it seen
+    # row's detail fields intact
     listing_only: bool = False
+    listing_posted_date: date | None = None  # date derived from the listing at fetch time
 
 
 class Job(BaseModel):
@@ -231,6 +232,7 @@ INDIAN_CITIES = {
     "kochi", "cochin", "thiruvananthapuram", "trivandrum", "coimbatore", "indore", "chandigarh",
     "mohali", "nagpur", "vadodara", "surat", "lucknow", "bhubaneswar", "visakhapatnam", "mysuru",
     "mysore", "mangaluru", "mangalore", "thane", "goa", "bhopal", "patna", "ranchi", "guwahati",
+    "gandhinagar", "manesar", "pollachi",
 }  # fmt: skip
 
 
@@ -287,6 +289,8 @@ def parse_location(raw: str | None, workplace: str | None = None) -> Location:
             loc.country = loc.country or "India"
         elif low in COUNTRIES and loc.country is None:
             loc.country = COUNTRIES[low]
+        elif loc.country is None and re.fullmatch(r"(pan|all)[- ]?india", low):
+            loc.country = "India"
         elif low in INDIAN_STATES and loc.state is None:
             loc.state = p.title() if p.islower() or p.isupper() else p
             loc.country = loc.country or "India"

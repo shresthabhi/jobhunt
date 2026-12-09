@@ -1,0 +1,16 @@
+type: json
+source_platform: WordPress
+evidence: The public WordPress job records include linked team and location terms through _embed.
+request:
+  url: 'https://www.crestdata.ai/wp-json/wp/v2/job_career?per_page=100&_embed&page={page}'
+pagination: {kind: page, start: 1, size: 100}
+items_path: '$'
+fields:
+  job_id: id
+  role_title: title.rendered
+  department: '_embedded.wp:term[0][*].name'
+  location: '_embedded.wp:term[1][*].name'
+  posted_date: date
+  description_html: content.rendered
+  source_url: link
+  apply_url: link

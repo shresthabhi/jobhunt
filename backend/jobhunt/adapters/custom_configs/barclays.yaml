@@ -1,0 +1,15 @@
+type: cards
+evidence: The employer's India location search publishes requisition IDs and distinct numbered pages.
+list_url: https://search.jobs.barclays/location/india-jobs/13015/1269750/2/1
+card: '#search-results-list .list-item--card:has(a[data-job-id])'
+min_jobs: 1
+paging:
+  url: 'https://search.jobs.barclays/location/india-jobs/13015/1269750/2/{page}'
+  next_selector: '#search-results .pagination a.next[href]:not(.disabled)'
+fields:
+  job_id: {css: 'a[data-job-id]', attr: data-job-id}
+  role_title: a[data-job-id]
+  location: .job-location
+  posted_date: .job-date span
+  source_url: {css: 'a[data-job-id]', attr: href}
+  apply_url: {css: 'a[data-job-id]', attr: href}

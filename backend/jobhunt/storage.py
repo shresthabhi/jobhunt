@@ -115,12 +115,17 @@ def _write_files(folder: Path, job: Job, raw: RawJob, row: JobRow) -> None:
 
 
 def _touch_job_json(data_dir: Path, row: JobRow) -> None:
-    """Update last_seen_at / is_active in an existing job.json without rewriting the rest."""
+    """Refresh tracking fields and any filled-in posting date in the existing job.json."""
     path = data_dir / row.files_dir / "job.json" if row.files_dir else None
     if path is None or not path.exists():
         return
     doc = json.loads(path.read_text())
-    doc.update(last_seen_at=row.last_seen_at.isoformat(timespec="seconds"), is_active=True)
+    doc.update(
+        last_seen_at=row.last_seen_at.isoformat(timespec="seconds"),
+        is_active=True,
+        posted_date=row.posted_date.isoformat() if row.posted_date else None,
+        posted_date_raw=row.posted_date_raw,
+    )
     doc.pop("closed_detected_at", None)
     path.write_text(json.dumps(doc, indent=1, ensure_ascii=False))
 
@@ -172,8 +177,21 @@ def persist_company(
                     res.reactivated += 1
                     touched.append(row)  # reopened: downstream consumers must hear about it
                 if raw.listing_only:
-                    # no detail this run: keep the stored version, just mark it seen
-                    res.unchanged += 1
+                    # Keep stored detail fields. A listing can supply a previously missing date.
+                    if row.posted_date is None and raw.listing_posted_date is not None:
+                        row.posted_date = raw.listing_posted_date
+                        row.posted_date_raw = job.posted_date_raw
+                        saved = Job(
+                            job_id=row.job_id,
+                            company_name=row.company_name,
+                            **{f: getattr(row, f) for f in SOURCE_FIELDS},
+                        )
+                        row.content_hash = content_hash(saved)
+                        res.updated += 1
+                        if row.is_active:
+                            touched.append(row)
+                    else:
+                        res.unchanged += 1
                     row.last_seen_at = now
                     row.is_active = True
                     _touch_job_json(data_dir, row)

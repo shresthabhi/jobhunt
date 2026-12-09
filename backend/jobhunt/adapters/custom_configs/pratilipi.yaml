@@ -1,0 +1,15 @@
+type: cards
+source_platform: TalentzQ
+evidence: Pratilipi's branded TalentzQ board displays the public vacancies and their count.
+list_url: https://pratilipi.talentzq.io/careers
+card: '.mud-card:has(p.fw-bold.mr-3.pl-1)'
+min_jobs: 1
+paging:
+  next_click: 'button.mud-button-filled-primary.mr-3:not([disabled])'
+  end_selector: 'button.mud-button-filled-primary.mr-3[disabled]'
+  item_selector: '.mud-card p.fw-bold.mr-3.pl-1'
+  total: {css: 'button.career-mobile-view-button .mud-button-label', regex: '(\d+) open jobs'}
+fields:
+  role_title: p.fw-bold.mr-3.pl-1
+  location: 'p.mud-text-secondary'
+  employment_type: {css: 'p.mud-text-secondary + p.mud-text-secondary', regex: '\|\s*(.+)'}

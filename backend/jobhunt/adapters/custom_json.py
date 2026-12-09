@@ -13,7 +13,9 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote, urljoin
 
+import httpx
 import yaml
+from selectolax.lexbor import LexborHTMLParser
 
 from jobhunt.adapters.base import (
     AdapterError,
@@ -32,7 +34,7 @@ from jobhunt.adapters.base import (
     parse_salary_text,
 )  # fmt: skip
 from jobhunt.crawl import progress
-from jobhunt.crawl.polite import PoliteClient
+from jobhunt.crawl.polite import PoliteClient, RobotsDisallowed
 
 CONFIG_DIR = Path(__file__).parent / "custom_configs"
 PAGE_GUARD = 1000
@@ -105,6 +107,8 @@ def parse_with(fmt: str | None, value: Any):
 
 def _fill(template: Any, values: dict) -> Any:
     if isinstance(template, str):
+        if (match := re.fullmatch(r"\{(\w+)\}", template)) and match[1] in values:
+            return values[match[1]]
         return re.sub(r"\{(\w+)\}", lambda m: str(values.get(m[1], m[0])), template)
     if isinstance(template, dict):
         return {k: _fill(v, values) for k, v in template.items()}
@@ -138,14 +142,15 @@ class CustomJsonAdapter:
             "POST", url, form=_fill(req.get("form") or {}, values), headers=headers or None
         )
 
-    async def _embedded(self, client: PoliteClient, emb: dict) -> Any:
+    async def _embedded(self, client: PoliteClient, emb: dict, values: dict) -> Any:
         """JSON embedded in a server-rendered page: the value right after `marker`.
 
         next_rsc: the page is a Next.js app-router page whose data sits in escaped
         self.__next_f.push([1,"..."]) string chunks; decode and join them first."""
-        page = await client.get_html(emb["url"])
+        url = _fill(emb["url"], values)
+        page = await client.get_html(url)
         if page.status_code != 200:
-            raise AdapterError(f"HTTP {page.status_code} from {emb['url']}")
+            raise AdapterError(f"HTTP {page.status_code} from {url}")
         text = page.text
         if emb.get("unescape") == "angular_state":  # Angular TransferState: &q; = ", &a; = & ...
             for k, v in (("&q;", '"'), ("&s;", "'"), ("&l;", "<"), ("&g;", ">"), ("&a;", "&")):
@@ -155,12 +160,85 @@ class CustomJsonAdapter:
             text = "".join(json.loads(c) for c in chunks)
         i = text.find(emb["marker"])
         if i < 0:
-            raise AdapterError(f"marker {emb['marker']!r} not found on {emb['url']}")
+            raise AdapterError(f"marker {emb['marker']!r} not found on {url}")
         try:
             value, _ = json.JSONDecoder().raw_decode(text, i + len(emb["marker"]))
         except json.JSONDecodeError as e:
-            raise AdapterError(f"embedded JSON after {emb['marker']!r} did not parse") from e
+            raise AdapterError(
+                f"embedded JSON after {emb['marker']!r} did not parse on {url}"
+            ) from e
         return value
+
+    async def _category_jobs(self, client: PoliteClient, cfg: dict) -> list[RawJob]:
+        """Read each public category and reconcile the unique jobs to the board total."""
+        source = cfg["categories"]
+        page = await client.get_html(source["url"])
+        if page.status_code != 200:
+            raise AdapterError(f"HTTP {page.status_code} from {page.url}")
+        nodes = LexborHTMLParser(page.text).css(source["selector"])
+        categories = dict.fromkeys(
+            category for node in nodes if (category := node.attributes.get(source["attribute"]))
+        )
+        if not categories:
+            raise AdapterError(f"no job categories found on {page.url}")
+        jobs: dict[str, RawJob] = {}
+        totals = set()
+        self.partial = False
+
+        async def collect(request: dict, values: dict, *, require_count: bool) -> None:
+            r = await self._request(client, request, values)
+            if r.status_code != 200:
+                raise AdapterError(f"HTTP {r.status_code} from {r.url}")
+            data = r.json()
+            batch = get_path(data, cfg["items_path"])
+            total = get_path(data, source.get("total_path"))
+            count = get_path(data, source.get("count_path"))
+            if batch is None and count == 0:
+                batch = []
+            if not isinstance(batch, list) or (
+                source.get("total_path") and not isinstance(total, int)
+            ):
+                raise AdapterError(f"unexpected job category payload from {r.url}")
+            if total is not None:
+                totals.add(total)
+            if require_count and source.get("count_path") and count != len(batch):
+                self.partial = True
+            for item in batch:
+                jid = as_text(get_path(item, cfg["fields"]["job_id"]))
+                if not jid:
+                    raise AdapterError(f"missing requisition ID from {r.url}")
+                jobs.setdefault(jid, RawJob(source_id=jid, source_url=None, listing=item))
+
+        for category in categories:
+            value = (source.get("values") or {}).get(category, category)
+            await collect(cfg["request"], {"category": quote(value, safe="")}, require_count=True)
+        supplement_error = None
+        for request in source.get("supplement_requests", []):
+            if len(totals) != 1 or len(jobs) >= next(iter(totals)):
+                break
+            # A supplemental filter can cap its page. The board total still has to reconcile.
+            try:
+                await collect(request, {}, require_count=False)
+            except (AdapterError, RobotsDisallowed, httpx.TransportError, ValueError) as exc:
+                supplement_error = str(exc)
+                break
+        self.partial |= bool(source.get("total_path") and totals != {len(jobs)})
+        self.last_note = f"{len(jobs)} jobs across {len(categories)} categories"
+        if source.get("total_path"):
+            self.last_note += (
+                f" (incomplete listing, source totals {sorted(totals)})"
+                if self.partial
+                else f" ({len(jobs)} advertised)"
+            )
+        if supplement_error:
+            self.last_note += f"; supplemental listing failed: {supplement_error}"
+        if selection := cfg.get("item_filter"):
+            return [
+                job
+                for job in jobs.values()
+                if get_path(job.listing, selection["path"]) == selection["equals"]
+            ]
+        return list(jobs.values())
 
     async def _details(self, client: PoliteClient, det: dict, items: list[dict]) -> None:
         """Per-job detail request (e.g. the full description): the response's `item_path` value is
@@ -189,19 +267,9 @@ class CustomJsonAdapter:
         cfg = load_config(company.slug, "json")
         if cfg is None:
             raise AdapterError(f"no custom_configs/{company.slug}.yaml")
-        if emb := cfg.get("embedded"):  # no API: jobs are embedded in the page itself
-            data = await self._embedded(client, emb)
-            batch = get_path(data, cfg["items_path"]) if cfg["items_path"] != "$" else data
-            if not isinstance(batch, list):
-                raise AdapterError(f"items_path {cfg['items_path']!r} is not a list")
-            self.partial = False
-            self.last_note = f"{len(batch)} items embedded in {emb['url']}"
-            id_key = (cfg.get("fields") or {}).get("job_id")
-            return [
-                RawJob(source_id=as_text(get_path(it, id_key)) if id_key else None,
-                       source_url=None, listing=it)
-                for it in batch
-            ]  # fmt: skip
+        if cfg.get("categories"):
+            return await self._category_jobs(client, cfg)
+        emb = cfg.get("embedded")
         values: dict[str, Any] = {}
         if pre := cfg.get("prefetch"):
             page = await client.get_html(pre["url"])
@@ -213,20 +281,38 @@ class CustomJsonAdapter:
         kind = pag.get("kind")
         size = int(pag.get("size", 0) or 0)
         start = int(pag.get("start", 1 if kind == "page" else 0))
+        total_path = pag.get("total_path")
+        count_id_path = pag.get("count_id_path")
         max_pages = PAGE_GUARD  # stops on an empty page / total; guard against endless paging
         items: list[dict] = []
         total = None
+        id_key = (cfg.get("fields") or {}).get("job_id")
+        id_rx = re.compile(cfg["job_id_regex"]) if cfg.get("job_id_regex") else None
+
+        def job_id(item: dict) -> str | None:
+            jid = as_text(get_path(item, id_key))
+            if jid and id_rx:
+                match = id_rx.search(jid)
+                return match[1] if match else None
+            return jid
+
+        seen_ids: set[str] = set()
+        counted_ids: set[str] = set()
+        collected = 0
         self.partial = bool(kind)  # cleared below once paging ends on a natural stop
         for i in range(max_pages if kind else 1):
             values["page"] = start + i
             values["offset"] = start + i * size
-            r = await self._request(client, cfg["request"], values)
-            if r.status_code != 200:
-                raise AdapterError(f"HTTP {r.status_code} from {cfg['request']['url']}")
-            try:
-                data = r.json()
-            except json.JSONDecodeError as e:
-                raise AdapterError(f"non-JSON response from {cfg['request']['url']}") from e
+            if emb:
+                data = await self._embedded(client, emb, values)
+            else:
+                r = await self._request(client, cfg["request"], values)
+                if r.status_code != 200:
+                    raise AdapterError(f"HTTP {r.status_code} from {r.url}")
+                try:
+                    data = r.json()
+                except json.JSONDecodeError as e:
+                    raise AdapterError(f"non-JSON response from {r.url}") from e
             batch = get_path(data, cfg["items_path"]) if cfg["items_path"] != "$" else data
             if isinstance(batch, dict) and cfg.get("items_are_dict_values"):
                 key = cfg.get("group_items_key")  # e.g. {"Sales": {"jobs": [...]}}
@@ -236,33 +322,47 @@ class CustomJsonAdapter:
                 batch = [x for v in groups for x in (v if isinstance(v, list) else [v]) if x]
             if not isinstance(batch, list):
                 raise AdapterError(f"items_path {cfg['items_path']!r} is not a list")
-            items += batch
-            if pag.get("total_path"):
-                total = get_path(data, pag["total_path"])
-            if not kind or not batch or (size and len(batch) < size):
+            if total_path:
+                reported = get_path(data, total_path)
+                if reported is not None:
+                    total = max(total or 0, int(reported))
+            before = collected
+            for item in batch:
+                if count_id_path:
+                    count_id = as_text(get_path(item, count_id_path))
+                    if not count_id:
+                        raise AdapterError(f"missing source record ID at {count_id_path!r}")
+                    counted_ids.add(count_id)
+                jid = job_id(item) if kind else None
+                if jid and jid in seen_ids:
+                    continue
+                if jid:
+                    seen_ids.add(jid)
+                items.append(item)
+            collected = len(counted_ids) if count_id_path else len(items)
+            if not kind or (total is not None and collected >= total):
                 self.partial = False
                 break
-            if total is not None and len(items) >= int(total):
-                self.partial = False
+            if not batch or (size and len(batch) < size):
+                self.partial = bool(total_path)
+                break
+            if collected == before:  # listing repeated the previous page
                 break
         self.detail_failed = 0
+        if selection := cfg.get("item_filter"):
+            items = [
+                item for item in items if get_path(item, selection["path"]) == selection["equals"]
+            ]
         if det := cfg.get("detail"):
             await self._details(client, det, items)
         self.last_note = (
             f"{len(items)} items"
-            + (f" (API total {total})" if total is not None else "")
+            + (f" from {collected} source records" if count_id_path or selection else "")
+            + (f" (source total {total})" if total is not None else "")
+            + (", incomplete listing" if self.partial else "")
             + (f"; {self.detail_failed} detail requests failed" if self.detail_failed else "")
         )
-        id_key = (cfg.get("fields") or {}).get("job_id")
-        id_rx = re.compile(cfg["job_id_regex"]) if cfg.get("job_id_regex") else None
-        out = []
-        for it in items:
-            jid = as_text(get_path(it, id_key)) if id_key else None
-            if jid and id_rx:  # e.g. pull the stable numeric id out of a URL with tracking params
-                m = id_rx.search(jid)
-                jid = m[1] if m else None
-            out.append(RawJob(source_id=jid, source_url=None, listing=it))
-        return out
+        return [RawJob(source_id=job_id(item), source_url=None, listing=item) for item in items]
 
     def normalize(self, raw: RawJob, company: CompanyRef) -> Job:
         cfg = load_config(company.slug, "json") or {}
@@ -271,7 +371,14 @@ class CustomJsonAdapter:
         it = raw.listing
 
         def g(key: str) -> Any:
-            return get_path(it, f.get(key))
+            spec = f.get(key)
+            if isinstance(spec, dict):
+                encoded = get_path(it, spec["json"])
+                try:
+                    return get_path(json.loads(encoded), spec["path"]) if encoded else None
+                except (TypeError, ValueError):
+                    return None
+            return get_path(it, spec)
 
         base = cfg.get("base_url") or company.careers_url or ""
         tmpl = cfg.get("templates") or {}

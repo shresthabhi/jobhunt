@@ -1,0 +1,16 @@
+type: cards
+evidence: Brillio's careers board lists requisitions, locations, summaries, and explicit next-page links.
+list_url: https://careers.brillio.com/job-listing/
+card: '.job-listing__item:has(a.btn-cta)'
+min_jobs: 1
+paging:
+  url: 'https://careers.brillio.com/job-listing/?paged={page}'
+  next_selector: a.next.page-numbers
+fields:
+  job_id: {css: a.btn-cta, attr: href, regex: '[?&]job-id=(\d+)'}
+  role_title: h4.title
+  location: p.location
+  department: .info-pills
+  description_html: {css: p.description, own_text: true}
+  source_url: {css: a.btn-cta, attr: href}
+  apply_url: {css: a.btn-cta, attr: href}

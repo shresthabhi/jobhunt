@@ -1,0 +1,12 @@
+type: cards
+source_platform: Nitor Infotech Careers
+evidence: The official openings page supplies individual posting sections with full descriptions.
+list_url: https://careers.nitorinfotech.com/opening
+card: '.sec-part[id]:has(.job-title)'
+min_jobs: 1
+fields:
+  job_id: {attr: id}
+  role_title: .job-title
+  location: .job-location span
+  experience: .job-experience span
+  description_html: {css: 'input[id="desc-text"]', attr: value}

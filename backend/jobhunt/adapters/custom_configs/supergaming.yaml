@@ -1,0 +1,5 @@
+type: browser
+evidence: SuperGaming's branded GoHire board links to posting pages with JobPosting data.
+list_url: https://jobs.gohire.io/supergaming-zikxnf8m
+render_list: false
+job_link_regex: '^https://jobs\.gohire\.io/supergaming-zikxnf8m/[^/?#]+-\d+/?$'

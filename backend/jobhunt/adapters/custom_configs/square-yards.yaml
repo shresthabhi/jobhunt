@@ -1,0 +1,25 @@
+type: json
+source_platform: Square Yards Careers
+evidence: Each department tab loads a public feed with requisition IDs and descriptions.
+categories:
+  url: https://www.squareyards.com/career
+  selector: '.departmentTabs button[data-name]'
+  attribute: data-name
+  values:
+    CR: Customer_Relations
+    HR: Human_Resources
+    Interior Company: Interior_Company
+request:
+  url: 'https://www.squareyards.com/career/{category}'
+items_path: data
+item_filter: {path: status, equals: Open}
+fields:
+  job_id: id
+  role_title: positionName
+  department: department
+  location: location
+  experience_in_text: remarks
+  description_html: description
+templates:
+  source_url: 'https://www.squareyards.com/career_form/{id}'
+  apply_url: 'https://www.squareyards.com/career_form/{id}'

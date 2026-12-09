@@ -1,0 +1,18 @@
+type: json
+evidence: The public openings page loads all published jobs through this form-encoded request.
+request:
+  method: POST
+  url: https://www.vvdntech.com/newsroom/careers_and_jobs/get_jobs
+  form: {job_type: all}
+items_path: data
+fields:
+  job_id: job_id
+  role_title: title
+  department: job_category
+  location: job_location
+  experience_min: experience_min
+  experience_max: experience_max
+  description_html: [description, responsibilities, other_skill]
+templates:
+  source_url: https://www.vvdntech.com/careers/new-openings
+  apply_url: 'https://www.vvdntech.com/careers/lateral-registration?job_id={job_id}'

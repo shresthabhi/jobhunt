@@ -1,0 +1,14 @@
+type: cards
+source_platform: HROne
+evidence: Genesys's public HROne portal lists vacancies with stable job codes and preferred locations.
+list_url: https://hr-1.in/d42b7f
+render_list: true
+card: '.content-box:has(.cls-jobtitle .chip-new)'
+min_jobs: 1
+fields:
+  job_id: .cls-jobtitle .chip-new
+  role_title: {css: .cls-jobtitle, own_text: true}
+  department: {css: .cls-lbl, label: Job function}
+  experience: {css: .cls-lbl, label: 'Experience(years)'}
+  workplace_type: {css: .cls-lbl, label: Preferred work mode}
+  location: {css: .cls-lbl, label: Job location}

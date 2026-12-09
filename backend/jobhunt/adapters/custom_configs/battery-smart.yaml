@@ -1,0 +1,6 @@
+type: browser
+partial: true
+evidence: Battery Smart's branded Hirezapp page publishes opening links with structured detail pages.
+list_url: https://www.hirezapp.com/careers/battery_smart
+render_list: false
+job_link_regex: '^https://www\.hirezapp\.com/jobs/job_[A-Za-z0-9]+_\d+/apply(?:\?[^#]*)?$'

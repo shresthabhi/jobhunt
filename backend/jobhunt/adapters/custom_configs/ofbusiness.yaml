@@ -1,0 +1,10 @@
+type: browser
+partial: true
+evidence: The public category page links to official OfBusiness group postings.
+list_url: https://www.ofbcareers.com/categories
+render_list: false
+job_link_regex: '^https://www\.ofbcareers\.com/jobs/[^/?#]+/?$'
+selectors:
+  title: main h2.font_3
+  department: '#comp-lyo72lws'
+  description: 'main [data-mesh-id="comp-m0lzpqgbinlineContent-gridContainer"]'

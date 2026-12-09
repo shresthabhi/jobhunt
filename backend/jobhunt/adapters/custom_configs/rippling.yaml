@@ -1,0 +1,36 @@
+type: json
+source_platform: Rippling careers
+evidence: Rippling's careers page uses this public search index. Two pages of the India location facets match the
+  advertised count.
+request:
+  method: POST
+  url: https://6fnax3tbef-dsn.algolia.net/1/indexes/*/queries
+  headers:
+    x-algolia-api-key: 416caa4690f002ff6fe4a2097623640b
+    x-algolia-application-id: 6FNAX3TBEF
+  json:
+    requests:
+    - indexName: careers_en-US_production
+      hitsPerPage: 50
+      page: '{page}'
+      query: ''
+      facetFilters:
+      - - locationNames:Bangalore, India
+        - locationNames:India
+        - locationNames:Remote (India)
+items_path: results[0].hits
+pagination:
+  kind: page
+  start: 0
+  size: 50
+  total_path: results[0].nbHits
+  count_id_path: objectID
+fields:
+  job_id: jobId
+  role_title: name
+  department: departmentName
+  location: locationNames
+  source_url: url
+  apply_url: url
+default_country: India
+default_country_reason: The public search is scoped to the three published India location facet values.

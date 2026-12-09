@@ -1,0 +1,11 @@
+type: cards
+evidence: The Jobs of the day section publishes dated vacancies with requisition links and cities.
+list_url: https://www.esds.co.in/careers/
+card: 'div[onclick*="/career-details/"]:has(.searchJobs_box2)'
+min_jobs: 1
+fields:
+  job_id: {attr: onclick, regex: '/career-details/([A-Za-z0-9]+)'}
+  role_title: .searchJobs_box2 .btnAll a
+  location: .searchJobs_box2 p.m-0
+  source_url: {attr: onclick, regex: "(https://www\\.esds\\.co\\.in/career-details/[A-Za-z0-9]+)"}
+  apply_url: {attr: onclick, regex: "(https://www\\.esds\\.co\\.in/career-details/[A-Za-z0-9]+)"}

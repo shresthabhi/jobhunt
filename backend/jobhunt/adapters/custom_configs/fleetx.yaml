@@ -1,0 +1,12 @@
+type: cards
+evidence: Fleetx publishes separate HTML cards with role, experience, skills and locations inline.
+list_url: https://www.fleetx.ai/careers
+card: 'div:has(> h3.text-fleetx-black)'
+min_jobs: 1
+default_country: India
+default_country_reason: The Fleetx careers cards list Indian cities and states.
+fields:
+  role_title: h3
+  experience: {css: 'p:first-of-type', regex: '^Minimum Exp\.:\s*(.+)'}
+  location: {css: 'p:last-of-type', regex: '^(?:Location:\s*)?(?:HO\s+)?(.+)$'}
+  description_html: {css: 'p:nth-of-type(2)', html: true}

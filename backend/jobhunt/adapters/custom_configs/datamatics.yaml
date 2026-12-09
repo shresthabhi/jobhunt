@@ -1,0 +1,9 @@
+type: cards
+evidence: Employer location tabs publish full jobs as tables with explicit title and location labels.
+list_url: https://www.datamatics.com/human-resources/job-openings
+card: table.be1
+min_jobs: 1
+fields:
+  role_title: {css: td, label: Job Title}
+  location: {css: td, label: Job Location}
+  description_html: {css: 'td[colspan="2"]', html: true}

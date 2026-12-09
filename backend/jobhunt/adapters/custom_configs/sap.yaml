@@ -1,0 +1,9 @@
+type: browser
+evidence: SAP's current APAC careers page links its India search, which publishes a count and distinct result pages.
+list_url: 'https://jobs.sap.com/en/jobs/?orderby=0&pagesize=20&page=1&radius=100&country=India'
+render_list: false
+job_link_regex: '^https://jobs\.sap\.com/en/jobs/\d+/[^/?#]+/?$'
+paging:
+  url: 'https://jobs.sap.com/en/jobs/?orderby=0&pagesize=20&page={page}&radius=100&country=India'
+  next_selector: 'button[aria-label="Next page"]:not([disabled])'
+  total: {css: '[tabindex="-1"].text-lg.font-semibold', regex: '(\d+) jobs? found'}

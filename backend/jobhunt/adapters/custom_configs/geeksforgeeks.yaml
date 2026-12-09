@@ -1,0 +1,19 @@
+type: json
+evidence: The public featured search returns job descriptions and named organizations.
+source_platform: GeeksforGeeks
+request:
+  url: 'https://practiceapi.geeksforgeeks.org/api/vr/jobs/?status=active&page={page}&search_across=geeksforgeeks'
+pagination: {kind: page, start: 1, total_path: count}
+items_path: results
+item_filter: {path: organization.name, equals: GeeksforGeeks}
+fields:
+  job_id: job_id
+  role_title: designation.text
+  location: location
+  workplace_type: location_type
+  employment_type: employment_type
+  experience: experience
+  description_html: description
+templates:
+  source_url: 'https://www.geeksforgeeks.org/jobs/{slug}'
+  apply_url: 'https://www.geeksforgeeks.org/jobs/{slug}'

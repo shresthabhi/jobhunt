@@ -1,0 +1,15 @@
+type: cards
+evidence: The Exide vacancies list provides job metadata and a Naukri application reference for each role.
+list_url: https://careers.exideindustries.com/current-vacancy.aspx
+card: ul.carrer_listblock > li > aside
+min_jobs: 1
+default_country: India
+default_country_reason: Exide Industries publishes its domestic vacancies on this page.
+fields:
+  job_id: {css: 'a[href*="naukri.com/job-listings-"]', attr: href, regex: 'job-listings-(\d+)'}
+  role_title: 'a[href*="naukri.com/job-listings-"]'
+  location: .location
+  department: .market
+  experience: .experience
+  posted_date: .hours
+  apply_url: {css: 'a[href*="naukri.com/job-listings-"]', attr: href}

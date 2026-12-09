@@ -88,6 +88,23 @@ def test_huge_retry_after_is_not_waited_for(tmp_path, monkeypatch):
     assert route.call_count == 1
 
 
+@respx.mock
+def test_detail_can_yield_on_throttle_without_skipping_host_pause(tmp_path, monkeypatch):
+    from jobhunt.crawl import cooldowns
+
+    url = "https://jobs.example.com/api"
+    pauses = []
+    monkeypatch.setattr(cooldowns, "record", lambda url, seconds: pauses.append((url, seconds)))
+    route = respx.get(url).respond(429, headers={"Retry-After": "45"})
+
+    async def go():
+        async with _client(tmp_path, max_retries=1) as c:
+            return await c.get(url, detail=True, retry_on_throttle=False)
+
+    assert asyncio.run(go()).status_code == 429
+    assert route.call_count == 1 and pauses == [(url, 45.0)]
+
+
 # ---------------------------------------------------------------- cache: conditional + detail TTL
 
 

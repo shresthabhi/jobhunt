@@ -8,16 +8,18 @@ the location facet values that name the country (or, for India, a known Indian c
 reject a filter with HTTP 422; then the next variant is tried, and finally no filter, keeping only
 postings whose listing location names a wanted country/city (as the old career_job_monitor did).
 
-No cap on postings or detail requests. Workday tenants share one Cloudflare front end that
-answers bursts with 429: a 429 while paging or fetching details keeps what was collected (marked
-partial, so nothing is closed), and postings without a fetched detail are stored from the listing
-alone (storage keeps any description already saved).
+Page through listings for closure tracking, then fetch missing details within the configured
+posting window. A failed page leaves a partial snapshot. Listing data is kept when a detail
+request fails or is skipped.
 """
 
 from __future__ import annotations
 
 import re
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
+from email.utils import parsedate_to_datetime
+
+import httpx
 
 from jobhunt.adapters.base import (
     INDIAN_CITIES,
@@ -32,18 +34,19 @@ from jobhunt.adapters.base import (
     parse_date,
     parse_location,
 )  # fmt: skip
-from jobhunt.crawl.polite import PoliteClient
+from jobhunt.crawl import cooldowns
+from jobhunt.crawl.polite import CachedResponse, PoliteClient
 from jobhunt.settings import load_user_config
 from jobhunt.util import utcnow
 
 PAGE = 20
-# Detail requests (one per job) are the expensive part. After a company's first successful
-# run, details are fetched only for jobs we don't hold a description for AND that were posted
-# within this window: 7 days if the last successful run was within 7 days, else 30.
+PAGING_RETRY_NOTE = "listing pagination incomplete"
+# Use the previous incremental policy when scrape.workday_detail_days is unset.
 RECENT_DAYS = 7
 CATCH_UP_DAYS = 30
-_POSTED_AGO = re.compile(r"(\d+)\+?\s*days?\s+ago", re.I)
+_POSTED_AGO = re.compile(r"(?:posted )?(\d+)(\+)?\s+days?\s+ago", re.I)
 _REQ_ID = re.compile(r"_([A-Za-z0-9_-]+?)(?:-\d)?$")
+_DETAIL_STOP_STATUSES = {401, 403, 429, 503}
 
 
 def _location_rx(countries: list[str]) -> re.Pattern | None:
@@ -84,14 +87,35 @@ def _req_id(p: dict) -> str | None:
 def _posted_age_days(p: dict) -> int | None:
     """Age from the listing's postedOn ("Posted Today", "Posted 3 Days Ago", "Posted 30+ Days
     Ago"); "30+" counts as 31 so it falls outside a 30-day window. None if not parseable."""
-    text = (p.get("postedOn") or "").lower()
-    if "today" in text:
+    text = (clean(p.get("postedOn")) or "").lower()
+    if text in {"today", "posted today"}:
         return 0
-    if "yesterday" in text:
+    if text in {"yesterday", "posted yesterday"}:
         return 1
-    if m := _POSTED_AGO.search(text):
-        return int(m.group(1)) + (1 if "+" in text else 0)
+    if m := _POSTED_AGO.fullmatch(text):
+        return int(m.group(1)) + bool(m.group(2))
     return None
+
+
+def _listing_date(response: CachedResponse, today: date) -> date:
+    """Anchor relative posting labels to the original response date, including cache hits."""
+    try:
+        return min(parsedate_to_datetime(response.headers.get("date", "")).date(), today)
+    except (TypeError, ValueError, OverflowError):
+        return today
+
+
+def _list_payload(response: CachedResponse) -> dict:
+    payload = response.json()
+    if (
+        not isinstance(payload, dict)
+        or not isinstance(payload.get("total"), int)
+        or payload["total"] < 0
+        or not isinstance(payload.get("jobPostings"), list)
+        or not all(isinstance(posting, dict) for posting in payload["jobPostings"])
+    ):
+        raise ValueError("unexpected Workday listings response")
+    return payload
 
 
 def detail_window(last_success_at: datetime | None, now: datetime) -> int | None:
@@ -178,84 +202,182 @@ class WorkdayAdapter:
     async def fetch_jobs(self, company: CompanyRef, client: PoliteClient) -> list[RawJob]:
         host, tenant, site = company.board_token.split("|")
         base = f"https://{host}/wday/cxs/{tenant}/{site}"
-        countries = (load_user_config().get("scrape") or {}).get("countries") or []
+        config = load_user_config().get("scrape") or {}
+        countries = config.get("countries") or []
+        now = utcnow()
+        today = now.date()
         self.partial = False
+        self.last_note = None
         notes: list[str] = []
 
-        async def page(offset: int, facets: dict):
-            body = {"appliedFacets": facets, "limit": PAGE, "offset": offset, "searchText": ""}
-            return await client.post(f"{base}/jobs", json_body=body)
+        def page_body(offset: int, facets: dict) -> dict:
+            return {"appliedFacets": facets, "limit": PAGE, "offset": offset, "searchText": ""}
+
+        async def page(offset: int, facets: dict, *, use_cache: bool = True):
+            return await client.post(
+                f"{base}/jobs",
+                json_body=page_body(offset, facets),
+                use_cache=use_cache,
+                retry_on_throttle=False,
+            )
 
         r = await page(0, {})
         if r.status_code != 200:
             raise AdapterError(f"HTTP {r.status_code} from POST {base}/jobs")
-        first = r.json()
+        try:
+            first = _list_payload(r)
+        except ValueError as e:
+            raise AdapterError(f"invalid listings response from POST {base}/jobs: {e}") from e
         applied: dict = {}
+        first_response = r
         for cand, note in _facet_candidates(first.get("facets") or [], countries):
             rf = await page(0, cand)
             if rf.status_code == 200:
-                applied, first = cand, rf.json()
+                try:
+                    first = _list_payload(rf)
+                except ValueError as e:
+                    raise AdapterError(
+                        f"invalid filtered response from POST {base}/jobs: {e}"
+                    ) from e
+                applied, first_response = cand, rf
                 notes.append(note)
                 break
-            if rf.status_code == 429:
-                raise AdapterError(f"HTTP 429 from POST {base}/jobs")
+            if rf.status_code not in (400, 422):
+                raise AdapterError(f"HTTP {rf.status_code} from filtered POST {base}/jobs")
             notes.append(f"filter rejected (HTTP {rf.status_code}): {note}")
         local_rx = None if applied else _location_rx(countries)
         if not applied:
             notes.append("no filter; matched listing locations locally" if countries else
                          "no country filter configured")  # fmt: skip
 
-        total = first.get("total") or 0
-        postings = list(first.get("jobPostings") or [])
+        total = first["total"]
+        observed = _listing_date(first_response, today)
+        postings = {}
+
+        def posting_key(posting: dict) -> str | None:
+            return _req_id(posting) or posting.get("externalPath")
+
+        def add_postings(batch: list, listed_on: date) -> int:
+            before = len(postings)
+            for posting in batch:
+                if key := posting_key(posting):
+                    postings.setdefault(key, (posting, listed_on))
+            return len(postings) - before
+
+        add_postings(first["jobPostings"], observed)
+        cached_pages = int(first_response.from_cache)
+        fresh_pages = int(not first_response.from_cache)
         offset = PAGE
+        snapshot_changed = False
+        detail_stop: str | None = None
         while offset < total:
-            rn = await page(offset, applied)
-            if rn.status_code != 200:
-                notes.append(f"stopped paging at {offset}/{total}: HTTP {rn.status_code}")
+            try:
+                rn = await page(offset, applied)
+                if rn.status_code != 200:
+                    raise AdapterError(f"HTTP {rn.status_code}")
+                data = _list_payload(rn)
+                batch = data["jobPostings"]
+                if data["total"] not in (0, total):
+                    snapshot_changed = True
+                    raise AdapterError(f"advertised count changed from {total} to {data['total']}")
+            except (httpx.TransportError, AdapterError, ValueError) as e:
+                detail_stop = f"paging failed: {e}"
+                notes.append(f"stopped paging at {offset}/{total}: {e}")
                 self.partial = True
                 break
-            batch = rn.json().get("jobPostings") or []
-            if not batch:
+            cached_pages += int(rn.from_cache)
+            fresh_pages += int(not rn.from_cache)
+            if not add_postings(batch, _listing_date(rn, today)):
+                notes.append(f"no new requisitions at offset {offset}")
+                detail_stop = "paging returned no new requisitions"
+                self.partial = True
+                snapshot_changed = True
                 break
-            postings += batch
             offset += PAGE
-        if len(postings) < total:
+        if len(postings) != total:
             self.partial = True
+            if offset >= total:
+                snapshot_changed = True
+        if not self.partial and cached_pages and fresh_pages:
+            try:
+                check = await page(0, applied, use_cache=False)
+                if check.status_code != 200:
+                    raise AdapterError(f"HTTP {check.status_code}")
+                latest = _list_payload(check)
+                if latest["total"] != total or list(
+                    map(posting_key, latest["jobPostings"])
+                ) != list(map(posting_key, first["jobPostings"])):
+                    snapshot_changed = True
+                    raise AdapterError("the first page changed during the resume")
+            except (httpx.TransportError, AdapterError, ValueError) as e:
+                self.partial = True
+                detail_stop = f"paging recheck failed: {e}"
+                notes.append(detail_stop)
+                if not snapshot_changed:
+                    # Force the next resume to recheck the first page before trusting the total.
+                    client.discard_cached_post(f"{base}/jobs", page_body(offset - PAGE, applied))
+        if cached_pages:
+            notes.append(f"reused {cached_pages} cached listing pages")
+        if snapshot_changed:
+            # A changing board invalidates all offsets in this listing snapshot.
+            for stale_offset in range(0, max(1, min(total, offset + PAGE)), PAGE):
+                client.discard_cached_post(f"{base}/jobs", page_body(stale_offset, applied))
+        if self.partial:
+            notes.append(PAGING_RETRY_NOTE)
         listed = len(postings)
-        postings = [p for p in postings if _listing_matches(p, local_rx)]
+        matched = [(p, seen) for p, seen in postings.values() if _listing_matches(p, local_rx)]
 
-        window = detail_window(company.last_success_at, utcnow())
+        if detail_stop is None and cooldowns.key(base) in cooldowns.active():
+            detail_stop = "host cooldown"
+        window = config.get("workday_detail_days")
+        if window is None:
+            window = detail_window(company.last_success_at, now)
         notes.append("first run: details for all jobs" if window is None else
-                     f"details only for new jobs posted in the last {window} days")  # fmt: skip
+                     f"details for jobs posted in the last {window} days or with unknown age")  # fmt: skip
         out = []
-        detail_stop: str | None = None
         skipped_known = skipped_old = 0
-        for p in postings:
+        for p, observed in matched:
             path = p.get("externalPath")
+            age = _posted_age_days(p)
+            posted_on = clean(p.get("postedOn"))
+            posted = parse_date(posted_on)
+            if age is not None:
+                if "+" not in (posted_on or ""):
+                    posted = observed - timedelta(days=age)
+                age += (today - observed).days
+            elif posted is not None:
+                age = (today - posted).days
             detail = None
-            if _req_id(p) in company.known_ids:
+            jid = _req_id(p)
+            if jid in company.known_ids:
                 skipped_known += 1
                 path = None
-            elif window is not None and (age := _posted_age_days(p)) is not None and age > window:
+            elif window is not None and age is not None and age > window:
                 skipped_old += 1
                 path = None
             if path and detail_stop is None:
-                d = await client.get(f"{base}{path}", detail=True)
-                if d.status_code == 200:
-                    detail = d.json()
-                elif d.status_code == 429:
-                    detail_stop = "HTTP 429"
+                try:
+                    d = await client.get(f"{base}{path}", detail=True, retry_on_throttle=False)
+                    if d.status_code == 200:
+                        data = d.json()
+                        info = data.get("jobPostingInfo") if isinstance(data, dict) else None
+                        if isinstance(info, dict) and info:
+                            detail = data
+                    elif d.status_code in _DETAIL_STOP_STATUSES:
+                        detail_stop = f"HTTP {d.status_code}"
+                except (httpx.TransportError, ValueError) as e:
+                    detail_stop = f"detail request failed: {e}"
             info = (detail or {}).get("jobPostingInfo") or {}
-            jid = info.get("jobReqId") or _req_id(p)
             url_path = p.get("externalPath")
             out.append(
                 RawJob(
-                    source_id=jid,
+                    source_id=info.get("jobReqId") or jid,
                     source_url=info.get("externalUrl")
                     or (f"https://{host}/{site}{url_path}" if url_path else None),
                     listing=p,
                     detail=detail,
                     listing_only=detail is None,
+                    listing_posted_date=posted,
                 )
             )
         without = sum(1 for x in out if x.detail is None) - skipped_known - skipped_old
@@ -281,8 +403,7 @@ class WorkdayAdapter:
             job_id=raw.source_id,
             company_name=company.name,
             role_title=clean(info.get("title") or p.get("title")),
-            # startDate = the date the posting went live; listing's "Posted N Days Ago" not used
-            posted_date=parse_date(info.get("startDate")),
+            posted_date=parse_date(info.get("startDate")) or raw.listing_posted_date,
             posted_date_raw=info.get("startDate") or p.get("postedOn"),
             closing_date=parse_date(info.get("endDate")),
             closing_date_raw=info.get("endDate"),

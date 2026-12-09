@@ -36,7 +36,7 @@ DOMAIN_DELAYS = {"myworkdayjobs.com": 3.0, "myworkdaysite.com": 3.0}
 # this run (the response is returned as-is and the company is recorded as failed).
 MAX_BACKOFF_S = 300.0
 # Cache headers kept so a stale entry can be revalidated with If-None-Match / If-Modified-Since.
-_KEPT_HEADERS = ("content-type", "etag", "last-modified")
+_KEPT_HEADERS = ("content-type", "date", "etag", "last-modified")
 
 
 def retry_after_seconds(value: str | None, now: datetime | None = None) -> float | None:
@@ -250,10 +250,12 @@ class PoliteClient:
         headers: dict[str, str] | None = None,
         use_cache: bool = True,
         detail: bool = False,
+        retry_on_throttle: bool = True,
     ) -> CachedResponse:
         """`detail=True` marks a per-job detail fetch: its cached copy is reused for
         `detail_ttl` instead of `cache_ttl`. A stale cached copy carrying an ETag or
-        Last-Modified is revalidated; a 304 reuses it without downloading the body again."""
+        Last-Modified is revalidated; a 304 reuses it without downloading the body again.
+        Set `retry_on_throttle=False` to pause the host on 429/503 and return immediately."""
         body = (
             json.dumps(json_body if json_body is not None else form, sort_keys=True)
             if (json_body is not None or form is not None)
@@ -321,7 +323,10 @@ class PoliteClient:
                         wait = 2**attempt
                     if r.status_code in (429, 503):
                         # the whole host is told to slow down, not just this request
-                        self.limiter.throttled(url, min(wait, MAX_BACKOFF_S))
+                        self.limiter.throttled(url, wait)
+                        if not retry_on_throttle:
+                            progress.note(f"HTTP {r.status_code}: host paused; deferring request")
+                            break
                     if asked is not None and asked > MAX_BACKOFF_S:
                         progress.note(
                             f"HTTP {r.status_code}: site asks to wait {asked:.0f}s; "
@@ -392,3 +397,8 @@ class PoliteClient:
 
     async def post(self, url: str, **kw) -> CachedResponse:
         return await self.request("POST", url, **kw)
+
+    def discard_cached_post(self, url: str, body: dict) -> None:
+        """Discard a JSON POST response cached without an explicit Accept header."""
+        key_body = f"{json.dumps(body, sort_keys=True)}|"
+        self._cache_path("POST", url, key_body).unlink(missing_ok=True)

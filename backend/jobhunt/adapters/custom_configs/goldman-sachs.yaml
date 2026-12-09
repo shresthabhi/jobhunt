@@ -1,0 +1,61 @@
+type: json
+source_platform: Goldman Sachs Higher
+evidence: Goldman's India careers page links to Higher and the public country filter returns distinct role pages.
+request:
+  method: POST
+  url: https://api-higher.gs.com/gateway/api/v1/graphql
+  json:
+    operationName: GetRoles
+    variables:
+      searchQueryInput:
+        page: {pageSize: 20, pageNumber: '{page}'}
+        sort: {sortStrategy: RELEVANCE, sortOrder: DESC}
+        filters:
+          - filterCategoryType: LOCATION
+            filters: [{filter: India, subFilters: []}]
+        experiences: [EARLY_CAREER, PROFESSIONAL]
+        searchTerm: ''
+    query: |-
+      query GetRoles($searchQueryInput: RoleSearchQueryInput!) {
+        roleSearch(searchQueryInput: $searchQueryInput) {
+          totalCount
+          items {
+            roleId
+            corporateTitle
+            jobTitle
+            jobFunction
+            locations {
+              primary
+              state
+              country
+              city
+              __typename
+            }
+            status
+            division
+            skills
+            jobType {
+              code
+              description
+              __typename
+            }
+            externalSource {
+              sourceId
+              __typename
+            }
+            __typename
+          }
+          __typename
+        }
+      }
+pagination: {kind: page, start: 0, size: 20, total_path: data.roleSearch.totalCount}
+items_path: data.roleSearch.items
+fields:
+  job_id: roleId
+  role_title: jobTitle
+  department: division
+  location: ['locations[0].city', 'locations[0].state', 'locations[0].country']
+  employment_type: jobType.description
+templates:
+  source_url: 'https://higher.gs.com/roles/{externalSource.sourceId}'
+  apply_url: 'https://higher.gs.com/roles/{externalSource.sourceId}'

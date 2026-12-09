@@ -1,0 +1,13 @@
+type: cards
+evidence: The public board lists each vacancy and links its job description.
+list_url: https://www.banyannation.com/jobs-openings/
+card: .sjb-list-row
+min_jobs: 1
+fields:
+  role_title: .job-info h4
+  source_url: {css: '.job-info a', attr: href}
+  location: .job-location
+  employment_type: .job-type
+  posted_date: .job-date
+detail:
+  description: .job-description

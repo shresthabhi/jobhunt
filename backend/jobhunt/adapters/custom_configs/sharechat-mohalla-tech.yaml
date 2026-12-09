@@ -1,0 +1,17 @@
+type: json
+source_platform: MyNextHire
+evidence: The public MyNextHire listing matches the requisition IDs shown on ShareChat's careers page.
+request:
+  method: POST
+  url: https://sharechat.mynexthire.com/employer/careers/reqlist/get
+  json: {source: careers, code: '', filterByBuId: -1}
+items_path: reqDetailsBOList
+fields:
+  job_id: reqId
+  role_title: reqTitle
+  department: buName
+  location: location
+  experience_min: expMin
+  experience_max: expMax
+  employment_type: employmentType
+  description_html: jdDisplay

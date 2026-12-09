@@ -1,0 +1,16 @@
+type: json
+source_platform: Searce Careers
+evidence: The employer embeds all public postings used by its paginated careers list in the page payload.
+embedded:
+  url: https://www.searce.com/join-us
+  marker: '"initialJobs":'
+  next_rsc: true
+items_path: $
+job_id_regex: '-(\d+)(?:\?|$)'
+fields:
+  job_id: link
+  role_title: title
+  department: department
+  location: location
+  source_url: link
+  apply_url: link

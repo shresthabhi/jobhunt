@@ -1,0 +1,13 @@
+type: json
+evidence: Park+ publishes its open roles in the public Next.js page state.
+embedded:
+  url: https://parkplus.io/careers
+  marker: '<script id="__NEXT_DATA__" type="application/json">'
+items_path: props.pageProps.jobs
+fields:
+  job_id: id
+  role_title: attributes.title
+  department: attributes.department
+  location: attributes.location
+  experience: attributes.experience
+  description_text: attributes.whatYouWillDo

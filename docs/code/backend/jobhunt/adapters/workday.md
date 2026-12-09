@@ -10,9 +10,9 @@ Workday is an ATS (applicant tracking system: the software companies use to post
 Two things make Workday harder than most platforms:
 
 1. **Country filtering is site-specific.** The project only wants jobs in the countries listed in `config.yaml` under `scrape.countries` (for example `["India"]`). Workday lets a caller narrow the list with "facets" (filters such as country or location), but each company configures its facets differently, and some sites reject certain filters with HTTP 422 ("unprocessable request"). The adapter therefore builds a list of candidate filters, tries them best-first, and if all are rejected it fetches everything and filters by the location text itself.
-2. **Detail requests are expensive and rate-limited.** One detail request per job adds up fast, and all Workday sites sit behind one shared Cloudflare front end (a network layer that blocks bursts of traffic) that answers too many requests with HTTP 429 ("too many requests"). So after a company's first successful run, the adapter fetches details only for jobs it does not already hold a description for **and** that were posted recently (the "incremental detail window", explained below).
+2. **Detail requests are expensive and rate-limited.** Workday throttles many requests with HTTP 429. With the repo's `scrape.workday_detail_days: 7`, the adapter fetches missing details for jobs posted up to seven days ago or whose age is unknown. The window applies from the first run.
 
-If Workday starts answering 429 part-way through, the adapter keeps what it already has, marks the run as partial (so no stored jobs get closed by mistake), and stores the remaining jobs from their list entry alone.
+The adapter scans all listing pages and reconciles unique requisitions against the reported total. A failed listing page marks the snapshot partial and stops further requests for that company. The scheduler can retry after the host cooldown and reuse cached pages. A retry that mixes cached and fresh pages checks the first page again before allowing closures. If details are throttled after the listing scan, the adapter saves the complete list with whatever details it already fetched.
 
 ## Where it fits
 
@@ -20,10 +20,10 @@ If Workday starts answering 429 part-way through, the adapter keeps what it alre
 - Called by [scrape.py](../scrape.md) `run_company()`. `workday` is the only member of `scrape.INCREMENTAL_ADAPTERS`, so `run_company` fills two extra `CompanyRef` fields before calling it:
   - `last_success_at`: the `finished_at` time of this company's most recent `OK` row in `company_runs` (excluding the current run).
   - `known_ids`: every `jobs.job_id` for this company whose `description_text` is not null.
-- Reads `scrape.countries` from `config.yaml` via [settings.py](../settings.md) `load_user_config()`.
+- Reads `scrape.countries` and `scrape.workday_detail_days` from `config.yaml` via [settings.py](../settings.md) `load_user_config()`.
 - Uses `PoliteClient` from [crawl/polite.py](../crawl/polite.md) for every request (robots.txt, rate limiting, on-disk cache; detail requests pass `detail=True`, which keeps their cached copy longer).
 - Uses shared types and parsers from [base.py](base.md): `CompanyRef`, `RawJob`, `Job`, `parse_location`, `parse_date`, `INDIAN_CITIES`, etc.
-- Its `partial` flag tells [storage.py](../storage.md) `persist_company()` whether it may close jobs that were not seen. `RawJob.listing_only=True` tells storage to keep a stored job's existing fields and only mark it seen.
+- Its `partial` flag tells [storage.py](../storage.md) `persist_company()` whether it may close jobs that were not seen. `RawJob.listing_only=True` tells storage to preserve existing details and fill in the posting date if it is missing.
 - `last_note` is saved by scrape into `companies.last_note` (shown in reports and the admin console).
 
 ## Functions and classes
@@ -53,7 +53,7 @@ If Workday starts answering 429 part-way through, the adapter keeps what it alre
 - **Returns:** `None` if the text has none of these shapes.
 
 ### `detail_window(last_success_at, now) -> int | None`
-- **What it does:** Decides how many days back to fetch details for.
+- **What it does:** Decides how many days back to fetch details for if `scrape.workday_detail_days` is null or omitted.
 - **Returns:**
   - `None` if the company has never had a successful run: fetch details for every job (subject to `known_ids`, see Gotchas).
   - `7` if the last successful run finished within the last 7 days.
@@ -84,15 +84,14 @@ Step by step:
 2. **Unfiltered first page.** `POST {base}/jobs` with `{"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": ""}`. Any non-200 here raises `AdapterError` (the company fails).
 3. **Try filters.** For each candidate from `_facet_candidates`, request page 0 again with that filter:
    - 200: use it, stop trying.
-   - 429: raise `AdapterError` (Workday is throttling; the whole company is retried another time).
-   - anything else (typically 422): note "filter rejected" and try the next candidate.
+   - 400 or 422: note "filter rejected" and try the next candidate.
+   - Other errors fail the company and leave its existing jobs available.
 4. **Fallback.** If no filter was accepted, page through all jobs unfiltered and keep only listings that pass `_listing_matches` (location text check). If no countries are configured, nothing is filtered.
-5. **Page through the list.** Requests offset 20, 40, ... until `total` is reached or a page comes back empty. If a page returns non-200 (for example 429), paging stops, the note records where, and `partial = True`. `partial` is also set if fewer postings than `total` were collected.
-6. **Decide which jobs get a detail request** (the incremental detail window):
+5. **Page through the list.** Request offsets 20, 40, and so on using the first page's total. Workday results can mix newer and older listings on the same page. A failed page stops paging and detail fetches. A count mismatch or a changed first page during a resumed listing keeps the result partial.
+6. **Decide which jobs get a detail request.** Use `scrape.workday_detail_days` when it is configured. Otherwise use `detail_window`.
    - If the job's `_req_id` is in `company.known_ids` (a description is already stored): skip, counted as "already stored".
-   - Else if a window applies (`detail_window` is 7 or 30) and the listing's age (`_posted_age_days`) is known and greater than the window: skip, counted as "older than N days".
-   - Otherwise fetch `GET {base}{externalPath}` (with `detail=True`). A 429 sets a stop flag: no further detail requests are made in this run, but the loop continues so every remaining job is still returned from its listing.
-   - Jobs whose age cannot be parsed are fetched (not skipped).
+   - If the listing's age is known and exceeds the detail window, count it as "older than N days".
+   - Fetch details for the other listings using `GET {base}{externalPath}` with `detail=True`. On 401, 403, 429 or 503, keep the remaining listings and stop requesting details.
 7. **Build `RawJob`s.** `source_id` = detail `jobReqId`, else `_req_id`. `source_url` = detail `externalUrl`, else `https://{host}/{site}{externalPath}`. `listing_only=True` whenever no detail was obtained.
 8. **Write `last_note`**, e.g. `"country facet ['locationCountry']; details only for new jobs posted in the last 7 days; 412 jobs listed, 412 fetched, 412 kept; details skipped: 400 already stored, 3 older than 7 days"`, plus a count of jobs left without details and why.
 
@@ -114,7 +113,7 @@ Maps one posting to the shared `Job` shape (see Data in and out).
 |---|---|
 | `job_id` | `info.jobReqId`, else `_req_id(p)` |
 | `role_title` | `info.title`, else `p.title` |
-| `posted_date` | `info.startDate` (the date the posting went live). The listing's "Posted N Days Ago" is **not** turned into a date. |
+| `posted_date` | `info.startDate`, or a date derived from the listing's exact age and the original HTTP response date |
 | `posted_date_raw` | `info.startDate`, else `p.postedOn` (e.g. "Posted 30+ Days Ago") |
 | `closing_date` / `_raw` | `info.endDate` |
 | `location_raw` | `info.location` and `info.additionalLocations` joined with "; ", else `p.locationsText` |
@@ -127,15 +126,12 @@ Maps one posting to the shared `Job` shape (see Data in and out).
 
 Left null: `department`, `team`, salary fields. Experience is not mapped here; the shared `finalize_job` in [base.py](base.md) may extract it from the title or description text.
 
-For a listing-only job (no detail), only `job_id`, title, `posted_date_raw` (the "Posted ..." text), `location_raw`, `employment_type` and URLs are filled. For a job already in the database, storage ignores these and keeps the stored copy; for a brand-new job outside the window, this thinner record is what gets stored.
+Listing-only jobs can appear in `GET /jobs?platform=Workday&posted_within_days=7` when the listing provides an exact age. Labels such as "Posted 30+ Days Ago" leave the date unknown unless details provide it.
 
 ## Gotchas and limits
 
-- **No caps** on postings or detail requests; paging ends only when `total` is reached or a page is empty.
-- **The detail window only applies after a successful run.** Before the first `OK` run, `detail_window` returns `None` and the note says "first run: details for all jobs". However, the `known_ids` skip is applied regardless, so if descriptions are already stored (for example from an earlier failed or partial run), those jobs are skipped even on a "first run".
-- **Known jobs are never re-fetched.** Once a description is stored, later edits to it on Workday are not picked up by this adapter (by design, to save requests).
-- **New but old jobs get thin records.** A job first seen when it is already older than the window (for example "Posted 30+ Days Ago" after a 7-day gap) is stored without description or posted date.
-- **429 behaviour differs by stage:** during filter selection it fails the company; during paging it marks the run partial and keeps what was collected; during details it stops further detail requests but keeps every listing.
+- Known job descriptions are reused across runs. A listing can supply a missing posted date during a later run.
+- Older open jobs can be stored with just listing fields. The API's posting-date filter controls which of those jobs appear in a results view.
 - **422 on a filter** is expected on some boards; the next variant is tried, ending with the unfiltered local match.
 - The local fallback keeps "N Locations" listings it cannot place, so a few out-of-country jobs can slip through in that mode.
 - The docstring mentions the behaviour matches "the old career_job_monitor" (a predecessor project); there is no code dependency on it.

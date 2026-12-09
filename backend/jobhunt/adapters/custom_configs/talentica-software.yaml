@@ -1,0 +1,15 @@
+type: cards
+evidence: The employer lists live job detail pages and states that all team members work from its offices in India.
+list_url: https://www.talentica.com/job-openings/
+card: '.job-card:has(a[href*="/jobdescription/"])'
+min_jobs: 1
+default_country: India
+default_country_reason: The company's careers FAQ states that all its team members work from offices in India.
+fields:
+  job_id: {css: a.anchor-absolute, attr: href, regex: '/jobdescription/([^/]+)/?$'}
+  role_title: h6.title
+  experience: {css: p, regex: '^Experience:\s*(.+)$'}
+  source_url: {css: a.anchor-absolute, attr: href}
+  apply_url: {css: a.anchor-absolute, attr: href}
+detail:
+  description: section.job-single

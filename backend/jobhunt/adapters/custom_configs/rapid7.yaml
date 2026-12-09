@@ -1,0 +1,19 @@
+type: cards
+evidence: The public India results list publishes a total and stable requisition IDs.
+list_url: 'https://careers.rapid7.com/jobs/search?page=1&country_codes%5B%5D=IN&query='
+card: tr[data-job-url]
+min_jobs: 1
+paging:
+  url: 'https://careers.rapid7.com/jobs/search?page={page}&country_codes%5B%5D=IN&query='
+  start: 2
+  next_selector: 'a.page-link[rel="next"]'
+  total: {css: '.table-counts b', regex: '(\d+)\s*$'}
+fields:
+  job_id: td.job-search-results-requisition-identifiers
+  role_title: td.job-search-results-title a
+  department: td.job-search-results-department li
+  location: td.job-search-results-location li
+  workplace_type: td.job-search-results-workplace-types
+  source_url: {attr: data-job-url}
+detail:
+  description: div.job-description

@@ -1,0 +1,16 @@
+type: json
+evidence: The career-page API accepts the public India location filter and the careers page links jobs by slug.
+request:
+  method: POST
+  url: https://bitwiseglobal.com/api/careers
+  json: {locationGroup: india}
+items_path: jobs
+fields:
+  job_id: id
+  role_title: title
+  location: location
+  employment_type: jobType
+  experience: experience
+templates:
+  source_url: 'https://bitwiseglobal.com/company/careers/{slug}'
+  apply_url: 'https://bitwiseglobal.com/company/careers/{slug}'

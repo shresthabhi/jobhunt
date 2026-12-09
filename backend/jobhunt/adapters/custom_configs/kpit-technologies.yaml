@@ -1,0 +1,14 @@
+type: cards
+evidence: KPIT's show-all page lists its open jobs and links each requisition to its Talentojo application.
+list_url: 'https://www.kpit.com/job-listing/?show_all=1'
+card: '.search_job_box:has(a.talentojo-button)'
+min_jobs: 1
+fields:
+  job_id: {css: a.talentojo-button, attr: href, regex: '/(\d+)$'}
+  role_title: h3
+  location: .job-loaction
+  employment_type: .job-time
+  experience: {css: .job-exp, regex: '^Exp\s+(.+)$'}
+  description_html: {css: .skills-txt, html: true}
+  source_url: {css: a.talentojo-button, attr: href}
+  apply_url: {css: a.talentojo-button, attr: href}

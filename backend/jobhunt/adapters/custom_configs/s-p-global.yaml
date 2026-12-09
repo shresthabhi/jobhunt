@@ -1,0 +1,20 @@
+type: json
+source_platform: iCIMS Jibe
+evidence: The employer's public job API returns a verified India facet and descriptions.
+request:
+  url: 'https://careers.spglobal.com/api/jobs?page={page}&limit=100&sortBy=posted_date&descending=true&internal=false&country=India'
+pagination: {kind: page, start: 1, size: 100, total_path: totalCount}
+items_path: jobs
+fields:
+  job_id: data.req_id
+  role_title: data.title
+  location: data.full_location
+  city: data.city
+  state: data.state
+  country: data.country
+  employment_type: data.employment_type
+  posted_date: data.posted_date
+  description_html: [data.description, data.responsibilities, data.qualifications]
+  apply_url: data.apply_url
+templates:
+  source_url: 'https://careers.spglobal.com/jobs/{data.slug}?lang=en-us'

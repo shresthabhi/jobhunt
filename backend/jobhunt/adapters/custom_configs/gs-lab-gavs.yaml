@@ -1,0 +1,13 @@
+type: cards
+evidence: Neurealm's openings page lists current jobs with requisition codes and employer-hosted descriptions.
+list_url: https://www.neurealm.com/about-us/openings/
+card: '.jobcard:has(a.applycta[href*="job_code="])'
+min_jobs: 1
+fields:
+  job_id: {css: a.applycta, attr: href, regex: '[?&]job_code=([^&#]+)'}
+  role_title: .jobtitle
+  location: .placecity
+  experience: .exyears
+  source_url: {css: a.applycta, attr: href}
+detail:
+  description: .sectioncolm.secs-cmn

@@ -1,0 +1,16 @@
+type: json
+source_platform: Calsoft Careers
+evidence: The public careers page requests the jobs API and renders the returned requisitions.
+base_url: https://www.calsoftinc.com/career
+request:
+  url: 'https://www.calsoftinc.com/api/careers?page={page}&limit=10'
+pagination: {kind: page, start: 1, size: 10, total_path: total}
+items_path: data
+fields:
+  job_id: _id
+  role_title: position
+  location: 'location[*].name'
+  employment_type: job_type
+  description_html: [role_description, responsibilities, qualifications]
+templates:
+  source_url: https://www.calsoftinc.com/career

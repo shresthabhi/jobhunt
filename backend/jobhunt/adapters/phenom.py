@@ -6,6 +6,7 @@ Site base: GET company.careers_url, follow redirects, take the page's `"baseUrl"
            host (e.g. https://careers.abb/global/en/).
 List:      GET {base}search-results?sortBy=Most%20recent&qcountry={value}[&from={N}]
            -> ddo.eagerLoadRefineSearch.{totalHits, data.jobs (10 per page), data.aggregations}
+           A company override can set api_endpoint to a brand-specific search page at {base}.
            Note: `from=N&s=1` (the site's own pager) drops the qcountry filter; `from=N` alone
            keeps it.
            Always with sortBy=Most%20recent (default relevance order is unstable across pages).
@@ -156,6 +157,9 @@ class PhenomAdapter:
         base = _site_base(home.text, home.url) or _site_base("", company.careers_url)
         if not base:
             raise AdapterError(f"no Phenom site base found on {home.url} (HTTP {home.status_code})")
+        search_url = company.api_endpoint or f"{base}search-results"
+        if not search_url.startswith(base) or urlsplit(search_url).query:
+            raise AdapterError(f"invalid Phenom search page {search_url} for {base}")
 
         async def search(qcountry: str | None, start: int) -> dict:
             # A stable sort: the default relevance order shifts between page requests
@@ -165,7 +169,7 @@ class PhenomAdapter:
                 params.append(f"qcountry={quote(qcountry)}")
             if start:
                 params.append(f"from={start}")
-            url = f"{base}search-results?" + "&".join(params)
+            url = search_url + "?" + "&".join(params)
             r = await self._get(client, url)
             ddo = _ddo(r.text) or {}
             res = ddo.get("eagerLoadRefineSearch")
@@ -174,6 +178,7 @@ class PhenomAdapter:
             return res
 
         first = await search(None, 0)
+        self.partial = False
         aggs = _aggs(first)
         notes = []
         values: list[str | None]
@@ -207,6 +212,8 @@ class PhenomAdapter:
                     break
                 res = await search(v, seen)
             got = len(listings) - before
+            if got < total:
+                self.partial = True
             label = f"qcountry={v}: " if v is not None else ""
             expected = aggs["country"].get(v) if v is not None else None
             notes.append(

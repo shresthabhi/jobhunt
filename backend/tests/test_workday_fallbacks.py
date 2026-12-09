@@ -3,7 +3,9 @@ matching, and a 429 on detail requests keeps the listing instead of failing the 
 
 import asyncio
 import json
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
+
+import pytest
 
 from jobhunt.adapters import workday as wd
 from jobhunt.adapters.base import CompanyRef
@@ -20,6 +22,11 @@ POSTINGS = [
     {"title": "SRE", "externalPath": "/job/Pune/SRE_JR300", "locationsText": "2 Locations",
      "postedOn": "Posted 30+ Days Ago"},
 ]  # fmt: skip
+
+
+@pytest.fixture(autouse=True)
+def isolated_host_cooldown(monkeypatch):
+    monkeypatch.setattr(wd.cooldowns, "active", lambda: {})
 
 
 def _resp(url, status, body=None):
@@ -110,6 +117,110 @@ def test_detail_429_keeps_listing(monkeypatch):
     assert [r.source_id for r in raws] == ["R100", "R200", "JR300"]
     assert all(r.detail is None for r in raws)
     assert "without details (HTTP 429)" in adapter.last_note
+
+
+def test_seven_day_window_on_first_run_uses_cached_page_date(monkeypatch):
+    monkeypatch.setattr(wd, "load_user_config", lambda: {"scrape": {"workday_detail_days": 7}})
+    monkeypatch.setattr(wd, "utcnow", lambda: datetime(2026, 12, 1))
+    postings = [
+        {"title": age, "externalPath": f"/job/X/Engineer_R{i}", "postedOn": age}
+        for i, age in enumerate(
+            ("Posted 6 Days Ago", "Posted 7 Days Ago", "Posted 30+ Days Ago", "Unknown")
+        )
+    ]
+
+    class CachedClient(FakeClient):
+        async def post(self, url, **kw):
+            return CachedResponse(
+                url=url,
+                status_code=200,
+                headers={"date": "Mon, 30 Nov 2026 18:30:00 GMT"},
+                text=json.dumps({"total": 4, "jobPostings": postings}),
+                from_cache=True,
+            )
+
+        async def get(self, url, **kw):
+            self.details.append(url.rsplit("_", 1)[-1])
+            return _resp(url, 200, {"jobPostingInfo": {"startDate": "2026-11-25"}})
+
+    client = CachedClient()
+    adapter, raws = _run(client)
+    assert client.details == ["R0", "R3"]
+    assert len(raws) == 4 and not adapter.partial
+    assert [r.listing_posted_date for r in raws] == [
+        date(2026, 11, 24), date(2026, 11, 23), None, None
+    ]  # fmt: skip
+    ref = CompanyRef(name="Acme", slug="acme")
+    assert adapter.normalize(raws[0], ref).posted_date == date(2026, 11, 25)
+    assert adapter.normalize(raws[1], ref).posted_date == date(2026, 11, 23)
+    assert adapter.normalize(raws[2], ref).posted_date is None
+
+
+@pytest.mark.parametrize("status", [429, 503, 200])
+def test_paging_failure_keeps_listings_and_skips_details(monkeypatch, status):
+    monkeypatch.setattr(wd, "load_user_config", lambda: {"scrape": {"workday_detail_days": 7}})
+    monkeypatch.setattr(wd, "PAGE", 2)
+
+    class PagingClient(FakeClient):
+        async def post(self, url, json_body=None, **kw):
+            if json_body["offset"] == 0:
+                return _resp(url, 200, {"total": 3, "jobPostings": POSTINGS[:2]})
+            return _resp(url, status)  # a 200 with missing listing fields is also a failed page
+
+    client = PagingClient()
+    adapter, raws = _run(client)
+    assert adapter.partial
+    assert client.details == []
+    assert raws[0].listing_posted_date is not None
+    assert "stopped paging at 2/3" in adapter.last_note
+
+
+def test_recent_listing_after_old_page_is_kept(monkeypatch):
+    monkeypatch.setattr(wd, "load_user_config", lambda: {"scrape": {"workday_detail_days": 7}})
+    monkeypatch.setattr(wd, "PAGE", 2)
+
+    class UnsortedClient(FakeClient):
+        async def post(self, url, json_body=None, **kw):
+            if json_body["offset"] == 0:
+                return _resp(url, 200, {"total": 3, "jobPostings": POSTINGS[1:]})
+            return _resp(url, 200, {"total": 0, "jobPostings": POSTINGS[:1]})
+
+    client = UnsortedClient()
+    adapter, raws = _run(client)
+    assert not adapter.partial and len(raws) == 3
+    assert client.details == [f"{BASE}{POSTINGS[0]['externalPath']}"]
+
+
+@pytest.mark.parametrize("recheck", ["stable", "shifted", "throttled"])
+def test_resumed_listing_validates_cached_pages(monkeypatch, recheck):
+    monkeypatch.setattr(wd, "load_user_config", lambda: {"scrape": {"workday_detail_days": 7}})
+    monkeypatch.setattr(wd, "PAGE", 2)
+
+    class ResumeClient(FakeClient):
+        discarded = []
+
+        async def post(self, url, json_body=None, *, use_cache, retry_on_throttle):
+            assert not retry_on_throttle
+            if json_body["offset"] == 2:
+                return _resp(url, 200, {"total": 3, "jobPostings": POSTINGS[2:]})
+            batch = POSTINGS[:2]
+            if not use_cache and recheck == "throttled":
+                return _resp(url, 429)
+            if not use_cache and recheck == "shifted":
+                batch = POSTINGS[1:]
+            result = _resp(url, 200, {"total": 3, "jobPostings": batch})
+            result.from_cache = use_cache
+            return result
+
+        def discard_cached_post(self, url, body):
+            self.discarded.append(body["offset"])
+
+    client = ResumeClient()
+    adapter, raws = _run(client)
+    assert len(raws) == 3
+    assert adapter.partial == (recheck != "stable")
+    assert (wd.PAGING_RETRY_NOTE in adapter.last_note) == adapter.partial
+    assert set(client.discarded) == {"stable": set(), "shifted": {0, 2}, "throttled": {2}}[recheck]
 
 
 async def _ok(url):

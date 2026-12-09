@@ -1,0 +1,26 @@
+type: json
+source_platform: SenseHQ
+evidence: The public LTTS India board embeds distinct pages of jobsData in Next.js state.
+embedded:
+  url: 'https://ltts.sensehq.com/careers/jobs?department=LTTS+India&maxExp=100&page={page}&pageSize=10'
+  marker: '<script id="__NEXT_DATA__" type="application/json">'
+pagination: {kind: page, start: 0, size: 10, total_path: props.pageProps.jobsData.count}
+items_path: props.pageProps.jobsData.rows
+default_country: India
+default_country_reason: The listing is filtered to the LTTS India department.
+fields:
+  job_id: id
+  role_title: title
+  department: department
+  location: location
+  city: office.city
+  state: office.state
+  country: office.country
+  workplace_type: workplace_type
+  employment_type: job_type
+  experience_min: experience_start
+  experience_max: experience_end
+  description_html: description_external
+templates:
+  source_url: 'https://ltts.sensehq.com/careers/jobs/{id}'
+  apply_url: 'https://ltts.sensehq.com/careers/jobs/{id}'

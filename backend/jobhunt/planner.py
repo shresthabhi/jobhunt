@@ -28,6 +28,7 @@ from sqlalchemy import select
 
 from jobhunt.adapters.registry import adapter_for
 from jobhunt.adapters.runner import company_ref
+from jobhunt.adapters.workday import PAGING_RETRY_NOTE
 from jobhunt.crawl import cooldowns
 from jobhunt.db import SessionLocal
 from jobhunt.models import Company, CompanyRun
@@ -36,7 +37,7 @@ HISTORY = 5  # runs per company used for the stats
 SLOW_S = 120.0  # typical duration above this = slow group / slow lane
 # Adapters that are slow by nature (rate-limited shared host, browser): always the slow lane, so
 # they run beside the fast companies instead of holding them up.
-SLOW_ADAPTERS = {"workday", "generic_browser"}
+SLOW_ADAPTERS = {"workday", "generic_browser", "smartrecruiters"}
 LANES = ("fast", "slow")
 DEFAULT_EST_S = 60.0  # never run: assume this
 FAILED_EST_CAP_S = 600.0  # estimate cap for a company with no successful run
@@ -107,11 +108,16 @@ def plan(now: datetime, tz: ZoneInfo) -> tuple[list[Plan], list[Skip]]:
                 skipped.append(Skip(c.name, f"BLOCKED; retried weekly ({c.error or ''})"[:200]))
                 continue
         today = [r for r in hist if r.finished_at >= day_start_utc]
-        if any(r.status == "OK" for r in today):
+        note = c.last_note or ""
+        retry_paging = adapter.name == "workday" and (
+            PAGING_RETRY_NOTE in note or "stopped paging at " in note
+        )
+        if not retry_paging and any(r.status == "OK" for r in today):
             skipped.append(Skip(c.name, "done today"))
             continue
         if len(today) >= MAX_ATTEMPTS_PER_DAY:
-            skipped.append(Skip(c.name, f"failed {len(today)} times today"))
+            reason = "attempted" if retry_paging else "failed"
+            skipped.append(Skip(c.name, f"{reason} {len(today)} times today"))
             continue
         fails = 0
         for r in hist:
@@ -133,7 +139,9 @@ def plan(now: datetime, tz: ZoneInfo) -> tuple[list[Plan], list[Skip]]:
         est = estimate(hist)
         last_ok = c.last_success_at
         stale_h = (now_utc - last_ok).total_seconds() / 3600 if last_ok else 10_000.0
-        if hist and hist[0].status != "OK":
+        if retry_paging:
+            group, reason = 2, "unfinished Workday pagination"
+        elif hist and hist[0].status != "OK":
             group, reason = 2, f"failed last time ({hist[0].status})"
         elif est >= SLOW_S:
             group, reason = 1, f"slow (~{est:.0f}s)"

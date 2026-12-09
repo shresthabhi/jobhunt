@@ -1,0 +1,10 @@
+type: browser
+evidence: Boeing's public India board lists vacancy links whose details contain JobPosting data.
+list_url: https://jobs.boeing.com/en/location/india-country-jobs/185/1269750/2
+render_list: false
+partial: true
+job_link_regex: '^https://jobs\.boeing\.com/en/job/[^/]+/[^/]+/185/\d+/?$'
+paging:
+  url: 'https://jobs.boeing.com/en/location/india-country-jobs/185/1269750/2/{page}'
+  next_selector: '#search-results .pagination a.next[href]:not(.disabled)'
+  total: {css: '#search-results', attr: data-total-results}

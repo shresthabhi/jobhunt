@@ -1,6 +1,7 @@
 """Storage rules: dedupe, folders, new/updated/closed tracking, feed timestamps."""
 
 import json
+from datetime import date
 
 import pytest
 from sqlalchemy import select
@@ -126,3 +127,22 @@ def test_listing_only_keeps_stored_fields_and_files(company):
     folder = get_settings().data_dir / r.files_dir
     assert (folder / "description.html").read_text() == "<p>Build things</p>"
     assert json.loads((folder / "job.json").read_text())["role_title"] == "Engineer"
+
+
+def test_listing_only_fills_missing_posted_date_without_replacing_details(company):
+    cid, ref = company
+    persist(cid, ref, [make(ref, "1")])
+    original = rows(ref)["1"]
+    thin, raw = make(ref, "1", title="Engineer (list)", desc=None)
+    raw.listing_only = True
+    raw.listing_posted_date = thin.posted_date = date(2026, 12, 1)
+    thin.posted_date_raw = "Posted Today"
+
+    res = persist(cid, ref, [(thin, raw)])
+    assert (res.updated, res.new) == (1, 0)
+    row = rows(ref)["1"]
+    assert row.updated_at > original.updated_at and row.posted_date == date(2026, 12, 1)
+    assert row.role_title == "Engineer" and row.description_text == "Build things"
+    doc = json.loads((get_settings().data_dir / row.files_dir / "job.json").read_text())
+    assert doc["posted_date"] == "2026-12-01" and doc["posted_date_raw"] == "Posted Today"
+    assert persist(cid, ref, [(thin, raw)]).unchanged == 1

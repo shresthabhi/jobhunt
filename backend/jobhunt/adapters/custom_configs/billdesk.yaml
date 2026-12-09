@@ -1,0 +1,10 @@
+type: cards
+evidence: The rendered employer careers page lists individual positions with department and office.
+list_url: https://www.billdesk.com/web/careers#open
+render_list: true
+card: '#open .careers-job-card'
+min_jobs: 1
+fields:
+  role_title: .careers-job-title
+  location: .careers-job-location
+  department: .careers-job-department

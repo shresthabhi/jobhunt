@@ -1,15 +1,11 @@
-"""SmartRecruiters via its public careers pages.
-
-api.smartrecruiters.com/robots.txt disallows all crawlers except LinkedInBot, so the API is not
-used. careers.smartrecruiters.com/{id} server-renders links to (a subset of) jobs; each job page
-carries schema.org JobPosting microdata. Jobs behind "show more" (API-only) are NOT reachable;
-fetch_jobs reports advertised vs reachable counts via `self.last_note`.
-"""
+"""SmartRecruiters public careers pages and their same-site HTML pagination."""
 
 from __future__ import annotations
 
 import re
+from urllib.parse import quote, unquote, urlencode
 
+import httpx
 from selectolax.lexbor import LexborHTMLParser as HTMLParser
 
 from jobhunt.adapters.base import (
@@ -23,57 +19,171 @@ from jobhunt.adapters.base import (
     parse_date,
     parse_location,
 )  # fmt: skip
+from jobhunt.adapters.custom_json import PAGE_GUARD
 from jobhunt.adapters.schema_org import job_posting, posting_location
-from jobhunt.crawl.polite import PoliteClient
+from jobhunt.crawl import progress
+from jobhunt.crawl.polite import PoliteClient, RobotsDisallowed
 
 
 class SmartRecruitersAdapter:
     name = "smartrecruiters"
-    partial = True  # jobs behind "show more" are API-only (robots-disallowed): never a full list
 
     def __init__(self) -> None:
+        self.partial = True
         self.last_note: str | None = None
 
     def can_handle(self, company: CompanyRef) -> bool:
         return company.platform == "SmartRecruiters" and bool(company.board_token)
 
-    async def fetch_jobs(self, company: CompanyRef, client: PoliteClient) -> list[RawJob]:
+    def minimum_timeout_seconds(self, company: CompanyRef) -> int:
+        return 1800  # Pagination can expose hundreds of job detail pages on a single host.
+
+    async def _listing(self, company: CompanyRef, client: PoliteClient) -> dict[str, str]:
         token = company.board_token
-        url = f"https://careers.smartrecruiters.com/{token}"
-        r = await client.get_html(url)
+        origin = "https://careers.smartrecruiters.com"
+        url = f"{origin}/{token}"
+        if company.careers_url and re.fullmatch(
+            rf"{re.escape(url)}(?:/[\w-]+)?/?", company.careers_url, re.IGNORECASE
+        ):
+            url = company.careers_url.rstrip("/")
+        path_prefix = url.removeprefix(origin)
+        self.partial = True
+        self.last_note = None
+        r = await client.get_html(url, retry_on_throttle=False)
         if r.status_code != 200:
             raise AdapterError(f"HTTP {r.status_code} from {url}")
-        links = list(
-            dict.fromkeys(
-                re.findall(
-                    rf"https://jobs\.smartrecruiters\.com/{re.escape(token)}/\d+[^\"'\s<]*", r.text
-                )
+        link_rx = re.compile(
+            rf"https://jobs\.smartrecruiters\.com/{re.escape(token)}/(\d+)(?:[-/][^\"'?\s<#]*)?",
+            re.IGNORECASE,
+        )
+
+        def links_in(html: str) -> dict[str, str]:
+            return {m[1]: m[0] for m in link_rx.finditer(html)}
+
+        async def fragment(path: str, **query) -> str:
+            if path.lower() not in {
+                f"{path_prefix}/api/groups".lower(),
+                f"{path_prefix}/api/more".lower(),
+            }:
+                raise AdapterError("unrecognized public pagination URL")
+            target = f"{origin}{path}?{urlencode(query, quote_via=quote)}"
+            response = await client.get_html(
+                target, headers={"X-Requested-With": "XMLHttpRequest"}, retry_on_throttle=False
             )
-        )
+            if response.status_code != 200:
+                raise AdapterError(f"HTTP {response.status_code} from {target}")
+            return response.text.strip()
+
         tree = HTMLParser(r.text)
-        advertised = 0
-        for el in tree.css(".js-more-text, .opening-jobs-count, h3"):
-            m = re.fullmatch(r"\s*(\d+)\s+jobs?\s*", el.text() or "")
-            if m:
-                advertised += int(m[1])
-        self.last_note = f"{len(links)} job links reachable without the API" + (
-            f" of {advertised} advertised" if advertised else ""
+        links = links_in(r.text)
+        groups = tree.css_first(".js-openings-load[data-groups-pages]")
+        flat = tree.css_first("ul.js-openings-load[data-more]")
+        advertised = group_pages = pages_read = None
+        try:
+            if groups is not None:
+                group_pages = int(groups.attributes["data-groups-pages"])
+                if not 1 <= group_pages <= PAGE_GUARD:
+                    raise AdapterError(f"unexpected location page count {group_pages}")
+                advertised = 0
+                section_nodes = groups.css(".js-group[data-qty]")
+                if not section_nodes:
+                    raise AdapterError("no location groups on the first page")
+                pages_read = 1
+                for page in range(1, group_pages):
+                    html = await fragment(groups.attributes.get("data-more", ""), page=page)
+                    links.update(links_in(html))
+                    extra = HTMLParser(html).css(".js-group[data-qty]")
+                    if not extra:
+                        raise AdapterError(f"no location groups on page {page + 1}")
+                    section_nodes.extend(extra)
+                    pages_read += 1
+                advertised = sum(int(node.attributes["data-qty"]) for node in section_nodes)
+                incomplete_groups = 0
+                for node in section_nodes:
+                    group_links = links_in(node.html)
+                    total = int(node.attributes["data-qty"])
+                    more = node.css_first(".js-more[data-more][data-type][data-value]")
+                    page = 0
+                    while len(group_links) < total and more is not None:
+                        if page >= PAGE_GUARD:
+                            raise AdapterError("location pagination limit reached")
+                        page += 1
+                        html = await fragment(
+                            more.attributes["data-more"],
+                            type=more.attributes["data-type"],
+                            value=unquote(more.attributes["data-value"]),
+                            page=page,
+                        )
+                        new_links = links_in(html)
+                        if not new_links.keys() - group_links.keys():
+                            break
+                        group_links.update(new_links)
+                        links.update(new_links)
+                    incomplete_groups += len(group_links) != total
+                if incomplete_groups:
+                    raise AdapterError(
+                        f"{incomplete_groups} locations differ from advertised count"
+                    )
+                if len(links) > advertised:
+                    raise AdapterError("unique requisitions exceed the advertised count")
+            elif flat is not None and links:
+                for page in range(1, PAGE_GUARD + 1):
+                    html = await fragment(flat.attributes["data-more"], page=page)
+                    if not html:
+                        break
+                    new_links = links_in(html)
+                    if not new_links.keys() - links.keys():
+                        raise AdapterError(f"no new jobs on job page {page + 1}")
+                    links.update(new_links)
+                else:
+                    raise AdapterError("job pagination limit reached")
+            else:
+                raise AdapterError("employer listing pagination unavailable")
+            self.partial = not links
+            issue = None
+        except (AdapterError, RobotsDisallowed, httpx.TransportError, ValueError) as exc:
+            issue = str(exc)
+
+        self.last_note = f"{len(links)} unique job links, " + (
+            f"{advertised} advertised across locations"
+            if advertised is not None
+            else "board did not publish a total"
         )
+        if group_pages is not None:
+            self.last_note += f" ({pages_read or 0}/{group_pages} location pages)"
+        if issue:
+            self.last_note += f"; incomplete listing: {issue}"
+        elif flat is not None:
+            self.last_note += "; reached the final empty page"
+        return links
+
+    async def fetch_jobs(self, company: CompanyRef, client: PoliteClient) -> list[RawJob]:
+        links = await self._listing(company, client)
         out = []
-        for link in links:
-            page = await client.get_html(link, detail=True)
+        for index, (jid, link) in enumerate(links.items(), 1):
+            progress.stage(f"fetching job pages {index}/{len(links)}")
+            try:
+                page = await client.get_html(link, detail=True, retry_on_throttle=False)
+            except (RobotsDisallowed, httpx.TransportError):
+                continue
+            if page.status_code in (429, 503):
+                break
             if page.status_code != 200:
                 continue
-            post = job_posting(page.text) or {}
-            jid = re.search(r"/(\d+)", link.split(token, 1)[1])
+            post = job_posting(page.text)
+            if not post or not post.get("title"):
+                continue
             out.append(
                 RawJob(
-                    source_id=jid[1] if jid else None,
+                    source_id=jid,
                     source_url=link,
                     listing=post,
                     page_html=page.text,
                 )
             )
+        if len(out) != len(links):
+            self.partial = True
+            self.last_note += f"; {len(out)}/{len(links)} job pages fetched"
         return out
 
     def normalize(self, raw: RawJob, company: CompanyRef) -> Job:

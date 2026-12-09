@@ -1,0 +1,16 @@
+type: browser
+evidence: Reliance Jio's public jobs board links to structured postings with a numeric requisition in the job title.
+list_url: https://careers.jio.com/frmfuncwisejob.aspx
+minimum_timeout_seconds: 7200
+job_link_regex: '^https://careers\.jio\.com/frmjobdescription\.aspx\?[^#]*\bjbID='
+title_id_regex: '\(\s*(\d+)\s*\)$'
+paging:
+  next_click: 'input[value="Next"]:not([disabled])'
+  item_selector: 'a[href*="frmjobdescription.aspx"]'
+  end_selector: 'input[value="Next"][disabled]'
+  page_size: {selector: '#MainContent_ddlentries', value: 25}
+  max_pages: 2000
+list_summary:
+  date_selector: 'span[id*="_Label1_"]'
+  location_selector: 'span[id*="_Label2_"]'
+  detail_days: 7

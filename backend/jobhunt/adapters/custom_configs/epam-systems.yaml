@@ -1,0 +1,16 @@
+type: json
+evidence: EPAM's public India listing returned distinct active vacancies across offsets on 2026-12-01.
+request:
+  url: 'https://careers.epam.com/api/jobs/v2/search/careers-i18n?facets=country%3D4060741400035606931&from={offset}&lang=en&size=10&sortBy=hot%3Brelocation%3Dasc&websiteLocale=en-us'
+pagination: {kind: offset, start: 0, size: 10, total_path: data.total}
+items_path: data.jobs
+base_url: https://careers.epam.com
+fields:
+  job_id: uid
+  role_title: name
+  location: ['city[*].name', 'country[*].name']
+  country: 'country[*].name'
+  description_text: text
+  experience_in_text: text
+  source_url: seo.url
+  apply_url: seo.url

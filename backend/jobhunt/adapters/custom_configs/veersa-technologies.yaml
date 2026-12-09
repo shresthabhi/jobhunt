@@ -1,0 +1,20 @@
+type: json
+source_platform: Loopin
+evidence: The official Loopin careers page displays this published requisitions feed.
+request:
+  url: https://vhire-api-prod-c5ezdndxe7b5dacp.centralus-01.azurewebsites.net/api/public/PublicRequisitions/published
+items_path: $
+fields:
+  job_id: requisitionCode
+  role_title: roleTitle
+  department: department
+  team: streamName
+  location: location
+  workplace_type: workMode
+  employment_type: employmentType
+  experience_min: minimumExperience
+  experience_max: maximumExperience
+  description_html: jobDescription
+templates:
+  source_url: https://candidate.loopin.veersatech.com/
+  apply_url: https://candidate.loopin.veersatech.com/

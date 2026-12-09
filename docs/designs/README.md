@@ -4,4 +4,5 @@ Proposals for changes to jobhunt, written before implementation. Each records th
 
 | Design | Date | Author | Status | Components | Description |
 |---|---|---|---|---|---|
-| [Scraper backend ready for a 4 GB Hetzner server](scraper-hetzner-readiness.md) | 2026-12-08 | abhinav_github | Proposed | API, scheduler, runners, adapters, storage, crawl, deploy | Jobs page speed (done), safe detail-fetch skip with a job-ID gate, cache and file budget, two runner containers plus a scheduler, admin auth, config boundaries, backups and alerts |
+| [Scraper backend ready for a 4 GB Hetzner server](scraper-hetzner-readiness.md) | 2026-12-08 | abhinav_github | Proposed | API, scheduler, runners, adapters, storage, crawl, deploy | Jobs page speed (done), cache and file budget, a schedule-only scheduler plus fast/slow runner containers coordinated through the database, session-cookie login, laptop and server Compose files, backups |
+| [Detail-fetch skip](detail-fetch-skip.md) | 2026-12-09 | abhinav_github | Proposed | adapters, scrape, storage, scrape health | Skip re-downloading job pages whose list entry hasn't changed, using three stored list values, switched on per adapter only after job-ID tests pass. Split from the hosting design |

@@ -15,3 +15,5 @@ data/scrape/
 data/discovery/raw/
 data/discovery/network/
 reports/
+
+career_job_monitor.py

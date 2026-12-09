@@ -11,7 +11,7 @@ from datetime import date
 from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import FileResponse, StreamingResponse
 from sqlalchemy import func, select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, defer
 
 from jobhunt.api.query import (
     JobFilters,
@@ -42,7 +42,12 @@ def list_jobs(
     stmt, rank, match_expr = build_job_query(session, f)
     total = count(session, stmt)
     rows = list(
-        session.scalars(apply_sort(stmt, f, rank).offset((page - 1) * page_size).limit(page_size))
+        session.scalars(
+            apply_sort(stmt, f, rank)
+            .options(*_LIST_SKIP)
+            .offset((page - 1) * page_size)
+            .limit(page_size)
+        )
     )
     snips = snippets(session, [j.id for j in rows], match_expr)
     items = []
@@ -53,11 +58,23 @@ def list_jobs(
     return {"items": items, "total": total, "page": page, "page_size": page_size}
 
 
+# list rows never show the description bodies (~13 KB per job): don't read them
+_LIST_SKIP = (defer(Job.description_text), defer(Job.description_html), defer(Job.attachments))
+
+# facets change only when a job is created, edited, closed or reopened, which is exactly when
+# updated_at moves; MAX(updated_at) is one index lookup, so it is a free cache key
+_facets_cache: dict[bool, tuple[object, dict[str, list[dict]]]] = {}
+
+
 @router.get("/jobs/facets")
 def job_facets(
     include_closed: bool = False, session: Session = Depends(get_session)
 ) -> dict[str, list[dict]]:
     """Values (with job counts) for the filter dropdowns. `null` = not stated on the source."""
+    stamp = session.scalar(select(func.max(Job.updated_at)))
+    cached = _facets_cache.get(include_closed)
+    if cached is not None and stamp is not None and cached[0] == stamp:
+        return cached[1]
     base = [] if include_closed else [Job.is_active.is_(True)]
 
     def group(col, limit: int | None = None) -> list[dict]:
@@ -67,7 +84,7 @@ def job_facets(
             q = q.limit(limit)
         return [{"value": v, "count": c} for v, c in session.execute(q)]
 
-    return {
+    out = {
         "country": group(Job.country),
         "city": group(Job.city, 100),
         "workplace": group(Job.workplace_type),
@@ -75,6 +92,8 @@ def job_facets(
         "platform": group(Job.source_platform),
         "company": group(Job.company_name),
     }
+    _facets_cache[include_closed] = (stamp, out)
+    return out
 
 
 @router.get("/jobs/{job_pk}", response_model=JobDetail)

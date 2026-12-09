@@ -274,8 +274,11 @@ def apply_sort(stmt: Select, f: JobFilters, rank) -> Select:
     desc = f.order == "desc"
     if key == "relevance" and rank is not None:
         return stmt.order_by(rank.asc(), Job.id.desc())  # bm25: lower = better
+    if key == "posted":
+        # sort_date is never empty (posted date, else first-seen day) and indexed with
+        # (is_active, sort_date, id), so this reads one page instead of sorting every job
+        return stmt.order_by(Job.sort_date.desc() if desc else Job.sort_date.asc(), Job.id.desc())
     col = {
-        "posted": Job.posted_date,
         "first_seen": Job.first_seen_at,
         "company": Job.company_name,
         "title": Job.role_title,
@@ -286,7 +289,9 @@ def apply_sort(stmt: Select, f: JobFilters, rank) -> Select:
 
 
 def count(session: Session, stmt: Select) -> int:
-    return session.scalar(select(func.count()).select_from(stmt.order_by(None).subquery())) or 0
+    """COUNT(*) with the same joins and filters, without selecting the job columns."""
+    q = stmt.with_only_columns(func.count(), maintain_column_froms=True).order_by(None)
+    return session.scalar(q) or 0
 
 
 def snippets(session: Session, ids: list[int], match_expr: str | None) -> dict[int, str]:

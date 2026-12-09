@@ -139,11 +139,14 @@ def test_new_since_and_run_filters(data):
     assert titles(search(run_id=data["run_id"])) == {"Enterprise Sales Manager"}
 
 
-def test_sort_puts_unknown_last_both_ways(data):
-    desc = [j["posted_date"] for j in search(sort="posted")["items"]]
-    asc = [j["posted_date"] for j in search(sort="posted", order="asc")["items"]]
-    assert desc[0] > desc[1] and desc[2:] == [None, None]
-    assert asc[0] < asc[1] and asc[2:] == [None, None]
+def test_posted_sort_uses_first_seen_day_when_undated(data):
+    # sort_date = posted_date, else the day first seen: the undated jobs (first seen today)
+    # rank with today's postings, above the job posted 20 days ago, in both directions
+    desc = [j["role_title"] for j in search(sort="posted")["items"]]
+    asc = [j["role_title"] for j in search(sort="posted", order="asc")["items"]]
+    assert desc[-1] == "Data Engineer" and asc[0] == "Data Engineer"
+    assert desc.index("Enterprise Sales Manager") < desc.index("Data Engineer")
+    assert len(desc) == 4 and set(desc) == set(asc)
 
 
 def test_profile_applies_config_filters(data, monkeypatch):

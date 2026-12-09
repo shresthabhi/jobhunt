@@ -5,6 +5,7 @@ from datetime import date, datetime
 from sqlalchemy import (
     JSON,
     Boolean,
+    Computed,
     Date,
     DateTime,
     Float,
@@ -63,6 +64,20 @@ class Job(Base):
         UniqueConstraint("company_name", "job_id", name="uq_jobs_company_jobid"),
         Index("ix_jobs_active_posted", "is_active", "posted_date"),
         Index("ix_jobs_updated", "updated_at", "id"),  # change-feed cursor
+        # default Jobs list sort reads one page from this index instead of sorting every row
+        Index("ix_jobs_active_sort", "is_active", "sort_date", "id"),
+        Index("ix_jobs_active_first_seen", "is_active", "first_seen_at"),  # "new since" count
+        # covers /jobs/facets: the dropdown counts never read the table itself
+        Index(
+            "ix_jobs_facets",
+            "is_active",
+            "country",
+            "city",
+            "workplace_type",
+            "employment_type",
+            "source_platform",
+            "company_name",
+        ),
         # covers /analytics: scans active jobs per country without reading description pages
         Index(
             "ix_jobs_analytics",
@@ -87,6 +102,11 @@ class Job(Base):
     team: Mapped[str | None] = mapped_column(String(255))
 
     posted_date: Mapped[date | None] = mapped_column(Date)
+    # posted_date, or the day first seen when the source gives none (SQLite VIRTUAL column,
+    # migration e3a9c4b7d2f1): the never-empty key the Jobs list sorts on
+    sort_date: Mapped[date | None] = mapped_column(
+        Date, Computed("COALESCE(posted_date, date(first_seen_at))", persisted=False)
+    )
     posted_date_raw: Mapped[str | None] = mapped_column(String(255))
     closing_date: Mapped[date | None] = mapped_column(Date)
     closing_date_raw: Mapped[str | None] = mapped_column(String(255))

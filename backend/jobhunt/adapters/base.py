@@ -147,7 +147,9 @@ def parse_date(value: Any, *, epoch_ms: bool = False) -> date | None:
         return None
     if epoch_ms:
         try:
-            return datetime.fromtimestamp(int(value) / 1000, UTC).date()
+            ms = int(value)
+            # 0 (or less) is a placeholder for "no date", never 1970-01-01
+            return datetime.fromtimestamp(ms / 1000, UTC).date() if ms > 0 else None
         except (TypeError, ValueError, OverflowError, OSError):
             return None
     s = str(value).strip()

@@ -63,8 +63,14 @@ def _epoch_s(v) -> tuple[str | None, object]:
     if v in (None, ""):
         return None, None
     try:
-        return str(v), datetime.fromtimestamp(int(v), UTC).date()
-    except (TypeError, ValueError, OverflowError, OSError):
+        ts = int(v)
+    except (TypeError, ValueError):
+        return str(v), None
+    if ts <= 0:  # some boards send postedTs 0 for "no date": unknown, not 1970-01-01
+        return str(v), None
+    try:
+        return str(v), datetime.fromtimestamp(ts, UTC).date()
+    except (OverflowError, OSError):
         return str(v), None
 
 

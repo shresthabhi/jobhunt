@@ -1,6 +1,6 @@
 # Stage 5: Initial Zoom Out Review
 
-* **Target:** [docs/designs/scraper-hetzner-readiness.md](docs/designs/scraper-hetzner-readiness.md) (full file, 1,169 lines; split at line 726)
+* **Target:** [docs/designs/scraper-hetzner-readiness.md](../../scraper-hetzner-readiness.md) (full file, 1,169 lines; split at line 726)
 * **Context given to reviewers:** `concepts_brief.md`, `brainstorm_backlog.md`, read access to the codebase
 * **Reviewers:**
   * `egm-zoom-out`, with `zoom-out-standard`

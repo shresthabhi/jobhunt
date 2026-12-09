@@ -1,6 +1,6 @@
 # Stage 6: Comprehension Test
 
-* **Target:** [docs/designs/scraper-hetzner-readiness.md](docs/designs/scraper-hetzner-readiness.md). FeatureRange is lines 1–725; DetailedRange is lines 726–1169.
+* **Target:** [docs/designs/scraper-hetzner-readiness.md](../../scraper-hetzner-readiness.md). FeatureRange is lines 1–725; DetailedRange is lines 726–1169.
 * **Reviewer:** `egm-comprehension`. It used no document standard, and read the document only: no codebase, no linked files.
 * **Date:** 2026-12-08
 

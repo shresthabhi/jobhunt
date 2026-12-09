@@ -1,6 +1,6 @@
 # Stage 9: Implementation Readiness Test (round 1)
 
-* **Target:** [docs/designs/scraper-hetzner-readiness.md](docs/designs/scraper-hetzner-readiness.md), DetailedRange lines 726–1169. The document was not edited after Stages 5–8.
+* **Target:** [docs/designs/scraper-hetzner-readiness.md](../../scraper-hetzner-readiness.md), DetailedRange lines 726–1169. The document was not edited after Stages 5–8.
 * **Context:** `concepts_brief.md`, `brainstorm_backlog.md`, and the codebase.
 * **Reviewers** (all three completed):
 

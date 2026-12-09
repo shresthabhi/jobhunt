@@ -1,7 +1,7 @@
 # Goldfish Annotated Review Report
 
 **Target:** `docs/designs/scraper-hetzner-readiness.md` (DetailedRange, lines 726–1169)
-**Source:** [implementation_readiness_report.md](implementation_readiness_report.md), Stage 9 round 1. Related findings from Stages 7–8 are cross-referenced.
+**Source:** [stage9-implementation-readiness-round1.md](stage9-implementation-readiness-round1.md), Stage 9 round 1. Related findings from Stages 7–8 are cross-referenced.
 
 ## How to read this report
 

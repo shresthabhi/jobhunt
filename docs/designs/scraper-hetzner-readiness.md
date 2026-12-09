@@ -1,9 +1,9 @@
 # jobhunt Scraper Backend: Ready for a 4 GB Hetzner Server
 
 *   **Author:** abhinav_github
-*   **Status:** Proposed. EGM review concluded 2026-12-09; the round-2 findings in [implementation_readiness_report_round2.md](../../implementation_readiness_report_round2.md) were fixed in the plan the same day (not re-reviewed: the re-audit cap was reached).
+*   **Status:** Proposed. EGM review concluded 2026-12-09; the round-2 findings in [stage9-implementation-readiness-round2.md](reviews/scraper-hetzner-readiness/stage9-implementation-readiness-round2.md) were fixed in the plan the same day (not re-reviewed: the re-audit cap was reached).
 *   **Date:** 2026-12-08
-*   **Predecessor:** [concepts_brief.md](../../concepts_brief.md), [brainstorm_backlog.md](../../brainstorm_backlog.md) (sessions 1–4)
+*   **Predecessor:** [concepts_brief.md](../brainstorms/2026-12-07-hosting-and-matching/concepts_brief.md), [brainstorm_backlog.md](../brainstorms/2026-12-07-hosting-and-matching/brainstorm_backlog.md) (sessions 1–4)
 
 --------------------------------------------------------------------------------
 
@@ -113,7 +113,7 @@ Each goal has a check that decides whether it's met.
 
 ### Decisions after the review (author, 2026-12-09)
 
-These follow the five-stage review ([implementation_readiness_report.md](../../implementation_readiness_report.md) and [goldfish_review_report.md](../../goldfish_review_report.md)) and override earlier entries below where they conflict.
+These follow the five-stage review ([stage9-implementation-readiness-round1.md](reviews/scraper-hetzner-readiness/stage9-implementation-readiness-round1.md) and [resolution-report.md](reviews/scraper-hetzner-readiness/resolution-report.md)) and override earlier entries below where they conflict.
 
 | Topic | Decision |
 |---|---|
@@ -682,8 +682,8 @@ Alternatives B1–B3 moved to [detail-fetch-skip.md](detail-fetch-skip.md).
 
 ### Additional Resources
 
-*   [concepts_brief.md](../../concepts_brief.md): analysis, risks and the ranked fix list.
-*   [brainstorm_backlog.md](../../brainstorm_backlog.md): follow-up sessions 1–4 are covered by this design.
+*   [concepts_brief.md](../brainstorms/2026-12-07-hosting-and-matching/concepts_brief.md): analysis, risks and the ranked fix list.
+*   [brainstorm_backlog.md](../brainstorms/2026-12-07-hosting-and-matching/brainstorm_backlog.md): follow-up sessions 1–4 are covered by this design.
 *   `backend/jobhunt/tools/audit_job_ids.py`: the job-ID audit, results in the brief under fix 8a.
 *   `docs/system-design.md`, `docs/database-design.md`, `docs/integration.md`.
 
@@ -700,7 +700,7 @@ Alternatives B1–B3 moved to [detail-fetch-skip.md](detail-fetch-skip.md).
 
 ## Detailed Implementation Plan
 
-*Revised 2026-12-09 after the Stage 9 round-2 review ([implementation_readiness_report_round2.md](../../implementation_readiness_report_round2.md)). Defaults chosen for that review's two open points: a waiting manual request expires after 10 minutes, and the scheduler container honours `JOBHUNT_SCHEDULER_ENABLED`.*
+*Revised 2026-12-09 after the Stage 9 round-2 review ([stage9-implementation-readiness-round2.md](reviews/scraper-hetzner-readiness/stage9-implementation-readiness-round2.md)). Defaults chosen for that review's two open points: a waiting manual request expires after 10 minutes, and the scheduler container honours `JOBHUNT_SCHEDULER_ENABLED`.*
 
 The plan keeps eight phase numbers (0–7). Phase 0 is done, Phase 2 is postponed, and Phase 3 moved to [detail-fetch-skip.md](detail-fetch-skip.md). Phases 1, 4, 5, 6 and 7 carry code. Each is one commit. Each passes the full test suite (190 tests at commit `e050363`) and ruff, and leaves both `make dev` and the laptop Docker setup working.
 

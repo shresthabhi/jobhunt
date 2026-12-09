@@ -3,7 +3,7 @@
 *   **Author:** abhinav_github
 *   **Status:** Proposed
 *   **Date:** 2026-12-09
-*   **Split from:** [scraper-hetzner-readiness.md](scraper-hetzner-readiness.md) on 2026-12-09 (author decision D1 B). Background: [concepts_brief.md](../../concepts_brief.md) fix 8a, the job-ID audit (`backend/jobhunt/tools/audit_job_ids.py`), and the review reports in the project root.
+*   **Split from:** [scraper-hetzner-readiness.md](scraper-hetzner-readiness.md) on 2026-12-09 (author decision D1 B). Background: [concepts_brief.md](../brainstorms/2026-12-07-hosting-and-matching/concepts_brief.md) fix 8a, the job-ID audit (`backend/jobhunt/tools/audit_job_ids.py`), and the review reports in the project root.
 
 --------------------------------------------------------------------------------
 
@@ -55,7 +55,7 @@ This design makes skipping available to every adapter, **safely**: a job is skip
 
 ### Review findings this design must still resolve
 
-From [goldfish_review_report.md](../../goldfish_review_report.md) and [implementation_readiness_report.md](../../implementation_readiness_report.md):
+From [resolution-report.md](reviews/scraper-hetzner-readiness/resolution-report.md) and [stage9-implementation-readiness-round1.md](reviews/scraper-hetzner-readiness/stage9-implementation-readiness-round1.md):
 
 * **R7:** `record_fixture` can't save a recording today (it fails on a frozenset field), always overwrites, and records without the real settings. Fix it first, with an `--out` folder for second-day recordings.
 * **P3-a:** `known` is only loaded for `INCREMENTAL_ADAPTERS = {"workday"}`; load it for every adapter with the skip on.

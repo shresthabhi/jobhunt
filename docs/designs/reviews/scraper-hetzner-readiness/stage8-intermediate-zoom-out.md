@@ -1,9 +1,9 @@
 # Stage 8: Intermediate Zoom Out Review
 
-* **Target:** [docs/designs/scraper-hetzner-readiness.md](docs/designs/scraper-hetzner-readiness.md), the whole document (unchanged since Stage 5)
+* **Target:** [docs/designs/scraper-hetzner-readiness.md](../../scraper-hetzner-readiness.md), the whole document (unchanged since Stage 5)
 * **Reviewer:** `egm-zoom-out`, using `zoom-out-standard`
 * **What the reviewer read:**
-  * the design and the Stage 5–7 reports ([zoom_out_report.md](zoom_out_report.md), [comprehension_report.md](comprehension_report.md), [critic_report.md](critic_report.md))
+  * the design and the Stage 5–7 reports ([stage5-zoom-out.md](stage5-zoom-out.md), [stage6-comprehension.md](stage6-comprehension.md), [stage7-critic.md](stage7-critic.md))
   * `concepts_brief.md` and `brainstorm_backlog.md`
   * `launcher.py`, `scheduler.py`, `checkpoint.py`, `scrape.py` and `planner.py`, to check claims
 * **Date:** 2026-12-08

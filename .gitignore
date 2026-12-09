@@ -15,3 +15,6 @@ data/scrape/
 data/discovery/raw/
 data/discovery/network/
 reports/
+
+# EGM working files (filed into docs/brainstorms and docs/designs when a run finishes; see CLAUDE.md)
+docs/egm-workspace/

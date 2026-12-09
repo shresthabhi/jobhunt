@@ -1,6 +1,6 @@
 # Stage 7: Critic Review (round 1)
 
-* **Target:** [docs/designs/scraper-hetzner-readiness.md](docs/designs/scraper-hetzner-readiness.md), FeatureRange lines 1–725
+* **Target:** [docs/designs/scraper-hetzner-readiness.md](../../scraper-hetzner-readiness.md), FeatureRange lines 1–725
 * **Context given to reviewers:** `concepts_brief.md`, `brainstorm_backlog.md`, read access to the code
 * **Reviewers, all completed:**
 

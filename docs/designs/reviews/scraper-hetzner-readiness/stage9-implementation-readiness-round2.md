@@ -1,6 +1,6 @@
 # Stage 9: Implementation Readiness Test, round 2 (re-audit)
 
-* **Target:** [docs/designs/scraper-hetzner-readiness.md](docs/designs/scraper-hetzner-readiness.md), lines 702–1072 (Detailed Implementation Plan). Phase 3 is out of scope: it moved to [detail-fetch-skip.md](docs/designs/detail-fetch-skip.md).
+* **Target:** [docs/designs/scraper-hetzner-readiness.md](../../scraper-hetzner-readiness.md), lines 702–1072 (Detailed Implementation Plan). Phase 3 is out of scope: it moved to [detail-fetch-skip.md](../../detail-fetch-skip.md).
 * **What changed since round 1:**
   * coordination through the database (`scrape_requests`)
   * a login cookie

@@ -1,6 +1,6 @@
 # Design documents
 
-Proposals for changes to jobhunt, written before implementation. Each records the problem, the decisions made, the alternatives rejected and a file-by-file implementation plan.
+Proposals for changes to jobhunt, written before implementation. Each records the problem, the decisions made, the alternatives rejected and a file-by-file implementation plan. Review reports for each design are in [reviews/](reviews/), one folder per design; the brainstorms they came from are in [../brainstorms/](../brainstorms/).
 
 | Design | Date | Author | Status | Components | Description |
 |---|---|---|---|---|---|

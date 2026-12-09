@@ -15,6 +15,7 @@ uses, fetches every posting from the source, keeps a clean, de-duplicated copy i
 | [Integration](integration.md) | The change-feed contract for the matching service, with a reference sync loop |
 | [Code reference](code/) | One page per source file, mirroring the repository layout, explaining every function in plain terms |
 | [Design documents](designs/) | Proposed changes, written before they are built (for example, getting the scraper ready for the Hetzner server) |
+| [Brainstorms](brainstorms/) | Idea exploration that came before the designs, with follow-up session lists |
 
 ## Code reference map
 

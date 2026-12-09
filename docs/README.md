@@ -14,6 +14,7 @@ uses, fetches every posting from the source, keeps a clean, de-duplicated copy i
 | [Database design](database-design.md) | Every table and column, how a job row changes over time, indexes, transactions, migrations, moving to Postgres |
 | [Integration](integration.md) | The change-feed contract for the matching service, with a reference sync loop |
 | [Code reference](code/) | One page per source file, mirroring the repository layout, explaining every function in plain terms |
+| [Design documents](designs/) | Proposed changes, written before they are built (for example, getting the scraper ready for the Hetzner server) |
 
 ## Code reference map
 

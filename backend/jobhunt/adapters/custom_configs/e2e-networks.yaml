@@ -1,5 +1,8 @@
 type: browser
 auto_generated: true
 list_url: https://www.e2enetworks.com/careers/jobs/all
-job_link_regex: ^https://www\.e2enetworks\.com/careers/jobs/[^?#]+
-evidence: 16 links matched on the rendered page during discovery
+# Each job card also links /careers/jobs/apply?job=<slug>: excluded, or every run fetches 13
+# apply forms, finds no job data and rejects them.
+job_link_regex: ^https://www\.e2enetworks\.com/careers/jobs/(?!apply(?:[/?#]|$))[^?#]+
+evidence: 16 links matched on the rendered page during discovery; apply links excluded by hand
+  2026-12-10

@@ -182,7 +182,7 @@ Dozee,Healthtech and medical devices,OK,Lever,lever,OK,36,2026-12-10T14:07:11,,,
 Dream Sports,Consumer internet and digital marketplaces,,,,NO_ADAPTER,,,,,,
 Drip Capital,Fintech and financial infrastructure,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
 Druva,Enterprise software and SaaS,OK,Greenhouse,greenhouse,OK,16,2026-12-10T14:10:08,,,,2026-12-10T14:10:08
-E2E Networks,IT services and business process technology,NEEDS_BROWSER,Custom (HTML),generic_browser,OK,13,2026-12-10T22:55:23,,"26 job links on https://www.e2enetworks.com/careers/jobs/all; 0 pages with schema.org JobPosting, 13 links skipped (no structured job data); 13 jobs saved from the listing",,2026-12-10T22:55:23
+E2E Networks,IT services and business process technology,NEEDS_BROWSER,Custom (HTML),generic_browser,OK,13,2026-12-11T04:27:11,,13 job links on https://www.e2enetworks.com/careers/jobs/all; 0 pages with schema.org JobPosting; 13 jobs saved from the listing,,2026-12-11T04:27:11
 E42.ai,"AI, analytics and data infrastructure",NEEDS_BROWSER,Custom (HTML),custom_json,OK,6,2026-12-10T14:00:11,,6 items,,2026-12-10T14:00:11
 EKA Mobility,"Climate tech, energy and electric mobility",NO_CAREERS_PAGE,,,NO_ADAPTER,,,homepage loaded but no careers/jobs link found,,,
 EPAM Systems,IT services and business process technology,OK,Custom (JSON API),custom_json,OK,186,2026-12-10T14:14:25,,186 items (source total 186),,2026-12-10T14:14:25
@@ -230,7 +230,7 @@ Fleetx,Enterprise software and SaaS,FAILED,,html_cards,OK,19,2026-12-10T14:12:08
 Flex,"Electronics, semiconductors and telecom",OK,Workday,workday,OK,44,2026-12-10T15:00:22,,"country facet ['Location_Country']; details for jobs posted in the last 7 days or with unknown age; 44 jobs listed, 44 fetched, 44 kept; details skipped: 31 already stored, 0 older than 7 days",,2026-12-10T15:00:22
 FlexiLoans,Fintech and financial infrastructure,NEEDS_BROWSER,Klimb,klimb,OK,3,2026-12-10T14:03:10,,,,2026-12-10T14:03:10
 Flipkart (including Myntra and Cleartrip),Consumer internet and digital marketplaces,NEEDS_BROWSER,TurboHire,,NO_ADAPTER,,,platform detected but its jobs JSON endpoint was not captured,,,
-Forbes Marshall,"Robotics, automation and engineering",NEEDS_BROWSER,Custom (HTML),generic_browser,OK,3,2026-12-10T22:55:45,,3 job links on https://www.forbesmarshall.com/career-demo/; 0 pages with schema.org JobPosting; 3 jobs saved from the listing,,2026-12-10T22:55:45
+Forbes Marshall,"Robotics, automation and engineering",NEEDS_BROWSER,Custom (HTML),generic_browser,OK,6,2026-12-11T04:27:01,,6 job links on https://www.forbesmarshall.com/career/current-openings/; 3 pages with schema.org JobPosting; 3 jobs saved from the listing,,2026-12-11T04:27:01
 Fortinet,"AI, analytics and data infrastructure",BLOCKED,Oracle HCM,oracle_hcm,OK,35,2026-12-10T14:14:12,,location facet India=35 of 1120 on board,,2026-12-10T14:14:12
 Forus Health,Healthtech and medical devices,FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,
 Fourth Partner Energy,"Climate tech, energy and electric mobility",FAILED,,,NO_ADAPTER,,,"NO_JOB_LISTINGS: careers page loaded but no ATS, job API or job links found (may list no openings, or only accept email applications)",,,

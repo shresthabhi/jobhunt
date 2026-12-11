@@ -59,6 +59,17 @@ during navigation. Use it with a published total to check completeness.
 For a published count, set `paging.total` with `css` and an optional `attr` or `regex` capture.
 A mismatch leaves the run partial.
 
+**Check paging on every `auto_generated: true` config before trusting its closures.** The generator
+drafts a config from one rendered page and adds no paging, so a config that reads only page 1
+still reports a complete fetch and closes every job pushed past it. Found 2026-12-10:
+Cognizant read 10 of ~1,860 jobs (needed `?page=N` paging), and Forbes Marshall 3 of 6 (a
+"Load more" button; a list page without it was used instead). Look for page links, Next or
+Load-more buttons, infinite scroll and a published job count, and compare the links found
+with that count. With `paging.url`, also set `paging.next_selector` so a page that renders
+empty mid-list marks the run partial instead of ending the list early. Also check that
+`job_link_regex` doesn't match non-job links on the cards (E2E Networks matched each job's
+`apply?job=` form, fetched and rejected on every run).
+
 For a browser list whose job link is inside an `h2` followed by a metadata paragraph, `list_summary`
 can name the date and location selectors within that paragraph. Set `detail_days` to fetch recent
 descriptions first and keep older postings from the list. A browser config can set

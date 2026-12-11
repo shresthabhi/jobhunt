@@ -1,5 +1,15 @@
 type: browser
 auto_generated: true
-list_url: https://www.forbesmarshall.com/career-demo/
+# Was /career-demo/, which shows 3 jobs and a "Load more" button (WP Job Openings plugin): only
+# those 3 were read, so a job pushed past them was closed. /career/current-openings/ lists every
+# opening (6 on 2026-12-10, the same set "Load more" ends with) with no button.
+list_url: https://www.forbesmarshall.com/career/current-openings/
 job_link_regex: ^https://www\.forbesmarshall\.com/careers/[^?#]+
-evidence: 3 links matched on the rendered page during discovery
+# Safety net: if a "Load more" button appears here, click through. The site loads its scripts on
+# the first interaction, so a first click can do nothing; the adapter then stops with "page 2 did
+# not load" and the run is partial (nothing closed) rather than silently short.
+paging:
+  next_click: .awsm-load-more-btn
+  item_selector: a.awsm-job-item
+evidence: 3 links matched on the rendered page during discovery; list page and paging changed by
+  hand 2026-12-10 after "Load more" was found to hide half the jobs

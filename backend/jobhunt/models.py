@@ -201,6 +201,18 @@ class CompanyRun(Base):
     jobs: Mapped[int | None] = mapped_column(Integer)  # jobs returned (OK only)
     jobs_new: Mapped[int | None] = mapped_column(Integer)
     jobs_closed: Mapped[int | None] = mapped_column(Integer)
+    # Per-company outcome detail (NULL on rows written before 2026-12-10 or backfilled):
+    # complete = the adapter read the whole board (closing jobs is only allowed then);
+    # continuing = open jobs seen again; reactivated = closed jobs seen again;
+    # updated = seen-again jobs whose content changed; listing_only = jobs stored without a
+    # detail request (already known, too old, or the host asked us to slow down);
+    # closing_skipped = why vanished jobs were not closed even though the fetch succeeded.
+    complete: Mapped[bool | None] = mapped_column(Boolean)
+    jobs_continuing: Mapped[int | None] = mapped_column(Integer)
+    jobs_reactivated: Mapped[int | None] = mapped_column(Integer)
+    jobs_updated: Mapped[int | None] = mapped_column(Integer)
+    jobs_listing_only: Mapped[int | None] = mapped_column(Integer)
+    closing_skipped: Mapped[str | None] = mapped_column(Text)
     duration_s: Mapped[float | None] = mapped_column(Float)  # NULL = not recorded (log backfill)
     requests: Mapped[int | None] = mapped_column(Integer)
     error: Mapped[str | None] = mapped_column(Text)

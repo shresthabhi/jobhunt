@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote, urljoin
@@ -240,12 +241,23 @@ class CustomJsonAdapter:
             ]
         return list(jobs.values())
 
-    async def _details(self, client: PoliteClient, det: dict, items: list[dict]) -> None:
+    async def _details(
+        self,
+        client: PoliteClient,
+        det: dict,
+        items: list[dict],
+        skip: Callable[[dict], bool] = lambda item: False,
+    ) -> list[bool]:
         """Per-job detail request (e.g. the full description): the response's `item_path` value is
         stored on the item as `_detail`, so fields can map `_detail.<key>`. A failed detail call
-        leaves `_detail` unset (those fields stay null) and is counted in the note."""
+        leaves `_detail` unset (those fields stay null) and is counted in the note. Items for
+        which `skip(item)` is true (description already stored) get no request; the returned
+        list says, per item, whether it was skipped."""
         failed = 0
+        skipped = [skip(it) for it in items]
         for i, it in enumerate(items, 1):
+            if skipped[i - 1]:
+                continue
             progress.stage(f"fetching job details {i}/{len(items)}")
             vals = {p: as_text(get_path(it, p)) for p in re.findall(r"\{([\w.]+)\}", det["url"])}
             if any(v is None for v in vals.values()):
@@ -262,6 +274,7 @@ class CustomJsonAdapter:
                 continue
             it["_detail"] = get_path(body, det["item_path"]) if det.get("item_path") else body
         self.detail_failed = failed
+        return skipped
 
     async def fetch_jobs(self, company: CompanyRef, client: PoliteClient) -> list[RawJob]:
         cfg = load_config(company.slug, "json")
@@ -353,8 +366,11 @@ class CustomJsonAdapter:
             items = [
                 item for item in items if get_path(item, selection["path"]) == selection["equals"]
             ]
+        skipped = [False] * len(items)
         if det := cfg.get("detail"):
-            await self._details(client, det, items)
+            skipped = await self._details(
+                client, det, items, lambda item: job_id(item) in company.known_ids
+            )
         self.last_note = (
             f"{len(items)} items"
             + (f" from {collected} source records" if count_id_path or selection else "")
@@ -362,7 +378,12 @@ class CustomJsonAdapter:
             + (", incomplete listing" if self.partial else "")
             + (f"; {self.detail_failed} detail requests failed" if self.detail_failed else "")
         )
-        return [RawJob(source_id=job_id(item), source_url=None, listing=item) for item in items]
+        # A skipped item has no `_detail`: listing_only makes storage keep the fields that came
+        # from the detail endpoint instead of overwriting them with nulls.
+        return [
+            RawJob(source_id=job_id(item), source_url=None, listing=item, listing_only=known)
+            for item, known in zip(items, skipped, strict=True)
+        ]
 
     def normalize(self, raw: RawJob, company: CompanyRef) -> Job:
         cfg = load_config(company.slug, "json") or {}

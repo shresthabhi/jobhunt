@@ -19,6 +19,7 @@ from jobhunt.adapters.base import (
     RawJob,
     clean,
     html_to_text,
+    known_job,
     normalize_employment_type,
     normalize_workplace,
     parse_date,
@@ -74,11 +75,14 @@ class PyjamaHRAdapter:
         careers = f"https://app.pyjamahr.com/careers?company_uuid={uuid}"
         out = []
         for i, j in enumerate(listing, 1):
+            src = (f"https://jobs.pyjamahr.com/{company.board_token}/{j['slug']}"
+                   if company.board_token and j.get("slug") else careers)  # fmt: skip
+            if str(j["id"]) in company.known_ids:  # description stored: no detail request
+                out.append(known_job(str(j["id"]), src, j))
+                continue
             progress.stage(f"fetching job details {i}/{len(listing)}")
             dr = await client.get(f"{API}/{j['id']}/?company_uuid={uuid}", detail=True)
             detail = dr.json() if dr.status_code == 200 else None
-            src = (f"https://jobs.pyjamahr.com/{company.board_token}/{j['slug']}"
-                   if company.board_token and j.get("slug") else careers)  # fmt: skip
             out.append(RawJob(source_id=str(j["id"]), source_url=src, listing=j, detail=detail))
         return out
 

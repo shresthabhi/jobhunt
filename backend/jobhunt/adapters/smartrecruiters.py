@@ -15,6 +15,7 @@ from jobhunt.adapters.base import (
     RawJob,
     clean,
     html_to_text,
+    known_job,
     normalize_employment_type,
     parse_date,
     parse_location,
@@ -160,14 +161,24 @@ class SmartRecruitersAdapter:
     async def fetch_jobs(self, company: CompanyRef, client: PoliteClient) -> list[RawJob]:
         links = await self._listing(company, client)
         out = []
+        throttled = False
         for index, (jid, link) in enumerate(links.items(), 1):
+            if jid in company.known_ids:
+                # Description already stored: no page request. The listing has nothing but the
+                # id and link, so the job goes back with an empty listing; storage keeps the
+                # stored fields (listing-only) and it still counts toward len(links) below.
+                out.append(known_job(jid, link))
+                continue
+            if throttled:  # host asked us to slow down: only known jobs can still be returned
+                continue
             progress.stage(f"fetching job pages {index}/{len(links)}")
             try:
                 page = await client.get_html(link, detail=True, retry_on_throttle=False)
             except (RobotsDisallowed, httpx.TransportError):
                 continue
             if page.status_code in (429, 503):
-                break
+                throttled = True
+                continue
             if page.status_code != 200:
                 continue
             post = job_posting(page.text)

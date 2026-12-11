@@ -46,6 +46,7 @@ from jobhunt.adapters.base import (
     RawJob,
     clean,
     html_to_text,
+    known_job,
     normalize_employment_type,
     parse_date,
     parse_experience,
@@ -237,6 +238,9 @@ class PhenomAdapter:
                 continue
             ids.add(jid)
             url = f"{base}job/{quote(jid)}"
+            if jid in company.known_ids:  # description already stored: no detail request
+                out.append(known_job(jid, url, j))
+                continue
             job = ld = None
             try:
                 r = await client.get_html(url, detail=True)

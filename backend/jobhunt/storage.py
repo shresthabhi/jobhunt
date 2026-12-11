@@ -6,7 +6,7 @@ Folder layout (relative to data_dir):
                                   description.html    original HTML (only if the source had one)
                                   raw_response.json   unmodified source record(s) for this job
                                   page.html           rendered/fetched page (HTML-scraped jobs)
-                                  attachments/...     JD files linked from the posting, as-is
+                                  (attachments: one shared copy in data/attachments/, see attachments.py)
 
 updated_at: set when a job is created, its content changes, it closes or it reopens; NOT when it
 is merely seen again. GET /feed/jobs pages through jobs by (updated_at, id) so a downstream
@@ -75,7 +75,9 @@ class PersistResult:
     new: int = 0
     updated: int = 0
     unchanged: int = 0
-    reactivated: int = 0
+    reactivated: int = 0  # closed jobs seen again (reopened)
+    continuing: int = 0  # open jobs seen again (each seen-again job is continuing or reactivated)
+    listing_only: int = 0  # jobs stored from the listing alone (no detail request this run)
     closed: int = 0
     duplicates: int = 0
     closing_skipped: str | None = None
@@ -156,6 +158,7 @@ def persist_company(
                 res.duplicates += 1
                 continue
             seen.add(job.job_id)
+            res.listing_only += raw.listing_only
             h = content_hash(job)
             row = existing.get(job.job_id)
             is_new = row is None
@@ -176,6 +179,8 @@ def persist_company(
                 if not row.is_active:
                     res.reactivated += 1
                     touched.append(row)  # reopened: downstream consumers must hear about it
+                else:
+                    res.continuing += 1
                 if raw.listing_only:
                     # Keep stored detail fields. A listing can supply a previously missing date.
                     if row.posted_date is None and raw.listing_posted_date is not None:

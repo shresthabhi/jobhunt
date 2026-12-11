@@ -13,6 +13,7 @@ from fastapi.responses import FileResponse, StreamingResponse
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, defer
 
+from jobhunt import attachments
 from jobhunt.api.query import (
     JobFilters,
     apply_sort,
@@ -113,6 +114,14 @@ def get_job(job_pk: int, session: Session = Depends(get_session)) -> JobDetail:
             for p in sorted(folder.rglob("*"))
             if p.is_file()
         ]
+    listed = {f.name for f in out.files}
+    for a in job.attachments or []:  # files kept once in the shared store, linked per job
+        name = f"attachments/{a.get('name')}"
+        if name in listed or not (a.get("file") and a.get("name")):
+            continue
+        if (path := attachments.resolve(job.attachments, a["name"])) is not None:
+            out.files.append(JobFile(name=name, size=path.stat().st_size))
+            listed.add(name)
     return out
 
 
@@ -124,7 +133,10 @@ def get_job_file(job_pk: int, name: str, session: Session = Depends(get_session)
         raise HTTPException(404, "job not found")
     path = (folder / name).resolve()
     if not path.is_relative_to(folder.resolve()) or not path.is_file():
-        raise HTTPException(404, "file not found")
+        linked = name.removeprefix("attachments/") if name.startswith("attachments/") else None
+        path = attachments.resolve(job.attachments, linked) if linked else None
+        if path is None:
+            raise HTTPException(404, "file not found")
     headers = {"X-Content-Type-Options": "nosniff", "Content-Security-Policy": "sandbox"}
     if path.suffix.lower() in _ACTIVE_TYPES:
         return FileResponse(path, media_type="text/plain; charset=utf-8", headers=headers)

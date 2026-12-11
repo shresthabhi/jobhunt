@@ -19,7 +19,7 @@ jobs/{company_slug}/{job_dir}/job.json            all normalised fields + tracki
                               description.html    original HTML (only if there is one)
                               raw_response.json   unmodified source record(s): {"listing", "detail"}
                               page.html           rendered/fetched page (HTML-scraped jobs)
-                              attachments/...     JD files linked from the posting (written by scrape.py)
+                              (attachments live in data/attachments/, linked from job.json)
 ```
 
 ### The closing rule

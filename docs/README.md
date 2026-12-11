@@ -12,6 +12,7 @@ uses, fetches every posting from the source, keeps a clean, de-duplicated copy i
 |---|---|
 | [System design](system-design.md) | The architecture, processes, life of a scrape run, scheduling, how stopping/resuming works, how to extend it and how it scales |
 | [Database design](database-design.md) | Every table and column, how a job row changes over time, indexes, transactions, migrations, moving to Postgres |
+| [Cache and storage](cache-and-storage.md) | What `data/cache/http`, `data/cache/pages` and `data/jobs` hold, file formats, TTLs, job IDs per adapter, edge cases, disk use |
 | [Integration](integration.md) | The change-feed contract for the matching service, with a reference sync loop |
 | [Code reference](code/) | One page per source file, mirroring the repository layout, explaining every function in plain terms |
 

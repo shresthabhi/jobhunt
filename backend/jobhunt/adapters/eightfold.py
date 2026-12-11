@@ -33,6 +33,7 @@ from jobhunt.adapters.base import (
     RawJob,
     clean,
     html_to_text,
+    known_job,
     normalize_employment_type,
     normalize_workplace,
     parse_location,
@@ -153,6 +154,10 @@ class EightfoldAdapter:
 
         out = []
         for pid, p in positions.items():
+            if pid in company.known_ids:  # description already stored: no detail request
+                url = f"{base}{p['positionUrl']}" if p.get("positionUrl") else None
+                out.append(known_job(pid, url, p))
+                continue
             detail = None
             url = f"{base}/api/pcsx/position_details?position_id={pid}&domain={quote(domain)}&hl=en"
             try:

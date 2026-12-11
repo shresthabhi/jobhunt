@@ -42,8 +42,8 @@ Each company ends with one of four coverage statuses: `OK` (the adapter ran; 0 j
 - **Side effects:** none.
 
 ### `async _download_attachments(client, ref, jobs, raws) -> dict[job_id, list[dict]]`
-- **What it does:** for every posting whose raw data lists attachment URLs (for example a PDF job description), downloads each file into `data/jobs/{slug}/{job_dir}/attachments/`.
-- **Returns:** `{job_id: [{"url", "file"} or {"url", "file": None, "error"}]}`. `file` is relative to the data directory.
+- **What it does:** for every posting whose raw data lists attachment URLs (for example a PDF job description), links each file through `attachments.fetch()`: one copy per distinct file in `data/attachments/`, and a URL already fetched recently is not downloaded again.
+- **Returns:** `{job_id: [{"url", "name", "file", "sha256", "size"} or {"url", "file": None, "error"}]}`. `file` is relative to the data directory.
 - **Side effects:** network downloads (through `PoliteClient.download`), files on disk.
 - **Notes:** a failed download is recorded with its error (cut to 300 characters) and never fails the job.
 

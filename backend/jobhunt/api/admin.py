@@ -10,10 +10,11 @@ from jobhunt import checkpoint, live
 from jobhunt.adapters.registry import ADAPTERS
 from jobhunt.api import launcher, scheduler
 from jobhunt.db import get_session
-from jobhunt.models import Company, Job, RunError, ScrapeRun
+from jobhunt.models import Company, CompanyRun, Job, RunError, ScrapeRun
 from jobhunt.schemas import (
     CompanyDetail,
     CompanyOut,
+    CompanyRunOut,
     RunDetail,
     RunErrorOut,
     RunOut,
@@ -98,6 +99,10 @@ def get_run(run_id: int, session: Session = Depends(get_session)) -> RunDetail:
     out = RunDetail.model_validate(run)
     errs = session.scalars(select(RunError).where(RunError.run_id == run_id).order_by(RunError.id))
     out.errors = [RunErrorOut.model_validate(e) for e in errs]
+    companies = session.scalars(
+        select(CompanyRun).where(CompanyRun.run_id == run_id).order_by(CompanyRun.company_name)
+    )
+    out.companies = [CompanyRunOut.model_validate(c) for c in companies]
     return out
 
 

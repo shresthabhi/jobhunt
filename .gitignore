@@ -8,6 +8,8 @@ frontend/dist/
 data/jobhunt.db*
 data/cache/
 data/jobs/
+data/attachments/
+data/jobhunt-*.db*
 *.log
 .DS_Store
 # generated run output (rebuilt by scrapes / discovery)

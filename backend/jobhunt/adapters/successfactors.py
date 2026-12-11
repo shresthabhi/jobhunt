@@ -34,6 +34,7 @@ from jobhunt.adapters.base import (
     RawJob,
     clean,
     html_to_text,
+    known_job,
     normalize_employment_type,
     normalize_workplace,
     parse_experience,
@@ -410,6 +411,13 @@ class SuccessFactorsAdapter:
         empty_streak = 0
         dropped = unavailable = 0
         for row in rows:
+            num = m[1] if (m := re.search(r"/(\d+)/?(?:\?.*)?$", row["url"])) else None
+            if (num or row["url"]) in company.known_ids:
+                # Description already stored: no page request. This also bypasses the
+                # sitemap "no page, drop the row" rule and the job-page country filter
+                # below; the job passed that filter on the run that stored it.
+                out.append(known_job(num or row["url"], row["url"], row))
+                continue
             p = await get(row["url"], detail=True)
             detail = parse_job_page(p.text) if p.status_code == 200 else None
             if detail is None:
@@ -425,7 +433,7 @@ class SuccessFactorsAdapter:
             else:
                 empty_streak = 0
             raw = RawJob(
-                source_id=(m[1] if (m := re.search(r"/(\d+)/?(?:\?.*)?$", row["url"])) else None),
+                source_id=num,
                 source_url=row["url"],
                 listing=row,
                 detail=detail,

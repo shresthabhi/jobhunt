@@ -19,6 +19,7 @@ from jobhunt.adapters.base import (
     RawJob,
     clean,
     html_to_text,
+    known_job,
     normalize_employment_type,
     parse_date,
     parse_location,
@@ -62,6 +63,10 @@ class PeopleStrongAdapter:
             code = (j.get("jobCode") or "").replace("/", "_")
             if not code:
                 continue
+            src = j.get("jobDetailUrl") or f"{base}/job/detail/{code}"
+            if j["jobCode"] in company.known_ids:  # description stored: no detail request
+                out.append(known_job(j["jobCode"], src, j))
+                continue
             progress.stage(f"fetching job details {i}/{len(items)}")
             dr = await client.get(
                 f"{base}{API}/job/{code}/v2?part=basic,descriprion&isReqId=false", detail=True
@@ -71,7 +76,6 @@ class PeopleStrongAdapter:
             detail = (
                 {k: resp.get(k) for k in ("jobDescription", "employmentType")} if resp else None
             )
-            src = j.get("jobDetailUrl") or f"{base}/job/detail/{code}"
             out.append(RawJob(source_id=j["jobCode"], source_url=src, listing=j, detail=detail))
         return out
 

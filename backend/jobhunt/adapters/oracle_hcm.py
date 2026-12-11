@@ -31,6 +31,7 @@ from jobhunt.adapters.base import (
     RawJob,
     clean,
     html_to_text,
+    known_job,
     normalize_employment_type,
     normalize_workplace,
     parse_date,
@@ -138,6 +139,10 @@ class OracleHCMAdapter:
             jid = clean(p.get("Id"))
             if not jid:
                 continue
+            page_url = f"https://{host}/hcmUI/CandidateExperience/en/sites/{site}/job/{jid}"
+            if jid in company.known_ids:  # description already stored: no detail request
+                out.append(known_job(jid, page_url, p))
+                continue
             detail = None
             d_url = (
                 f"https://{host}/{_API}/recruitingCEJobRequisitionDetails?expand=all"
@@ -150,7 +155,7 @@ class OracleHCMAdapter:
             out.append(
                 RawJob(
                     source_id=jid,
-                    source_url=f"https://{host}/hcmUI/CandidateExperience/en/sites/{site}/job/{jid}",
+                    source_url=page_url,
                     listing=p,
                     detail=detail,
                 )

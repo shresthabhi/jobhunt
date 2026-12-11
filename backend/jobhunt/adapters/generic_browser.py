@@ -10,6 +10,10 @@ Config: adapters/custom_configs/{slug}.yaml with `type: browser`:
       url: https://example.com/careers?page={page}   # or ...&offset={offset}
       start: 2
       size: 9                # page size, only for {offset} = (page - 1) * size
+      next_selector: 'a[aria-label="Next page"]'   # recommended: present on every page but
+                             # the last. Paging then ends where it disappears, and a page with
+                             # no new links before that marks the run partial (nothing closed)
+                             # instead of silently ending the list early.
 
 No cap on the number of jobs or pages (a guard of 1000 list pages stops a site that repeats).
     selectors:               # optional CSS selectors used when a page has no schema.org JobPosting
@@ -44,6 +48,7 @@ from jobhunt.adapters.base import (
     clean,
     fallback_job_id,
     html_to_text,
+    known_job,
     normalize_employment_type,
     parse_date,
     parse_human_date,
@@ -331,6 +336,11 @@ class GenericBrowserAdapter:
                 url = paging["url"].format(page=n, offset=(n - 1) * size)
                 try:
                     added = await collect(url)
+                    if added == 0 and cfg.get("render_list", True):
+                        # A render can come back before the list loaded (seen on Cognizant:
+                        # page 172 of 186 empty once, and the jobs after it were closed). One more
+                        # try before treating the page as the end of the list.
+                        added = await collect(url)
                 except (AdapterError, RobotsDisallowed) as exc:
                     stopped = str(exc)
                     break
@@ -373,6 +383,22 @@ class GenericBrowserAdapter:
                 summaries += 1
                 continue
             posted = parse_date(summary.get("datePosted"))
+            if (stored_id := company.known_urls.get(link)) is not None:
+                # Description already stored: no page request (and no attachment downloads).
+                # This adapter reads the job id from the page, so the stored id is handed back
+                # as the listing's schema.org `identifier`: normalize() then gives the job the
+                # same id. Without it the id would fall back to a URL number or hash, and
+                # storage would see a "new" job and close the stored one.
+                out.append(
+                    known_job(
+                        stored_id,
+                        link,
+                        {**summary, "identifier": stored_id},
+                        listing_posted_date=posted,
+                    )
+                )
+                summaries += 1
+                continue
             if details_paused and not summary:
                 fetch_failed += 1
                 continue

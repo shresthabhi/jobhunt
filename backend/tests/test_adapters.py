@@ -274,6 +274,72 @@ def test_browser_next_pages_keep_older_listings_and_fetch_recent_details_first(m
     assert not adapter.partial
 
 
+def _url_paging(monkeypatch, pages: dict[int, list], next_selector: str | None):
+    """generic_browser with ?page=N paging over rendered pages; a page's list of renders is
+    served in order (an empty string = a render that came back before the list loaded)."""
+    from jobhunt.adapters import generic_browser
+    from jobhunt.crawl.polite import CachedResponse
+
+    base = "https://careers.example.com/jobs/"
+    paging = {"url": base + "?page={page}", "start": 2}
+    if next_selector:
+        paging["next_selector"] = next_selector
+    config = {"list_url": base, "job_link_regex": r"/jobs/\d+$", "paging": paging}
+    monkeypatch.setattr(generic_browser, "load_config", lambda *_: config)
+    last = max(pages)
+
+    def html(n: int) -> str:
+        jobs = "".join(f'<a href="/jobs/{n * 10 + i}">job</a>' for i in range(2))
+        more = f'<a class="next" href="?page={n + 1}">Next</a>' if n < last else ""
+        return jobs + more
+
+    queue = {n: list(renders) for n, renders in pages.items()}
+
+    class Client:
+        renders: list[int] = []
+
+        def rendered(self, url):
+            n = int(url.rsplit("=", 1)[1]) if "?page=" in url else 1
+            self.renders.append(n)
+            got = queue[n].pop(0) if queue.get(n) else ""
+            return url, html(n) if got == "full" else got
+
+        async def get_html(self, job_url, **_):
+            posting = {"@type": "JobPosting", "title": "Engineer"}
+            body = f'<script type="application/ld+json">{json.dumps(posting)}</script>'
+            return CachedResponse(job_url, 200, {}, body)
+
+    adapter = generic_browser.GenericBrowserAdapter()
+    client = Client()
+    raws = asyncio.run(adapter.fetch_jobs(CompanyRef(name="Example", slug="example"), client))
+    return adapter, raws, client.renders
+
+
+def test_browser_paging_retries_a_page_that_rendered_empty(monkeypatch):
+    """Cognizant 2026-12-10: page 172 of 186 rendered empty once and paging ended there, so the
+    jobs on the later pages were closed. One retry recovers the page."""
+    pages = {1: ["full"], 2: ["", "full"], 3: ["full"]}
+    adapter, raws, renders = _url_paging(monkeypatch, pages, next_selector=".next")
+    assert renders == [1, 2, 2, 3]
+    assert len(raws) == 6 and not adapter.partial
+
+
+def test_browser_paging_empty_page_before_the_end_is_partial(monkeypatch):
+    """Still empty after the retry while a Next link said more pages exist: the run is partial,
+    so storage closes nothing (instead of closing every job after that page)."""
+    pages = {1: ["full"], 2: ["", ""], 3: ["full"]}
+    adapter, raws, _ = _url_paging(monkeypatch, pages, next_selector=".next")
+    assert len(raws) == 2 and adapter.partial
+    assert "pagination stopped: no new jobs on page 2" in adapter.last_note
+
+
+def test_browser_paging_ends_where_the_next_link_disappears(monkeypatch):
+    pages = {1: ["full"], 2: ["full"], 3: ["full"]}
+    adapter, raws, renders = _url_paging(monkeypatch, pages, next_selector=".next")
+    assert renders == [1, 2, 3]  # page 3 has no Next link: page 4 is never requested
+    assert len(raws) == 6 and not adapter.partial
+
+
 def test_location_variants():
     from jobhunt.adapters.base import parse_human_date, parse_location
 

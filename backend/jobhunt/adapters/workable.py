@@ -11,6 +11,7 @@ from jobhunt.adapters.base import (
     RawJob,
     clean,
     html_to_text,
+    known_job,
     normalize_employment_type,
     normalize_workplace,
     parse_date,
@@ -44,6 +45,9 @@ class WorkableAdapter:
             slug = m[1] if m else token
         out = []
         for j in listing:
+            if j["shortcode"] in company.known_ids:  # description stored: no detail request
+                out.append(known_job(j["shortcode"], j.get("url"), j))
+                continue
             detail = None
             d = await client.get(
                 f"https://apply.workable.com/api/v2/accounts/{slug}/jobs/{j['shortcode']}",

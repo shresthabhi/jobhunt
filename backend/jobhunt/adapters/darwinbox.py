@@ -30,6 +30,7 @@ from jobhunt.adapters.base import (
     RawJob,
     clean,
     html_to_text,
+    known_job,
     normalize_employment_type,
     parse_experience,
     parse_location,
@@ -107,6 +108,10 @@ class DarwinboxAdapter:
                 jid = it.get("id")
                 if not jid:
                     continue
+                page_url = f"https://{host}/ms/candidatev2/{cid}/careers/jobDetails/{jid}"
+                if str(jid) in company.known_ids:  # description stored: no detail request
+                    out.append(known_job(str(jid), page_url, it))
+                    continue
                 detail = None
                 d_url = f"https://{host}/ms/candidateapi/job/{jid}?companyId={cid}"
                 d = await client.get(d_url, detail=True)
@@ -115,7 +120,7 @@ class DarwinboxAdapter:
                 out.append(
                     RawJob(
                         source_id=str(jid),
-                        source_url=f"https://{host}/ms/candidatev2/{cid}/careers/jobDetails/{jid}",
+                        source_url=page_url,
                         listing=it,
                         detail=detail,
                     )

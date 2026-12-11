@@ -26,7 +26,7 @@ import time
 
 from sqlalchemy import func, select
 
-from jobhunt import batching, checkpoint, live, planner, reports, run_history
+from jobhunt import attachments, batching, checkpoint, live, planner, reports, run_history
 from jobhunt.adapters.base import finalize_job
 from jobhunt.adapters.registry import adapter_for
 from jobhunt.adapters.runner import company_ref
@@ -37,7 +37,7 @@ from jobhunt.live import LiveProgress
 from jobhunt.models import Company, CompanyRun, ScrapeRun
 from jobhunt.models import Job as JobRow
 from jobhunt.settings import get_settings
-from jobhunt.storage import job_folder, persist_company
+from jobhunt.storage import persist_company
 from jobhunt.util import utcnow
 
 log = logging.getLogger("jobhunt.scrape")
@@ -59,16 +59,16 @@ _PERSIST_LOCK = asyncio.Lock()  # SQLite: one writer at a time
 
 
 async def _download_attachments(client: PoliteClient, ref, jobs, raws) -> dict[str, list[dict]]:
+    """Link each job to its files in the shared store (jobhunt.attachments): one copy per file,
+    and a URL already fetched (by any job, any company) is not downloaded again."""
     out: dict[str, list[dict]] = {}
     for job, raw in zip(jobs, raws, strict=True):
         if not raw.attachments:
             continue
-        folder = job_folder(ref.slug, job.job_id) / "attachments"
         entries = []
         for url in raw.attachments:
             try:
-                path = await client.download(url, folder)
-                entries.append({"url": url, "file": str(path.relative_to(get_settings().data_dir))})
+                entries.append(await attachments.fetch(client, url))
             except Exception as e:  # noqa: BLE001 - record, never fail the job for an attachment
                 entries.append(
                     {"url": url, "file": None, "error": f"{type(e).__name__}: {e}"[:300]}
@@ -93,12 +93,10 @@ def typical_durations() -> dict[int, float]:
     return {cid: statistics.median(v) for cid, v in by.items() if v}
 
 
-INCREMENTAL_ADAPTERS = {"workday"}  # adapters that fetch details only for recent/unknown jobs
-
-
 def _incremental_hints(c: Company, run_id: int) -> dict:
-    """Last successful run of this company (before this run) and the job ids we already
-    hold a description for; the adapter uses them to skip detail requests."""
+    """Last successful run of this company (before this run) and the jobs we already hold a
+    description for, by job id and by source URL. Adapters that read a detail page per job
+    skip it for these jobs (a description, once stored, is kept; see docs/cache-and-storage.md)."""
     with SessionLocal() as s:
         last_ok = s.scalar(
             select(func.max(CompanyRun.finished_at)).where(
@@ -107,12 +105,16 @@ def _incremental_hints(c: Company, run_id: int) -> dict:
                 CompanyRun.run_id != run_id,
             )
         )
-        known = s.scalars(
-            select(JobRow.job_id).where(
+        known = s.execute(
+            select(JobRow.job_id, JobRow.source_url).where(
                 JobRow.company_name == c.name, JobRow.description_text.is_not(None)
             )
         ).all()
-    return {"last_success_at": last_ok, "known_ids": frozenset(known)}
+    return {
+        "last_success_at": last_ok,
+        "known_ids": frozenset(jid for jid, _ in known),
+        "known_urls": {url: jid for jid, url in known if url},
+    }
 
 
 async def run_company(
@@ -124,7 +126,7 @@ async def run_company(
 ) -> dict:
     ref = company_ref(c)
     proto = adapter_for(ref)
-    if proto is not None and proto.name in INCREMENTAL_ADAPTERS:
+    if proto is not None:
         ref = ref.model_copy(update=_incremental_hints(c, run_id))
     if live is not None:
         live.start(c.name, proto.name if proto else None, ref.platform)
@@ -154,13 +156,13 @@ async def run_company(
         jobs = [finalize_job(adapter.normalize(r, ref)) for r in raws]
         if any(r.attachments for r in raws):
             progress.stage("downloading attachments")
-        attachments = await _download_attachments(client, ref, jobs, raws)
+        linked_files = await _download_attachments(client, ref, jobs, raws)
         progress.stage("waiting for the database (another company is saving)")
         async with _PERSIST_LOCK:
             progress.stage(f"saving {len(jobs)} jobs and their files")
             res = await asyncio.to_thread(
                 persist_company, c.id, ref, jobs, raws, run_id,
-                not getattr(adapter, "partial", False), attachments,
+                not getattr(adapter, "partial", False), linked_files,
             )  # fmt: skip
     except Exception as e:  # noqa: BLE001 - record every failure
         status, err = _classify(e)
@@ -177,6 +179,9 @@ async def run_company(
             unchanged=res.unchanged,
             closed=res.closed,
             reactivated=res.reactivated,
+            continuing=res.continuing,
+            listing_only=res.listing_only,
+            complete=not getattr(adapter, "partial", False),
             closing_skipped=res.closing_skipped,
         )
     note = getattr(adapter, "last_note", None)

@@ -27,9 +27,12 @@ class CompanyRef(BaseModel):
     board_token: str | None = None
     api_endpoint: str | None = None
     careers_url: str | None = None
-    # incremental-scrape hints (filled by scrape.run_company for adapters that use them)
+    # incremental-scrape hints (filled by scrape.run_company before every company)
     last_success_at: datetime | None = None  # end of this company's last OK run, UTC
     known_ids: frozenset[str] = frozenset()  # job ids already stored with a description
+    # source_url -> job_id for the same jobs: for adapters whose job id is only known after
+    # the detail page is read (generic_browser), the URL is what identifies a known job
+    known_urls: dict[str, str] = Field(default_factory=dict)
 
 
 class RawJob(BaseModel):
@@ -94,6 +97,24 @@ class JobAdapter(Protocol):
 
 
 # --------------------------------------------------------------------------- helpers
+
+
+def known_job(
+    job_id: str,
+    source_url: str | None,
+    listing: dict[str, Any] | None = None,
+    **extra: Any,
+) -> RawJob:
+    """A job whose detail request is skipped because its description is already stored.
+
+    Two rules keep a skip from looking like a change (see docs/cache-and-storage.md):
+    the job is still returned (a job missing from the result is closed), and `normalize()`
+    must produce the same `job_id` as when it was stored. `listing_only=True` tells storage to
+    keep every stored detail field and only mark the job as seen again. `listing` may be empty:
+    each adapter's normalize() must cope with a job that has no detail data."""
+    return RawJob(
+        source_id=job_id, source_url=source_url, listing=listing or {}, listing_only=True, **extra
+    )
 
 
 def fallback_job_id(company_name: str, url: str | None) -> str:

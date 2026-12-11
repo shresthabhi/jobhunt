@@ -127,8 +127,33 @@ class RunOut(BaseModel):
     resume_count: int = 0  # times the run was picked up again after a stop / crash
 
 
+class CompanyRunOut(BaseModel):
+    """One company's outcome in a run. `complete` False = partial fetch (nothing was closed);
+    continuing = open jobs seen again, reactivated = closed jobs seen again, listing_only =
+    jobs stored without a detail request. Outcome fields are null on rows from before
+    2026-12-10 and on failed companies."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    company_name: str
+    adapter: str | None
+    status: str
+    complete: bool | None
+    jobs: int | None
+    jobs_new: int | None
+    jobs_continuing: int | None
+    jobs_reactivated: int | None
+    jobs_updated: int | None
+    jobs_closed: int | None
+    jobs_listing_only: int | None
+    closing_skipped: str | None
+    error: str | None
+    duration_s: float | None
+
+
 class RunDetail(RunOut):
     errors: list[RunErrorOut] = []
+    companies: list[CompanyRunOut] = []
 
 
 class ScrapeRequest(BaseModel):

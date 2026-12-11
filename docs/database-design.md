@@ -78,6 +78,10 @@ erDiagram
         int company_id FK
         string status
         int jobs
+        bool complete
+        int jobs_new
+        int jobs_continuing
+        int jobs_closed
         float duration_s
     }
     run_errors {
@@ -132,7 +136,7 @@ id (or a stable hash when the source has none). Every scraped field is nullable:
 | Requirements | `experience_raw`, `experience_min_years`, `experience_max_years` |
 | Pay | `salary_raw`, `salary_min`, `salary_max`, `salary_currency`, `salary_period` — only when the posting states it |
 | Content | `description_text`, `description_html` (scraped HTML: sanitise before rendering) |
-| Links | `apply_url`, `source_url`, `source_platform`, `files_dir`, `attachments` (JSON list of `{url, file, error}`) |
+| Links | `apply_url`, `source_url`, `source_platform`, `files_dir`, `attachments` (JSON list of `{url, name, file, sha256, size}` or `{url, file: null, error}`; `file` points into the shared `data/attachments/` store, one copy per distinct file) |
 | Change detection | `content_hash` (SHA-256 of the normalised job; a different hash = the posting was edited) |
 | Lifecycle | `first_seen_at`, `last_seen_at`, `is_active`, **`updated_at`** |
 
@@ -184,6 +188,20 @@ Columns: `adapter`, `platform`, `status` (OK/FAILED/BLOCKED), `jobs`, `jobs_new`
 `duration_s` (awake time — the monotonic clock pauses during sleep), `requests`, `error`,
 `started_at`, `finished_at`, `source` (`run` = recorded live; `snapshot` / `log` / `log_timed` =
 backfilled for runs from before this table existed).
+
+Per-company outcome (migration `e3b8f1c4a7d2`; NULL on older rows and on failed companies),
+served by `GET /runs/{id}` as `companies`:
+
+| Column | Meaning |
+|---|---|
+| `complete` | True = the adapter read the whole board (full); False = partial. Jobs are only closed after a complete fetch |
+| `jobs_new` | Job ids not stored before |
+| `jobs_continuing` | Open jobs seen again |
+| `jobs_reactivated` | Closed jobs seen again (reopened) |
+| `jobs_updated` | Seen-again jobs whose content changed (overlaps continuing/reactivated) |
+| `jobs_closed` | Open jobs missing from a complete fetch |
+| `jobs_listing_only` | Jobs stored without a detail request: already known, older than a detail window, or the host asked us to slow down |
+| `closing_skipped` | Why missing jobs were not closed even though the fetch succeeded (partial, or a collapse to <50%) |
 
 ### 3.5 `run_errors` — what went wrong
 
@@ -248,6 +266,8 @@ Alembic, in [`backend/alembic/versions/`](../backend/alembic/versions/). Chain (
 | `8d2e4b6a1c30` | `ix_jobs_analytics` covering index |
 | `a4c7d2e91f05` | `company_runs` |
 | `c5f1a7d3e2b9` | Scraping-backend-only: drop `jobs.track_status/notes/applied_on` and `saved_searches`; add run checkpoint columns; add `jobs.updated_at` + `ix_jobs_updated` |
+| `e3a9c4b7d2f1` | `jobs.sort_date` (VIRTUAL generated column: posted date, else day first seen) + `ix_jobs_active_sort`, `ix_jobs_active_first_seen`, `ix_jobs_facets` for the Jobs page |
+| `e3b8f1c4a7d2` | `company_runs` outcome columns: `complete`, `jobs_continuing`, `jobs_reactivated`, `jobs_updated`, `jobs_listing_only`, `closing_skipped` |
 
 ```bash
 make migrate                                        # apply all

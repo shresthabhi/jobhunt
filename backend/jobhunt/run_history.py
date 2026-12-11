@@ -49,6 +49,9 @@ def rows_from_results(run_id: int, results: list[dict]) -> list[CompanyRun]:
             run_id=run_id, company_id=r["company_id"], company_name=r["company_name"],
             adapter=r.get("adapter"), platform=r.get("detected_platform"), status=r["status"],
             jobs=r.get("jobs_returned"), jobs_new=r.get("new"), jobs_closed=r.get("closed"),
+            complete=r.get("complete"), jobs_continuing=r.get("continuing"),
+            jobs_reactivated=r.get("reactivated"), jobs_updated=r.get("updated"),
+            jobs_listing_only=r.get("listing_only"), closing_skipped=r.get("closing_skipped"),
             duration_s=dur, requests=r.get("requests"), error=(r.get("error") or None) and r["error"][:500],
             started_at=started,
             finished_at=(started + timedelta(seconds=dur) if started and dur is not None

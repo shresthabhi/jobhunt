@@ -18,6 +18,7 @@ from jobhunt.adapters.base import (
     RawJob,
     clean,
     html_to_text,
+    known_job,
     normalize_employment_type,
     parse_date,
     parse_human_date,
@@ -77,6 +78,9 @@ class RippleHireAdapter:
         for i, j in enumerate(listing, 1):
             seq = str(j.get("jobSeq") or j.get("jobId") or "")
             if not seq:
+                continue
+            if seq in company.known_ids:  # description stored: no detail request
+                out.append(known_job(seq, self._page_url(host, token, seq), j))
                 continue
             progress.stage(f"fetching job details {i}/{len(listing)}")
             detail = None

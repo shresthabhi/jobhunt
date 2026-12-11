@@ -1,5 +1,17 @@
 type: browser
 auto_generated: true
 list_url: https://careers.cognizant.com/india-en/jobs/
+# First full run reads ~186 rendered list pages + ~1,800 detail pages (>10 min default floor).
+minimum_timeout_seconds: 7200
 job_link_regex: ^https://careers\.cognizant\.com/india\-en/jobs/[^?#]+
-evidence: 11 links matched on the rendered page during discovery
+# The list shows 10 jobs per page (about 186 pages). ?page=N only works when rendered: the
+# server ignores it for plain requests, so list pages must stay rendered (the default).
+# Without this block only page 1 was read and jobs pushed to page 2 were wrongly closed.
+paging:
+  url: https://careers.cognizant.com/india-en/jobs/?page={page}
+  start: 2
+  # Present on every list page except the last. Without it a page that rendered empty (page
+  # 172, 2026-12-10) ended paging silently and the jobs on pages 172-186 were closed.
+  next_selector: 'a[aria-label="Next page"]'
+evidence: 11 links matched on the rendered page during discovery; paging added by hand
+  2026-12-10 after ?page=2 and ?page=3 each rendered 10 new jobs

@@ -199,9 +199,21 @@ class HtmlCardsAdapter:
         if paging.get("total") and total != len(rows):
             self.partial = True
             stopped = stopped or "listing count did not reconcile"
+        known: set[int] = set()  # id() of rows whose description is already stored
+
+        def is_known(row: dict) -> bool:
+            # The id normalize() will give this row: the card's job_id, else the hash of its
+            # own URL (a row without a per-job URL never gets a detail request anyway).
+            if (jid := row.get("job_id")) is None and row.get("source_url") not in (None, url):
+                jid = fallback_job_id(company.name, row["source_url"])
+            if jid in company.known_ids:
+                known.add(id(row))
+                return True
+            return False
+
         if det := cfg.get("detail"):
             for i, row in enumerate(rows.values(), 1):
-                if not row.get("source_url"):
+                if not row.get("source_url") or is_known(row):
                     continue
                 progress.stage(f"fetching job pages {i}/{len(rows)}")
                 pr = await client.get_html(row["source_url"], detail=True)
@@ -252,6 +264,8 @@ class HtmlCardsAdapter:
                 self.last_note += f"; {name} unavailable: {exc}"
             if source.get("structured_detail"):
                 for row in added:
+                    if is_known(row):
+                        continue
                     try:
                         detail_page = await client.get_html(
                             row["source_url"], detail=True, retry_on_throttle=False
@@ -265,8 +279,10 @@ class HtmlCardsAdapter:
                         row["_description_html"] = posting.get("description")
         if not rows and cfg.get("min_jobs", 0) > 0:
             raise AdapterError(f"no jobs collected on {url}: {self.last_note}")
+        # listing_only for known rows: storage keeps the fields their job page filled in before
         return [RawJob(source_id=row.get("job_id"), source_url=row.get("source_url") or url,
-                       listing=row) for row in rows.values()]  # fmt: skip
+                       listing=row, listing_only=id(row) in known)
+                for row in rows.values()]  # fmt: skip
 
     def normalize(self, raw: RawJob, company: CompanyRef) -> Job:
         cfg = load_config(company.slug, "cards") or {}

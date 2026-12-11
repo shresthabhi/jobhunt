@@ -28,6 +28,7 @@ from jobhunt.adapters.base import (
     RawJob,
     clean,
     html_to_text,
+    known_job,
     normalize_employment_type,
     parse_date,
     parse_experience,
@@ -144,6 +145,9 @@ class ZohoRecruitAdapter:
                 continue
             url = f"{base}/{jid}"
             detail = None
+            if "Job_Description" not in rec and jid in company.known_ids:
+                out.append(known_job(jid, url, rec))  # description stored: no detail request
+                continue
             if "Job_Description" not in rec:
                 d = await client.get_html(url, detail=True)
                 details += 1

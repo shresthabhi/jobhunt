@@ -1,7 +1,7 @@
 # Integration: consuming jobs from another service
 
-This backend only scrapes. The planned **onboarding + résumé-matching service** keeps users,
-résumés, matches, suggestions, application tracking and saved searches in its *own* database, and
+This backend only scrapes. The planned **onboarding + resume-matching service** keeps users,
+resumes, matches, suggestions, application tracking and saved searches in its *own* database, and
 keeps a local copy of jobs in sync through one endpoint: **`GET /feed/jobs`**.
 
 Source: [`backend/jobhunt/api/feed.py`](../backend/jobhunt/api/feed.py)
@@ -127,7 +127,7 @@ from it rather than hand-writing models.
 | Concern | Lives in | Notes |
 |---|---|---|
 | Users, auth, onboarding | matching service | |
-| Résumés (files + parsed profile) | matching service | |
+| Resumes (files + parsed profile) | matching service | |
 | Job embeddings / features | matching service | Recompute only for feed items (they changed) |
 | Matches, scores, suggestions | matching service | Key on jobhunt `jobs.id` |
 | Application tracking, saved searches, notes | matching service | Removed from jobhunt on 2026-12-01 |

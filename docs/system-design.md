@@ -14,7 +14,7 @@ of ~740 companies (mostly Indian tech companies), straight from each company's o
 or applicant tracking system (ATS: the software companies use to publish jobs, such as
 Greenhouse, Workday or Lever).
 
-**It is not** a product for job seekers. Onboarding users, parsing résumés, matching résumés to
+**It is not** a product for job seekers. Onboarding users, parsing resumes, matching resumes to
 jobs, suggestions, application tracking and saved searches all belong to a **separate service**
 that reads jobs from this one through [`GET /feed/jobs`](integration.md). (Tracking and saved
 searches existed here earlier and were removed on 2026-12-01.)
@@ -28,7 +28,7 @@ flowchart LR
         FILES --> API
     end
     WEB((Company careers sites<br/>and ATS APIs)) -->|polite HTTP / headless browser| S
-    API -->|GET /feed/jobs| MATCH[Matching service<br/>users, résumés, suggestions]
+    API -->|GET /feed/jobs| MATCH[Matching service<br/>users, resumes, suggestions]
     API -->|/jobs, /runs, /analytics...| CONSOLE[Admin console<br/>frontend/]
 ```
 

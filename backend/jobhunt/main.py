@@ -8,7 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from jobhunt.api import admin, analytics, feed, jobs, scheduler, scrape_health
+from jobhunt.api import admin, analytics, feed, jobs, resumes, scheduler, scrape_health
 from jobhunt.db import get_session
 from jobhunt.models import Company, Job
 from jobhunt.settings import get_settings
@@ -36,6 +36,7 @@ app.include_router(feed.router)
 app.include_router(admin.router)
 app.include_router(analytics.router)
 app.include_router(scrape_health.router)
+app.include_router(resumes.router)
 
 
 @app.get("/health")

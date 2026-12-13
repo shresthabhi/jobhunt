@@ -3,7 +3,7 @@
 jobhunt is a **job-scraping backend**: it finds out which job platform each of ~740 companies
 uses, fetches every posting from the source, keeps a clean, de-duplicated copy in a database
 (plus the raw source files on disk), and serves it over an HTTP API. A separate service
-(onboarding, résumé matching, suggestions) will consume the jobs through
+(onboarding, resume matching, suggestions) will consume the jobs through
 [`GET /feed/jobs`](integration.md).
 
 ## Start here

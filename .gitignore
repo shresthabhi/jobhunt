@@ -9,6 +9,7 @@ data/jobhunt.db*
 data/cache/
 data/jobs/
 data/attachments/
+data/resumes/
 data/jobhunt-*.db*
 *.log
 .DS_Store

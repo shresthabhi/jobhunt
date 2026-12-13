@@ -4,7 +4,7 @@ from functools import lru_cache
 from pathlib import Path
 
 import yaml
-from pydantic import Field
+from pydantic import AliasChoices, Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -38,6 +38,13 @@ class Settings(BaseSettings):
     scheduler_enabled: bool = False  # the daytime scrape queue (config.yaml `schedule`)
     # While the API runs, resume scrape runs that were stopped or crashed (jobhunt/checkpoint.py)
     auto_resume: bool = True
+
+    # Resume parsing (jobhunt/resume). Model is "<provider>:<model>", e.g. google:gemini-3.5-flash
+    # or anthropic:claude-sonnet-5-5; switching provider needs only this and that provider's key.
+    resume_model: str = "google:gemini-3.5-flash"
+    gemini_api_key: SecretStr | None = Field(
+        None, validation_alias=AliasChoices("GEMINI_API_KEY", "JOBHUNT_GEMINI_API_KEY")
+    )
 
 
 def browser_user_agent(chromium_version: str) -> str:

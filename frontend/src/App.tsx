@@ -6,6 +6,7 @@ import Companies from './pages/Companies'
 import JobDetail from './pages/JobDetail'
 import LiveScrape from './pages/LiveScrape'
 import Jobs from './pages/Jobs'
+import Resumes from './pages/Resumes'
 import ScrapeHealth from './pages/ScrapeHealth'
 
 const nav = [
@@ -14,6 +15,7 @@ const nav = [
   { to: '/companies', label: 'Companies' },
   { to: '/scrape', label: 'Live scrape' },
   { to: '/scrape-health', label: 'Scrape health' },
+  { to: '/resumes', label: 'Resumes' },
 ]
 
 function BackendStatus() {
@@ -53,7 +55,7 @@ export default function App() {
           <NavLink
             key={n.to}
             to={n.to}
-            end
+            end={n.to === '/'}
             className={({ isActive }) =>
               isActive ? 'font-semibold text-blue-700' : 'text-gray-700 hover:text-gray-900'
             }
@@ -73,6 +75,8 @@ export default function App() {
         <Route path="/companies" element={<Companies />} />
         <Route path="/scrape" element={<LiveScrape />} />
         <Route path="/scrape-health" element={<ScrapeHealth />} />
+        <Route path="/resumes" element={<Resumes />} />
+        <Route path="/resumes/:id" element={<Resumes />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </div>

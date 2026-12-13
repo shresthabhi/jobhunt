@@ -243,3 +243,36 @@ class NewJobEvent(Base):
     run_id: Mapped[int] = mapped_column(ForeignKey("scrape_runs.id"), index=True)
     job_pk: Mapped[int] = mapped_column(ForeignKey("jobs.id"), index=True)
     created_at: Mapped[datetime] = mapped_column(DateTime)
+
+
+class ResumeProfile(Base):
+    """One uploaded resume and what the LLM read from it (jobhunt/resume). Not tied to a user yet.
+
+    `parsed` holds the LLM's facts + inferred layers exactly as validated; `computed` holds the
+    numbers Python derived from them. Both are JSON so the schema can grow without migrations;
+    `schema_version` says which shape a row has.
+    """
+
+    __tablename__ = "resume_profiles"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    filename: Mapped[str] = mapped_column(String(512))
+    # Experiments while the parser is being tuned; a user_id column joins this once auth lands.
+    is_test: Mapped[bool] = mapped_column(Boolean, default=True, index=True)
+    file_sha256: Mapped[str] = mapped_column(String(64), index=True)
+    file_path: Mapped[str] = mapped_column(Text)  # relative to data_dir
+    media_type: Mapped[str] = mapped_column(String(64))
+    status: Mapped[str] = mapped_column(String(16))  # uploaded / extracting / ok / failed
+    error: Mapped[str | None] = mapped_column(Text)
+    # set by the last extraction; NULL until the resume has been extracted
+    model: Mapped[str | None] = mapped_column(String(128))
+    schema_version: Mapped[int | None] = mapped_column(Integer)
+    parsed: Mapped[dict | None] = mapped_column(JSON)
+    computed: Mapped[dict | None] = mapped_column(JSON)
+    input_tokens: Mapped[int | None] = mapped_column(Integer)
+    output_tokens: Mapped[int | None] = mapped_column(Integer)  # includes reasoning_tokens
+    reasoning_tokens: Mapped[int | None] = mapped_column(Integer)  # model's hidden thinking
+    cost_usd: Mapped[float | None] = mapped_column(Float)  # estimate from public prices
+    duration_s: Mapped[float | None] = mapped_column(Float)
+    created_at: Mapped[datetime] = mapped_column(DateTime, index=True)
+    extracted_at: Mapped[datetime | None] = mapped_column(DateTime)

@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { api, send } from '../lib/api'
@@ -14,30 +14,20 @@ import {
   type ResumeSummary,
   type Skill,
 } from '../lib/resume'
-import { Badge, ErrorBox, Loading, ago } from '../components/ui'
+import { Badge, Card, ErrorBox, Loading, Stat, ago, fmtDate } from '../components/ui'
+import {
+  errorText,
+  fmtDuration,
+  getMatchDays,
+  getMatchRun,
+  getScoringConfig,
+  isActive,
+  startMatch,
+  utcTime,
+} from '../lib/matches'
+import { ReasonBadge, StatusBadge } from './MatchRun'
 
 const label = (s: string) => s.replace(/_/g, ' ')
-
-function Card({ title, children, aside }: { title: string; children: ReactNode; aside?: ReactNode }) {
-  return (
-    <section className="rounded-lg border bg-white p-4">
-      <div className="mb-3 flex items-baseline gap-2">
-        <h2 className="text-sm font-semibold text-gray-800">{title}</h2>
-        {aside && <span className="ml-auto text-xs text-gray-500">{aside}</span>}
-      </div>
-      {children}
-    </section>
-  )
-}
-
-function Stat({ label, value }: { label: string; value: ReactNode }) {
-  return (
-    <div className="rounded-md bg-gray-50 px-3 py-2">
-      <div className="text-xs text-gray-500">{label}</div>
-      <div className="text-lg font-semibold">{value ?? '—'}</div>
-    </div>
-  )
-}
 
 // ---- upload + list ------------------------------------------------------------------------
 
@@ -425,6 +415,129 @@ function ExtractButton({ p }: { p: ResumeProfile }) {
   )
 }
 
+function Matches({ resumeId }: { resumeId: number }) {
+  const qc = useQueryClient()
+  const navigate = useNavigate()
+  // fetched again on window focus, so fixing scoring.yaml and switching back enables the button
+  const cfg = useQuery({
+    queryKey: ['scoring-config'],
+    queryFn: getScoringConfig,
+    staleTime: 0,
+    refetchOnWindowFocus: 'always',
+  })
+  const days = useQuery({ queryKey: ['match-days', resumeId], queryFn: () => getMatchDays(resumeId) })
+  const activeId = days.data?.active_run_id ?? null
+  // poll the running run (any resume: one match runs at a time); this call also marks a dead
+  // run interrupted
+  const active = useQuery({
+    queryKey: ['match-run', activeId],
+    queryFn: () => getMatchRun(activeId!),
+    enabled: activeId !== null,
+    refetchInterval: (q) => (!q.state.data || isActive(q.state.data.status) ? 2000 : false),
+  })
+  const activeStatus = active.data?.status
+  useEffect(() => {
+    if (activeStatus && !isActive(activeStatus)) qc.invalidateQueries({ queryKey: ['match-days', resumeId] })
+  }, [activeStatus, resumeId, qc])
+
+  const m = useMutation({
+    mutationFn: () => startMatch(resumeId),
+    onSuccess: (run) => {
+      qc.invalidateQueries({ queryKey: ['match-days', resumeId] })
+      navigate(`/resumes/${resumeId}/matches/${run.id}`)
+    },
+    onSettled: () => qc.invalidateQueries({ queryKey: ['scoring-config'] }),
+  })
+
+  const running = active.data && isActive(active.data.status) ? active.data : null
+  const cfgError = cfg.data && !cfg.data.ok ? cfg.data.error : null
+  const disabled = m.isPending || !!running || !!cfgError || cfg.isLoading
+  return (
+    <Card title="Matches" aside="scored without an LLM, using scoring.yaml">
+      <div className="flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          disabled={disabled}
+          onClick={() => m.mutate()}
+          className="rounded-md bg-blue-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700 disabled:bg-blue-300"
+        >
+          {m.isPending ? 'Starting…' : 'Find matching jobs'}
+        </button>
+        {running && (
+          <span className="text-sm text-blue-800">
+            <span className="mr-1.5 inline-block h-2 w-2 animate-pulse rounded-full bg-blue-600" />
+            {running.resume_id === resumeId ? (
+              <Link to={`/resumes/${resumeId}/matches/${running.id}`} className="hover:underline">
+                Run {running.id}: {running.stage ?? running.status}
+              </Link>
+            ) : (
+              `A match is running for ${running.resume_name ?? `resume ${running.resume_id}`} (run ${running.id}: ${running.stage ?? running.status})`
+            )}
+          </span>
+        )}
+      </div>
+      {cfgError && <ErrorBox error={`scoring.yaml: ${cfgError}`} />}
+      {m.error && <ErrorBox error={errorText(m.error)} />}
+      {days.error && <ErrorBox error={days.error} />}
+
+      {days.data && days.data.days.length > 0 && (
+        <div className="mt-4 space-y-3">
+          {days.data.days.map((d) => (
+            <div key={d.match_day}>
+              <div className="mb-1 flex items-baseline gap-2 text-sm">
+                <span className="font-medium">{fmtDate(d.match_day)}</span>
+                <span className="text-xs text-gray-500">
+                  {d.new_today} new today
+                  {d.result_run_id !== null && (
+                    <>
+                      {' · '}
+                      <Link
+                        to={`/resumes/${resumeId}/matches/${d.result_run_id}?view=new`}
+                        className="text-blue-700 hover:underline"
+                      >
+                        see them
+                      </Link>
+                    </>
+                  )}
+                </span>
+              </div>
+              <ul className="divide-y rounded-md border">
+                {d.runs.map((r) => (
+                  <li key={r.id}>
+                    <Link
+                      to={`/resumes/${resumeId}/matches/${r.id}`}
+                      className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-1.5 text-sm hover:bg-gray-50"
+                    >
+                      <span className="w-16 whitespace-nowrap text-gray-600">{utcTime(r.created_at)}</span>
+                      <ReasonBadge reason={r.reason} />
+                      <StatusBadge run={r} />
+                      {r.status === 'ok' && (
+                        <span className="tabular-nums text-gray-700">
+                          A {r.tier_a} · B {r.tier_b} · C {r.tier_c?.toLocaleString()} · {r.new_in_run} new in run
+                        </span>
+                      )}
+                      {isActive(r.status) && <span className="text-blue-800">{r.stage ?? r.status}</span>}
+                      {r.id === d.result_run_id && <Badge className="bg-emerald-50 text-emerald-700">day's result</Badge>}
+                      <span className="ml-auto font-mono text-xs text-gray-400" title={r.config_hash}>
+                        {r.config_hash.slice(0, 8)} · {fmtDuration(r.duration_s)}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      )}
+      {days.data && days.data.days.length === 0 && (
+        <p className="mt-3 text-sm text-gray-500">
+          No runs yet. A run scores every active job against this resume and lists tier A and B matches.
+        </p>
+      )}
+    </Card>
+  )
+}
+
 function Profile({ id }: { id: number }) {
   const [raw, setRaw] = useState(false)
   const q = useQuery({
@@ -512,6 +625,8 @@ function Profile({ id }: { id: number }) {
           {JSON.stringify({ parsed: p.parsed, computed: p.computed }, null, 2)}
         </pre>
       )}
+
+      {p.status !== 'extracting' && <Matches resumeId={p.id} />}
 
       {facts.summary && (
         <Card title="Summary" aside="as written">

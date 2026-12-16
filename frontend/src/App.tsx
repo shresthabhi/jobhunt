@@ -5,6 +5,7 @@ import Analytics from './pages/Analytics'
 import Companies from './pages/Companies'
 import JobDetail from './pages/JobDetail'
 import LiveScrape from './pages/LiveScrape'
+import MatchRun from './pages/MatchRun'
 import Jobs from './pages/Jobs'
 import Resumes from './pages/Resumes'
 import ScrapeHealth from './pages/ScrapeHealth'
@@ -77,6 +78,7 @@ export default function App() {
         <Route path="/scrape-health" element={<ScrapeHealth />} />
         <Route path="/resumes" element={<Resumes />} />
         <Route path="/resumes/:id" element={<Resumes />} />
+        <Route path="/resumes/:id/matches/:runId" element={<MatchRun />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </div>

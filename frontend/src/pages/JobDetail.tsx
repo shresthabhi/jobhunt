@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import DOMPurify from 'dompurify'
 import { api, type JobDetail as JobDetailT } from '../lib/api'
-import { ErrorBox, Field, Loading, fmtDate, fmtDateTime } from '../components/ui'
+import { ErrorBox, Field, Loading, RemoteBadge, fmtDate, fmtDateTime } from '../components/ui'
 
 DOMPurify.addHook('afterSanitizeAttributes', (node) => {
   if (node.tagName === 'A') {
@@ -84,7 +84,16 @@ export default function JobDetail() {
           <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 rounded border bg-white p-4 sm:grid-cols-3">
             <Field label="Posted" value={posted} />
             <Field label="Closes" value={closing} />
-            <Field label="Workplace" value={job.workplace_type && <span className="capitalize">{job.workplace_type}</span>} />
+            <Field
+              label="Workplace"
+              value={
+                job.workplace_type === 'remote' ? (
+                  <RemoteBadge workplace={job.workplace_type} />
+                ) : (
+                  job.workplace_type && <span className="capitalize">{job.workplace_type}</span>
+                )
+              }
+            />
             <Field label="City" value={job.city} />
             <Field label="State" value={job.state} />
             <Field label="Country" value={job.country} />

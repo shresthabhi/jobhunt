@@ -96,3 +96,30 @@ export function Field({ label, value }: { label: string; value: ReactNode }) {
     </div>
   )
 }
+
+export function Card({ title, children, aside }: { title: string; children: ReactNode; aside?: ReactNode }) {
+  return (
+    <section className="rounded-lg border bg-white p-4">
+      <div className="mb-3 flex items-baseline gap-2">
+        <h2 className="text-sm font-semibold text-gray-800">{title}</h2>
+        {aside && <span className="ml-auto text-xs text-gray-500">{aside}</span>}
+      </div>
+      {children}
+    </section>
+  )
+}
+
+export function Stat({ label, value }: { label: string; value: ReactNode }) {
+  return (
+    <div className="rounded-md bg-gray-50 px-3 py-2">
+      <div className="text-xs text-gray-500">{label}</div>
+      <div className="text-lg font-semibold">{value ?? '—'}</div>
+    </div>
+  )
+}
+
+/** "Remote" badge for jobs whose workplace_type is exactly 'remote'; nothing otherwise. */
+export function RemoteBadge({ workplace }: { workplace: string | null | undefined }) {
+  if (workplace !== 'remote') return null
+  return <Badge className="bg-teal-100 font-medium text-teal-800">Remote</Badge>
+}

@@ -21,6 +21,7 @@ The module is split into a **writer side** (used by the scrape process) and a **
 
 - **Called by the scrape process:** [scrape.py](scrape.md) uses `create_run`, `claim`, `heartbeat`, `record_company`, `finish`, `HEARTBEAT_EVERY_S` and the status constants.
 - **Called by the API:** [api/launcher.py](api/launcher.md) (`is_alive`, `mark_orphans`, `resume_targets`, `reserve_for_resume`, `NotResumable`, `this_host`, status constants) and [api/admin.py](api/admin.md) (`is_alive`, `NotResumable`) for `/runs/{id}/resume`, `/runs/{id}/cancel` and the live view.
+- **Called by the matching launcher:** [matching/launcher.py](matching/launcher.md) uses only `_pid_alive(pid, "jobhunt.matching")`, to tell whether a match run's child process is still alive. Match runs have no checkpoints and are never resumed.
 - **Depends on:** [run_history.py](run_history.md) `rows_from_results` (to build the `company_runs` row), [db.py](db.md), [models.py](models.md), [util.py](util.md).
 - **DB tables:** `scrape_runs` (read/write), `company_runs` (insert, read), `companies` (status columns), `run_errors` (insert).
 - **Files:** none.
@@ -86,9 +87,10 @@ The module is split into a **writer side** (used by the scrape process) and a **
 ### `this_host() -> str`
 - The machine's host name (`socket.gethostname()`).
 
-### `_pid_alive(pid) -> bool`
-- **What it does:** asks the operating system whether a process with this id exists, using `os.kill(pid, 0)` (a "signal 0" probe that delivers nothing), then reads its command line with `ps -p PID -o command=` and checks it contains `jobhunt.scrape`.
-- **Returns:** `False` for no pid, "no such process", a process owned by another user, or a process that isn't a scrape worker (a pid reused after a reboot). If `ps` itself can't be run it answers `True`, preferring "still alive" over starting a duplicate.
+### `_pid_alive(pid, module="jobhunt.scrape") -> bool`
+- **What it does:** asks the operating system whether a process with this id exists, using `os.kill(pid, 0)` (a "signal 0" probe that delivers nothing), then reads its command line with `ps -p PID -o command=` and checks it contains `module`.
+- **Inputs:** `module` is the name the worker was started with (`python -m <module>`). Scrape code uses the default, `jobhunt.scrape`; [matching/launcher.py](matching/launcher.md) passes `jobhunt.matching` to check match-run children.
+- **Returns:** `False` for no pid, "no such process", a process owned by another user, or a process whose command line does not contain `module` (a pid reused after a reboot). If `ps` itself can't be run it answers `True`, preferring "still alive" over starting a duplicate.
 
 ### `is_alive(run) -> bool`
 - **What it does:** decides whether some process is still working on a run.

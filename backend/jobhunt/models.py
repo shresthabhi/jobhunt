@@ -342,7 +342,7 @@ class MatchResult(Base):
     title_emb: Mapped[float] = mapped_column(Float)  # rescaled embedding part
     matched_resume_title: Mapped[str] = mapped_column(String(255))
     req_score: Mapped[float] = mapped_column(Float)  # 0 when nothing could be measured
-    # null when fewer than requirements.min_skill_count skills are found
+    # null when the requirements text names no dictionary skill (else sum / max(found, min_count))
     req_keyword: Mapped[float | None] = mapped_column(Float)
     # null when the resume has no experience entries, or the requirements text is empty
     req_embedding: Mapped[float | None] = mapped_column(Float)

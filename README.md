@@ -271,7 +271,7 @@ transaction), so a scrape that stops part-way loses only the companies that were
   `POST /runs/123/cancel` stops a run for good.
 - Restarting the API does not stop a scrape: scrape processes run in their own session.
 
-Details: [docs/system-design.md](docs/system-design.md#resuming-after-a-stop).
+Details: [docs/system-design.md](docs/system-design.md#8-resuming-after-a-stop).
 
 ## Frontend (Phase 5)
 

@@ -1,20 +1,21 @@
 # Root and build files
 
-**Sources:** [Makefile](../../Makefile) · [config.yaml](../../config.yaml) · [.env.example](../../.env.example) ·
+**Sources:** [Makefile](../../Makefile) · [config.yaml](../../config.yaml) · [scoring.yaml](../../scoring.yaml) · [.env.example](../../.env.example) ·
 [docker-compose.yml](../../docker-compose.yml) · [backend/Dockerfile](../../backend/Dockerfile) ·
 [backend/pyproject.toml](../../backend/pyproject.toml) · [.claude/launch.json](../../.claude/launch.json) ·
 [backend/jobhunt/settings.py](../../backend/jobhunt/settings.py) (for the settings list) ·
 [career_job_monitor.py](../../career_job_monitor.py)
 
 **In one sentence:** how the project is installed, configured, started and containerised: the make
-commands, the two configuration layers (`config.yaml` for behaviour, `.env` for runtime settings),
-and the Docker setup.
+commands, the configuration layers (`config.yaml` for scraping behaviour, `scoring.yaml` for job
+matching, `.env` for runtime settings), and the Docker setup.
 
-## Two configuration layers
+## Configuration layers
 
 | Layer | File | Holds | Read by |
 |---|---|---|---|
 | Behaviour | `config.yaml` (repo root) | Job filters for the "match my profile" search, the scrape schedule window, which countries to fetch, crawl politeness knobs. Edited freely; no code changes. | `load_user_config()` in `settings.py`, which re-reads the file on every call, so most edits apply without a restart. |
+| Job matching | `scoring.yaml` (repo root) | Every number and word list used to score jobs against a resume: weights, tier bars, title and requirements rules, the skill dictionary, the embedding model. Edited by hand. | `load_config()` in `matching/config.py`, at the start of every match run (no cache, no restart). Each run stores a copy ([below](#scoringyaml)). |
 | Runtime settings | `.env` (copy of `.env.example`) | Database URL, paths, User-Agent, HTTP delay/timeout, scheduler on/off, ports. Secrets belong here, never in code. | `Settings` in `settings.py` (pydantic-settings), read once per process (cached), so changes need a restart. |
 
 ---
@@ -100,6 +101,40 @@ time respectively.
 
 ---
 
+## scoring.yaml
+
+The scoring config for job matching ([system-design.md §5](../system-design.md#5-job-matching)).
+It is separate from `config.yaml` because it changes often while tuning and every match run
+records it. Its path is `JOBHUNT_SCORING_CONFIG_FILE`.
+
+- **Read** by `load_config()` in `backend/jobhunt/matching/config.py`
+  ([config.md](backend/jobhunt/matching/config.md)) at the start of every run, so an edit applies
+  to the next run without a restart.
+- **Checked** strictly before a run is created: every key must be present (there are no
+  defaults), unknown keys are rejected, scores must be in 0–1, the four weights must add up to
+  1, each `rescale` needs `low < high`, tier A's bars must not be below tier B's,
+  `half_at_days` must be after `full_days`, an alias may name only one skill, and every pattern
+  must compile. A problem stops the start with a 400 whose message names the key, for
+  example `weights: must add up to 1, got 1.1`. `GET /scoring-config` runs the same check.
+- **Recorded:** the checked config is hashed (SHA-256 of its canonical JSON) and stored once per
+  distinct content in `match_configs`, with the file's raw text and comments. Each run points at
+  that hash, so old runs keep showing the numbers they used.
+- The file's own comments explain each key. All regex patterns are matched ignoring case.
+
+| Section | Holds |
+|---|---|
+| `version` | Shape of the file; bumped when keys change |
+| `embedding` | `model` (`BAAI/bge-small-en-v1.5`; changing it embeds everything again, vectors are stored per model) and `requirements_max_chars` (1200: requirements text is cut to this before embedding) |
+| `weights` | The four weights of the final score: title 0.35, requirements 0.35, experience 0.20, recency 0.10 |
+| `tiers` | Minimum title, requirements and experience scores for tiers A and B; anything else is C |
+| `shortlist` | `min_title_score` (0.40): jobs below it are not scored further or stored |
+| `title` | Word-overlap vs embedding blend, cosine `rescale` cut-offs, weights for the resume's target roles and past titles, and the normalisation rules: bracket and token patterns, spelling merges, abbreviations, level words, noise words |
+| `requirements` | Keyword vs embedding blend (0.7), `min_skill_count` (3), cosine `rescale`, the heading patterns that cut the requirements section out of a description (and `fallback_chars` when none is found), evidence weights (used in a job 1.0, in a project 0.8, only listed 0.5), case-sensitive aliases, and the skill dictionary (skill name → aliases, about 90 skills) |
+| `recency` | `full_days`, `half_at_days`, `old_score`: the score by job age |
+| `experience` | Penalties for being under or over a job's years band, the neutral score for an unknown band, confidence per band source, years per title level word, resume years by seniority when the resume has no computed years, the similar-titles cut-off (`min_cosine` 0.85, `neighbours` 10), and the patterns that read years from a description |
+
+---
+
 ## Environment variables (`.env` and `settings.py`)
 
 `settings.py` reads, in increasing priority: `<repo>/.env`, then `<repo>/backend/.env`, then real
@@ -116,7 +151,10 @@ environment variables. All backend settings use the prefix `JOBHUNT_`; unknown v
 | `JOBHUNT_HTTP_TIMEOUT_SECONDS` | `30.0` | `30` | Per-request timeout. |
 | `JOBHUNT_CORS_ORIGINS` | `["http://localhost:5180", "http://localhost:5173"]` | — | Browser origins allowed to call the API directly (a JSON list if set). The console uses the `/api` proxy, so it does not depend on this. |
 | `JOBHUNT_SCHEDULER_ENABLED` | `false` | `true` | Run the daytime scrape queue from `config.yaml` `schedule` while the API is running. |
-| `JOBHUNT_AUTO_RESUME` | `true` | `true` | While the API runs, a once-a-minute check resumes scrape runs that stopped or crashed ([checkpoint.md](backend/jobhunt/checkpoint.md), `api/launcher.recover()`). |
+| `JOBHUNT_AUTO_RESUME` | `true` | `true` | While the API runs, a once-a-minute check resumes scrape runs that stopped or crashed ([checkpoint.md](backend/jobhunt/checkpoint.md), `api/launcher.recover()`). The same check marks dead match runs failed; at API start-up that is done regardless of this setting. |
+| `JOBHUNT_SCORING_CONFIG_FILE` | `<repo>/scoring.yaml` | — | Path to the job-matching config above. |
+| `JOBHUNT_EMBEDDINGS_DB` | `<repo>/data/embeddings.db` | — | The vector store used by matching (sqlite-vec). Safe to delete: the next match run embeds again. |
+| `JOBHUNT_FASTEMBED_CACHE` | `~/.cache/fastembed` | — | Where the embedding model's files (about 64 MB) are downloaded on first use. |
 
 Other variables (not `JOBHUNT_`):
 
@@ -142,9 +180,12 @@ The tests set `JOBHUNT_DATABASE_URL` and `JOBHUNT_DATA_DIR` to a temp folder ([t
   `0.0.0.0:8000` (no auto-reload). The explicit `--port 8000` wins over `UVICORN_PORT` from `.env`.
 - Compose loads `.env` and overrides paths for the container: `JOBHUNT_DATABASE_URL=sqlite:////app/data/jobhunt.db`,
   `JOBHUNT_DATA_DIR=/app/data`, `JOBHUNT_INPUT_CSV=/app/data/input/companies.csv`,
-  `JOBHUNT_CONFIG_FILE=/app/config.yaml`.
-- Mounts `./data` at `/app/data` (database, job folders, caches persist on the host) and `config.yaml`
-  read-only. Published on host port 8000.
+  `JOBHUNT_CONFIG_FILE=/app/config.yaml`, `JOBHUNT_SCORING_CONFIG_FILE=/app/scoring.yaml`, and
+  `JOBHUNT_FASTEMBED_CACHE=/app/data/fastembed` (the embedding model is kept in `./data`, so it
+  downloads once, not on every new container). `JOBHUNT_EMBEDDINGS_DB` keeps its default, which
+  is `/app/data/embeddings.db` in the container.
+- Mounts `./data` at `/app/data` (database, vectors, job folders, caches persist on the host),
+  and `config.yaml` and `scoring.yaml` read-only. Published on host port 8000.
 
 **`frontend`** (built from `frontend/Dockerfile`: `node:22-slim`, `npm ci`, `npm run dev`):
 - `VITE_BACKEND_URL=http://backend:8000`, so the dev proxy reaches the backend by its compose
@@ -164,8 +205,14 @@ The backend's Python project file.
   (database and migrations), `pydantic` + `pydantic-settings` + `python-dotenv` (data models and
   settings), `httpx` + `truststore` (HTTP client using the system's certificate store), `playwright`
   (headless browser for JavaScript-heavy sites), `selectolax` + `beautifulsoup4` (HTML parsing),
-  `protego` (robots.txt parsing), `apscheduler` (the in-process scheduler), `pyyaml` (config.yaml).
+  `protego` (robots.txt parsing), `apscheduler` (the in-process scheduler), `pyyaml` (config.yaml
+  and scoring.yaml). For job matching: `fastembed` (runs the embedding model on the CPU through
+  ONNX Runtime, about 150 MB installed), `numpy` (vector maths), `sqlite-vec` (the vector
+  table extension) and `sqlean.py` (a `sqlite3` module that can load extensions, used only for
+  `data/embeddings.db`, because the local Python's `sqlite3` cannot).
 - **Dev group:** `pytest`, `respx` (HTTP mocking), `ruff`.
+- **Notebook group:** `jupyterlab`, `ipykernel`, `nbclient`, `pandas`, for the notebooks in
+  `backend/notebooks/` (not needed by the backend).
 - **pytest:** `testpaths = ["tests"]`, quiet output.
 - **ruff:** line length 100, target Python 3.12, `alembic/versions` excluded; rule sets E, F, I
   (import order), B (bugbear), UP (pyupgrade), SIM (simplify); E501 ignored (formatter handles

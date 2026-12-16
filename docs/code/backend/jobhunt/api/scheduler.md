@@ -1,7 +1,7 @@
 # `backend/jobhunt/api/scheduler.py`
 
 **Source:** [scheduler.py](../../../../../backend/jobhunt/api/scheduler.py)
-**In one sentence:** A background clock inside the API that, once a minute, first resumes any scrape runs that died and then (inside a daytime window) starts the next small batch of companies to scrape in each of two lanes.
+**In one sentence:** A background clock inside the API that, once a minute, first resumes any scrape runs that died (and marks dead match runs failed) and then (inside a daytime window) starts the next small batch of companies to scrape in each of two lanes.
 
 ## What it does
 
@@ -11,7 +11,7 @@ Instead of one big nightly scrape, scheduled scraping is a **continuous queue** 
 
 **The one-minute tick.** A timer fires every 60 seconds (and once immediately at start-up). Each tick does, in order:
 
-1. **Recovery** (if enabled; `JOBHUNT_AUTO_RESUME`, default on): `launcher.recover()` marks runs whose process died as `interrupted` and resumes them. This runs inside or outside the window, and even when the queue itself is disabled. Any error here is logged and swallowed so it can never stop step 2.
+1. **Recovery** (if enabled; `JOBHUNT_AUTO_RESUME`, default on): `launcher.recover()` marks scrape runs whose process died as `interrupted` and resumes them. Then `match_launcher.recover()` marks match runs whose process died as `failed` with error `interrupted` (they are not restarted; see [matching/launcher.py](../matching/launcher.md)). The match step has its own `try`, so a matching error cannot stop scrape recovery. This runs inside or outside the window, and even when the queue itself is disabled. Any error here is logged and swallowed so it can never stop step 2.
 2. **Queue** (if enabled and the window config is present): if now is inside the window, for each lane that is idle, ask [planner.py](../planner.md) for the next chunk and start it with [launcher.py](launcher.md).
 
 Because each chunk is short, when one ends the next starts within a minute, planned from fresh statistics. Nothing waits for a fixed time slot. When every company is done for the day, the planner returns empty chunks and the scheduler just idles.
@@ -22,6 +22,7 @@ Because each chunk is short, when one ends the next starts within a minute, plan
 
 - Started and stopped by [main.py](../main.md) in the app's lifespan: `scheduler.start(queue=settings.scheduler_enabled, recovery=settings.auto_resume)` and `scheduler.stop()`.
 - Uses [launcher.py](launcher.md) (`recover`, `lane_busy`, `lane_scope`, `start`, `AlreadyRunning`).
+- Uses [matching/launcher.py](../matching/launcher.md) (`recover`), imported as `match_launcher`.
 - Uses [planner.py](../planner.md) (`plan`, `next_chunk`, `LANES`, `Plan`) to decide what is due and in what order.
 - Reads `config.yaml` via `load_user_config` in [settings.py](../settings.md).
 - Opens its own DB sessions with `SessionLocal` from [db.py](../db.md).
@@ -61,7 +62,8 @@ Because each chunk is short, when one ends the next starts within a minute, plan
 - **Side effects:** may spawn scrape child processes.
 
 ### `_recover() -> None`
-- Opens a session and calls `launcher.recover`.
+- Opens a session and calls `launcher.recover` (scrape runs). Then, in its own `try`, opens another session and calls `match_launcher.recover` (match runs); an error there is logged and does not reach the caller.
+- Only runs when recovery is on. With `JOBHUNT_AUTO_RESUME=false`, dead match runs are still caught at API start-up ([main.py](../main.md)) and when the run page asks for a run ([api/matches.py](matches.md)).
 
 ### `_make_tick(queue, recovery) -> callable`
 - Builds the function APScheduler calls every minute: recovery first (exceptions logged, never raised), then `_tick()` if `queue`.
@@ -92,7 +94,7 @@ Because each chunk is short, when one ends the next starts within a minute, plan
 
 - **Config:** `config.yaml` keys `schedule.window_start`, `schedule.window_end`, `schedule.timezone`, `schedule.chunk_minutes`, `schedule.chunk_max_companies`.
 - **Env:** `JOBHUNT_SCHEDULER_ENABLED` (queue), `JOBHUNT_AUTO_RESUME` (recovery), read through [settings.py](../settings.md) by `main.py`.
-- **DB:** indirectly, through planner (reads `companies`, `company_runs`) and launcher (reads/writes `scrape_runs`, `run_errors`).
+- **DB:** indirectly, through planner (reads `companies`, `company_runs`) and launcher (reads/writes `scrape_runs`, `run_errors`); the matching launcher (reads/writes `match_runs`).
 - **Files:** planner reads `data/scrape/host_cooldowns.json` (see [crawl/cooldowns.py](../crawl/cooldowns.md)).
 
 ## Gotchas and limits

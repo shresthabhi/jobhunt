@@ -12,7 +12,8 @@ and so on). Every filter lives in the URL, so a view can be bookmarked or shared
 works.
 
 Each row shows title (link to [JobDetail](JobDetail.md)), "closed" if inactive, company, location,
-workplace type, stated experience, stated salary, a highlighted search snippet, posted date (or
+workplace type (a teal "Remote" badge for remote jobs; hybrid and onsite as plain capitalised text),
+stated experience, stated salary, a highlighted search snippet, posted date (or
 "Posting date not stated"), how long ago the job was first seen, the closing date if any, and an
 "Apply ↗" link to the company site. Jobs first seen since the viewer's last visit get a blue "new"
 badge.
@@ -23,7 +24,7 @@ badge.
   `/?run_id=…&include_closed=true`), [LiveScrape](LiveScrape.md), [Analytics](Analytics.md) and
   [JobDetail](JobDetail.md).
 - Uses [filters.ts](../lib/filters.md) (URL ↔ filters), [lastVisit.ts](../lib/lastVisit.md)
-  ("new" baseline), [ui.tsx](../components/ui.md) (Snippet, Pager, dates).
+  ("new" baseline), [ui.tsx](../components/ui.md) (Snippet, Pager, RemoteBadge, dates).
 - Backend: `GET /jobs`, `GET /jobs/facets`, `GET /export` in
   [api/jobs.md](../../../backend/jobhunt/api/jobs.md); filter semantics in
   [api/query.md](../../../backend/jobhunt/api/query.md).
@@ -56,7 +57,8 @@ badge.
 
 ### `JobRow({job, isNew})`
 - **What it does:** one list row as described above. Location is `location_raw`, else
-  city/state/country joined; omitted if none.
+  city/state/country joined; omitted if none. Workplace is `RemoteBadge` when `workplace_type` is
+  `remote`, otherwise the stored value as plain text (omitted if none).
 
 ### `SearchBox({value, onChange})`
 - **What it does:** text input that waits 350 ms after typing stops, then writes the trimmed text to

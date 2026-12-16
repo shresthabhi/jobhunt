@@ -5,6 +5,7 @@ The HTTP API (built with FastAPI, a Python web framework) plus the code that lau
 Two audiences use it:
 
 - **The admin console** (the React frontend): browse and search jobs, inspect companies and runs, start/resume/cancel scrapes, see analytics and scrape health.
+- **The resume page** of the console: start a job-matching run for a resume and browse its scored jobs ([matches.py](matches.md)).
 - **Downstream services** (the planned onboarding / resume-matching service): read jobs incrementally through `GET /feed/jobs`.
 
 | File | Summary |
@@ -15,8 +16,9 @@ Two audiences use it:
 | [feed.py](feed.md) | `GET /feed/jobs`: cursor-based change feed ordered by `(updated_at, id)` for downstream services. |
 | [jobs.py](jobs.md) | `/jobs` search and detail, stored job files, filter facets, `/export` CSV. Read-only. |
 | [launcher.py](launcher.md) | Starts scrapes as child processes, enforces "manual runs alone / one chunk per lane", and recovers, resumes and cancels runs. Not a router. |
+| [matches.py](matches.md) | `/scoring-config`, `/resumes/{id}/matches`, `/matches/{run_id}`, `/matches/{run_id}/results`, `/resumes/{id}/new`: start job-matching runs for a resume and read their results. |
 | [query.py](query.md) | Builds the filtered, full-text-searchable job query shared by `/jobs` and `/export`. Not a router. |
-| [scheduler.py](scheduler.md) | One-minute background tick: resume dead runs, then start the next fast/slow chunk inside the daytime window. Not a router. |
+| [scheduler.py](scheduler.md) | One-minute background tick: resume dead scrape runs and mark dead match runs failed, then start the next fast/slow chunk inside the daytime window. Not a router. |
 | [scrape_health.py](scrape_health.md) | `GET /analytics/scrape`: day-by-day and company-by-company scrape health. |
 
 ## All endpoints at a glance
@@ -29,6 +31,7 @@ Two audiences use it:
 | `GET /runs`, `GET /runs/{run_id}`, `POST /runs/{run_id}/resume`, `POST /runs/{run_id}/cancel` | [admin.py](admin.md) |
 | `GET /scrape`, `POST /scrape`, `GET /scrape/live` | [admin.py](admin.md) |
 | `GET /schedule` | [admin.py](admin.md) |
+| `GET /scoring-config`, `POST /resumes/{resume_id}/matches`, `GET /resumes/{resume_id}/matches`, `GET /resumes/{resume_id}/new`, `GET /matches/{run_id}`, `GET /matches/{run_id}/results` | [matches.py](matches.md) |
 | `GET /analytics` | [analytics.py](analytics.md) |
 | `GET /analytics/scrape` | [scrape_health.py](scrape_health.md) |
 | `GET /health` | defined directly in [main.py](../main.md), not in this folder |

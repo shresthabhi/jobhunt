@@ -5,7 +5,7 @@
 
 ## What it does
 
-Every screen of the console shares this header. It shows the "jobhunt" name, links to the five
+Every screen of the console shares this header. It shows the "jobhunt" name, links to the six
 main pages, and on the right a one-line status from the backend ("12,345 active jobs · 738
 companies", or "backend unreachable" in red if the API cannot be reached). While a scrape is running,
 a small pulsing blue dot appears next to "Live scrape".
@@ -23,8 +23,10 @@ Below the header, React Router picks the page component from the URL.
 
 ### `nav` (constant)
 - **What it does:** the header links, in order: Jobs `/`, Analytics `/analytics`, Companies
-  `/companies`, Live scrape `/scrape`, Scrape health `/scrape-health`. Each `NavLink` uses `end`, so
-  only an exact path match is highlighted (the Jobs link is not highlighted on `/jobs/12`).
+  `/companies`, Live scrape `/scrape`, Scrape health `/scrape-health`, Resumes `/resumes`. Only the
+  Jobs link uses `end` (exact match), so it is not highlighted on `/jobs/12`. The other links are
+  highlighted on any path below them: Resumes stays highlighted on `/resumes/3` and on a match run
+  page `/resumes/3/matches/7`.
 
 ### `BackendStatus()`
 - **What it does:** fetches `GET /health` (query key `['health']`) and shows "checking backend…",
@@ -51,6 +53,8 @@ Below the header, React Router picks the page component from the URL.
 | `/companies` | [Companies](pages/Companies.md) |
 | `/scrape` | [LiveScrape](pages/LiveScrape.md) |
 | `/scrape-health` | [ScrapeHealth](pages/ScrapeHealth.md) |
+| `/resumes`, `/resumes/:id` | [Resumes](pages/Resumes.md) |
+| `/resumes/:id/matches/:runId` | [MatchRun](pages/MatchRun.md) (one match run of resume `:id`) |
 | `*` | `NotFound` |
 
 ## Data in and out

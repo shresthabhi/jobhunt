@@ -9,7 +9,7 @@ This is the whole backend. It discovers which job platform (ATS: applicant track
 | [\_\_init\_\_.py](__init__.md) | Marks `jobhunt` as a package; no code. |
 | [settings.py](settings.md) | Runtime settings from `JOBHUNT_*` environment variables / `.env`, plus `config.yaml` reading. |
 | [db.py](db.md) | Database engine and sessions; SQLite tuned with WAL and a busy timeout. |
-| [models.py](models.md) | The six database tables (companies, jobs, scrape_runs, company_runs, run_errors, new_job_events). |
+| [models.py](models.md) | The database tables (companies, jobs, scrape_runs, company_runs, run_errors, new_job_events, resume_profiles, and the job-matching tables match_configs, match_runs, match_results, match_first_seen). |
 | [schemas.py](schemas.md) | Shapes of the JSON the API sends and accepts. |
 | [util.py](util.md) | `utcnow()` and `slugify()`. |
 | [main.py](main.md) | The FastAPI app: routers, CORS, start/stop of the scheduler tick, `/health`. |
@@ -26,7 +26,8 @@ This is the whole backend. It discovers which job platform (ATS: applicant track
 | [classify.py](classify.md) | Rule-based job category and seniority level for analytics. |
 | [manual_import.py](manual_import.md) | Imports Darwinbox jobs from HAR/JSON files saved in the user's own browser. |
 | [adapters/](adapters/README.md) | One adapter per job platform (Greenhouse, Lever, Workday, Darwinbox, …), the registry that picks one, and shared normalisation. |
-| [api/](api/README.md) | FastAPI routers (jobs, feed, admin, analytics, scrape health) plus the scrape launcher and the one-minute scheduler. |
+| [matching/](matching/README.md) | Job matching: scores every active job against one resume without an LLM (config in `scoring.yaml`, vectors in `data/embeddings.db`), run as a child process; results in the `match_*` tables. |
+| [api/](api/README.md) | FastAPI routers (jobs, feed, admin, analytics, scrape health, resumes, matches) plus the scrape launcher and the one-minute scheduler. |
 | [crawl/](crawl/README.md) | The polite HTTP client (robots.txt, per-site rate limit, disk cache, retries), host cooldowns, per-company progress, and HTTP recording for tests. |
 | [discovery/](discovery/README.md) | Helpers for `discover.py`: browser visits, platform detection from URLs, API probes, "does this JSON look like a job list?". |
 | [tools/](tools/README.md) | One-off command-line tools: inspect a site, re-time old runs from the log. |

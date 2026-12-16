@@ -825,7 +825,7 @@ every constant read from `scoring.yaml` instead.
             with error `resume has no titles to match`.
         *   No experience entries: the requirements embedding part is skipped for every job;
             `req_embedding` is stored as null and `req_score` is the keyword score alone. If the
-            keyword score is also null (fewer than `requirements.min_skill_count` skills found),
+            keyword score is also null (no dictionary skill found in the requirements text),
             `req_score` is 0.
     2.  **Title scores** (stage `"loading jobs"`, then `"embedding titles n/N"` while it embeds,
         then `"scoring titles"`).
@@ -1028,7 +1028,7 @@ every constant read from `scoring.yaml` instead.
     | `title_emb` | Float | no | rescaled embedding part |
     | `matched_resume_title` | String(255) | no | resume title that gave the best score |
     | `req_score` | Float | no | 0 when nothing could be measured |
-    | `req_keyword` | Float | yes | null when fewer than `requirements.min_skill_count` skills are found in the job's requirements text |
+    | `req_keyword` | Float | yes | null when no dictionary skill is found in the job's requirements text (otherwise the sum is divided by `max(skills found, requirements.min_skill_count)`) |
     | `req_embedding` | Float | yes | null when the resume has no experience entries, or the job's requirements text is empty |
     | `skills_matched` | JSON | no | list of skill names, may be empty |
     | `skills_missing` | JSON | no | list of skill names, may be empty |

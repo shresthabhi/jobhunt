@@ -10,8 +10,10 @@ header has the title, company (link to the Jobs page filtered to that company), 
 "closed" tag if inactive. Buttons link to the apply URL and, if different, the source URL.
 
 A grid lists Posted, Closes, Workplace, City, State, Country, Experience, Employment type, Salary,
-Department, Team and Source; any missing value shows as "not stated" (nothing is guessed). If a date
-could not be parsed, the original text is shown in quotes "(as written)". Experience falls back to
+Department, Team and Source; any missing value shows as "not stated" (nothing is guessed).
+Workplace shows a teal "Remote" badge (`RemoteBadge` from [ui.tsx](../components/ui.md)) for remote
+jobs; hybrid and onsite stay plain capitalised text. If a date could not be parsed, the original
+text is shown in quotes "(as written)". Experience falls back to
 "min–max years" built from the numeric fields, with `?` for a missing end.
 
 The description is the stored HTML, cleaned first; otherwise the plain text; otherwise "The source

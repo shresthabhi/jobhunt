@@ -33,7 +33,10 @@ _procs: dict[int, subprocess.Popen] = {}  # run id -> child
 
 class AlreadyRunning(Exception):
     def __init__(self, run: MatchRun):
-        super().__init__(f"match run {run.id} is still {run.status}")
+        super().__init__(
+            f"a match is already running: resume {run.resume_id}, run {run.id} "
+            f"({run.stage or run.status})"
+        )
         self.run = run
 
 
@@ -151,9 +154,21 @@ def recover(session: Session) -> int:
         )
         if not is_alive(r)
     ]
-    now = utcnow()
     for r in dead:
-        r.status, r.error, r.finished_at, r.stage = "failed", "interrupted", now, None
+        _mark_interrupted(r)
     if dead:
         session.commit()
     return len(dead)
+
+
+def check(session: Session, run: MatchRun) -> MatchRun:
+    """Mark this one run failed / interrupted if it is queued/running with no live process,
+    as `recover` does, so a page never waits on a dead run."""
+    if run.status in ("queued", "running") and not is_alive(run):
+        _mark_interrupted(run)
+        session.commit()
+    return run
+
+
+def _mark_interrupted(run: MatchRun) -> None:
+    run.status, run.error, run.finished_at, run.stage = "failed", "interrupted", utcnow(), None

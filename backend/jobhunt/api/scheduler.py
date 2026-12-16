@@ -30,6 +30,7 @@ from apscheduler.schedulers.background import BackgroundScheduler
 from jobhunt import planner
 from jobhunt.api import launcher
 from jobhunt.db import SessionLocal
+from jobhunt.matching import launcher as match_launcher
 from jobhunt.settings import load_user_config
 
 log = logging.getLogger(__name__)
@@ -122,6 +123,11 @@ def _tick() -> None:
 def _recover() -> None:
     with SessionLocal() as s:
         launcher.recover(s)
+    try:  # its own try: a matching error must not stop scrape recovery
+        with SessionLocal() as s:
+            match_launcher.recover(s)
+    except Exception:  # noqa: BLE001
+        log.exception("match run recovery failed")
 
 
 def _make_tick(queue: bool, recovery: bool):

@@ -11,7 +11,9 @@ dependencies = [
     "apscheduler>=3.11.3",
     "beautifulsoup4>=4.15.0",
     "fastapi>=0.165.0",
+    "fastembed>=0.9.1",
     "httpx>=0.29.0",
+    "numpy>=2",
     "playwright>=1.65.2",
     "protego>=0.7.0",
     "pydantic>=2.14.4",
@@ -22,6 +24,8 @@ dependencies = [
     "pyyaml>=6.0.4",
     "selectolax>=1.0.2",
     "sqlalchemy>=2.1.9",
+    "sqlean-py>=3.55.0",
+    "sqlite-vec>=0.1.9",
     "truststore>=0.10.5",
     "uvicorn[standard]>=0.54.0",
 ]
@@ -39,6 +43,12 @@ dev = [
     "pytest>=9.2.0",
     "respx>=0.23.1",
     "ruff>=0.17.6",
+]
+notebook = [
+    "ipykernel>=7.4.0",
+    "jupyterlab>=4.6.7",
+    "nbclient>=0.11.0",
+    "pandas>=3.1.2",
 ]
 
 [tool.pytest.ini_options]

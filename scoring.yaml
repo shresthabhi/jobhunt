@@ -1,0 +1,253 @@
+# scoring.yaml: how jobs are scored against one resume. Edited by hand.
+#
+# Approach (no LLM):
+#   1. Title score: word overlap + embedding similarity between each resume title and the
+#      job title. Jobs below shortlist.min_title_score are dropped here.
+#   2. Requirements score: skills found in the job's requirements text (keywords), blended
+#      with embedding similarity to the resume's experience entries.
+#   3. Recency score: newer postings score higher.
+#   4. Experience score: the resume's years against the job's band (stated, or guessed from
+#      the description, the title's level word, or similar titles).
+#   A job gets the first tier (A, then B) whose minimum bars it meets, else C. Inside a tier,
+#   jobs are sorted by the weighted score.
+#
+# Every run stores a copy of this file. Editing it never changes old runs; the next run
+# uses the new values and is marked "config_change". All scores are 0..1.
+#
+# YAML quoting rules (the config check rejects a value YAML read as the wrong type):
+#   - Words YAML would read as true/false/null/numbers are quoted: "on", "no", "1".
+#   - Regex patterns are in single quotes, so backslashes are kept. An apostrophe inside a
+#     pattern is written twice: what you(''ll| will)? means what you('ll| will)?.
+#   - All regex patterns are matched ignoring case.
+
+version: 1                       # bump when the shape of this file changes
+
+embedding:
+  model: BAAI/bge-small-en-v1.5  # changing it re-embeds everything (vectors are stored per model)
+  requirements_max_chars: 1200   # requirements text is cut to this before embedding
+
+# Final score = weighted sum of the four scores; used to sort jobs inside a tier. Must add to 1.
+weights: {title: 0.35, requirements: 0.35, experience: 0.20, recency: 0.10}
+
+# Minimum bars. A job gets the first tier whose bars it meets on all three scores.
+# Raise a bar to make the tier stricter (fewer jobs), lower it to let more in.
+tiers:
+  A: {title: 0.70, requirements: 0.50, experience: 0.75}
+  B: {title: 0.50, requirements: 0.35, experience: 0.50}
+
+# Jobs whose title score is below this are not scored further. Also the floor for tier C.
+shortlist: {min_title_score: 0.40}
+
+# --- 1. Title -----------------------------------------------------------------------------
+# title score = overlap_weight * word overlap + (1 - overlap_weight) * embedding similarity,
+# times the resume title's weight; the best resume title wins.
+title:
+  overlap_weight: 0.5
+  # Cosine similarity is rescaled: <= low counts as 0, >= high as 1 (unrelated titles sit
+  # near 0.65, the same job written differently near 0.92).
+  rescale: {low: 0.70, high: 0.90}
+  fit_weights: {core: 1.0, adjacent: 0.8, stretch: 0.6}      # target roles by how well they fit
+  past_title_weights: {most_recent: 0.9, older: 0.7}         # job titles from the resume
+  # Normalising a title: remove brackets, merge spellings, split into words, expand
+  # abbreviations, take out the level word, drop noise words.
+  bracket_pattern: '\(.*?\)|\[.*?\]'      # "(Remote)", "[Contract]" removed first
+  spelling_merges:                          # applied in this order, before splitting
+    - ['front[\s-]?end', frontend]
+    - ['back[\s-]?end', backend]
+    - ['full[\s-]?stack', fullstack]
+  token_pattern: '[a-z0-9+#]+'               # what counts as a word (keeps c++, c#)
+  drop_word_pattern: 'l\d+|\d{2,}|years?'    # grade codes (L4), numbers, "years"
+  abbreviations:
+    sr: senior
+    jr: junior
+    eng: engineer
+    engg: engineering
+    engr: engineer
+    dev: developer
+    mgr: manager
+    swe: software engineer
+    sde: software development engineer
+    ml: machine learning
+    qa: quality assurance
+    pm: product manager
+    hr: human resources
+    fe: frontend
+    ux: ux
+    ui: ui
+    vp: vice president
+    asst: assistant
+    exec: executive
+  level_words:                              # word in a title -> seniority level
+    intern: intern
+    internship: intern
+    trainee: intern
+    apprentice: intern
+    junior: junior
+    graduate: junior
+    fresher: junior
+    entry: junior
+    senior: senior
+    lead: lead
+    staff: staff
+    principal: principal
+    i: junior
+    "1": junior
+    ii: mid
+    "2": mid
+    iii: senior
+    "3": senior
+    iv: staff
+    "4": staff
+  noise_words:                              # words that say nothing about the job itself
+    [a, all, an, and, at, contract, contractor, d, f, for,
+     full, fulltime, genders, hiring, hybrid, immediate, in, job, joiner, joiners,
+     level, m, of, "on", onsite, opening, part, parttime, permanent, position,
+     remote, role, temporary, the, time, to, urgent, w, with, x]
+
+# --- 2. Requirements ----------------------------------------------------------------------
+# requirements score = keyword_weight * keyword score + (1 - keyword_weight) * embedding score.
+# Keyword score = sum of the resume's evidence weights for the job's skills it has, divided by
+# max(skills found, min_skill_count), so one matched skill cannot score 1.
+requirements:
+  keyword_weight: 0.7
+  min_skill_count: 3
+  rescale: {low: 0.55, high: 0.75}          # requirements vs experience cosine, rescaled
+  fallback_chars: 3000                      # used when no requirements heading is found
+  heading_max_chars: 60                     # a longer line is a sentence, not a heading
+  heading_strip_chars: ':*#-• '             # stripped from both ends of a line before the test
+  alias_boundary_chars: 'A-Za-z0-9+#'       # a skill alias must not touch these on either side
+  heading_pattern: 'requirement|qualification|what you(''ll| will)? (bring|need|have)|what we(''re| are)? looking for|who you are|must[- ]?have|skills( and experience)?( required)?$|you (have|bring|should have)|desired (skills|profile|experience)|eligibility|experience required|about you|your profile|key skills|technical skills'
+  end_heading_pattern: 'benefit|perks|what we offer|why (join|work)|about (us|the company)|compensation|salary|equal opportunity|how to apply|nice[- ]to[- ]have|good[- ]to[- ]have|preferred|bonus|our (culture|values)'
+  # How strongly the resume shows a skill: used in a job, in a project, or only listed.
+  evidence_weights: {used_in_experience: 1.0, used_in_project: 0.8, listed_only: 0.5}
+  # These aliases match only with this exact case ("Go" the language, not "go" the verb).
+  case_sensitive_aliases: [Excel, Go, MS Excel, Microsoft Excel, R]
+  skills:                                  # skill name: [aliases found in job text]
+    Python: [python]
+    Java: [java]
+    JavaScript: [javascript, js]
+    TypeScript: [typescript]
+    Go: [Go, golang]
+    Rust: [rust]
+    C++: [c++, cpp]
+    "C#": ["c#"]
+    Kotlin: [kotlin]
+    Swift: [swift]
+    Scala: [scala]
+    Ruby: [ruby]
+    PHP: [php]
+    R: [R]
+    SQL: [sql]
+    Bash: [bash, shell scripting]
+    React: [react, react.js, reactjs]
+    Angular: [angular]
+    Vue: [vue, vue.js]
+    Next.js: [next.js, nextjs]
+    Node.js: [node.js, nodejs, node]
+    Django: [django]
+    Flask: [flask]
+    FastAPI: [fastapi]
+    Spring: [spring, spring boot]
+    .NET: [.net, asp.net]
+    Rails: [rails, ruby on rails]
+    GraphQL: [graphql]
+    REST: [rest, restful, rest api]
+    gRPC: [grpc]
+    HTML: [html]
+    CSS: [css]
+    Android: [android]
+    iOS: [ios]
+    Flutter: [flutter]
+    React Native: [react native]
+    PostgreSQL: [postgresql, postgres]
+    MySQL: [mysql]
+    MongoDB: [mongodb, mongo]
+    Redis: [redis]
+    Elasticsearch: [elasticsearch, elastic search]
+    Cassandra: [cassandra]
+    DynamoDB: [dynamodb]
+    Kafka: [kafka]
+    RabbitMQ: [rabbitmq]
+    Snowflake: [snowflake]
+    BigQuery: [bigquery]
+    Spark: [spark, pyspark]
+    Airflow: [airflow]
+    dbt: [dbt]
+    Hadoop: [hadoop]
+    AWS: [aws, amazon web services]
+    GCP: [gcp, google cloud]
+    Azure: [azure]
+    Docker: [docker]
+    Kubernetes: [kubernetes, k8s]
+    Terraform: [terraform]
+    Linux: [linux]
+    CI/CD: [ci/cd, continuous integration]
+    Jenkins: [jenkins]
+    Git: [git]
+    Microservices: [microservices, microservice]
+    Distributed systems: [distributed systems]
+    System design: [system design]
+    Machine learning: [machine learning]
+    Deep learning: [deep learning]
+    NLP: [nlp, natural language processing]
+    Computer vision: [computer vision]
+    LLM: [llm, llms, large language models, generative ai, genai]
+    PyTorch: [pytorch]
+    TensorFlow: [tensorflow]
+    scikit-learn: [scikit-learn, sklearn]
+    Pandas: [pandas]
+    Statistics: [statistics, statistical]
+    Tableau: [tableau]
+    Power BI: [power bi, powerbi]
+    Excel: [Excel, MS Excel, Microsoft Excel]
+    A/B testing: [a/b testing, a/b tests, experimentation]
+    Google Analytics: [google analytics]
+    Mixpanel: [mixpanel]
+    Amplitude: [amplitude]
+    Product management: [product management]
+    Roadmapping: [roadmap, roadmaps, roadmapping]
+    Agile: [agile, scrum]
+    Jira: [jira]
+    Figma: [figma]
+    SEO: [seo]
+    Salesforce: [salesforce]
+    Stakeholder management: [stakeholder management, stakeholders]
+
+# --- 3. Recency ---------------------------------------------------------------------------
+# 1.0 up to full_days old, then a straight line down to 0.5 at half_at_days, then old_score.
+recency: {full_days: 3, half_at_days: 30, old_score: 0.2}
+
+# --- 4. Experience ------------------------------------------------------------------------
+# Inside the job's band = 1.0. Under it: minus under_penalty_per_year per missing year (not
+# below 0). Over it: minus over_penalty_per_year per extra year (not below over_floor).
+# A guessed band is pulled toward neutral_score by its source's confidence.
+experience:
+  missing_max_adds: 4                       # band top = min + this when the job gives no max
+  under_penalty_per_year: 0.25
+  over_penalty_per_year: 0.10
+  over_floor: 0.30
+  neutral_score: 0.70                       # used when the job's band is unknown
+  confidence: {stated: 1.0, description: 0.9, title_level: 0.7, similar_titles: 0.6}
+  level_years:                              # band guessed from the title's level word
+    intern: [0, 1]
+    junior: [0, 2]
+    mid: [2, 5]
+    senior: [5, 10]
+    lead: [6, 12]
+    staff: [8, 15]
+    principal: [10, 20]
+  # Resume years when the resume has no computed years, from the model's seniority estimate.
+  seniority_years: {intern: 0, entry: 0.5, junior: 1.5, mid: 4, senior: 7, staff: 10,
+                    principal: 13, manager: 8, director: 13, executive: 16}
+  unknown_seniority_years: 3                # neither years nor seniority known
+  missing_min_years: 0                      # band low end when the job gives only a maximum
+  similar_titles: {min_cosine: 0.85, neighbours: 10}   # median years of the closest titles
+  description:                              # reading "3-5 years of experience" from job text
+    years_pattern: '(\d{1,2})\s*(?:\+|plus)?\s*(?:(?:-|–|to)\s*(\d{1,2})\s*\+?\s*)?(?:years?|yrs?)\b'
+    sentence_split_pattern: '[.\n;•]'       # how description text is cut into sentences
+    context_pattern: 'experience|exp\b'     # the sentence must also contain this
+    fresher_pattern: '\bfreshers?\b|no (prior )?experience (is )?(required|needed)|entry[- ]level|recent graduates?'
+    fresher_years: [0, 2]
+    max_sentence_chars: 400                 # longer "sentences" are lists or boilerplate: skipped
+    max_min_years: 25                       # "40 years" is a company's age, not a requirement
+    max_max_years: 30

@@ -7,9 +7,12 @@ services:
       JOBHUNT_DATA_DIR: /app/data
       JOBHUNT_INPUT_CSV: /app/data/input/companies.csv
       JOBHUNT_CONFIG_FILE: /app/config.yaml
+      JOBHUNT_SCORING_CONFIG_FILE: /app/scoring.yaml
+      JOBHUNT_FASTEMBED_CACHE: /app/data/fastembed   # model kept in ./data, downloaded once
     volumes:
       - ./data:/app/data
       - ./config.yaml:/app/config.yaml:ro
+      - ./scoring.yaml:/app/scoring.yaml:ro
     ports: ["8000:8000"]
 
   frontend:

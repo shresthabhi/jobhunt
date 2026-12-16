@@ -276,3 +276,102 @@ class ResumeProfile(Base):
     duration_s: Mapped[float | None] = mapped_column(Float)
     created_at: Mapped[datetime] = mapped_column(DateTime, index=True)
     extracted_at: Mapped[datetime | None] = mapped_column(DateTime)
+
+
+# --- job matching (jobhunt/matching) -------------------------------------------------------
+# Timestamps are naive UTC (util.utcnow) like every other table; match_day is the one local date.
+# Scores are Float in 0..1, rounded to 3 decimals before storing.
+
+
+class MatchConfig(Base):
+    """One distinct scoring config, stored once and never deleted: the record of which numbers
+    produced a run. `hash` is the SHA-256 of the config's canonical JSON."""
+
+    __tablename__ = "match_configs"
+
+    hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    body: Mapped[dict] = mapped_column(JSON)  # the checked config
+    raw_text: Mapped[str] = mapped_column(Text)  # scoring.yaml as read, comments included
+    created_at: Mapped[datetime] = mapped_column(DateTime)  # when the first run using it was made
+
+
+class MatchRun(Base):
+    """One scoring of all active jobs against one resume, run in a child process."""
+
+    __tablename__ = "match_runs"
+    __table_args__ = (Index("ix_match_runs_resume_day", "resume_id", "match_day"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    resume_id: Mapped[int] = mapped_column(ForeignKey("resume_profiles.id", ondelete="CASCADE"))
+    match_day: Mapped[date] = mapped_column(Date)  # local date the run was created
+    reason: Mapped[str] = mapped_column(String(16))  # manual / config_change (later after_scrape)
+    status: Mapped[str] = mapped_column(String(16), index=True)  # queued/running/ok/failed
+    stage: Mapped[str | None] = mapped_column(String(128))  # progress text while running
+    error: Mapped[str | None] = mapped_column(Text)  # set when failed; 'interrupted' if it died
+    config_hash: Mapped[str] = mapped_column(ForeignKey("match_configs.hash"))
+    embedding_model: Mapped[str] = mapped_column(String(128))
+    resume_schema_version: Mapped[int | None] = mapped_column(Integer)
+    resume_extracted_at: Mapped[datetime | None] = mapped_column(DateTime)
+    pid: Mapped[int | None] = mapped_column(Integer)  # null until Popen returns
+    active_jobs: Mapped[int | None] = mapped_column(Integer)  # set in run step 2
+    shortlisted: Mapped[int | None] = mapped_column(Integer)  # set in run step 3
+    tier_a: Mapped[int | None] = mapped_column(Integer)  # counts below are set when ok
+    tier_b: Mapped[int | None] = mapped_column(Integer)
+    tier_c: Mapped[int | None] = mapped_column(Integer)
+    new_in_run: Mapped[int | None] = mapped_column(Integer)
+    new_in_day: Mapped[int | None] = mapped_column(Integer)
+    created_at: Mapped[datetime] = mapped_column(DateTime)
+    started_at: Mapped[datetime | None] = mapped_column(DateTime)
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime)
+
+
+class MatchResult(Base):
+    """One shortlisted job's scores in one run. Job fields are joined from `jobs` when read."""
+
+    __tablename__ = "match_results"
+    __table_args__ = (Index("ix_match_results_run_tier_score", "run_id", "tier", "score"),)
+
+    run_id: Mapped[int] = mapped_column(
+        ForeignKey("match_runs.id", ondelete="CASCADE"), primary_key=True
+    )
+    job_id: Mapped[int] = mapped_column(ForeignKey("jobs.id"), primary_key=True)
+    tier: Mapped[str] = mapped_column(String(1))  # A / B / C
+    score: Mapped[float] = mapped_column(Float)  # weighted score
+    title_score: Mapped[float] = mapped_column(Float)
+    title_overlap: Mapped[float] = mapped_column(Float)
+    title_emb: Mapped[float] = mapped_column(Float)  # rescaled embedding part
+    matched_resume_title: Mapped[str] = mapped_column(String(255))
+    req_score: Mapped[float] = mapped_column(Float)  # 0 when nothing could be measured
+    # null when fewer than requirements.min_skill_count skills are found
+    req_keyword: Mapped[float | None] = mapped_column(Float)
+    # null when the resume has no experience entries, or the requirements text is empty
+    req_embedding: Mapped[float | None] = mapped_column(Float)
+    skills_matched: Mapped[list] = mapped_column(JSON)
+    skills_missing: Mapped[list] = mapped_column(JSON)
+    exp_score: Mapped[float] = mapped_column(Float)
+    exp_min: Mapped[float | None] = mapped_column(Float)  # null when unknown
+    exp_max: Mapped[float | None] = mapped_column(Float)  # null when unknown or open-ended
+    # stated / description / title_level / similar_titles / unknown
+    exp_source: Mapped[str] = mapped_column(String(16))
+    recency_score: Mapped[float] = mapped_column(Float)
+    age_days: Mapped[int | None] = mapped_column(Integer)  # null when the job has no date
+    new_in_run: Mapped[bool] = mapped_column(Boolean)  # always false for tier C
+    new_in_day: Mapped[bool] = mapped_column(Boolean)
+
+
+class MatchFirstSeen(Base):
+    """The first time a job was matched (tier A or B) for a resume. Inserted only, never
+    updated: a job is "new" on the day of its first match and never again for that resume."""
+
+    __tablename__ = "match_first_seen"
+    __table_args__ = (Index("ix_match_first_seen_resume_day", "resume_id", "first_matched_on"),)
+
+    resume_id: Mapped[int] = mapped_column(
+        ForeignKey("resume_profiles.id", ondelete="CASCADE"), primary_key=True
+    )
+    job_id: Mapped[int] = mapped_column(ForeignKey("jobs.id"), primary_key=True)
+    first_matched_on: Mapped[date] = mapped_column(Date)  # that run's match_day (local)
+    first_matched_at: Mapped[datetime] = mapped_column(DateTime)  # that run's finished_at (UTC)
+    run_id: Mapped[int] = mapped_column(ForeignKey("match_runs.id"))
+    score: Mapped[float] = mapped_column(Float)
+    tier: Mapped[str] = mapped_column(String(1))

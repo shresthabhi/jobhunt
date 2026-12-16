@@ -58,9 +58,10 @@ def this_host() -> str:
     return socket.gethostname()
 
 
-def _pid_alive(pid: int | None) -> bool:
-    """Is `pid` a live scrape worker? Checks the command line too, because after a reboot an
-    unrelated process may have been given the dead worker's pid."""
+def _pid_alive(pid: int | None, module: str = "jobhunt.scrape") -> bool:
+    """Is `pid` a live worker running `python -m <module>`? Checks the command line too, because
+    after a reboot an unrelated process may have been given the dead worker's pid. Scrapes use
+    the default; the matching launcher passes "jobhunt.matching"."""
     if not pid:
         return False
     try:
@@ -74,7 +75,7 @@ def _pid_alive(pid: int | None) -> bool:
                              text=True, timeout=5)  # fmt: skip
     except (OSError, subprocess.SubprocessError):
         return True  # can't tell: assume alive rather than start a duplicate
-    return "jobhunt.scrape" in out.stdout
+    return module in out.stdout
 
 
 def is_alive(run: ScrapeRun) -> bool:

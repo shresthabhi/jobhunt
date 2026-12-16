@@ -46,6 +46,12 @@ class Settings(BaseSettings):
         None, validation_alias=AliasChoices("GEMINI_API_KEY", "JOBHUNT_GEMINI_API_KEY")
     )
 
+    # Job matching (jobhunt/matching). The scoring config is read at the start of every run.
+    scoring_config_file: Path = REPO_ROOT / "scoring.yaml"
+    # Vectors for titles and requirements; safe to delete (rebuilt by re-embedding).
+    embeddings_db: Path = REPO_ROOT / "data" / "embeddings.db"
+    fastembed_cache: Path = Path.home() / ".cache" / "fastembed"  # the embedding model's files
+
 
 def browser_user_agent(chromium_version: str) -> str:
     """UA for Playwright contexts: Chrome with the real version, then the configured user_agent."""

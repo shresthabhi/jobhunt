@@ -193,7 +193,8 @@ endpoints: [`api/matches.py`](code/backend/jobhunt/api/matches.md); tables:
 
 [`matching/run.py`](code/backend/jobhunt/matching/run.md) runs in the child process. Each step
 writes a short `match_runs.stage` text (for example `embedding titles 640/26425`) and commits,
-so the page can show progress.
+so the page can show progress. [How a job is scored](scoring-flow.md) draws steps 2–7 as one
+diagram with the numbers from `scoring.yaml` and walks one job through them.
 
 | Step | What happens |
 |---|---|

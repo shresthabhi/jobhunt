@@ -18,6 +18,8 @@ A job's four scores and how they combine:
 | tier | A if all of title, requirements, experience meet tier A's bars; else B if they meet B's; else C |
 | final `score` | `weights.title × title + weights.requirements × requirements + weights.experience × experience + weights.recency × recency` (sorts jobs inside a tier) |
 
+The same flow as a diagram with the current numbers, and one job worked through: [How a job is scored](../../../../scoring-flow.md).
+
 ## Where it fits
 
 - **Called by:** [run.py](run.md).

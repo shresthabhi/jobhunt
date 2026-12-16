@@ -2,6 +2,8 @@
 
 Scores every active job against one resume, without an LLM, and stores the result as a **match run**. The numbers the scoring uses (weights, tier bars, word lists, the skill dictionary, patterns) all live in the hand-edited file [`scoring.yaml`](../../../../../scoring.yaml) at the repository root. The reviewed design is [docs/designs/job-matching.md](../../../../designs/job-matching.md); where the two differ, these pages describe the code.
 
+For the whole scoring flow as one diagram with the real numbers, and a worked example, see [How a job is scored](../../../../scoring-flow.md).
+
 A run is started from the resume page through `POST /resumes/{id}/matches` ([api/matches.py](../api/matches.md)). The API writes a `match_runs` row with status `queued` and starts `python -m jobhunt.matching --run <id>` as a separate child process ([launcher.py](launcher.md)). The child does the work ([run.py](run.md)) and the page polls `GET /matches/{run_id}` to show progress ([frontend: MatchRun page](../../../frontend/src/pages/MatchRun.md), [frontend: lib/matches](../../../frontend/src/lib/matches.md)).
 
 The API process never imports [vectors.py](vectors.md), so the embedding model (fastembed and onnxruntime) is loaded only in the child.

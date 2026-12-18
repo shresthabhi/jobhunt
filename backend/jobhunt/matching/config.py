@@ -40,6 +40,7 @@ class _Strict(BaseModel):
 class EmbeddingConfig(_Strict):
     model: Word
     requirements_max_chars: PositiveInt
+    experience_max_chars: PositiveInt
 
 
 class Weights(_Strict):

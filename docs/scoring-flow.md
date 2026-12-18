@@ -47,7 +47,7 @@ flowchart TD
         direction TB
         cut["<b>Cut out the requirements text</b><br/>from the first heading line (60 chars or less) such as<br/>'Requirements', 'Qualifications', 'What you'll bring', 'Must have'<br/>up to an end heading such as 'Benefits', 'Perks',<br/>'Nice to have', 'Preferred', 'About us'<br/>no heading found → the first 3,000 chars of the description"]
         kw["<b>Keyword score</b><br/>find skills from the 89-skill dictionary in that text<br/>add up the resume's evidence weight for each (0 if the resume lacks it)<br/>÷ max(number of skills found, 3)<br/>no dictionary skill found → none"]
-        emb["<b>Embedding score</b><br/>cut the text to 1,200 chars, embed it<br/>compare with each resume experience entry (also cut to 1,200)<br/>best cosine, rescaled: 0.55 or less → 0, 0.75 or more → 1<br/>resume has no experience entries → none"]
+        emb["<b>Embedding score</b><br/>cut the text to 2,800 chars, embed it<br/>compare with each resume experience entry (cut to 1,200)<br/>best cosine, rescaled: 0.55 or less → 0, 0.75 or more → 1<br/>resume has no experience entries → none"]
         rq{"which exist?"}
         both["requirements =<br/>0.7 × keyword + 0.3 × embedding"]
         one["requirements = the one that exists"]
@@ -155,8 +155,8 @@ title, `Senior Backend Engineer`, with full word overlap) **and** an experience 
 |---|---|---|
 | Requirements heading | a line of 60 chars or less (after stripping `: * # - •` and spaces) | a longer line is a sentence that happens to contain "requirements", not a heading |
 | Requirements without a heading | the first 3,000 chars of the description | keeps the keyword search to the top of the posting, where requirements usually are |
-| Requirements before embedding | 1,200 chars | the model reads at most 512 tokens; shorter text also embeds faster |
-| Resume experience entry before embedding | 1,200 chars (title, description and bullets joined) | same model limit |
+| Requirements before embedding | 2,800 chars | the model reads at most 512 tokens, about 2,900 chars of job text; 2,800 lets it see almost all of a long section (at 1,200, 62% of sections were cut short) |
+| Resume experience entry before embedding | 1,200 chars (title, description and bullets joined) | its own setting, so changing the requirements cut does not change the resume side |
 | Description sentence for years | sentences over 400 chars skipped | long "sentences" are lists or boilerplate |
 | Years read from the description | minimum ≤ 25, maximum ≤ 30 | "40 years" is usually a company's age, not a requirement |
 

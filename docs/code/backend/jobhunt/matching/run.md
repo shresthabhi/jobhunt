@@ -38,7 +38,7 @@ Everything is held in memory until step 9, which writes all results in one trans
 - For each job: the requirements text (`text.requirements_text`: the requirements section, else the first `fallback_chars` characters).
 - Skills found in that text: `skills_matched` (the resume has them) and `skills_missing` (it does not), both sorted; `req_keyword` from `scores.keyword_score` (null only when no dictionary skill is found).
 - The text cut to `embedding.requirements_max_chars` is embedded with key = SHA-256 of the cut text, but only when the cut text is not blank **and** the resume has experience entries. All those texts go through one `store.get_or_embed("requirements", ...)`; with none, the stage is set to `embedding requirements 0/0`.
-- The resume's experience entries are embedded directly (not stored), each as `"<title>. <description> <bullets joined>"` cut to `requirements_max_chars`, internships included.
+- The resume's experience entries are embedded directly (not stored), each as `"<title>. <description> <bullets joined>"` cut to `experience_max_chars`, internships included.
 - `req_embedding` = the highest cosine between the job's requirements vector and any experience entry, rescaled with `requirements.rescale`; null when nothing was embedded for the job.
 - `req_score` = `scores.requirement_score(req_keyword, req_embedding)`: the blend, either one alone, or 0.
 

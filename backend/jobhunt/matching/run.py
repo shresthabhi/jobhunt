@@ -209,7 +209,7 @@ def _execute(session: Session, run: MatchRun) -> None:
     if experience:
         exp_texts = [
             f"{e.get('title') or ''}. {e.get('description') or ''} "
-            f"{' '.join(e.get('bullets') or [])}"[:max_chars]
+            f"{' '.join(e.get('bullets') or [])}"[: cfg.embedding.experience_max_chars]
             for e in experience
         ]
         exp_vecs = embedder.embed(exp_texts)

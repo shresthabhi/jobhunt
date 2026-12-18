@@ -24,7 +24,10 @@ version: 1                       # bump when the shape of this file changes
 
 embedding:
   model: BAAI/bge-small-en-v1.5  # changing it re-embeds everything (vectors are stored per model)
-  requirements_max_chars: 1200   # requirements text is cut to this before embedding
+  # Text is cut to these lengths before embedding. The model reads at most 512 tokens (about
+  # 2,900 chars of job text), so 2800 lets it see almost all of a long requirements section.
+  requirements_max_chars: 2800   # a job's requirements text
+  experience_max_chars: 1200     # each resume experience entry
 
 # Final score = weighted sum of the four scores; used to sort jobs inside a tier. Must add to 1.
 weights: {title: 0.35, requirements: 0.35, experience: 0.20, recency: 0.10}

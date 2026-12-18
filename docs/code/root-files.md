@@ -124,7 +124,7 @@ records it. Its path is `JOBHUNT_SCORING_CONFIG_FILE`.
 | Section | Holds |
 |---|---|
 | `version` | Shape of the file; bumped when keys change |
-| `embedding` | `model` (`BAAI/bge-small-en-v1.5`; changing it embeds everything again, vectors are stored per model) and `requirements_max_chars` (1200: requirements text is cut to this before embedding) |
+| `embedding` | `model` (`BAAI/bge-small-en-v1.5`; changing it embeds everything again, vectors are stored per model) `requirements_max_chars` (2800: a job's requirements text is cut to this before embedding) and `experience_max_chars` (1200: each resume experience entry is cut to this before embedding) |
 | `weights` | The four weights of the final score: title 0.35, requirements 0.35, experience 0.20, recency 0.10 |
 | `tiers` | Minimum title, requirements and experience scores for tiers A and B; anything else is C |
 | `shortlist` | `min_title_score` (0.40): jobs below it are not scored further or stored |

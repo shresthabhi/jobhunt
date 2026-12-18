@@ -59,8 +59,10 @@ changes.
    when `scoring.yaml` on disk has changed since the run, and a Show/Hide config toggle that
    displays the raw `scoring.yaml` text stored with the run.
 3. **Filter bar** (only when the run is `ok`): a "This run" / "New today" switch; tier A/B/C
-   checkboxes and "New in run" (hidden in the "New today" view); "Remote only" (both views); and
-   the total number of jobs. The "New today" view adds a one-line explanation under the bar.
+   checkboxes and "New in run" (hidden in the "New today" view); "Remote only" (both views);
+   the total number of jobs; and a **Download CSV** link (when there is at least one job) that
+   downloads every job of the current view and filters, all pages, with apply link, tier, scores,
+   company, location and remote flag ([api/matches.py](../../../backend/jobhunt/api/matches.md)). The "New today" view adds a one-line explanation under the bar.
 4. **Results table** and a pager (100 rows per page). Failed runs show only the header and Run card.
 
 ### Table columns

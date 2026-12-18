@@ -8,6 +8,8 @@ import {
   getMatchResults,
   getMatchRun,
   getNewOnDay,
+  matchResultsCsvUrl,
+  newOnDayCsvUrl,
   isActive,
   type MatchNewItem,
   type MatchResult,
@@ -320,8 +322,23 @@ export default function MatchRun() {
               Remote only
             </label>
             {table.data && (
-              <span className="ml-auto text-gray-500">
-                {table.data.total.toLocaleString()} job{table.data.total === 1 ? '' : 's'}
+              <span className="ml-auto flex items-center gap-3">
+                <span className="text-gray-500">
+                  {table.data.total.toLocaleString()} job{table.data.total === 1 ? '' : 's'}
+                </span>
+                {table.data.total > 0 && (
+                  <a
+                    className="rounded border bg-white px-2 py-1 hover:bg-gray-50"
+                    title="Every job in the current filter (all pages), with apply link, tier and scores"
+                    href={
+                      newView
+                        ? newOnDayCsvUrl(resumeId, run.match_day, remote)
+                        : matchResultsCsvUrl(run_id, { tiers: activeTiers, newInRun, remote })
+                    }
+                  >
+                    Download CSV
+                  </a>
+                )}
               </span>
             )}
           </div>

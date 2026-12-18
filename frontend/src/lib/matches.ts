@@ -108,6 +108,22 @@ export function getMatchResults(runId: number, f: ResultFilters) {
   return api<Paged<MatchResult>>(`/matches/${runId}/results?${p}`)
 }
 
+/** Download link for every result matching the filters (no paging), as CSV. */
+export function matchResultsCsvUrl(runId: number, f: Omit<ResultFilters, 'page'>) {
+  const p = new URLSearchParams()
+  for (const t of f.tiers) p.append('tier', t)
+  if (f.newInRun) p.set('new', 'run')
+  if (f.remote) p.set('remote', 'true')
+  return `/api/matches/${runId}/results.csv?${p}`
+}
+
+/** Download link for the "New today" list, as CSV. */
+export function newOnDayCsvUrl(resumeId: number, day: string, remote: boolean) {
+  const p = new URLSearchParams({ day })
+  if (remote) p.set('remote', 'true')
+  return `/api/resumes/${resumeId}/new.csv?${p}`
+}
+
 export function getNewOnDay(resumeId: number, day: string, f: { remote: boolean; page: number }) {
   const p = new URLSearchParams({ day, page: String(f.page), page_size: String(PAGE_SIZE) })
   if (f.remote) p.set('remote', 'true')

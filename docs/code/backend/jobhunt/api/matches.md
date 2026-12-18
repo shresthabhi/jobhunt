@@ -10,7 +10,7 @@ Job matching scores every active job against one resume (see the [matching packa
 - `GET /scoring-config` says whether `scoring.yaml` is valid right now, so the page can show a problem before the user clicks.
 - `POST /resumes/{resume_id}/matches` creates a run and starts its child process through [matching/launcher.py](../matching/launcher.md), then returns at once (202). The page polls `GET /matches/{run_id}` (about every 2 seconds) while the run is `queued` or `running`, and shows `stage` as progress.
 - `GET /resumes/{resume_id}/matches` lists a resume's runs grouped by match day.
-- `GET /matches/{run_id}/results` and `GET /resumes/{resume_id}/new` page through results.
+- `GET /matches/{run_id}/results` and `GET /resumes/{resume_id}/new` page through results; their `.csv` twins return every row of the same filter as a CSV download.
 
 The module imports only `matching.config` and `matching.launcher`, never `matching.vectors`, so the API process does not load the embedding model.
 
@@ -34,6 +34,8 @@ The module imports only `matching.config` and `matching.launcher`, never `matchi
 | `GET /matches/{run_id}` | `run_id` (path) | run detail (below) | `404 No such run` |
 | `GET /matches/{run_id}/results` | `tier` (repeatable, default `A` and `B`), `new` (only `run`), `remote` (bool, default false), `page` (>= 1, default 1), `page_size` (1-200, default 100) | `{total, page, page_size, items}` | `404 No such run`; `400 new must be 'run'`; `422` for invalid `page` / `page_size` |
 | `GET /resumes/{resume_id}/new` | `day` (required, `YYYY-MM-DD`), `remote`, `page`, `page_size` (as above) | `{day, total, page, page_size, items}` | `404 No such resume`; `422` when `day` is missing or not a date, or paging is invalid |
+| `GET /matches/{run_id}/results.csv` | `tier`, `new`, `remote` (as `/results`; no paging) | CSV file `match-run-<id>-tier-<tiers>[-new][-remote].csv` | as `/results` |
+| `GET /resumes/{resume_id}/new.csv` | `day`, `remote` (as `/new`; no paging) | CSV file `resume-<id>-new-<YYYYMMDD>[-remote].csv` | as `/new` |
 
 All error bodies are FastAPI's `{"detail": "<text>"}`.
 
@@ -78,6 +80,11 @@ Every `match_results` column (`run_id`, `job_id`, `tier`, `score`, `title_score`
 - `GET /resumes/{resume_id}/new`: every `match_first_seen` row of that resume and day (jobs first matched in tier A or B that day), with the scores of the run that first matched them (joined on that run's `match_results` row) and `first_matched_at`. No tier or "new" filter: every row is tier A or B and new by definition.
 - Order: tier, `score` descending, `job_id`.
 
+### `match_results_csv(run_id, tier, new, remote, session)` and `new_on_day_csv(resume_id, day, remote, session)`
+- `GET /matches/{run_id}/results.csv` and `GET /resumes/{resume_id}/new.csv`: every row of the same query as the JSON endpoint (built by the same `_results_stmt` / `_new_stmt`, so the filters, rows and order are identical), streamed as CSV with no paging, as an attachment.
+- Columns, in order (`CSV_FIELDS`): `tier`, `score`, `title_score`, `requirements_score`, `experience_score`, `recency_score`, `job_title`, `company`, `location`, `city`, `country`, `remote` (`yes` when `workplace_type` is `remote`, else `no`), `workplace_type`, `employment_type`, `department`, `apply_link` (`apply_url`, else the posting's `source_url`), `posting_url` (`source_url`), `posted_date`, `age_days`, `matched_resume_title`, `skills_matched` and `skills_missing` (joined with `; `), `requirements_keyword`, `requirements_embedding`, `job_experience_text` (`experience_raw`), `experience_band_min`, `experience_band_max`, `experience_band_source`, `salary` (`salary_raw`), `new_in_run`, `new_in_day` (`yes`/`no`), `job_id`. The `/new.csv` file adds `first_matched_at`.
+- Unknown values are written empty. UTF-8 without a byte-order mark, like `GET /export`.
+
 ### Helpers
 - `_resume(session, id)`, `_run(session, id)`: load or raise 404.
 - `_summary(run)`: the `RunSummary` dict.
@@ -85,6 +92,8 @@ Every `match_results` column (`run_id`, `job_id`, `tier`, `score`, `title_score`
 - `_run_detail(session, run)`: `launcher.check`, then the summary plus the detail fields.
 - `_page(session, stmt, page, page_size)`: counts all rows of the query, then returns one page with OFFSET/LIMIT.
 - `_result_select(*extra)`: `match_results` columns plus job columns, joined on `jobs.id`.
+- `_results_stmt(session, run_id, tier, new, remote, *extra)` and `_new_stmt(session, resume_id, day, remote, *extra)`: check the run or resume (404) and build the filtered, ordered query shared by each JSON endpoint and its CSV twin. `extra` adds columns (`CSV_JOB_EXTRA` for the CSV).
+- `_csv_response(session, stmt, name, first_matched=False)`: streams the rows (500 at a time) through `csv.writer` as a `StreamingResponse` named `<name>.csv`.
 
 ## Gotchas and limits
 

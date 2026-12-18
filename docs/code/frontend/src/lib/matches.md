@@ -30,6 +30,8 @@ them against the backend at runtime.
 | `getMatchDays(resumeId)` | `GET /resumes/{id}/matches` | `MatchDays`: the resume's runs grouped by match day, plus the id of any queued/running run (for any resume) |
 | `getMatchRun(runId)` | `GET /matches/{run_id}` | `MatchRun`. The backend also checks here whether a running run's process is still alive and marks it `failed` (interrupted) if not |
 | `getMatchResults(runId, filters)` | `GET /matches/{run_id}/results?tier=…&new=run&remote=true&page&page_size=100` | `Paged<MatchResult>` |
+| `matchResultsCsvUrl(runId, {tiers, newInRun, remote})` | link to `GET /matches/{run_id}/results.csv` with the same filters (not fetched; used as a download link) | URL string |
+| `newOnDayCsvUrl(resumeId, day, remote)` | link to `GET /resumes/{id}/new.csv?day[&remote=true]` | URL string |
 | `getNewOnDay(resumeId, day, {remote, page})` | `GET /resumes/{id}/new?day&page&page_size=100[&remote=true]` | `Paged<MatchNewItem> & {day}`: jobs first matched (tier A or B) for this resume on that day |
 
 ## Functions and classes
@@ -71,6 +73,11 @@ them against the backend at runtime.
 
 ### `getNewOnDay(resumeId, day, {remote, page})`
 - **What it does:** `day` is the run's `match_day` (`YYYY-MM-DD`); `remote=true` is added only when set.
+
+### `matchResultsCsvUrl(runId, f)` and `newOnDayCsvUrl(resumeId, day, remote)`
+- **What it does:** the `/api/...csv` URL for the current filters, with the same query string as
+  `getMatchResults` / `getNewOnDay` minus paging. The page puts it in an `<a href>`, so the
+  browser downloads the file using the backend's `Content-Disposition` file name.
 
 ### `fmtDuration(s) -> string`
 - **What it does:** `'—'` for `null`; whole seconds under 90 s (`"42s"`); otherwise minutes and

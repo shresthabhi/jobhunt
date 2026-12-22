@@ -18,23 +18,32 @@ For every company that has an adapter, `plan()` looks at its recent `company_run
 | -1 | overdue: no success for more than `OVERDUE_H` (48 h), including companies that never succeeded | goes ahead of everything |
 | 0 | fast and healthy (last run OK, typical < 120 s) | done first, back to back |
 | 1 | slow but healthy | mid-day |
-| 2 | failed last time (timeout, 429, 5xx…) | late, after hosts have had time to recover |
+| 2 | failed last time (timeout, 429, 5xx…), or a Workday board whose last run did not finish paging | late, after hosts have had time to recover |
 
 A *starvation guard* moves a company up one group if it has had no success for more than `STALE_H` (24 h). Within a group, the company that has gone longest without a success goes first; ties are broken by name.
 
 **Skipped** (not due now), checked in this order:
 1. **BLOCKED** (bot wall / HTTP 403) and tried within the last `BLOCKED_RETRY_DAYS` (7 days). A 403 can be temporary, so it is looked at again weekly.
-2. **Done today:** already has an `OK` run since local midnight (in the schedule time zone).
-3. **Too many attempts today:** at least `MAX_ATTEMPTS_PER_DAY` (2) runs today.
+2. **Done today:** already has an `OK` run since local midnight (in the schedule time zone). Exception: a Workday company whose `last_note` says its listing paging did not finish (`listing pagination incomplete`, or `stopped paging at …`) is not skipped; it is retried the same day (see *Workday paging retry* below).
+3. **Too many attempts today:** at least `MAX_ATTEMPTS_PER_DAY` (2) runs today (reason `failed N times today`, or `attempted N times today` for a Workday paging retry).
 4. **Failure backoff:** after `FAILS_BEFORE_BACKOFF` (2) failures in a row, wait 1, 2, 4… days (at most `MAX_BACKOFF_DAYS`, 7) after the last attempt.
 5. **Host cooling down:** a host this company uses answered 429/503 recently, and [crawl/cooldowns.py](crawl/cooldowns.md) says not to contact it until a set time.
 
 Companies with no adapter are left out of both lists.
 
+**Workday paging retry.** A Workday run can end `OK` with only part of the board listed: a list
+page failed part-way (the adapter notes `stopped paging at <offset>/<total>: …`) or paging was
+incomplete (`listing pagination incomplete`, the adapter's `PAGING_RETRY_NOTE`). Such a run is
+partial, so it closed nothing, but the jobs it did not reach were not refreshed. When the
+company's `last_note` contains either text, the planner ignores "done today" and puts the company
+in group 2 (`unfinished Workday pagination`), so it is tried again later the same day, at most
+`MAX_ATTEMPTS_PER_DAY` (2) attempts in all. The other skips (blocked, backoff, host cooling down)
+still apply first.
+
 ## Where it fits
 
 - **Called by:** [api/scheduler.py](api/scheduler.md) (`plan`, `next_chunk`, `LANES`, `Plan`) to start chunks and to fill `GET /schedule`; [scrape.py](scrape.md) (`timeout_for`) for per-company time limits.
-- **Depends on:** [adapters/registry.py](adapters/registry.md) `adapter_for`, [adapters/runner.py](adapters/runner.md) `company_ref`, [crawl/cooldowns.py](crawl/cooldowns.md) (`active`, `key`), [db.py](db.md), [models.py](models.md).
+- **Depends on:** [adapters/registry.py](adapters/registry.md) `adapter_for`, [adapters/runner.py](adapters/runner.md) `company_ref`, [crawl/cooldowns.py](crawl/cooldowns.md) (`active`, `key`), [adapters/workday.py](adapters/workday.md) (`PAGING_RETRY_NOTE`), [db.py](db.md), [models.py](models.md).
 - **DB tables (read only):** `companies` (`status`, `error`, `last_run_at`, `last_success_at`), `company_runs` (`status`, `finished_at`, `duration_s`, `error`).
 - **Files:** indirectly reads `data/scrape/host_cooldowns.json` through `cooldowns.active`.
 
@@ -70,7 +79,7 @@ Companies with no adapter are left out of both lists.
   2. History = its newest `company_runs` rows (newest first), ignoring `NO_ADAPTER` rows. The query keeps up to `max(HISTORY, MAX_ATTEMPTS_PER_DAY + FAILS_BEFORE_BACKOFF + 8)` = 12 rows per company, enough to count a long failure streak.
   3. Skip checks in the order listed above. "Failures in a row" counts rows from the newest back to the first `OK`.
   4. `est = estimate(history)`; `stale_h` from `companies.last_success_at`.
-  5. Group: 2 if the last run was not `OK`; else 1 if `est ≥ 120 s`; else 0. Then overdue (> 48 h) → -1; else stale (> 24 h) and group > 0 → group − 1.
+  5. Group: 2 with reason `unfinished Workday pagination` for a Workday paging retry; else 2 if the last run was not `OK`; else 1 if `est ≥ 120 s`; else 0. Then overdue (> 48 h) → -1; else stale (> 24 h) and group > 0 → group − 1.
   6. Lane: slow if `est ≥ 120 s` or the adapter is in `SLOW_ADAPTERS`.
 - **Side effects:** reads the database and the cooldown file. Loads all `company_runs` rows (newest first) to build the histories.
 

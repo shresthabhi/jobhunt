@@ -11,6 +11,7 @@ A separate service (onboarding, suggestions) will consume the jobs through
 
 | Document | Read it to learn… |
 |---|---|
+| [Workflows](workflows/README.md) | **Start here if you are new.** Adding companies, a scheduled scrape, four worked company examples, and job matching from upload to the daily list, each drawn three ways (plain language, which file calls which, where data is stored), plus edge cases to remember |
 | [System design](system-design.md) | The architecture, processes, life of a scrape run, job matching, scheduling, how stopping/resuming works, how to extend it and how it scales |
 | [Database design](database-design.md) | Every table and column (jobs, runs, resumes, match runs and results), how a job row changes over time, indexes, transactions, migrations, moving to Postgres |
 | [Job matching design](designs/job-matching.md) | The reviewed design of job matching: goals, the config file, runs and match days, the vector interfaces, alternatives considered |
@@ -34,6 +35,7 @@ code/
 │   │   ├── api/                      HTTP endpoints, launcher, scheduler, change feed
 │   │   ├── crawl/                    polite HTTP client, cool-downs, live progress hooks
 │   │   ├── discovery/                careers-page probing and platform detection
+│   │   ├── resume/                   reading a resume: schema, the LLM call, computed years
 │   │   ├── matching/                 job matching: scoring config, text rules, vectors,
 │   │   │                             scores, the match run and its child process
 │   │   └── tools/                    one-off maintenance scripts

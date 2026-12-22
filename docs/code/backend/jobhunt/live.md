@@ -34,7 +34,7 @@ Owned by the scrape process. Its `state` dict holds: `run_id`, `pid`, `command` 
 - `phase(name, detail=None)`: sets the phase and writes the file immediately.
 - `start(company, adapter, platform) -> dict`: adds a live entry (`stage` "fetching job list", request and cache-hit counters, last URL/status/time, current activity) and makes it the current entry for [crawl/progress.py](crawl/progress.md) in this async task.
 - `finish(row)`: moves the company from `running` to `done` with its status, job counts, error and note (each cut to 300 characters), duration, request count and finish time. Also copies the request count into the result row so it is saved in `company_runs`.
-- `flush()`: writes the state atomically (temp file, then rename).
+- `flush()`: writes the state atomically (temp file, then rename), pretty-printed (`indent=1`, non-ASCII characters kept as is) like the project's other JSON files, so it can be read by eye.
 - `async run_flusher()`: flushes every second until `stop` is called.
 - `stop(phase)`: sets the final phase (`done`, `interrupted` or `failed`) and `finished_at`, ends the flusher, and flushes.
 

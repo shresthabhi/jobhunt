@@ -31,6 +31,11 @@ At the top, `UVICORN_PORT` is set from the environment if present, else parsed f
 itself) and the frontend dev proxy ([vite.config.md](frontend/vite.config.md)) see the same port. Port
 8000 is avoided because another local project uses it.
 
+`FRONTEND_PORT` is set the same way (environment, else `FRONTEND_PORT=<digits>` in `.env`, else
+5180) and exported, so the Vite dev server ([vite.config.md](frontend/vite.config.md)) listens on it.
+Both ports can also be given on the command line (`make frontend FRONTEND_PORT=5190`), which lets a
+second checkout, such as a git worktree, run beside this one on its own ports.
+
 | Target | Runs | What it does |
 |---|---|---|
 | `setup` | `uv sync`; `playwright install chromium`; `npm install` (frontend); copy `.env.example` → `.env` if missing; `mkdir -p data/discovery data/jobs data/cache`; then `make migrate seed` | One-time install of everything. |
@@ -222,9 +227,19 @@ The backend's Python project file.
 
 ## .claude/launch.json
 
-Configuration for Claude Code's preview pane: two named dev servers, `backend` (`make backend`,
-port 8427) and `frontend` (`make frontend`, port 5180). The ports are written in literally, so if
-`UVICORN_PORT` or `FRONTEND_PORT` is changed, this file needs the same change.
+Configuration for Claude Code's preview pane: four named dev servers, a production pair and a dev
+pair so two checkouts can run side by side.
+
+| Name | Runs | Port |
+|---|---|---|
+| `backend` | `make backend UVICORN_PORT=8427` | 8427 |
+| `frontend` | `make frontend UVICORN_PORT=8427 FRONTEND_PORT=5180` | 5180 |
+| `dev-backend` | `make backend UVICORN_PORT=8437` | 8437 |
+| `dev-frontend` | `make frontend UVICORN_PORT=8437 FRONTEND_PORT=5190` | 5190 |
+
+Each entry passes its ports to `make`, which overrides `.env`, so the preview always opens the port
+its server listens on and each frontend proxies to its own backend. To change a port, change both
+the `runtimeArgs` value and `port` of the entry.
 
 ---
 

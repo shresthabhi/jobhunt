@@ -26,6 +26,7 @@ This is the whole backend. It discovers which job platform (ATS: applicant track
 | [classify.py](classify.md) | Rule-based job category and seniority level for analytics. |
 | [manual_import.py](manual_import.md) | Imports Darwinbox jobs from HAR/JSON files saved in the user's own browser. |
 | [adapters/](adapters/README.md) | One adapter per job platform (Greenhouse, Lever, Workday, Darwinbox, …), the registry that picks one, and shared normalisation. |
+| [resume/](resume/README.md) | Reading a resume: the parsed-resume schema (facts + inferred), the one LLM call that fills it, and the years computed in Python from its dates. |
 | [matching/](matching/README.md) | Job matching: scores every active job against one resume without an LLM (config in `scoring.yaml`, vectors in `data/embeddings.db`), run as a child process; results in the `match_*` tables. |
 | [api/](api/README.md) | FastAPI routers (jobs, feed, admin, analytics, scrape health, resumes, matches) plus the scrape launcher and the one-minute scheduler. |
 | [crawl/](crawl/README.md) | The polite HTTP client (robots.txt, per-site rate limit, disk cache, retries), host cooldowns, per-company progress, and HTTP recording for tests. |

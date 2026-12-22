@@ -66,7 +66,7 @@ result, labelled with its source, and never written to the `jobs` row.)
 | API | [`main.py`](code/backend/jobhunt/main.md), [`api/`](code/backend/jobhunt/api/README.md) | Read access to jobs/companies/runs/analytics, the change feed, scrape control |
 | Live progress | [`live.py`](code/backend/jobhunt/live.md), [`crawl/progress.py`](code/backend/jobhunt/crawl/progress.md) | Per-second JSON snapshot of a running scrape, for the console |
 | Reports | [`reports.py`](code/backend/jobhunt/reports.md) | CSV files after each run (new jobs, adapter coverage) |
-| Resumes | `resume/`, `api/resumes.py` | Stores uploaded resume files; on request, one LLM call reads a resume into facts and inferred fields (`resume_profiles`) |
+| Resumes | [`resume/`](code/backend/jobhunt/resume/README.md), [`api/resumes.py`](code/backend/jobhunt/api/resumes.md) | Stores uploaded resume files; on request, one LLM call reads a resume into facts and inferred fields (`resume_profiles`) |
 | Matching | [`matching/`](code/backend/jobhunt/matching/README.md), [`api/matches.py`](code/backend/jobhunt/api/matches.md) | Scores every active job against one resume in a child process, using `scoring.yaml`; stores runs, results and first matches (§5) |
 | Admin console | [`frontend/`](code/frontend/README.md) | React pages to browse jobs, watch scraping health, upload resumes and view matches |
 

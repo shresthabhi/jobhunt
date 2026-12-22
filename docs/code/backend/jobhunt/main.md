@@ -13,7 +13,7 @@ It adds CORS (cross-origin resource sharing: the browser rule that decides which
 
 ## Where it fits
 
-- **Routers included:** [api/jobs.py](api/jobs.md), [api/feed.py](api/feed.md), [api/admin.py](api/admin.md), [api/analytics.py](api/analytics.md), [api/scrape_health.py](api/scrape_health.md), `api/resumes.py` (no page yet), [api/matches.py](api/matches.md).
+- **Routers included:** [api/jobs.py](api/jobs.md), [api/feed.py](api/feed.md), [api/admin.py](api/admin.md), [api/analytics.py](api/analytics.md), [api/scrape_health.py](api/scrape_health.md), [api/resumes.py](api/resumes.md), [api/matches.py](api/matches.md).
 - **Depends on:** [settings.py](settings.md), [db.py](db.md) `get_session` and `SessionLocal`, [models.py](models.md), [matching/launcher.py](matching/launcher.md) (`recover`).
 - **DB tables:** `companies`, `jobs` (counts for `/health`); `match_runs` (start-up recovery).
 

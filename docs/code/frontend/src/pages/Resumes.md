@@ -25,7 +25,7 @@ resume (without an LLM) and lists past runs by day.
   schema, `uploadResume()`, date and location formatters), [api.ts](../lib/api.md) (`api()`,
   `send()`) and [ui.tsx](../components/ui.md) (`Badge`, `Card`, `Stat`, `ErrorBox`, `Loading`,
   `ago`, `fmtDate`).
-- Backend: `backend/jobhunt/api/resumes.py` (upload, extract, read, file, test flag) and
+- Backend: [api/resumes.py](../../../backend/jobhunt/api/resumes.md) (upload, extract, read, file, test flag) and
   [api/matches.md](../../../backend/jobhunt/api/matches.md) (matching).
 
 ## API calls

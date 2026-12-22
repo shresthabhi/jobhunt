@@ -2,6 +2,10 @@
 # another local project). Exported so uvicorn and the frontend's dev proxy see the same value.
 UVICORN_PORT ?= $(or $(shell sed -n 's/^UVICORN_PORT=\([0-9][0-9]*\).*/\1/p' .env 2>/dev/null),8427)
 export UVICORN_PORT
+# Frontend port: FRONTEND_PORT from the environment, else from .env, else 5180 (vite.config.ts
+# reads it). Lets a second checkout (e.g. a git worktree) run beside this one on its own port.
+FRONTEND_PORT ?= $(or $(shell sed -n 's/^FRONTEND_PORT=\([0-9][0-9]*\).*/\1/p' .env 2>/dev/null),5180)
+export FRONTEND_PORT
 .PHONY: setup migrate seed discover scrape resume import dev backend frontend test lint fmt
 
 BACKEND := cd backend && uv run

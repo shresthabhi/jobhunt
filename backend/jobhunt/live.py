@@ -119,7 +119,7 @@ class LiveProgress:
     def flush(self) -> None:
         self.state["updated_at"] = _now()
         tmp = self.path.with_suffix(".tmp")
-        tmp.write_text(json.dumps(self.state, default=str))
+        tmp.write_text(json.dumps(self.state, default=str, indent=1, ensure_ascii=False))
         tmp.replace(self.path)  # atomic: readers never see a half-written file
 
     async def run_flusher(self) -> None:

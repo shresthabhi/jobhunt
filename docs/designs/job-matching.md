@@ -1,7 +1,8 @@
 # Job matching: config-driven scoring in the app
 
 *   **Author:** abhinav_github
-*   **Status:** Proposed
+*   **Status:** Implemented (2026-12-15). Later changes are not folded into this record; see
+    [scoring-flow.md](../scoring-flow.md) and `scoring.yaml` for current behaviour and values.
 *   **Date:** 2026-12-15
 
 --------------------------------------------------------------------------------
@@ -215,7 +216,8 @@ accepted; this design builds it into the backend and the UI.
     `rescale` cut-offs for titles and requirements, the shortlist threshold, the keyword/embedding
     blend (0.7 / 0.3), the minimum skill count (3), title fit weights, evidence weights, recency
     bands, experience penalties, fallback confidences and level bands, the similar-title cut-off
-    (0.85) and neighbour count (10), the requirements text limit (1,200 characters), the embedding
+    (0.85) and neighbour count (10), the requirements text limit (1,200 characters; since 2026-12-18, 2,800 for job text and a separate
+    `experience_max_chars` of 1,200 for resume entries), the embedding
     model name, and the skill dictionary with aliases and the case-sensitive list.
 *   The title normalisation word lists (abbreviations, level words, noise words) and the
     requirements heading patterns also live there, because tuning them changes results just as
@@ -573,7 +575,7 @@ every constant read from `scoring.yaml` instead.
     version: 1                       # bump when the shape of this file changes
     embedding:
       model: BAAI/bge-small-en-v1.5   # changing it re-embeds everything (vectors are per model)
-      requirements_max_chars: 1200
+      requirements_max_chars: 1200   # since 2026-12-18: 2800, plus experience_max_chars: 1200
     weights: {title: 0.35, requirements: 0.35, experience: 0.20, recency: 0.10}  # must add to 1
     tiers:                            # checked in order; a job gets the first tier whose bars it meets
       A: {title: 0.70, requirements: 0.50, experience: 0.75}
@@ -858,7 +860,8 @@ every constant read from `scoring.yaml` instead.
         *   Embedding score: the highest cosine between the job's requirements vector and the
             resume's experience entries, rescaled with `requirements.rescale`. Each entry's
             text is `f"{title}. {description or ''} {' '.join(bullets)}"`, as in the notebook,
-            for every entry including internships, cut to `requirements_max_chars`, embedded
+            for every entry including internships, cut to `requirements_max_chars` (since 2026-12-18 its
+            own `experience_max_chars`), embedded
             directly and not stored.
     5.  **Recency** (stage `"scoring recency"`). `age_days` = the run's `match_day` minus
         `sort_date` (a `Date` column, no time zone involved), clipped at 0 (a date in the future counts as today). Using

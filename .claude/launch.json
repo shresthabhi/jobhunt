@@ -4,14 +4,26 @@
     {
       "name": "backend",
       "runtimeExecutable": "make",
-      "runtimeArgs": ["backend"],
+      "runtimeArgs": ["backend", "UVICORN_PORT=8427"],
       "port": 8427
     },
     {
       "name": "frontend",
       "runtimeExecutable": "make",
-      "runtimeArgs": ["frontend"],
+      "runtimeArgs": ["frontend", "UVICORN_PORT=8427", "FRONTEND_PORT=5180"],
       "port": 5180
+    },
+    {
+      "name": "dev-backend",
+      "runtimeExecutable": "make",
+      "runtimeArgs": ["backend", "UVICORN_PORT=8437"],
+      "port": 8437
+    },
+    {
+      "name": "dev-frontend",
+      "runtimeExecutable": "make",
+      "runtimeArgs": ["frontend", "UVICORN_PORT=8437", "FRONTEND_PORT=5190"],
+      "port": 5190
     }
   ]
 }

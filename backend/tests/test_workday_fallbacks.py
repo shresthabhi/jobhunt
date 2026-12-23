@@ -25,8 +25,9 @@ POSTINGS = [
 
 
 @pytest.fixture(autouse=True)
-def isolated_host_cooldown(monkeypatch):
+def isolated_host_state(monkeypatch, tmp_path):
     monkeypatch.setattr(wd.cooldowns, "active", lambda: {})
+    monkeypatch.setattr(wd, "_filters_path", lambda: tmp_path / "workday_filters.json")
 
 
 def _resp(url, status, body=None):

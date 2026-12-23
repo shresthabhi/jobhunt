@@ -31,6 +31,8 @@ Each company ends with one of four coverage statuses: `OK` (the adapter ran; 0 j
 ## Functions and classes
 
 ### Constants
+- Status `DEFERRED`: the company's host answered only bot checks this run, so it was not contacted. Nothing is recorded; it keeps its last status and stays due.
+- The per-company limit (3x the usual time) doubles for each run in a row that hit it (`timeouts_in_a_row`).
 - `COMPANY_TIMEOUT_S = 3 * 3600` (3 hours): the hard ceiling for one company. Large Workday boards, at about 3 seconds per request, can take a long time.
 - `TIMEOUT_FLOOR_S = 600` (10 minutes): the smallest per-company limit. The real limit is 3× the company's typical duration, kept between floor and ceiling (see `planner.timeout_for`).
 - `INCREMENTAL_ADAPTERS = {"workday"}`: adapters that are given "incremental hints" so they can skip detail requests for jobs already stored.

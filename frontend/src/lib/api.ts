@@ -171,7 +171,7 @@ export type LiveDone = {
   company: string
   adapter: string | null
   platform?: string | null
-  status: string // OK / FAILED / BLOCKED / NO_ADAPTER
+  status: string // OK / FAILED / BLOCKED / NO_ADAPTER / DEFERRED
   jobs: number | null
   new: number | null
   updated: number | null

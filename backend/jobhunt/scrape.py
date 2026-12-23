@@ -12,6 +12,8 @@ A stopped or crashed run resumes with only the companies it had not finished (ch
 
 Coverage status: OK (adapter ran; 0 jobs is a valid result), BLOCKED (robots.txt / bot
 protection), FAILED (other error, with reason), NO_ADAPTER (discovery status kept in the CSV).
+DEFERRED (its host answered only bot checks this run, so it wasn't contacted) is not recorded: the
+company keeps its last status and stays due.
 """
 
 from __future__ import annotations
@@ -31,7 +33,7 @@ from jobhunt.adapters.base import finalize_job
 from jobhunt.adapters.registry import adapter_for
 from jobhunt.adapters.runner import company_ref
 from jobhunt.crawl import progress
-from jobhunt.crawl.polite import PoliteClient, RobotsDisallowed
+from jobhunt.crawl.polite import HostDeferred, PoliteClient, RobotsDisallowed
 from jobhunt.db import SessionLocal
 from jobhunt.live import LiveProgress
 from jobhunt.models import Company, CompanyRun, ScrapeRun
@@ -93,6 +95,22 @@ def typical_durations() -> dict[int, float]:
     return {cid: statistics.median(v) for cid, v in by.items() if v}
 
 
+def timeouts_in_a_row() -> dict[int, int]:
+    """company id -> how many of its latest runs in a row hit the per-company time limit."""
+    out: dict[int, int] = {}
+    ended: set[int] = set()
+    with SessionLocal() as s:
+        q = select(CompanyRun.company_id, CompanyRun.error).order_by(CompanyRun.finished_at.desc())
+        for cid, error in s.execute(q):
+            if cid in ended:
+                continue
+            if (error or "").startswith("TimeoutError: stopped after"):
+                out[cid] = out.get(cid, 0) + 1
+            else:
+                ended.add(cid)
+    return out
+
+
 def _incremental_hints(c: Company, run_id: int) -> dict:
     """Last successful run of this company (before this run) and the jobs we already hold a
     description for, by job id and by source URL. Adapters that read a detail page per job
@@ -150,7 +168,8 @@ async def run_company(
             raws = await asyncio.wait_for(adapter.fetch_jobs(ref, client), timeout_s)
         except TimeoutError as e:
             raise TimeoutError(
-                f"stopped after {timeout_s / 60:.0f} min (limit: 3x this company's usual time)"
+                f"stopped after {timeout_s / 60:.0f} min (limit from this company's usual time; "
+                "doubled for the next try)"
             ) from e
         progress.stage(f"normalizing {len(raws)} jobs")
         jobs = [finalize_job(adapter.normalize(r, ref)) for r in raws]
@@ -164,6 +183,8 @@ async def run_company(
                 persist_company, c.id, ref, jobs, raws, run_id,
                 not getattr(adapter, "partial", False), linked_files,
             )  # fmt: skip
+    except HostDeferred as e:  # never contacted: not a failure of this company
+        row.update(status="DEFERRED", jobs_returned=None, error=str(e))
     except Exception as e:  # noqa: BLE001 - record every failure
         status, err = _classify(e)
         row.update(status=status, jobs_returned=None, error=err[:1000])
@@ -308,11 +329,14 @@ async def _scrape_all(
     sem = asyncio.Semaphore(args.concurrency)
     rows: list[dict] = []
     typical = typical_durations()
+    timeouts = timeouts_in_a_row()
     async with PoliteClient(cache_ttl_seconds=args.cache_ttl) as client:
 
         async def one(c: Company):
             async with sem:
-                limit = planner.timeout_for(typical.get(c.id), TIMEOUT_FLOOR_S, COMPANY_TIMEOUT_S)
+                limit = planner.timeout_for(
+                    typical.get(c.id), TIMEOUT_FLOOR_S, COMPANY_TIMEOUT_S, timeouts.get(c.id, 0)
+                )
                 r = await run_company(client, c, run_id, live_progress, timeout_s=limit)
                 live_progress.finish(r)
                 async with _PERSIST_LOCK:  # checkpoint: this company is done for this run

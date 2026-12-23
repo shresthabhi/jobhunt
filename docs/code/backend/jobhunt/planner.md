@@ -25,8 +25,8 @@ A *starvation guard* moves a company up one group if it has had no success for m
 **Skipped** (not due now), checked in this order:
 1. **BLOCKED** (bot wall / HTTP 403) and tried within the last `BLOCKED_RETRY_DAYS` (7 days). A 403 can be temporary, so it is looked at again weekly.
 2. **Done today:** already has an `OK` run since local midnight (in the schedule time zone). Exception: a Workday company whose `last_note` says its listing paging did not finish (`listing pagination incomplete`, or `stopped paging at …`) is not skipped; it is retried the same day (see *Workday paging retry* below).
-3. **Too many attempts today:** at least `MAX_ATTEMPTS_PER_DAY` (2) runs today (reason `failed N times today`, or `attempted N times today` for a Workday paging retry).
-4. **Failure backoff:** after `FAILS_BEFORE_BACKOFF` (2) failures in a row, wait 1, 2, 4… days (at most `MAX_BACKOFF_DAYS`, 7) after the last attempt.
+3. **Too many attempts today:** at least `MAX_ATTEMPTS_PER_DAY` (2) runs today (reason `failed N times today`, or `attempted N times today` for a Workday paging retry). Bot checks don't count towards this; they have their own limit, `MAX_BOT_CHECKS_PER_DAY` (6), and companies refused today go after those not tried yet.
+4. **Failure backoff:** after `FAILS_BEFORE_BACKOFF` (2) failures in a row, wait 1, 2, 4… days (at most `MAX_BACKOFF_DAYS`, 7) after the last attempt. Failures that say nothing about the company are treated differently: a 429 or a bot check is not counted (the host cooldown decides), and after a connection error (`ConnectTimeout`, `ConnectError`, usually a vendor outage) the wait is at most 1 day.
 5. **Host cooling down:** a host this company uses answered 429/503 recently, and [crawl/cooldowns.py](crawl/cooldowns.md) says not to contact it until a set time.
 
 Companies with no adapter are left out of both lists.
@@ -57,7 +57,7 @@ still apply first.
 - `DEFAULT_EST_S = 60.0`: estimate for a company that has never run.
 - `FAILED_EST_CAP_S = 600.0`: estimate cap for a company with no successful run.
 - `STALE_H = 24`, `OVERDUE_H = 48`: starvation guard thresholds (hours since last success).
-- `FAILS_BEFORE_BACKOFF = 2`, `MAX_BACKOFF_DAYS = 7`, `MAX_ATTEMPTS_PER_DAY = 2`, `BLOCKED_RETRY_DAYS = 7`.
+- `FAILS_BEFORE_BACKOFF = 2`, `MAX_BACKOFF_DAYS = 7`, `MAX_ATTEMPTS_PER_DAY = 2`, `MAX_BOT_CHECKS_PER_DAY = 6`, `BLOCKED_RETRY_DAYS = 7`.
 
 ### `class Plan`
 - One due company: `name`, `group` (-1 overdue, 0 fast, 1 slow, 2 failed last time), `est_s` (expected seconds), `stale_h` (hours since last success; 10,000 if never), `reason` (human-readable), `lane` (`fast`/`slow`).

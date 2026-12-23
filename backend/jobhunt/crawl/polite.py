@@ -39,6 +39,23 @@ MAX_BACKOFF_S = 300.0
 _KEPT_HEADERS = ("content-type", "date", "etag", "last-modified")
 
 
+# A Cloudflare "are you a browser?" page (header cf-mitigated: challenge) sent with HTTP 429 is not
+# a rate limit: waiting and retrying does not clear it, and it is never solved or worked around.
+# One pause per challenge; after this many in a row on a host, the run stops contacting it.
+CHALLENGE_PAUSE_S = 30.0
+CHALLENGES_BEFORE_STOP = 4
+CHALLENGE_COOLDOWN_S = 3600.0
+
+
+class HostDeferred(httpx.TransportError):
+    """Not sent: the host answered only bot checks this run. Try the company again later.
+    (A TransportError, so adapters keep what they already collected.)"""
+
+
+def is_bot_challenge(status_code: int, headers: httpx.Headers) -> bool:
+    return status_code == 429 and headers.get("cf-mitigated", "").lower() == "challenge"
+
+
 def retry_after_seconds(value: str | None, now: datetime | None = None) -> float | None:
     """Retry-After as seconds: delta-seconds or an HTTP-date (RFC 9110 10.2.3); None if absent
     or unparseable."""
@@ -88,6 +105,7 @@ class DomainLimiter:
         self._last: dict[str, float] = {}
         self._custom_delay: dict[str, float] = {k: max(v, delay) for k, v in DOMAIN_DELAYS.items()}
         self._paused_until: dict[str, float] = {}
+        self._challenges: dict[str, int] = {}  # bot checks in a row, per host
 
     def set_delay(self, host: str, delay: float) -> None:
         self._custom_delay[host] = min(max(delay, self.delay), MAX_CRAWL_DELAY)
@@ -108,6 +126,32 @@ class DomainLimiter:
 
         cooldowns.record(url, pause_s)  # the scheduler keeps away from this host for a while
 
+    def challenged(self, url: str) -> None:
+        """The host answered with a bot check. Pause it once, keep the normal request spacing
+        (slowing down doesn't clear a challenge, it only makes the companies that do get through
+        time out), and after CHALLENGES_BEFORE_STOP in a row leave the host alone for a while."""
+        host = rate_key(url)
+        self._challenges[host] = n = self._challenges.get(host, 0) + 1
+        self._paused_until[host] = max(
+            self._paused_until.get(host, 0.0), time.monotonic() + CHALLENGE_PAUSE_S
+        )
+        if n == CHALLENGES_BEFORE_STOP:
+            from jobhunt.crawl import cooldowns
+
+            log.warning("%s: %d bot checks in a row; leaving it alone", host, n)
+            cooldowns.record(url, CHALLENGE_COOLDOWN_S)
+
+    def answered(self, url: str) -> None:
+        """A normal answer: the host is serving us. An open breaker stays open for this run."""
+        host = rate_key(url)
+        if self._challenges.get(host, 0) < CHALLENGES_BEFORE_STOP:
+            self._challenges[host] = 0
+
+    def check_open(self, url: str) -> None:
+        host = rate_key(url)
+        if (n := self._challenges.get(host, 0)) >= CHALLENGES_BEFORE_STOP:
+            raise HostDeferred(f"{host} answered {n} requests in a row with a bot check")
+
     async def wait(self, url: str) -> None:
         host = rate_key(url)
         lock = self._locks.setdefault(host, asyncio.Lock())
@@ -115,6 +159,7 @@ class DomainLimiter:
             pause = self._paused_until.get(host, 0.0) - time.monotonic()
             if pause > 0:
                 await asyncio.sleep(pause)
+            self.check_open(url)  # may have been decided while this request was queued
             delay = self._custom_delay.get(host, self.delay)
             elapsed = time.monotonic() - self._last.get(host, 0.0)
             if elapsed < delay:
@@ -186,6 +231,7 @@ class CachedResponse:
     headers: dict[str, str]
     text: str
     from_cache: bool = False
+    challenged: bool = False  # a bot-check page, not the site's answer
 
     def json(self):
         return json.loads(self.text)
@@ -283,6 +329,7 @@ class PoliteClient:
         if not verdict.allowed:
             raise RobotsDisallowed(url, verdict.reason)
 
+        self.limiter.check_open(url)
         last_exc: Exception | None = None
         for attempt in range(self.max_retries + 1):
             await self.limiter.wait(url)
@@ -305,6 +352,12 @@ class PoliteClient:
                 )
             else:
                 progress.response(url, r.status_code)
+                if is_bot_challenge(r.status_code, r.headers):
+                    self.limiter.challenged(url)
+                    progress.note(f"HTTP {r.status_code}: bot check; not retrying")
+                    return CachedResponse(str(r.url), r.status_code, {}, r.text, challenged=True)
+                if r.status_code < 400:
+                    self.limiter.answered(url)
                 if r.status_code == 304 and stale is not None:
                     path.touch()  # still current: reuse the stored body for another TTL
                     return CachedResponse(

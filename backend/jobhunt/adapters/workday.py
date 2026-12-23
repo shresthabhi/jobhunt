@@ -15,6 +15,8 @@ request fails or is skipped.
 
 from __future__ import annotations
 
+import json
+import logging
 import re
 from datetime import date, datetime, timedelta
 from email.utils import parsedate_to_datetime
@@ -36,10 +38,13 @@ from jobhunt.adapters.base import (
 )  # fmt: skip
 from jobhunt.crawl import cooldowns
 from jobhunt.crawl.polite import CachedResponse, PoliteClient
-from jobhunt.settings import load_user_config
+from jobhunt.settings import get_settings, load_user_config
 from jobhunt.util import utcnow
 
+log = logging.getLogger(__name__)
 PAGE = 20
+BOT_CHECK = "bot check"  # in the error text; planner.py treats these as the host's state
+FILTER_MEMORY = timedelta(days=7)  # then the board's facets are read again (new cities)
 PAGING_RETRY_NOTE = "listing pagination incomplete"
 # Use the previous incremental policy when scrape.workday_detail_days is unset.
 RECENT_DAYS = 7
@@ -47,6 +52,54 @@ CATCH_UP_DAYS = 30
 _POSTED_AGO = re.compile(r"(?:posted )?(\d+)(\+)?\s+days?\s+ago", re.I)
 _REQ_ID = re.compile(r"_([A-Za-z0-9_-]+?)(?:-\d)?$")
 _DETAIL_STOP_STATUSES = {401, 403, 429, 503}
+
+
+def _http_error(r: CachedResponse, what: str) -> AdapterError:
+    if r.challenged:
+        return AdapterError(f"{BOT_CHECK} (HTTP {r.status_code}) from {what}; not bypassed")
+    return AdapterError(f"HTTP {r.status_code} from {what}")
+
+
+def _filters_path():
+    return get_settings().data_dir / "scrape" / "workday_filters.json"
+
+
+def _load_filters() -> dict:
+    try:
+        d = json.loads(_filters_path().read_text())
+        return d if isinstance(d, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def remembered_filter(base: str, countries: list[str], now: datetime) -> tuple[dict, str] | None:
+    """The country filter that worked for this board, so a run needs one listing request to
+    start instead of two (read the facets, then filter)."""
+    f = _load_filters().get(base)
+    try:
+        if f["countries"] == countries and now - datetime.fromisoformat(f["at"]) < FILTER_MEMORY:
+            return f["applied"], f["note"]
+    except (KeyError, TypeError, ValueError):
+        pass
+    return None
+
+
+def remember_filter(
+    base: str, countries: list[str], applied: dict | None, note: str, now: datetime
+) -> None:
+    d = _load_filters()
+    d.pop(base, None)
+    if applied:
+        d[base] = {"countries": countries, "applied": applied, "note": note,
+                   "at": now.isoformat(timespec="seconds")}  # fmt: skip
+    p = _filters_path()
+    try:
+        p.parent.mkdir(parents=True, exist_ok=True)
+        tmp = p.with_suffix(".tmp")
+        tmp.write_text(json.dumps(d, indent=1, sort_keys=True))
+        tmp.replace(p)
+    except OSError:
+        log.exception("could not store the Workday filter for %s", base)
 
 
 def _location_rx(countries: list[str]) -> re.Pattern | None:
@@ -221,16 +274,36 @@ class WorkdayAdapter:
                 retry_on_throttle=False,
             )
 
-        r = await page(0, {})
-        if r.status_code != 200:
-            raise AdapterError(f"HTTP {r.status_code} from POST {base}/jobs")
-        try:
-            first = _list_payload(r)
-        except ValueError as e:
-            raise AdapterError(f"invalid listings response from POST {base}/jobs: {e}") from e
         applied: dict = {}
-        first_response = r
-        for cand, note in _facet_candidates(first.get("facets") or [], countries):
+        first: dict = {}
+        if known := remembered_filter(base, countries, now):
+            r = await page(0, known[0])
+            if r.status_code == 200:
+                try:
+                    first = _list_payload(r)
+                except ValueError as e:
+                    raise AdapterError(
+                        f"invalid filtered response from POST {base}/jobs: {e}"
+                    ) from e
+            elif r.status_code not in (400, 422):
+                raise _http_error(r, f"filtered POST {base}/jobs")
+            if first.get("total"):
+                applied, first_response = known[0], r
+                notes.append(f"{known[1]} (remembered)")
+            else:  # rejected, or empty: the facet ids may have changed, so read them again
+                remember_filter(base, countries, None, "", now)
+        candidates: list[tuple[dict, str]] = []
+        if not applied:
+            r = await page(0, {})
+            if r.status_code != 200:
+                raise _http_error(r, f"POST {base}/jobs")
+            try:
+                first = _list_payload(r)
+            except ValueError as e:
+                raise AdapterError(f"invalid listings response from POST {base}/jobs: {e}") from e
+            first_response = r
+            candidates = _facet_candidates(first.get("facets") or [], countries)
+        for cand, note in candidates:
             rf = await page(0, cand)
             if rf.status_code == 200:
                 try:
@@ -241,9 +314,10 @@ class WorkdayAdapter:
                     ) from e
                 applied, first_response = cand, rf
                 notes.append(note)
+                remember_filter(base, countries, cand, note, now)
                 break
             if rf.status_code not in (400, 422):
-                raise AdapterError(f"HTTP {rf.status_code} from filtered POST {base}/jobs")
+                raise _http_error(rf, f"filtered POST {base}/jobs")
             notes.append(f"filter rejected (HTTP {rf.status_code}): {note}")
         local_rx = None if applied else _location_rx(countries)
         if not applied:

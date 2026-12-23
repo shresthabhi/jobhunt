@@ -12,6 +12,8 @@ Two things make Workday harder than most platforms:
 1. **Country filtering is site-specific.** The project only wants jobs in the countries listed in `config.yaml` under `scrape.countries` (for example `["India"]`). Workday lets a caller narrow the list with "facets" (filters such as country or location), but each company configures its facets differently, and some sites reject certain filters with HTTP 422 ("unprocessable request"). The adapter therefore builds a list of candidate filters, tries them best-first, and if all are rejected it fetches everything and filters by the location text itself.
 2. **Detail requests are expensive and rate-limited.** Workday throttles many requests with HTTP 429. With the repo's `scrape.workday_detail_days: 7`, the adapter fetches missing details for jobs posted up to seven days ago or whose age is unknown. The window applies from the first run.
 
+The country filter that worked is remembered per board for 7 days (`data/scrape/workday_filters.json`), so a run starts with one request instead of two. If the board rejects it or returns nothing, the facets are read again.
+
 The adapter scans all listing pages and reconciles unique requisitions against the reported total. A failed listing page marks the snapshot partial and stops further requests for that company. The scheduler can retry after the host cooldown and reuse cached pages. A retry that mixes cached and fresh pages checks the first page again before allowing closures. If details are throttled after the listing scan, the adapter saves the complete list with whatever details it already fetched.
 
 ## Where it fits

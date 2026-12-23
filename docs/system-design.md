@@ -321,6 +321,7 @@ The tick compares against the wall clock every minute, so a laptop that slept si
 |---|---|
 | Don't hammer a site | ~1 request/s per registrable domain; 3 s for Workday's shared hosts |
 | Site says "slow down" (429/503) | Pause that whole host (`Retry-After` if sent, else 30/60/120 s), double its delay for the rest of the run; if it asks for > 5 min, give up on it this run. The host is put on cool-down for the scheduler (`data/scrape/host_cooldowns.json`) |
+| Site asks for a browser check (Cloudflare challenge) | Never bypassed or retried. After 4 in a row the host is left alone for an hour; companies not reached are put off, not failed |
 | Repeat requests | Disk cache under `data/cache/http/` (listings 1 h, job details 72 h); stale entries are revalidated with `ETag` / `Last-Modified` (`304` reuses the copy) |
 | A board that never ends | Paging stops on a natural end (empty page, no new ids, reported total); a 1000-page guard only against sites that repeat pages forever. No caps on jobs |
 | Hung company | Per-company time limit (see §4) |

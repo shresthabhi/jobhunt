@@ -291,6 +291,7 @@ Ecozen:
 Tessolve:
   platform: Phenom
   board_token: null
+  api_endpoint: null  # the discovered one is the Darwinbox API; Phenom took it for its search page
   careers_url: https://careers.tessolve.com/in/en/
   evidence: >-
     www.tessolve.com/careers redirects to the Phenom site careers.tessolve.com (search-results shows
@@ -481,9 +482,18 @@ Kissflow:
 
 # --- Region triage 2026-12-01 (data/discovery/triage_regions/{slug}.json has the evidence) ---
 Abnormal AI (Abnormal Security):
-  platform: Greenhouse
-  board_token: abnormalsecurity
-  evidence: boards-api.greenhouse.io/v1/boards/abnormalsecurity/jobs -> 86 jobs; job 8036022003 is on abnormal.ai/careers/open-roles. Checked 2026-12-01.
+  platform: Ashby
+  board_token: Abnormal.ai
+  evidence: >-
+    Moved from Greenhouse (abnormalsecurity, 404 since 2026-12). Job pages on abnormal.ai/careers/jobs/
+    apply through jobs.ashbyhq.com/Abnormal.ai. Checked 2026-12-23.
+Anchanto:
+  platform: Zoho Recruit
+  board_token: anchanto.zohorecruit.in
+  careers_url: https://anchanto.zohorecruit.in/jobs/Careers
+  evidence: >-
+    anchanto.com/careers embeds the Zoho Recruit site anchanto.zohorecruit.in; the Greenhouse board
+    returns 404. Checked 2026-12-23.
 Airbnb:
   platform: Greenhouse
   board_token: airbnb

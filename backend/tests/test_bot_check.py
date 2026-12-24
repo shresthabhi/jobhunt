@@ -224,6 +224,14 @@ def test_deferred_company_keeps_its_status_and_history(monkeypatch, no_run_histo
     checkpoint.finish(run_id, checkpoint.DONE)
 
 
+def test_exact_companies_run_in_the_planners_order(no_run_history):
+    for n in ("bc-order-a", "bc-order-b", "bc-order-c"):
+        _company(n)
+    given = ["bc-order-c", "bc-order-a", "bc-order-b", "bc-order-c"]
+    args = SimpleNamespace(company=given, exact=True, adapter=None, batch=None)
+    assert [c.name for c in scrape.select_companies(args)] == given[:3]
+
+
 class _Refusing:
     name = "refusing"
 

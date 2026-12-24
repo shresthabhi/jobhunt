@@ -226,8 +226,10 @@ def select_companies(args) -> list[Company]:
     with SessionLocal() as s:
         companies = list(s.scalars(select(Company).order_by(Company.name)))
     if getattr(args, "exact", False) and args.company:
-        wanted = set(args.company)
-        companies = [c for c in companies if c.name in wanted]
+        # in the order given: the planner puts the companies that most need a run first, and a run
+        # may stop early when a shared host refuses us
+        by_name = {c.name: c for c in companies}
+        companies = [by_name[n] for n in dict.fromkeys(args.company) if n in by_name]
     elif args.company:
         needles = [n.lower() for n in args.company]
         companies = [c for c in companies if any(n in c.name.lower() for n in needles)]

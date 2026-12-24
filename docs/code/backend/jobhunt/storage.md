@@ -106,5 +106,5 @@ If a rule blocks closing, nothing is closed, a warning is logged, and the reason
 - Jobs are matched by **company name** plus job id, not company id. Renaming a company in the database would make its old jobs look like a different company's.
 - The `content_hash` is computed from the freshly fetched job. If an adapter skips the detail request without marking the job `listing_only`, the fetched job lacks its description, so its hash differs from the stored one: the job counts as "updated" and its `updated_at` moves even though the kept description did not change.
 - Closing is all or nothing per company: if the collapse guard trips, none of the missing jobs are closed that run.
-- A listing-only job that had been closed is reactivated and stamped, but its stored fields are not refreshed until a run fetches its detail.
+- A listing-only job that had been closed is reactivated and stamped. It takes the listing's posting date when that is newer than the stored one; its other stored fields are not refreshed until a run fetches its detail.
 - Folder names are derived from the job id. If a source changes a posting's id, the old folder stays (the old job is closed) and a new folder is created.

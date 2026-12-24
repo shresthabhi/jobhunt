@@ -176,15 +176,21 @@ def persist_company(
                 res.new += 1
                 res.new_ids.append(job.job_id)
             else:
-                if not row.is_active:
+                reopened = not row.is_active
+                if reopened:
                     res.reactivated += 1
                     touched.append(row)  # reopened: downstream consumers must hear about it
                 else:
                     res.continuing += 1
                 if raw.listing_only:
-                    # Keep stored detail fields. A listing can supply a previously missing date.
-                    if row.posted_date is None and raw.listing_posted_date is not None:
-                        row.posted_date = raw.listing_posted_date
+                    # Keep stored detail fields. A listing can supply a previously missing date,
+                    # or the new posting date of a job that was closed and is listed again.
+                    listed = raw.listing_posted_date or job.posted_date
+                    if listed is not None and (
+                        (row.posted_date is None and raw.listing_posted_date is not None)
+                        or (reopened and row.posted_date is not None and listed > row.posted_date)
+                    ):
+                        row.posted_date = listed
                         row.posted_date_raw = job.posted_date_raw
                         saved = Job(
                             job_id=row.job_id,

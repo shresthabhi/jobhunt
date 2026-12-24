@@ -33,11 +33,11 @@ fields:
   workplace_type: remoteType
   employment_type: employeeType
   experience_in_text: jobDescriptionClean
-  posted_date: postedDateText
+  # The site's "Posted 7 days ago" / "more than 1 month ago" label is the age of updateDate
+  # (matched within a day on 1,000 jobs, 2026-12-24), so this is the date the site shows.
+  posted_date: updateDate
   description_html: [jobDescription, qualificationClean]
-# "Posted 7 days ago" changes daily; without this every stored job would count as updated each run
-skip_known: true
-date_formats: {posted_date: posted_ago}
+date_formats: {posted_date: iso}
 templates:
   source_url: 'https://www.accenture.com/in-en/careers/jobdetails?id={guid}'
   apply_url: 'https://www.accenture.com/in-en/careers/jobdetails?id={guid}'

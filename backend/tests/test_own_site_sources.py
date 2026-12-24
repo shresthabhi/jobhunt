@@ -12,22 +12,6 @@ from jobhunt.adapters.registry import adapter_for
 from jobhunt.adapters.runner import overrides
 from jobhunt.crawl.polite import CachedResponse
 
-TODAY = date(2026, 12, 24)
-
-
-@pytest.mark.parametrize(
-    ("text", "expected"),
-    [
-        ("Posted within last 24 hours", TODAY),
-        ("Posted 7 days ago", date(2026, 12, 17)),
-        ("Posted 1 day ago", date(2026, 12, 23)),
-        ("Posted more than 1 month ago", None),
-        ("Reposted soon", None),
-    ],
-)
-def test_posted_ago_never_guesses(text, expected):
-    assert custom_json._posted_ago(text, TODAY) == expected
-
 
 def _ids(token, positions):
     company = CompanyRef(name="X", slug="x", platform="Eightfold", board_token=token)
@@ -82,14 +66,12 @@ def test_accenture_pages_past_its_capped_total():
             )
 
     adapter = custom_json.CustomJsonAdapter()
-    company = CompanyRef(name="Accenture", slug="accenture", known_ids=frozenset({"A7"}))
+    company = CompanyRef(name="Accenture", slug="accenture")
     jobs = asyncio.run(adapter.fetch_jobs(company, Client()))
 
     assert starts[-1] == 10_100
     assert len(jobs) == 10_105
     assert adapter.partial is False
-    # the relative date label changes daily, so a stored job must not be rewritten every run
-    assert [j.source_id for j in jobs if j.listing_only] == ["A7"]
 
 
 def test_deutsche_bank_keeps_the_workday_requisition_as_job_id():
@@ -123,3 +105,18 @@ def test_deutsche_bank_keeps_the_workday_requisition_as_job_id():
     assert '"FirstItem":1,' in urls[0]
     assert (job.job_id, job.city, job.country) == ("R0357981", "Mumbai", "India")
     assert (job.posted_date, job.description_text) == (date(2026, 7, 30), "Role")
+
+
+def test_accenture_uses_the_exact_date_behind_the_relative_label():
+    listing = {
+        "requisitionId": "A1",
+        "title": "Engineer",
+        "guid": "A1_en",
+        "postedDateText": "Posted more than 1 month ago",
+        "updateDate": "2026-10-23T21:10:26.602-07:00",
+    }
+    company = CompanyRef(name="Accenture", slug="accenture")
+    raw = RawJob(source_id="A1", source_url=None, listing=listing)
+    job = custom_json.CustomJsonAdapter().normalize(raw, company)
+
+    assert job.posted_date == date(2026, 10, 23)

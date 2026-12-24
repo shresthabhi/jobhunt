@@ -10,6 +10,7 @@ const STATUS: Record<string, { label: string; dot: string; pill: string }> = {
   FAILED: { label: 'Failed', dot: 'bg-rose-500', pill: 'bg-rose-100 text-rose-800' },
   BLOCKED: { label: 'Blocked', dot: 'bg-amber-500', pill: 'bg-amber-100 text-amber-800' },
   NO_ADAPTER: { label: 'Skipped (no adapter)', dot: 'bg-gray-300', pill: 'bg-gray-100 text-gray-600' },
+  DEFERRED: { label: 'Put off (site refusing)', dot: 'bg-violet-300', pill: 'bg-violet-100 text-violet-800' },
 }
 
 function useNow(active: boolean) {
@@ -134,6 +135,7 @@ function Body({ data, now }: { data: LiveResponse; now: number }) {
     ['FAILED', by('FAILED').length],
     ['BLOCKED', by('BLOCKED').length],
     ['NO_ADAPTER', by('NO_ADAPTER').length],
+    ['DEFERRED', by('DEFERRED').length],
   ] as const
 
   return (
@@ -164,11 +166,12 @@ function Body({ data, now }: { data: LiveResponse; now: number }) {
             <div className="animate-pulse bg-blue-500" style={{ width: `${(100 * running.length) / total}%` }} title={`In progress: ${running.length}`} />
           )}
         </div>
-        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-7">
           <Tile label="Done" value={ok.length} tone="text-emerald-700" />
           <Tile label="Failed" value={by('FAILED').length} tone="text-rose-700" />
           <Tile label="Blocked" value={by('BLOCKED').length} tone="text-amber-700" />
           <Tile label="Skipped (no adapter)" value={by('NO_ADAPTER').length} tone="text-gray-500" />
+          <Tile label="Put off (site refusing)" value={by('DEFERRED').length} tone="text-violet-700" />
           <Tile label="In progress" value={detail ? running.length : '—'} tone="text-blue-700" />
           <Tile label="Waiting to start" value={detail ? pending : '—'} tone="text-gray-700" />
         </div>
@@ -304,6 +307,7 @@ const FILTERS = [
   ['FAILED', 'Failed'],
   ['BLOCKED', 'Blocked'],
   ['NO_ADAPTER', 'Skipped'],
+  ['DEFERRED', 'Put off'],
 ] as const
 
 function FinishedTable({ rows }: { rows: LiveDone[] }) {

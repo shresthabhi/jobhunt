@@ -1,0 +1,44 @@
+type: json
+source_platform: Accenture Careers
+evidence: >-
+  accenture.com/in-en/careers/jobsearch loads its results from this endpoint, 12 at a time. It
+  returns the full description and the same requisition ids as the Workday board. Its reported
+  total stops at 10,000 (overMaxHits), so there is no total_path: paging ends on a short page.
+minimum_timeout_seconds: 5400
+request:
+  method: POST
+  url: https://www.accenture.com/api/accenture/elastic/findjobs
+  form:
+    startIndex: '{offset}'
+    maxResultSize: '100'
+    jobKeyword: ''
+    jobCountry: India
+    jobLanguage: en
+    countrySite: in-en
+    sortBy: '1'  # newest first; the default relevance order has no stable tie-break
+    searchType: vectorSearch
+    enableQueryBoost: 'true'
+    minScore: '0.6'
+    totalHits: 'true'
+    debugQuery: 'false'
+    jobFilters: '[]'
+pagination: {kind: offset, start: 0, size: 100}
+items_path: data
+fields:
+  job_id: requisitionId
+  role_title: title
+  department: businessArea
+  location: location
+  country: country
+  workplace_type: remoteType
+  employment_type: employeeType
+  experience_in_text: jobDescriptionClean
+  # The site's "Posted 7 days ago" / "more than 1 month ago" label is the age of updateDate
+  # (matched within a day on 1,000 jobs, 2026-12-24), so this is the date the site shows.
+  posted_date: updateDate
+  source_updated_date: updateDate  # it moves when a job is edited: storage keeps the first date
+  description_html: [jobDescription, qualificationClean]
+date_formats: {posted_date: iso}
+templates:
+  source_url: 'https://www.accenture.com/in-en/careers/jobdetails?id={guid}'
+  apply_url: 'https://www.accenture.com/in-en/careers/jobdetails?id={guid}'

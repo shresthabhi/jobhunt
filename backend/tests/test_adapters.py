@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 from jobhunt.adapters import workday
-from jobhunt.adapters.base import CompanyRef, finalize_job
+from jobhunt.adapters.base import CompanyRef, Job, finalize_job
 from jobhunt.adapters.registry import ADAPTERS, adapter_by_name
 from jobhunt.adapters.smartrecruiters import SmartRecruitersAdapter
 from jobhunt.crawl.polite import CachedResponse
@@ -18,6 +18,11 @@ from jobhunt.crawl.recording import ReplayClient
 
 FIXTURES = Path(__file__).parent / "fixtures"
 RECORDED = sorted(p.name for p in FIXTURES.iterdir() if (p / "expected.json").exists())
+
+
+def _with_new_fields(recorded: dict) -> dict:
+    """A recording made before a field was added to Job: the field's default is expected."""
+    return Job(**recorded).model_dump(mode="json")
 
 
 def _run(name: str):
@@ -56,7 +61,7 @@ def test_adapter_replays_fixture(name, monkeypatch):
         assert client.missed == [], f"unrecorded requests: {client.missed[:3]}"
     assert adapter.can_handle(ref)
     assert len(jobs) == expected["job_count"] > 0
-    assert jobs[0].model_dump(mode="json") == expected["first_job"]
+    assert jobs[0].model_dump(mode="json") == _with_new_fields(expected["first_job"])
 
 
 @pytest.mark.parametrize("status", [200, 503])
@@ -129,7 +134,7 @@ def test_custom_json_mode_fixtures(name):
     jobs = [finalize_job(adapter.normalize(r, ref)) for r in raws]
     assert client.missed == []
     assert len(jobs) == expected["job_count"] > 0
-    assert jobs[0].model_dump(mode="json") == expected["first_job"]
+    assert jobs[0].model_dump(mode="json") == _with_new_fields(expected["first_job"])
     assert len({j.job_id for j in jobs}) == len(jobs)
     assert all((j.experience_min_years is None) or j.experience_raw for j in jobs)
     if name == "custom_json_detail":  # full descriptions came from the detail endpoint

@@ -9,4 +9,5 @@ render_list: true
 paging:
   url: https://careers.servicenow.com/jobs/?page={page}
   start: 2
-job_link_regex: ^https://careers\.servicenow\.com/jobs/\d{9,}/[^/?#]+/?$
+# ids were 9+ digits (SmartRecruiters) until 2026-12; now jbr0005359 (Avature)
+job_link_regex: ^https://careers\.servicenow\.com/jobs/(?:jbr\d+|\d{9,})/[^/?#]+/?$

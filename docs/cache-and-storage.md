@@ -257,7 +257,7 @@ data/jobs/{company_slug}/{job_dir}/
 | zoho_recruit | record id | Yes |
 | phenom | job id from the search API | Yes |
 | oracle_hcm | requisition id | Yes |
-| eightfold | position id (not `displayJobId`, which can repeat) | Yes |
+| eightfold | position id; with a `\|requisition` board token, `displayJobId` (a repeated one keeps the position id) | Yes |
 | workday | `jobReqId` (for example `R4047862`), else Workday's internal posting id | Yes |
 | smartrecruiters | job id from the listing, else the job URL | Mostly |
 | successfactors | trailing number in the job URL (`…/1234567/`), else the whole URL | Mostly |
@@ -371,7 +371,7 @@ A job links to its files through its `attachments` list (the `jobs.attachments` 
 |---|---|
 | Same `job_id` twice in one company's results | Second copy ignored, counted as `duplicates`. |
 | Job missing from this run | Marked closed (`is_active=False`) **only if** the fetch was complete (adapter not `partial`) **and** the company didn't drop below 50% of its previously active jobs (when it had ≥ 10). Otherwise closing is skipped and the reason is recorded. |
-| Closed job appears again | `is_active=True`, counted as `reactivated`, and `updated_at` moves so the change feed reports it. |
+| Closed job appears again | `is_active=True`, counted as `reactivated`, and `updated_at` moves so the change feed reports it. A newer posting date in the listing replaces the stored one; `first_seen_at` stays. |
 | Listing-only result (no detail fetched) | Existing description and other detail fields are kept. Only `last_seen_at` / `is_active` change, plus a posting date if the stored one was missing. |
 | Detail fetched but the source now lacks a description, posted date or closing date | The old stored value is kept (`KEEP_IF_MISSING`). |
 | Description truly removed by the source | `description.txt` / `.html` files are deleted only when the row value is empty. |

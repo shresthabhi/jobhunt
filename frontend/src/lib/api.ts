@@ -87,7 +87,15 @@ export type Job = {
   last_seen_at: string
   is_active: boolean
   updated_at: string | null
+  edited_date: string | null
   snippet: string | null
+}
+
+export type JobEvent = {
+  kind: 'opened' | 'edited' | 'closed' | 'reopened'
+  created_at: string
+  run_id: number
+  changes: Record<string, [string | null, string | null]> | null
 }
 
 export type JobDetail = Job & {
@@ -171,7 +179,7 @@ export type LiveDone = {
   company: string
   adapter: string | null
   platform?: string | null
-  status: string // OK / FAILED / BLOCKED / NO_ADAPTER
+  status: string // OK / FAILED / BLOCKED / NO_ADAPTER / DEFERRED
   jobs: number | null
   new: number | null
   updated: number | null

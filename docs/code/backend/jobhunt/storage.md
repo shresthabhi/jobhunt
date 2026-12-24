@@ -101,10 +101,28 @@ If a rule blocks closing, nothing is closed, a warning is logged, and the reason
 - **Files:** `job.json`, `description.txt`, `description.html`, `raw_response.json`, `page.html` per job; `job.json` edits for seen-again and closed jobs.
 - **No network.**
 
+## Edits and job history
+
+Every job has a history in `job_events`, one row per event, only ever added:
+
+| `kind` | When | `changes` |
+|---|---|---|
+| `opened` | first stored | none |
+| `edited` | an open job's posting changed | `{field: [before, after]}`; descriptions by length only |
+| `closed` | missing from a complete fetch | none |
+| `reopened` | listed again after closing | the new posting date, if it moved |
+
+`jobs.edited_date` is the day of the last edit, shown to candidates as "Updated". It differs from `updated_at`, which drives the feed and also moves on closing, reopening and changes on our side. Reopening clears it.
+
+- `_edits` compares the title, department, location, employment type, experience, salary, closing date and description, ignoring whitespace and location order. It compares nothing when the job was last read from a different source, and a field missing on either side is not an edit.
+- `_source_edit` handles a source that gives its own edit date (`Job.source_updated_date`, only Accenture). The open job keeps its earliest `posted_date`.
+- Listing-only jobs (detail page skipped) are never compared, so edits on those sources are not detected.
+- `edited` rows start 2026-12-24. Jobs stored before then have no `opened` row; use `first_seen_at`.
+
 ## Gotchas and limits
 
 - Jobs are matched by **company name** plus job id, not company id. Renaming a company in the database would make its old jobs look like a different company's.
 - The `content_hash` is computed from the freshly fetched job. If an adapter skips the detail request without marking the job `listing_only`, the fetched job lacks its description, so its hash differs from the stored one: the job counts as "updated" and its `updated_at` moves even though the kept description did not change.
 - Closing is all or nothing per company: if the collapse guard trips, none of the missing jobs are closed that run.
-- A listing-only job that had been closed is reactivated and stamped, but its stored fields are not refreshed until a run fetches its detail.
+- A listing-only job that had been closed is reactivated and stamped. It takes the listing's posting date when that is newer than the stored one; its other stored fields are not refreshed until a run fetches its detail.
 - Folder names are derived from the job id. If a source changes a posting's id, the old folder stays (the old job is closed) and a new folder is created.

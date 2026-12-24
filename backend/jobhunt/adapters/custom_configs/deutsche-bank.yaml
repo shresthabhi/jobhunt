@@ -1,0 +1,22 @@
+type: json
+source_platform: Deutsche Bank Careers
+evidence: >-
+  Deutsche Bank's public job search service (country 81 = India) listed 178 India jobs on
+  2026-12-24. Each links to the bank's Workday requisition, whose number is kept as the job id.
+request:
+  method: GET
+  url: 'https://api-deutschebank.beesite.de/search/?data={"LanguageCode":"EN","SearchParameters":{"FirstItem":{offset},"CountItem":100,"MatchedObjectDescriptor":["PositionID","PositionTitle","PositionURI","ApplyURI","PositionLocation.CountryName","PositionLocation.CityName","PositionLocation.CountrySubDivisionName","PositionSchedule.Name","PublicationStartDate"],"Sort":[{"Criterion":"PublicationStartDate","Direction":"DESC"}]},"SearchCriteria":[{"CriterionName":"PositionLocation.Country","CriterionValue":"81"}]}'
+pagination: {kind: offset, start: 1, size: 100, total_path: SearchResult.SearchResultCountAll}
+items_path: SearchResult.SearchResultItems
+detail: {url: 'https://api-deutschebank.beesite.de/jobhtml/{MatchedObjectId}.json'}
+job_id_regex: '_(R\d+)(?:-\d+)?/apply'
+fields:
+  job_id: MatchedObjectDescriptor.ApplyURI[0]
+  role_title: MatchedObjectDescriptor.PositionTitle
+  location: ['MatchedObjectDescriptor.PositionLocation[0].CityName', 'MatchedObjectDescriptor.PositionLocation[0].CountryName']
+  employment_type: MatchedObjectDescriptor.PositionSchedule[0].Name
+  posted_date: MatchedObjectDescriptor.PublicationStartDate
+  description_html: _detail.html
+  apply_url: MatchedObjectDescriptor.ApplyURI[0]
+templates:
+  source_url: 'https://careers.db.com/professionals/search-roles/#/professional/job/{MatchedObjectId}'

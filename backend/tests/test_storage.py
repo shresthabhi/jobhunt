@@ -146,3 +146,35 @@ def test_listing_only_fills_missing_posted_date_without_replacing_details(compan
     doc = json.loads((get_settings().data_dir / row.files_dir / "job.json").read_text())
     assert doc["posted_date"] == "2026-12-01" and doc["posted_date_raw"] == "Posted Today"
     assert persist(cid, ref, [(thin, raw)]).unchanged == 1
+
+
+@pytest.mark.parametrize(
+    ("listed", "expected"),
+    [
+        (date(2026, 12, 20), date(2026, 12, 20)),  # reposted: the new date counts
+        (date(2026, 9, 1), date(2026, 10, 1)),  # an older date never replaces a newer one
+        (None, date(2026, 10, 1)),  # the listing has no date: keep ours
+    ],
+)
+def test_reopened_job_takes_the_new_posting_date(company, listed, expected):
+    cid, ref = company
+
+    def item(posted, listing_only=False):
+        job, raw = make(ref, "1", desc=None if listing_only else "<p>Build things</p>")
+        job.posted_date = posted
+        raw.listing_only = listing_only
+        return job, raw
+
+    persist(cid, ref, [item(date(2026, 10, 1)), make(ref, "2")])
+    persist(cid, ref, [make(ref, "2")])
+    assert not rows(ref)["1"].is_active
+
+    res = persist(cid, ref, [item(listed, listing_only=True), make(ref, "2")])
+    row = rows(ref)["1"]
+
+    assert (res.reactivated, res.new, row.is_active) == (1, 0, True)
+    assert (row.posted_date, row.description_text) == (expected, "Build things")
+
+    # while it stays open, a newer listing date does not move it
+    persist(cid, ref, [item(date(2026, 12, 23), listing_only=True), make(ref, "2")])
+    assert rows(ref)["1"].posted_date == expected

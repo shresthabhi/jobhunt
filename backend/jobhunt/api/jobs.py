@@ -23,8 +23,8 @@ from jobhunt.api.query import (
     snippets,
 )
 from jobhunt.db import get_session
-from jobhunt.models import Company, Job
-from jobhunt.schemas import JobDetail, JobFile, JobPage, JobSummary
+from jobhunt.models import Company, Job, JobEvent
+from jobhunt.schemas import JobDetail, JobEventOut, JobFile, JobPage, JobSummary
 from jobhunt.settings import get_settings
 
 router = APIRouter(tags=["jobs"])
@@ -125,6 +125,16 @@ def get_job(job_pk: int, session: Session = Depends(get_session)) -> JobDetail:
     return out
 
 
+@router.get("/jobs/{job_pk}/history", response_model=list[JobEventOut])
+def job_history(job_pk: int, session: Session = Depends(get_session)) -> list[JobEvent]:
+    """When the job opened, was edited, closed and reopened, oldest first."""
+    if session.get(Job, job_pk) is None:
+        raise HTTPException(404, "job not found")
+    return list(
+        session.scalars(select(JobEvent).where(JobEvent.job_pk == job_pk).order_by(JobEvent.id))
+    )
+
+
 @router.get("/jobs/{job_pk}/files/{name:path}")
 def get_job_file(job_pk: int, name: str, session: Session = Depends(get_session)):
     job = session.get(Job, job_pk)
@@ -158,7 +168,7 @@ EXPORT_COLUMNS = [
     "workplace_type", "employment_type", "experience_raw", "experience_min_years",
     "experience_max_years", "salary_raw", "salary_min", "salary_max", "salary_currency",
     "salary_period", "apply_url", "source_platform", "source_url", "first_seen_at",
-    "last_seen_at", "updated_at", "is_active",
+    "last_seen_at", "updated_at", "edited_date", "is_active",
 ]  # fmt: skip
 
 

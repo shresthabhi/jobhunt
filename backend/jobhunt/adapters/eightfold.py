@@ -1,6 +1,9 @@
 """Eightfold AI career sites (PCSX API).
 
-board_token = "{host}|{domain}", e.g. "jobs.amdocs.com|amdocs.com".
+board_token = "{host}|{domain}", e.g. "jobs.amdocs.com|amdocs.com". A third part,
+"{host}|{domain}|requisition", stores the employer's requisition number (displayJobId) as the job
+id instead of Eightfold's position id. Use it for a company moved here from another ATS that
+stored the same numbers, so its jobs carry over instead of closing and reappearing as new.
 
 List:   GET https://{host}/api/pcsx/search?domain={domain}&query=&location={country}
             &start={N}&sort_by=timestamp          -> data.positions (10 per page), data.count
@@ -93,6 +96,20 @@ def _first(v) -> str | None:
     return clean(v)
 
 
+def _job_ids(positions: dict[str, dict], company: CompanyRef) -> dict[str, str]:
+    """Position id -> stored job id: the position id itself, or with a "|requisition" token the
+    requisition number. That number can repeat; only its lowest position id then gets it."""
+    if (company.board_token or "").split("|")[2:] != ["requisition"]:
+        return {pid: pid for pid in positions}
+    out: dict[str, str] = {}
+    used: set[str] = set()
+    for pid in sorted(positions, key=lambda x: (len(x), x)):
+        req = clean(positions[pid].get("displayJobId"))
+        out[pid] = req if req and req not in used else pid
+        used.add(out[pid])
+    return out
+
+
 class EightfoldAdapter:
     name = "eightfold"
 
@@ -107,7 +124,7 @@ class EightfoldAdapter:
         )
 
     async def fetch_jobs(self, company: CompanyRef, client: PoliteClient) -> list[RawJob]:
-        host, domain = company.board_token.split("|", 1)
+        host, domain, *_ = company.board_token.split("|")
         base = f"https://{host}"
         countries = (load_user_config().get("scrape") or {}).get("countries") or []
 
@@ -153,10 +170,12 @@ class EightfoldAdapter:
         self.last_note = "; ".join(notes) + f"; {len(positions)} unique positions"
 
         out = []
+        job_ids = _job_ids(positions, company)
         for pid, p in positions.items():
-            if pid in company.known_ids:  # description already stored: no detail request
+            jid = job_ids[pid]
+            if jid in company.known_ids:  # description already stored: no detail request
                 url = f"{base}{p['positionUrl']}" if p.get("positionUrl") else None
-                out.append(known_job(pid, url, p))
+                out.append(known_job(jid, url, p))
                 continue
             detail = None
             url = f"{base}/api/pcsx/position_details?position_id={pid}&domain={quote(domain)}&hl=en"
@@ -169,7 +188,7 @@ class EightfoldAdapter:
             public = (detail or {}).get("publicUrl") or (
                 f"{base}{p['positionUrl']}" if p.get("positionUrl") else None
             )
-            out.append(RawJob(source_id=pid, source_url=public, listing=p, detail=detail))
+            out.append(RawJob(source_id=jid, source_url=public, listing=p, detail=detail))
         return out
 
     def normalize(self, raw: RawJob, company: CompanyRef) -> Job:
@@ -196,7 +215,7 @@ class EightfoldAdapter:
         html = d.get("jobDescription")
         title = clean(get("name"))
         return Job(
-            job_id=str(raw.source_id),  # Eightfold position id; displayJobId can repeat
+            job_id=str(raw.source_id),  # see _job_ids
             company_name=company.name,
             role_title=title,
             department=clean(get("department")),

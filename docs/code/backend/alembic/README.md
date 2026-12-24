@@ -56,7 +56,7 @@ The default database is SQLite at `data/jobhunt.db`; a different URL can be set 
 
 Order follows the `down_revision` links: `1990aad19e76 → 2b82ed381b69 → 593948d62e44 → 7c1f0e2a9b10
 → 8d2e4b6a1c30 → a4c7d2e91f05 → c5f1a7d3e2b9 → e3a9c4b7d2f1 → e3b8f1c4a7d2 → f1a2b3c4d5e6
-→ a7d3e5f9c2b1 → b8e4f6a0d3c2 → c9f5a7b1e4d3 → d2a4c6e8f0b1` (head). There are no branches.
+→ a7d3e5f9c2b1 → b8e4f6a0d3c2 → c9f5a7b1e4d3 → d2a4c6e8f0b1 → f7b2d9c4e6a1` (head). There are no branches.
 
 | # | Revision | Date | File | What it changes |
 |---|---|---|---|---|
@@ -74,6 +74,7 @@ Order follows the `down_revision` links: `1990aad19e76 → 2b82ed381b69 → 5939
 | 12 | `b8e4f6a0d3c2` | 2026-12-13 | [resume_extract_on_request](../../../../backend/alembic/versions/b8e4f6a0d3c2_resume_extract_on_request.py) | Extraction runs on request: `model` and `schema_version` become nullable, adds `extracted_at`. Batch mode. |
 | 13 | `c9f5a7b1e4d3` | 2026-12-13 | [resume_reasoning_tokens_cost](../../../../backend/alembic/versions/c9f5a7b1e4d3_resume_reasoning_tokens_cost.py) | Adds `resume_profiles.reasoning_tokens` and `cost_usd`. Batch mode. |
 | 14 | `d2a4c6e8f0b1` | 2026-12-15 | [match_runs](../../../../backend/alembic/versions/d2a4c6e8f0b1_match_runs.py) | **Head.** Job matching: creates `match_configs`, `match_runs` (indexes on `(resume_id, match_day)` and `status`), `match_results` (primary key `(run_id, job_id)`, index `(run_id, tier, score)`) and `match_first_seen` (primary key `(resume_id, job_id)`, index `(resume_id, first_matched_on)`). Runs and first matches cascade-delete with their resume. See [models.md](../jobhunt/models.md#job-matching-tables). Vectors are not in this database (they live in `data/embeddings.db`). Downgrade drops the four tables in reverse order. |
+| 15 | `f7b2d9c4e6a1` | 2026-12-24 | [job_events_edited_date](../../../../backend/alembic/versions/f7b2d9c4e6a1_job_events_edited_date.py) | `job_events` (history of each job) and `jobs.edited_date`. Only adds, so older code keeps working on the migrated database. |
 
 ## How to create, apply and roll back a migration
 

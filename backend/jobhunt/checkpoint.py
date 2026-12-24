@@ -152,8 +152,9 @@ def heartbeat(run_id: int) -> None:
 
 def record_company(run_id: int, row: dict) -> None:
     """Checkpoint one finished company (see module docstring). NO_ADAPTER rows only touch the
-    run's live view: the company wasn't attempted, so neither its status nor history change."""
-    if row["status"] == "NO_ADAPTER":
+    run's live view: the company wasn't attempted, so neither its status nor history change.
+    The same goes for DEFERRED (its host was refusing us, so it was not contacted)."""
+    if row["status"] in ("NO_ADAPTER", "DEFERRED"):
         return
     now = utcnow()
     with SessionLocal() as s:

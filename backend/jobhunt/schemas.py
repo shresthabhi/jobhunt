@@ -67,6 +67,7 @@ class JobSummary(BaseModel):
     last_seen_at: datetime
     is_active: bool
     updated_at: datetime | None = None
+    edited_date: date | None = None  # the employer last edited the open posting on this day
     snippet: str | None = None  # search hit context; matches wrapped in ⟦ ⟧
 
 
@@ -86,6 +87,15 @@ class JobDetail(JobSummary):
     files: list[JobFile] = []
     company_careers_url: str | None = None
     company_sector: str | None = None
+
+
+class JobEventOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    kind: str  # opened / edited / closed / reopened
+    created_at: datetime
+    run_id: int
+    changes: dict | None  # {field: [before, after]}
 
 
 class JobPage(BaseModel):

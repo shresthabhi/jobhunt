@@ -14,7 +14,10 @@ Starvation guard: a company not scraped successfully for > STALE_H hours moves u
 for > OVERDUE_H hours it goes ahead of everything. Within a group the stalest goes first.
 Failure backoff: after FAILS_BEFORE_BACKOFF consecutive failures a company waits 1, 2, 4... days
 (at most MAX_BACKOFF_DAYS) between attempts. A company is tried at most MAX_ATTEMPTS_PER_DAY times
-a day.
+a day. Two kinds of failure say nothing about the company and don't lead to long waits:
+  429 / bot check   the shared host refused us; the host cooldown decides when to try again, and
+                    companies not tried yet today go first
+  can't connect     usually a vendor outage: tried daily, so it is picked up when service returns
 """
 
 from __future__ import annotations
@@ -28,7 +31,7 @@ from sqlalchemy import select
 
 from jobhunt.adapters.registry import adapter_for
 from jobhunt.adapters.runner import company_ref
-from jobhunt.adapters.workday import PAGING_RETRY_NOTE
+from jobhunt.adapters.workday import BOT_CHECK, PAGING_RETRY_NOTE
 from jobhunt.crawl import cooldowns
 from jobhunt.db import SessionLocal
 from jobhunt.models import Company, CompanyRun
@@ -46,6 +49,7 @@ OVERDUE_H = 48
 FAILS_BEFORE_BACKOFF = 2
 MAX_BACKOFF_DAYS = 7
 MAX_ATTEMPTS_PER_DAY = 2
+MAX_BOT_CHECKS_PER_DAY = 6  # per company; each host-wide round is a handful of requests
 BLOCKED_RETRY_DAYS = 7  # a 403 can be temporary: look again weekly
 
 
@@ -57,16 +61,29 @@ class Plan:
     stale_h: float  # hours since last success (large if never)
     reason: str
     lane: str = "fast"  # 'slow': runs in its own queue beside the fast one
+    refused: int = 0  # bot checks today: the others get their turn first
 
     @property
     def key(self) -> tuple:
-        return (self.group, -self.stale_h, self.name)
+        return (self.group, self.refused, -self.stale_h, self.name)
 
 
 @dataclass
 class Skip:
     name: str
     reason: str
+
+
+def _bot_check(r: CompanyRun) -> bool:
+    return r.status != "OK" and BOT_CHECK in (r.error or "")
+
+
+def _host_refused(r: CompanyRun) -> bool:
+    return r.status != "OK" and (_bot_check(r) or "HTTP 429" in (r.error or ""))
+
+
+def _cannot_connect(r: CompanyRun) -> bool:
+    return (r.error or "").startswith(("ConnectTimeout", "ConnectError"))
 
 
 def _hosts(c: Company, last_error: str | None) -> set[str]:
@@ -115,7 +132,11 @@ def plan(now: datetime, tz: ZoneInfo) -> tuple[list[Plan], list[Skip]]:
         if not retry_paging and any(r.status == "OK" for r in today):
             skipped.append(Skip(c.name, "done today"))
             continue
-        if len(today) >= MAX_ATTEMPTS_PER_DAY:
+        refused = sum(_bot_check(r) for r in today)
+        if refused >= MAX_BOT_CHECKS_PER_DAY:
+            skipped.append(Skip(c.name, f"bot check {refused} times today"))
+            continue
+        if len(today) - refused >= MAX_ATTEMPTS_PER_DAY:
             reason = "attempted" if retry_paging else "failed"
             skipped.append(Skip(c.name, f"{reason} {len(today)} times today"))
             continue
@@ -123,9 +144,11 @@ def plan(now: datetime, tz: ZoneInfo) -> tuple[list[Plan], list[Skip]]:
         for r in hist:
             if r.status == "OK":
                 break
-            fails += 1
-        if fails >= FAILS_BEFORE_BACKOFF and hist:
+            fails += not _host_refused(r)
+        if fails >= FAILS_BEFORE_BACKOFF and not _host_refused(hist[0]):
             wait = timedelta(days=min(2 ** (fails - FAILS_BEFORE_BACKOFF), MAX_BACKOFF_DAYS))
+            if _cannot_connect(hist[0]):
+                wait = min(wait, timedelta(days=1))
             if hist[0].finished_at + wait > now_utc:
                 skipped.append(Skip(c.name, f"{fails} failures in a row; next try after "
                                             f"{(hist[0].finished_at + wait):%Y-%m-%d %H:%M} UTC"))  # fmt: skip
@@ -152,7 +175,7 @@ def plan(now: datetime, tz: ZoneInfo) -> tuple[list[Plan], list[Skip]]:
         elif stale_h > STALE_H and group > 0:
             group, reason = group - 1, f"{reason}; stale {stale_h:.0f}h"
         lane = "slow" if est >= SLOW_S or adapter.name in SLOW_ADAPTERS else "fast"
-        due.append(Plan(c.name, group, est, stale_h, reason, lane))
+        due.append(Plan(c.name, group, est, stale_h, reason, lane, refused))
     due.sort(key=lambda p: p.key)
     return due, skipped
 
@@ -185,8 +208,10 @@ def next_chunk(
     return out
 
 
-def timeout_for(est_s: float | None, floor_s: float, ceiling_s: float) -> float:
-    """Per-company time limit: 3x its typical duration, within [floor, ceiling]."""
+def timeout_for(est_s: float | None, floor_s: float, ceiling_s: float, timeouts: int = 0) -> float:
+    """Per-company time limit: 3x its typical duration, within [floor, ceiling]. Doubled for each
+    run in a row that hit the limit: a board with a backlog (many new jobs, expired cache) needs
+    longer than usual once, and a fixed limit would stop it at the same place every time."""
     if not est_s:
         return ceiling_s
-    return min(max(3 * est_s, floor_s), ceiling_s)
+    return min(max(3 * est_s, floor_s) * 2**timeouts, ceiling_s)

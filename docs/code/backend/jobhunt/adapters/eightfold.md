@@ -35,11 +35,14 @@ Microsoft-style "Work site" text: anything with "remote" -> remote; "N days / we
 ### `_first(v)`
 First element of a list (or the value), cleaned.
 
+### `_job_ids(positions, company) -> {position id: job id}`
+Normally the position id. With `|requisition` in the board token it is the employer's requisition number (`displayJobId`). Micron, NVIDIA and Applied Materials moved here from Workday, which used the same numbers, so their stored jobs carry over. If a number repeats, only the lowest position id gets it.
+
 ### `class EightfoldAdapter`
 `name = "eightfold"`; sets `last_note`.
 
 #### `can_handle(company)`
-`platform == "Eightfold"` and `board_token` has the form `"{host}|{domain}"` (e.g. `jobs.amdocs.com|amdocs.com`).
+`platform == "Eightfold"` and `board_token` has the form `"{host}|{domain}"` (e.g. `jobs.amdocs.com|amdocs.com`), optionally followed by `|requisition`.
 
 #### `async fetch_jobs(company, client) -> list[RawJob]`
 - Inner `search(location, start)`: `GET https://{host}/api/pcsx/search?domain={domain}&query=&location={loc}&start={N}&sort_by=timestamp`. Robots refusal, non-200, non-JSON, or a response without a `data` object raise `AdapterError`.
@@ -55,7 +58,7 @@ See mapping.
 
 | Job field | Source |
 |---|---|
-| `job_id` | position `id` (the comment notes `displayJobId` can repeat, so it is not used) |
+| `job_id` | position `id`, or `displayJobId` with a `\|requisition` token (see `_job_ids`) |
 | `role_title` | `name` |
 | `department` | `department` |
 | `posted_date` / `_raw` | `postedTs` as epoch seconds |

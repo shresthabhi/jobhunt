@@ -128,6 +128,10 @@ class CustomJsonAdapter:
     def can_handle(self, company: CompanyRef) -> bool:
         return load_config(company.slug, "json") is not None
 
+    def minimum_timeout_seconds(self, company: CompanyRef) -> int:
+        cfg = load_config(company.slug, "json") or {}
+        return int(cfg.get("minimum_timeout_seconds", 0))
+
     async def _request(self, client: PoliteClient, req: dict, values: dict):
         method = req.get("method", "GET").upper()
         url = _fill(req["url"], values)
@@ -465,6 +469,9 @@ class CustomJsonAdapter:
             team=as_text(g("team")),
             posted_date=parse_with(fmt.get("posted_date"), posted_raw),
             posted_date_raw=posted_raw,
+            source_updated_date=parse_with(
+                fmt.get("source_updated_date"), as_text(g("source_updated_date"))
+            ),
             closing_date=parse_with(fmt.get("closing_date"), closing_raw),
             closing_date_raw=closing_raw,
             location_raw=loc.raw,

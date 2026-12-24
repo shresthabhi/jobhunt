@@ -291,6 +291,7 @@ Ecozen:
 Tessolve:
   platform: Phenom
   board_token: null
+  api_endpoint: null  # the discovered one is the Darwinbox API; Phenom took it for its search page
   careers_url: https://careers.tessolve.com/in/en/
   evidence: >-
     www.tessolve.com/careers redirects to the Phenom site careers.tessolve.com (search-results shows
@@ -481,9 +482,18 @@ Kissflow:
 
 # --- Region triage 2026-12-01 (data/discovery/triage_regions/{slug}.json has the evidence) ---
 Abnormal AI (Abnormal Security):
-  platform: Greenhouse
-  board_token: abnormalsecurity
-  evidence: boards-api.greenhouse.io/v1/boards/abnormalsecurity/jobs -> 86 jobs; job 8036022003 is on abnormal.ai/careers/open-roles. Checked 2026-12-01.
+  platform: Ashby
+  board_token: Abnormal.ai
+  evidence: >-
+    Moved from Greenhouse (abnormalsecurity, 404 since 2026-12). Job pages on abnormal.ai/careers/jobs/
+    apply through jobs.ashbyhq.com/Abnormal.ai. Checked 2026-12-23.
+Anchanto:
+  platform: Zoho Recruit
+  board_token: anchanto.zohorecruit.in
+  careers_url: https://anchanto.zohorecruit.in/jobs/Careers
+  evidence: >-
+    anchanto.com/careers embeds the Zoho Recruit site anchanto.zohorecruit.in; the Greenhouse board
+    returns 404. Checked 2026-12-23.
 Airbnb:
   platform: Greenhouse
   board_token: airbnb
@@ -530,3 +540,49 @@ MyOperator:
   board_token: careers.myoperator.com
   careers_url: https://careers.myoperator.com/jobs/Careers
   evidence: careers.myoperator.com/jobs/Careers is a Zoho Recruit portal; adapter dry run returned 19 jobs (17 Noida). Checked 2026-12-01.
+
+# Moved off Workday 2026-12-24: Cloudflare's bot check refuses us there, and these employers list
+# the same requisition numbers on their own careers sites, so stored jobs carry over.
+Accenture:
+  platform: Own site
+  board_token: null
+  careers_url: https://www.accenture.com/in-en/careers/jobsearch
+  evidence: Read via custom_configs/accenture.yaml. The Workday list stopped at 2,000 jobs.
+Deutsche Bank:
+  platform: Own site
+  board_token: null
+  careers_url: https://careers.db.com/professionals/search-roles/
+  evidence: Read via custom_configs/deutsche-bank.yaml; 178 India jobs on 2026-12-24.
+Micron Technology:
+  platform: Eightfold
+  board_token: careers.micron.com|micron.com|requisition
+  careers_url: https://careers.micron.com/careers
+  evidence: The employer's Eightfold site listed 336 India jobs on 2026-12-24.
+NVIDIA:
+  platform: Eightfold
+  board_token: jobs.nvidia.com|nvidia.com|requisition
+  careers_url: https://jobs.nvidia.com/careers
+  evidence: The employer's Eightfold site listed 227 India jobs on 2026-12-24.
+Applied Materials:
+  platform: Eightfold
+  board_token: careers.appliedmaterials.com|appliedmaterials.com|requisition
+  careers_url: https://careers.appliedmaterials.com/careers
+  evidence: The employer's Eightfold site listed 160 India jobs on 2026-12-24.
+Hewlett Packard Enterprise:
+  platform: Phenom
+  board_token: null
+  api_endpoint: null
+  careers_url: https://careers.hpe.com/us/en/search-results
+  evidence: The employer's Phenom site listed 280 India jobs on 2026-12-24.
+Thermo Fisher Scientific:
+  platform: Phenom
+  board_token: null
+  api_endpoint: null
+  careers_url: https://jobs.thermofisher.com/global/en/search-results
+  evidence: The employer's Phenom site listed 217 India jobs on 2026-12-24.
+State Street:
+  platform: Phenom
+  board_token: null
+  api_endpoint: null
+  careers_url: https://careers.statestreet.com/global/en/search-results
+  evidence: The employer's Phenom site listed 221 India jobs on 2026-12-24.

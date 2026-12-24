@@ -58,6 +58,9 @@ class Job(BaseModel):
     team: str | None = None
     posted_date: date | None = None
     posted_date_raw: str | None = None
+    # set by sources whose only date moves when the posting is edited (Accenture): storage then
+    # keeps the earliest posted_date while the job stays open and records the edit
+    source_updated_date: date | None = None
     closing_date: date | None = None
     closing_date_raw: str | None = None
     location_raw: str | None = None

@@ -112,6 +112,7 @@ Save the cursor in the same transaction as the upserts; then a crash can only re
 | Endpoint | Use |
 |---|---|
 | `GET /jobs/{id}` | One job, plus the list of stored files |
+| `GET /jobs/{id}/history` | When the job opened, was edited, closed and reopened, oldest first (recorded from 2026-12-24) |
 | `GET /jobs/{id}/files/{name}` | A stored file (e.g. an attached JD PDF). HTML is served as inert text |
 | `GET /jobs?q=…&country=…` | Ad-hoc search (FTS) — handy for debugging, not for syncing |
 | `GET /companies`, `GET /companies/{id}` | Company metadata (sector, careers URL, scrape status) |

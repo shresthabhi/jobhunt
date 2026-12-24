@@ -87,7 +87,15 @@ export type Job = {
   last_seen_at: string
   is_active: boolean
   updated_at: string | null
+  edited_date: string | null
   snippet: string | null
+}
+
+export type JobEvent = {
+  kind: 'opened' | 'edited' | 'closed' | 'reopened'
+  created_at: string
+  run_id: number
+  changes: Record<string, [string | null, string | null]> | null
 }
 
 export type JobDetail = Job & {

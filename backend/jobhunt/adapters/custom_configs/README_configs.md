@@ -18,6 +18,7 @@ fields:                        # dotted paths into each item; unmapped fields st
   job_id, role_title, department, team, location, city, state, country, workplace_type,
   employment_type, experience | experience_min + experience_max | experience_in_text
   (only an explicit "N-M years ... experience" phrase in that text), salary_raw, posted_date,
+  source_updated_date (only if the date in posted_date moves when the job is edited),
   closing_date, description_html (one path, or a list joined in order) | description_text,
   apply_url, source_url
   (location may also be a list of paths, joined with ", " in order: [addr.city, addr.state])

@@ -119,6 +119,12 @@ export function Stat({ label, value }: { label: string; value: ReactNode }) {
 }
 
 /** "Remote" badge for jobs whose workplace_type is exactly 'remote'; nothing otherwise. */
+/** The employer edited the posting while it was open. Closed jobs don't show it. */
+export function UpdatedBadge({ job }: { job: { edited_date: string | null; is_active: boolean } }) {
+  if (!job.edited_date || !job.is_active) return null
+  return <Badge className="bg-amber-100 font-medium text-amber-800">Updated {fmtDate(job.edited_date)}</Badge>
+}
+
 export function RemoteBadge({ workplace }: { workplace: string | null | undefined }) {
   if (workplace !== 'remote') return null
   return <Badge className="bg-teal-100 font-medium text-teal-800">Remote</Badge>

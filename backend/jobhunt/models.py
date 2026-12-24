@@ -136,6 +136,9 @@ class Job(Base):
     files_dir: Mapped[str | None] = mapped_column(Text)  # relative to data_dir
     attachments: Mapped[list | None] = mapped_column(JSON)  # [{"url", "file", "error"}]
     content_hash: Mapped[str | None] = mapped_column(String(64))  # detects edited postings
+    # day the employer last edited the posting while it stayed open (storage._edits); None = never
+    # seen edited. Unlike updated_at it ignores closing, reopening and changes on our side.
+    edited_date: Mapped[date | None] = mapped_column(Date)
 
     first_seen_at: Mapped[datetime] = mapped_column(DateTime)
     last_seen_at: Mapped[datetime] = mapped_column(DateTime)
@@ -243,6 +246,24 @@ class NewJobEvent(Base):
     run_id: Mapped[int] = mapped_column(ForeignKey("scrape_runs.id"), index=True)
     job_pk: Mapped[int] = mapped_column(ForeignKey("jobs.id"), index=True)
     created_at: Mapped[datetime] = mapped_column(DateTime)
+
+
+class JobEvent(Base):
+    """The history of one job: a row each time it opens, is edited, closes or reopens. Rows are
+    only ever added. Starts 2026-12-24; earlier jobs have no "opened" row (see first_seen_at)."""
+
+    __tablename__ = "job_events"
+    __table_args__ = (
+        Index("ix_job_events_job", "job_pk", "id"),
+        Index("ix_job_events_run", "run_id", "kind"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    job_pk: Mapped[int] = mapped_column(ForeignKey("jobs.id"))
+    run_id: Mapped[int] = mapped_column(ForeignKey("scrape_runs.id"))
+    kind: Mapped[str] = mapped_column(String(16))  # opened / edited / closed / reopened
+    created_at: Mapped[datetime] = mapped_column(DateTime)
+    changes: Mapped[dict | None] = mapped_column(JSON)  # {field: [before, after]}
 
 
 class ResumeProfile(Base):

@@ -24,13 +24,14 @@ import json
 import logging
 import re
 from dataclasses import dataclass, field
+from datetime import date, timedelta
 from pathlib import Path
 
 from sqlalchemy import select
 
 from jobhunt.adapters.base import CompanyRef, Job, RawJob
 from jobhunt.db import SessionLocal
-from jobhunt.models import Company, NewJobEvent
+from jobhunt.models import Company, JobEvent, NewJobEvent
 from jobhunt.models import Job as JobRow
 from jobhunt.settings import get_settings
 from jobhunt.util import utcnow
@@ -50,6 +51,11 @@ SOURCE_FIELDS = [
 KEEP_IF_MISSING = {
     "description_text", "description_html", "posted_date", "closing_date", "closing_date_raw",
 }  # fmt: skip
+# What a candidate would call an edit, compared as the source wrote it.
+EDIT_FIELDS = [
+    "role_title", "department", "location_raw", "employment_type", "experience_raw", "salary_raw",
+    "closing_date", "description_text",
+]  # fmt: skip
 COLLAPSE_RATIO = 0.5
 COLLAPSE_MIN_ACTIVE = 10
 
@@ -67,6 +73,8 @@ def job_folder(company_slug: str, job_id: str) -> Path:
 
 def content_hash(job: Job) -> str:
     payload = job.model_dump(mode="json", exclude={"attachments"})
+    if payload["source_updated_date"] is None:  # keep the hashes stored before it existed
+        del payload["source_updated_date"]
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
 
 
@@ -82,6 +90,51 @@ class PersistResult:
     duplicates: int = 0
     closing_skipped: str | None = None
     new_ids: list[str] = field(default_factory=list)
+
+
+def _comparable(name: str, value: object) -> object:
+    """Ignore differences that aren't edits: whitespace, and the order of several locations."""
+    if not isinstance(value, str):
+        return value
+    if name == "location_raw":
+        return sorted(" ".join(p.split()) for p in value.split(";"))
+    return " ".join(value.split())
+
+
+def _edits(row: JobRow, job: Job) -> dict[str, list]:
+    """{field: [before, after]} for an open job read from the same source as last time. A field the
+    source left out this time is not an edit. Descriptions are logged by length only."""
+    if row.source_platform != job.source_platform:
+        return {}
+    out: dict[str, list] = {}
+    for f in EDIT_FIELDS:
+        old, new = getattr(row, f), getattr(job, f)
+        if old is None or new is None or _comparable(f, old) == _comparable(f, new):
+            continue
+        if f == "description_text":
+            out[f] = [f"{len(old)} characters", f"{len(new)} characters"]
+        else:
+            out[f] = [str(old), str(new)]
+    return out
+
+
+def _date_change(before: date | None, after: date | None) -> dict | None:
+    if after is None or after == before:
+        return None
+    return {"posted_date": [before and str(before), str(after)]}
+
+
+def _source_edit(row: JobRow, job: Job) -> date | None:
+    """The source's own edit date if it moved. The first time it is compared with the posting date,
+    which may come from another source and time zone, so there one day apart is not an edit."""
+    new = job.source_updated_date
+    if new is None:
+        return None
+    if row.edited_date is not None:
+        return new if new > row.edited_date else None
+    if row.posted_date is None:
+        return None
+    return new if new > row.posted_date + timedelta(days=1) else None
 
 
 def _write_files(folder: Path, job: Job, raw: RawJob, row: JobRow) -> None:
@@ -153,6 +206,14 @@ def persist_company(
         active_before = sum(1 for r in existing.values() if r.is_active)
         seen: set[str] = set()
         touched: list[JobRow] = []  # rows whose updated_at moves (see module docstring)
+
+        def log_event(row: JobRow, kind: str, changes: dict | None = None) -> None:
+            s.add(
+                JobEvent(
+                    job_pk=row.id, run_id=run_id, kind=kind, created_at=now, changes=changes or None
+                )
+            )
+
         for job, raw in zip(jobs, raws, strict=True):
             if job.job_id in seen:
                 res.duplicates += 1
@@ -177,6 +238,7 @@ def persist_company(
                 res.new_ids.append(job.job_id)
             else:
                 reopened = not row.is_active
+                before = row.posted_date
                 if reopened:
                     res.reactivated += 1
                     touched.append(row)  # reopened: downstream consumers must hear about it
@@ -205,6 +267,9 @@ def persist_company(
                         res.unchanged += 1
                     row.last_seen_at = now
                     row.is_active = True
+                    if reopened:
+                        row.edited_date = None
+                        log_event(row, "reopened", _date_change(before, row.posted_date))
                     _touch_job_json(data_dir, row)
                     continue
                 if row.content_hash == h:
@@ -212,6 +277,23 @@ def persist_company(
                 else:
                     res.updated += 1
                     touched.append(row)
+                if reopened:
+                    row.edited_date = None
+                    log_event(row, "reopened", _date_change(before, job.posted_date))
+                else:
+                    edits = _edits(row, job)
+                    source_edit = _source_edit(row, job)
+                    if edits or source_edit:
+                        if source_edit:
+                            shown = row.edited_date or row.posted_date
+                            edits["source_updated_date"] = [str(shown), str(source_edit)]
+                        log_event(row, "edited", edits)
+                        row.edited_date = source_edit or now.date()
+                    if job.source_updated_date and before and before <= (job.posted_date or before):
+                        # its date moves with every edit: an open job keeps the first one
+                        job = job.model_copy(
+                            update={"posted_date": before, "posted_date_raw": row.posted_date_raw}
+                        )
                 row.last_seen_at = now
                 row.is_active = True
             for f in SOURCE_FIELDS:
@@ -227,6 +309,7 @@ def persist_company(
             s.flush()
             if is_new:
                 s.add(NewJobEvent(run_id=run_id, job_pk=row.id, created_at=now))
+                log_event(row, "opened")
             _write_files(folder, job, raw, row)
 
         missing = [r for jid, r in existing.items() if r.is_active and jid not in seen]
@@ -244,6 +327,7 @@ def persist_company(
                 for r in missing:
                     r.is_active = False
                     touched.append(r)
+                    log_event(r, "closed")
                     res.closed += 1
                     folder = data_dir / r.files_dir if r.files_dir else None
                     if folder and (folder / "job.json").exists():

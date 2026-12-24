@@ -4,7 +4,7 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { api, type Facet, type Facets, type Job, type JobPage } from '../lib/api'
 import { filtersToParams, paramsToFilters, type FilterMap } from '../lib/filters'
 import { isNewSince, markAllSeen, visitBaseline } from '../lib/lastVisit'
-import { ErrorBox, Loading, Pager, RemoteBadge, Snippet, ago, fmtDate, fmtDateTime } from '../components/ui'
+import { ErrorBox, Loading, Pager, RemoteBadge, Snippet, UpdatedBadge, ago, fmtDate, fmtDateTime } from '../components/ui'
 
 const PAGE_SIZE = 25
 
@@ -151,6 +151,7 @@ function JobRow({ job: j, isNew }: { job: Job; isNew: boolean }) {
             {j.role_title ?? <i className="text-gray-400">untitled</i>}
           </Link>
           {!j.is_active && <span className="text-xs text-rose-700">closed</span>}
+          <UpdatedBadge job={j} />
         </div>
         <div className="mt-0.5 flex flex-wrap gap-x-3 text-sm text-gray-600">
           <span className="font-medium text-gray-800">{j.company_name}</span>

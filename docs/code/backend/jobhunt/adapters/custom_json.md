@@ -93,6 +93,7 @@ Maps fields as described in the config reference below, then:
 | `fields` | yes | Job field -> path in each item. Supported: `job_id`, `role_title`, `department`, `team`, `location` (path or list), `city`, `state`, `country`, `workplace_type`, `employment_type`, `experience` / `experience_min` + `experience_max` / `experience_in_text`, `salary_raw`, `posted_date`, `closing_date`, `description_html` (path or list), `description_text`, `apply_url`, `source_url` |
 | `job_id_regex` | no | group 1 of this regex on the `job_id` value becomes the id (API mode only) |
 | `date_formats` | no | `{posted_date: iso/human/epoch_ms/epoch_s, closing_date: ...}`; default iso |
+| `fields.source_updated_date` | no | for a source whose posting date moves with every edit (Accenture): [storage.py](../storage.md) keeps the first date while the job is open and records the edit |
 | `minimum_timeout_seconds` | no | lower bound for the company's time limit, within the scrape ceiling |
 | `templates` | no | `{source_url: "https://x.com/jobs/{id}", apply_url: ...}`; placeholders are item paths; any missing value -> null |
 | `base_url` | no | joins relative URLs (default: company `careers_url`) |

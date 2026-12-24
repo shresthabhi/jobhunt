@@ -469,6 +469,9 @@ class CustomJsonAdapter:
             team=as_text(g("team")),
             posted_date=parse_with(fmt.get("posted_date"), posted_raw),
             posted_date_raw=posted_raw,
+            source_updated_date=parse_with(
+                fmt.get("source_updated_date"), as_text(g("source_updated_date"))
+            ),
             closing_date=parse_with(fmt.get("closing_date"), closing_raw),
             closing_date_raw=closing_raw,
             location_raw=loc.raw,

@@ -40,6 +40,8 @@ erDiagram
     scrape_runs ||--o{ run_errors : "logs"
     scrape_runs ||--o{ new_job_events : "first saw"
     jobs ||--o{ new_job_events : "first seen in"
+    jobs ||--o{ job_events : "history of"
+    scrape_runs ||--o{ job_events : "observed"
     jobs ||--|| jobs_fts : "indexed by (SQLite FTS5)"
     resume_profiles ||--o{ match_runs : "matched in"
     match_configs ||--o{ match_runs : "used by"
@@ -256,6 +258,12 @@ served by `GET /runs/{id}` as `companies`:
 One row per failed company per run (plus run-level errors such as "run interrupted"). Used by
 `GET /runs/{id}` and the company detail view.
 
+### 3.6b `job_events` — the history of one job
+
+One row per event (`opened`, `edited`, `closed`, `reopened`) with the run that saw it and, for edits,
+`changes` as `{field: [before, after]}`. Rows are only added, from 2026-12-24 on. `jobs.edited_date`
+holds the day of the latest edit of an open job. Rules: [storage.md](code/backend/jobhunt/storage.md).
+
 ### 3.6 `new_job_events` — what was new in which run
 
 One row per job the first time it is seen, with the run id. Powers `GET /jobs?run_id=…` and
@@ -420,6 +428,7 @@ Alembic, in [`backend/alembic/versions/`](../backend/alembic/versions/). Chain (
 | `b8e4f6a0d3c2` | `resume_profiles`: extraction on request (`model`, `schema_version` nullable; `extracted_at`) |
 | `c9f5a7b1e4d3` | `resume_profiles.reasoning_tokens`, `cost_usd` |
 | `d2a4c6e8f0b1` | Job matching: `match_configs`, `match_runs`, `match_results`, `match_first_seen` + their indexes |
+| `f7b2d9c4e6a1` | `job_events` (per-job history) + indexes; `jobs.edited_date` |
 
 ```bash
 make migrate                                        # apply all

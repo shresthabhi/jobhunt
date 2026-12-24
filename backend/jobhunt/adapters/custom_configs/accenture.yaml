@@ -36,6 +36,7 @@ fields:
   # The site's "Posted 7 days ago" / "more than 1 month ago" label is the age of updateDate
   # (matched within a day on 1,000 jobs, 2026-12-24), so this is the date the site shows.
   posted_date: updateDate
+  source_updated_date: updateDate  # it moves when a job is edited: storage keeps the first date
   description_html: [jobDescription, qualificationClean]
 date_formats: {posted_date: iso}
 templates:

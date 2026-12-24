@@ -2,8 +2,8 @@ import { useMemo } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import DOMPurify from 'dompurify'
-import { api, type JobDetail as JobDetailT } from '../lib/api'
-import { ErrorBox, Field, Loading, RemoteBadge, fmtDate, fmtDateTime } from '../components/ui'
+import { api, type JobDetail as JobDetailT, type JobEvent } from '../lib/api'
+import { ErrorBox, Field, Loading, RemoteBadge, UpdatedBadge, fmtDate, fmtDateTime } from '../components/ui'
 
 DOMPurify.addHook('afterSanitizeAttributes', (node) => {
   if (node.tagName === 'A') {
@@ -24,6 +24,47 @@ function sanitize(html: string): string {
 
 function fmtSize(n: number) {
   return n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1048576).toFixed(1)} MB`
+}
+
+const EVENT_LABEL: Record<JobEvent['kind'], string> = {
+  opened: 'First seen',
+  edited: 'Updated by the employer',
+  closed: 'Closed',
+  reopened: 'Reopened',
+}
+const CHANGE_LABEL: Record<string, string> = {
+  role_title: 'title',
+  location_raw: 'location',
+  experience_raw: 'experience',
+  salary_raw: 'salary',
+  description_text: 'description',
+  posted_date: 'posting date',
+  source_updated_date: 'date on the site',
+}
+
+function History({ jobId }: { jobId: number }) {
+  const { data: events } = useQuery({
+    queryKey: ['job-history', jobId],
+    queryFn: () => api<JobEvent[]>(`/jobs/${jobId}/history`),
+  })
+  if (!events?.length) return null
+  return (
+    <section className="rounded border bg-white p-4 text-xs text-gray-600">
+      <h2 className="font-semibold uppercase tracking-wide text-gray-500">History</h2>
+      <ol className="mt-2 space-y-1.5">
+        {events.map((e, i) => (
+          <li key={i}>
+            <span className="font-medium text-gray-800">{EVENT_LABEL[e.kind]}</span> · {fmtDateTime(e.created_at)}
+            {e.changes && (
+              <div className="text-gray-500">
+                Changed: {Object.keys(e.changes).map((k) => CHANGE_LABEL[k] ?? k.replaceAll('_', ' ')).join(', ')}
+              </div>
+            )}
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
 }
 
 export default function JobDetail() {
@@ -61,7 +102,8 @@ export default function JobDetail() {
               {job.company_name}
             </Link>
             {job.location_raw && <> · {job.location_raw}</>}
-            {!job.is_active && <span className="ml-2 rounded bg-rose-100 px-1.5 text-xs text-rose-800">closed</span>}
+            {!job.is_active && <span className="ml-2 rounded bg-rose-100 px-1.5 text-xs text-rose-800">closed</span>}{' '}
+            <UpdatedBadge job={job} />
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             {job.apply_url && (
@@ -161,6 +203,7 @@ export default function JobDetail() {
               </a>
             )}
           </section>
+          <History jobId={job.id} />
         </aside>
       </div>
     </div>

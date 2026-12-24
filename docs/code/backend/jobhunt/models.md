@@ -113,6 +113,9 @@ One row per company attempted in a scrape run: the history behind `/analytics/sc
 ### `RunError` → `run_errors`
 Error messages for a run: one per failed company, plus run-level reasons (stopped, crashed, aborted). Columns: `run_id`, `company_name` (NULL for run-level), `url`, `error`, `created_at`.
 
+### `JobEvent` → `job_events`
+The history of one job: `kind` is `opened`, `edited`, `closed` or `reopened`, with the run and the changed fields. Written by [storage.py](storage.md), served by `GET /jobs/{id}/history`.
+
 ### `NewJobEvent` → `new_job_events`
 One row per job first seen in a run, so "what's new in run N" is a simple query (used for `new_jobs/run_{id}.csv`). Columns: `run_id`, `job_pk` (the `jobs.id`), `created_at`.
 

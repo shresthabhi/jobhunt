@@ -331,6 +331,11 @@ class CustomJsonAdapter:
                 except json.JSONDecodeError as e:
                     raise AdapterError(f"non-JSON response from {r.url}") from e
             batch = get_path(data, cfg["items_path"]) if cfg["items_path"] != "$" else data
+            if cfg.get("items_as_text") and isinstance(batch, str):  # Workline: list sent as text
+                try:
+                    batch = json.loads(batch)
+                except json.JSONDecodeError as e:
+                    raise AdapterError(f"items_path {cfg['items_path']!r} is not JSON text") from e
             if isinstance(batch, dict) and cfg.get("items_are_dict_values"):
                 key = cfg.get("group_items_key")  # e.g. {"Sales": {"jobs": [...]}}
                 groups = [

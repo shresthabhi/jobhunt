@@ -1,0 +1,18 @@
+type: json
+evidence: The careers page is a public greytHR Recruit board. Its locations are internal ids, so location
+  stays empty. India coverage discovery, checked 2026-12-24.
+request:
+  method: POST
+  url: https://bal-raksha.greythr.com/hire/api/career/published_jobs/
+  json: {}
+items_path: data
+fields:
+  job_id: req_id
+  role_title: title
+  employment_type: job_type
+  posted_date: published_on_career_page
+  description_html: description
+  apply_url: apply_url
+  source_url: apply_url
+default_country: India
+default_country_reason: Bal Raksha Bharat (Save the Children India) works only in India.

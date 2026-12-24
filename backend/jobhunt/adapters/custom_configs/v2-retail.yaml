@@ -1,0 +1,7 @@
+type: browser
+evidence: 'Job links on the public careers page open one page per vacancy. India coverage discovery,
+  checked 2026-12-24. Only the first page is read: the Load more button did not add jobs in our browser,
+  so missing jobs are never closed.'
+list_url: https://v2retail.com/jobs/
+job_link_regex: ^https://v2retail\.com/jobs/[^/?#]+
+partial: true

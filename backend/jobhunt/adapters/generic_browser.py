@@ -491,7 +491,7 @@ class GenericBrowserAdapter:
 
         title = clean(p.get("title")) or pick("title")
         desc_html = p.get("description") or pick("description", html=True)
-        loc = parse_location(posting_location(p) if p else pick("location"))
+        loc = parse_location(posting_location(p) or pick("location"))
         posted_raw = p.get("datePosted") or pick("posted_date")
         posted = parse_date(posted_raw) if p.get("datePosted") else parse_human_date(posted_raw)
         ident = p.get("identifier")

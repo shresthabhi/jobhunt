@@ -1,0 +1,10 @@
+type: browser
+evidence: Radancy (TalentBrew) careers site; the list is its own India page (GeoNames country 1269750).
+  India coverage discovery, checked 2026-12-24.
+list_url: https://www.careers.ford.com/en/search-jobs/India/48560/2/1269750/22/79/50/2
+job_link_regex: ^https://www\.careers\.ford\.com/en/job/[^/]+/[^/]+/\d+/\d+$
+render_list: false
+paging:
+  url: https://www.careers.ford.com/en/search-jobs/India/48560/2/1269750/22/79/50/2?p={page}
+  start: 2
+  next_selector: a.next:not(.disabled)

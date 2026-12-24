@@ -1,0 +1,11 @@
+type: cards
+evidence: Openings are cards on the careers page; only its first page is read. India coverage, found
+  by hand 2026-12-24.
+list_url: https://cavinkare.com/careers/opportunities
+render_list: true
+card: .job-card
+fields:
+  role_title: h5
+  department: .job-tag-bu
+  location: .job-location
+partial: true

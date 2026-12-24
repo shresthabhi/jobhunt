@@ -1,0 +1,27 @@
+type: json
+evidence: joinus.decathlon.in loads its vacancies from this public DigitalRecruiters feed (350 vacancies).
+  India coverage discovery, checked 2026-12-24.
+request:
+  method: POST
+  url: https://api.digitalrecruiters.com/public/v1/careers-site/job-ads?domainName=joinus.decathlon.in&limit=100&page={page}&locale=en_GB
+  json:
+    filters: {}
+    coordinates:
+      lat: 0
+      lng: 0
+items_path: items
+fields:
+  job_id: job_ad_id
+  role_title: title
+  department: job
+  location: location
+  employment_type: contract
+pagination:
+  kind: page
+  start: 1
+  size: 100
+  total_path: count
+default_country: India
+default_country_reason: joinus.decathlon.in lists only Decathlon India vacancies.
+templates:
+  source_url: https://joinus.decathlon.in/en_GB/annonce/{url}

@@ -1,0 +1,5 @@
+type: browser
+evidence: centralsquarefoundation.org/careers links its vacancies on careers-page.com. India coverage
+  discovery, checked 2026-12-24.
+list_url: https://www.careers-page.com/central-square-foundation
+job_link_regex: ^https://www\.careers-page\.com/central-square-foundation/job/[A-Z0-9]+$

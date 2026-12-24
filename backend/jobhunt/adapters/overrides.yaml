@@ -586,3 +586,527 @@ State Street:
   api_endpoint: null
   careers_url: https://careers.statestreet.com/global/en/search-results
   evidence: The employer's Phenom site listed 221 India jobs on 2026-12-24.
+
+# India coverage research, 2026-12-24 (companies_india_2026-12-24.csv)
+Awfis:
+  platform: Keka
+  board_token: awfis
+  careers_url: https://awfis.keka.com/careers
+  evidence: The board answered on 2026-12-24 with 4 India jobs.
+Berger Paints:
+  platform: Oracle HCM
+  board_token: iabiiz.fa.ocs.oraclecloud.com|CX_1
+  careers_url: https://www.bergerpaints.com/career
+  evidence: The board answered on 2026-12-24 with 154 India jobs.
+Blue Yonder India:
+  platform: Phenom
+  careers_url: https://careers.blueyonder.com/us/en/search-results
+  evidence: The board answered on 2026-12-24 with 77 India jobs.
+Boston Consulting Group:
+  platform: Phenom
+  careers_url: https://careers.bcg.com/global/en/search-results
+  evidence: The board answered on 2026-12-24 with 119 India jobs.
+Bureau Veritas India:
+  platform: Phenom
+  careers_url: https://jobs.bureauveritas.com/in/en/search-results
+  evidence: The board answered on 2026-12-24.
+Dalmia Bharat:
+  platform: Oracle HCM
+  board_token: fa-ekwr-saasfaprod1.fa.ocs.oraclecloud.com|CX_1001
+  careers_url: https://www.dalmiacement.com/careers
+  evidence: The board answered on 2026-12-24 with 185 India jobs.
+DHL:
+  platform: Phenom
+  careers_url: https://careers.dhl.com/global/en/search-results
+  evidence: The board answered on 2026-12-24.
+DP World India:
+  platform: Oracle HCM
+  board_token: ehpv.fa.em2.oraclecloud.com|CX_1
+  careers_url: https://www.dpworld.com/en/careers
+  evidence: The board answered on 2026-12-24 with 165 India jobs.
+DTCC India:
+  platform: Oracle HCM
+  board_token: ebxr.fa.us2.oraclecloud.com|CX_1
+  careers_url: https://www.dtcc.com/about/careers
+  evidence: The board answered on 2026-12-24 with 56 India jobs.
+Ecolab:
+  platform: Phenom
+  careers_url: https://jobs.ecolab.com/global/en/search-results
+  evidence: The board answered on 2026-12-24 with 225 India jobs.
+Eicher Motors (Royal Enfield):
+  platform: Phenom
+  careers_url: https://careers.royalenfield.com/us/en/search-results
+  evidence: The board answered on 2026-12-24 with 81 India jobs.
+Evernorth India:
+  platform: Phenom
+  careers_url: https://jobs.thecignagroup.com/us/en/search-results
+  evidence: The board answered on 2026-12-24 with 91 India jobs.
+Expleo India:
+  platform: Oracle HCM
+  board_token: iacfgs.fa.ocs.oraclecloud.com|Expleo
+  careers_url: https://careers.expleo.com/en/
+  evidence: The board answered on 2026-12-24 with 73 India jobs.
+Fortis Healthcare:
+  platform: Oracle HCM
+  board_token: fa-ermg-saasfaprod1.fa.ocs.oraclecloud.com|CX_1
+  careers_url: https://www.fortishealthcare.com/careers-at-fortis
+  evidence: The board answered on 2026-12-24 with 1398 India jobs.
+Franklin Templeton India:
+  platform: Phenom
+  careers_url: https://careers.franklintempleton.com/us/en/search-results
+  evidence: The board answered on 2026-12-24 with 98 India jobs.
+Gameberry Labs:
+  platform: Keka
+  board_token: gameberry
+  careers_url: https://gameberry.keka.com/careers
+  evidence: The board answered on 2026-12-24 with 7 India jobs.
+GE Aerospace:
+  platform: Phenom
+  careers_url: https://careers.geaerospace.com/global/en/search-results
+  evidence: The board answered on 2026-12-24 with 9 India jobs.
+Godfrey Phillips India:
+  platform: Oracle HCM
+  board_token: gpi-iacriz.fa.ocs.oraclecloud.com|CX_1
+  careers_url: https://gpi-iacriz.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1
+  evidence: The board answered on 2026-12-24 with 1 India jobs.
+Godrej Industries Group (Consumer Products, Properties, Agrovet):
+  platform: Phenom
+  careers_url: https://careers.godrejindustries.com/in/en/search-results
+  evidence: The board answered on 2026-12-24 with 775 India jobs.
+Havells India:
+  platform: Oracle HCM
+  board_token: iabgcp.fa.ocs.oraclecloud.com|CX_1
+  careers_url: https://havells.com/corporate/careers/careers-overview
+  evidence: The board answered on 2026-12-24 with 704 India jobs.
+HelpAge India:
+  platform: Zoho Recruit
+  board_token: helpageindia.zohorecruit.com
+  careers_url: https://www.helpageindia.org/careers
+  evidence: The board answered on 2026-12-24 with 31 India jobs.
+IDFC FIRST Bank:
+  platform: Phenom
+  careers_url: https://careers.idfcfirst.bank.in/in/en/search-results
+  evidence: The board answered on 2026-12-24.
+Intertek India:
+  platform: Oracle HCM
+  board_token: hcog.fa.em2.oraclecloud.com|CX_2001
+  careers_url: https://www.intertek.com/careers/
+  evidence: The board answered on 2026-12-24 with 31 India jobs.
+Kalpataru:
+  platform: Phenom
+  careers_url: https://careers.kalpataru.com/in/en/search-results
+  evidence: The board answered on 2026-12-24 with 91 India jobs.
+Kotak Mahindra Bank:
+  platform: Oracle HCM
+  board_token: hcbt.fa.em2.oraclecloud.com|CX
+  careers_url: https://www.kotak.bank.in/en/about-us/careers.html
+  evidence: The board answered on 2026-12-24 with 14367 India jobs.
+Kuehne+Nagel India:
+  platform: Phenom
+  careers_url: https://jobs.kuehne-nagel.com/global/en/search-results
+  evidence: The board answered on 2026-12-24 with 55 India jobs.
+Marriott International:
+  platform: Oracle HCM
+  board_token: ejwl.fa.us2.oraclecloud.com|CX
+  careers_url: https://careers.marriott.com/
+  evidence: The board answered on 2026-12-24 with 1495 India jobs.
+Marsh McLennan:
+  platform: Phenom
+  careers_url: https://careers.marsh.com/global/en/search-results
+  evidence: The board answered on 2026-12-24 with 90 India jobs.
+Maruti Suzuki:
+  platform: Phenom
+  careers_url: https://careers.marutisuzuki.com/in/en/search-results
+  evidence: The board answered on 2026-12-24.
+McCain India:
+  platform: Phenom
+  careers_url: https://careers.mccain.com/us/en/search-results
+  evidence: The board answered on 2026-12-24 with 30 India jobs.
+Nayara Energy:
+  platform: Oracle HCM
+  board_token: fa-escq-saasfaprod1.fa.ocs.oraclecloud.com|CX_1001
+  careers_url: https://fa-escq-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001
+  evidence: The board answered on 2026-12-24 with 18 India jobs.
+NMIMS:
+  platform: Oracle HCM
+  board_token: fa-elxu-saasfaprod1.fa.ocs.oraclecloud.com|CX_1001
+  careers_url: https://fa-elxu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001
+  evidence: The board answered on 2026-12-24 with 235 India jobs.
+onsemi India:
+  platform: Oracle HCM
+  board_token: hctz.fa.us2.oraclecloud.com|CX_1001
+  careers_url: https://www.onsemi.com/careers
+  evidence: The board answered on 2026-12-24 with 63 India jobs.
+OpenText India:
+  platform: Phenom
+  careers_url: https://careers.opentext.com/us/en/search-results
+  evidence: The board answered on 2026-12-24 with 23 India jobs.
+Oxfam India:
+  platform: Zoho Recruit
+  board_token: oxfamindia.zohorecruit.com
+  careers_url: https://www.oxfamindia.org/careers
+  evidence: The board answered on 2026-12-24 with 1 India jobs.
+Pentair:
+  platform: Phenom
+  careers_url: https://careers.pentair.com/us/en/search-results
+  evidence: The board answered on 2026-12-24 with 15 India jobs.
+Phoenix Mills:
+  platform: Oracle HCM
+  board_token: egeg.fa.em3.oraclecloud.com|CX_1
+  careers_url: https://careers.thephoenixmills.com/
+  evidence: The board answered on 2026-12-24 with 34 India jobs.
+Photon:
+  platform: Oracle HCM
+  board_token: fa-ertb-saasfaprod1.fa.ocs.oraclecloud.com|CX_2
+  careers_url: https://www.photon.com/careers
+  evidence: The board answered on 2026-12-24 with 667 India jobs.
+Smile Foundation:
+  platform: Keka
+  board_token: smilefoundation
+  careers_url: https://www.smilefoundationindia.org/career/
+  evidence: The board answered on 2026-12-24 with 23 India jobs.
+Startek India:
+  platform: Oracle HCM
+  board_token: fa-evuf-saasfaprod1.fa.ocs.oraclecloud.com|CX_1
+  careers_url: https://www.startek.com/careers/
+  evidence: The board answered on 2026-12-24 with 1495 India jobs.
+Sumo Logic India:
+  platform: Greenhouse
+  board_token: sumologic
+  careers_url: https://www.sumologic.com/company/careers
+  evidence: The board answered on 2026-12-24 with 11 India jobs.
+Tata Steel:
+  platform: RippleHire
+  board_token: tatasteel.ripplehire.com|kYAz91uy1lFDi6FeSiRZ
+  careers_url: https://www.tatasteel.com/careers/
+  evidence: The board answered on 2026-12-24 with 65 India jobs.
+Titan Company:
+  platform: Phenom
+  careers_url: https://careers.titan.in/in/en/search-results
+  evidence: The board answered on 2026-12-24 with 305 India jobs.
+Trane Technologies:
+  platform: Phenom
+  careers_url: https://careers.tranetechnologies.com/global/en/search-results
+  evidence: The board answered on 2026-12-24 with 101 India jobs.
+UL Solutions:
+  platform: Oracle HCM
+  board_token: fa-eups-saasfaprod1.fa.ocs.oraclecloud.com|ULSolutionsCareers
+  careers_url: https://www.ul.com/careers
+  evidence: The board answered on 2026-12-24 with 21 India jobs.
+Verint India:
+  platform: Ashby
+  board_token: verint
+  careers_url: https://www.verint.com/careers/
+  evidence: The board answered on 2026-12-24.
+Western Digital:
+  platform: SmartRecruiters
+  board_token: WesternDigital
+  careers_url: https://www.westerndigital.com/careers
+  evidence: The board answered on 2026-12-24 with 7 India jobs.
+WeWork India:
+  platform: Kula
+  board_token: weworkindia
+  careers_url: https://wework.co.in/careers/
+  evidence: The board answered on 2026-12-24 with 45 India jobs.
+WSP:
+  platform: Oracle HCM
+  board_token: emit.fa.ca3.oraclecloud.com|CX_2001
+  careers_url: https://www.wsp.com/en-us/careers
+  evidence: The board answered on 2026-12-24 with 485 India jobs.
+WWF India:
+  platform: Zoho Recruit
+  board_token: wwfindia.zohorecruit.com
+  careers_url: https://www.wwfindia.org/engage_with_us/get_involved/jobs/
+  evidence: The board answered on 2026-12-24 with 10 India jobs.
+Zynga India:
+  platform: Greenhouse
+  board_token: zyngacareers
+  careers_url: https://www.zynga.com/jobs/careers/
+  evidence: The board answered on 2026-12-24 with 4 India jobs.
+
+# India coverage discovery, 2026-12-24
+Heritage Foods:
+  platform: Zoho Recruit
+  board_token: careers.heritagefoods.in
+  careers_url: https://careers.heritagefoods.in/jobs/Careers
+  evidence: The Zoho Recruit adapter read 4 jobs on 2026-12-24, 4 of them clearly in India.
+Give:
+  platform: Zoho Recruit
+  board_token: recruit.give.do
+  careers_url: https://give.do/careers
+  evidence: The Zoho Recruit adapter read 3 jobs on 2026-12-24, 1 of them clearly in India.
+Kshema General Insurance:
+  platform: Zoho Recruit
+  board_token: career.kshema.co
+  careers_url: https://kshema.co/en/careers
+  evidence: The Zoho Recruit adapter read 32 jobs on 2026-12-24, 32 of them clearly in India.
+Social Beat:
+  platform: Zoho Recruit
+  board_token: career.socialbeat.in
+  careers_url: https://www.socialbeat.in/careers/
+  evidence: The Zoho Recruit adapter read 6 jobs on 2026-12-24, 6 of them clearly in India.
+Anarock:
+  platform: Keka
+  board_token: anarock
+  careers_url: https://www.anarock.com/careers
+  evidence: The Keka adapter read 12 jobs on 2026-12-24, 12 of them clearly in India.
+Commvault India:
+  platform: Greenhouse
+  board_token: commvault
+  careers_url: https://www.commvault.com/careers/jobs
+  evidence: The Greenhouse adapter read 52 jobs on 2026-12-24, 9 of them clearly in India.
+HubSpot:
+  platform: Greenhouse
+  board_token: hubspotjobs
+  careers_url: https://www.hubspot.com/careers/jobs
+  evidence: The Greenhouse adapter read 33 jobs on 2026-12-24, 0 of them clearly in India.
+Dropbox:
+  platform: Greenhouse
+  board_token: dropbox
+  careers_url: https://www.dropbox.jobs/en/
+  evidence: The Greenhouse adapter read 82 jobs on 2026-12-24, 0 of them clearly in India.
+Atos India:
+  platform: SAP SuccessFactors
+  board_token: null
+  careers_url: https://jobs.atos.net/
+  evidence: The SAP SuccessFactors adapter read 17 jobs on 2026-12-24, 16 of them clearly in India.
+CommScope India:
+  platform: SAP SuccessFactors
+  board_token: null
+  careers_url: https://jobs.commscope.com/
+  evidence: The SAP SuccessFactors adapter read 31 jobs on 2026-12-24, 29 of them clearly in India.
+Lupin:
+  platform: SAP SuccessFactors
+  board_token: null
+  careers_url: https://careers.lupin.com/
+  evidence: The SAP SuccessFactors adapter read 32 jobs on 2026-12-24, 32 of them clearly in India.
+Swiss Re India:
+  platform: SAP SuccessFactors
+  board_token: null
+  careers_url: https://careers.swissre.com/
+  evidence: The SAP SuccessFactors adapter read 31 jobs on 2026-12-24, 31 of them clearly in India.
+Tata Consumer Products:
+  platform: SAP SuccessFactors
+  board_token: null
+  careers_url: https://careers.tataconsumer.com/
+  evidence: The SAP SuccessFactors adapter read 46 jobs on 2026-12-24, 46 of them clearly in India.
+UPL:
+  platform: SAP SuccessFactors
+  board_token: null
+  careers_url: https://careers.upl-ltd.com/
+  evidence: The SAP SuccessFactors adapter read 8 jobs on 2026-12-24, 7 of them clearly in India.
+
+# India coverage discovery, 2026-12-24
+Avenue Supermarts (DMart):
+  platform: SAP SuccessFactors
+  board_token: null
+  careers_url: https://careers.dmartindia.com/
+  evidence: The SAP SuccessFactors adapter read 372 jobs on 2026-12-24, 372 of them clearly in India.
+Biocon:
+  platform: SAP SuccessFactors
+  board_token: null
+  careers_url: https://careers.biocon.com/
+  evidence: The SAP SuccessFactors adapter read 314 jobs on 2026-12-24, 0 of them clearly in India.
+
+# India coverage, found by hand 2026-12-24
+adidas:
+  platform: SAP SuccessFactors
+  board_token: null
+  careers_url: https://jobs.adidas-group.com/
+  evidence: Found by hand; the SAP SuccessFactors adapter read 28 jobs on 2026-12-24, 26 of them clearly
+    in India.
+Lear:
+  platform: SAP SuccessFactors
+  board_token: null
+  careers_url: https://jobs.lear.com/
+  evidence: Found by hand; the SAP SuccessFactors adapter read 87 jobs on 2026-12-24, 15 of them clearly
+    in India.
+ICICI Securities:
+  platform: SAP SuccessFactors
+  board_token: null
+  careers_url: https://careers.icicisecurities.com/
+  evidence: Found by hand; the SAP SuccessFactors adapter read 28 jobs on 2026-12-24, 28 of them clearly
+    in India.
+ISS Facility Services India:
+  platform: SAP SuccessFactors
+  board_token: null
+  careers_url: https://jobs.issworld.com/
+  evidence: Found by hand; the SAP SuccessFactors adapter read 2 jobs on 2026-12-24, 2 of them clearly
+    in India.
+Luminous Power Technologies:
+  platform: SAP SuccessFactors
+  board_token: null
+  careers_url: https://careers.luminousindia.com/
+  evidence: Found by hand; the SAP SuccessFactors adapter read 27 jobs on 2026-12-24, 27 of them clearly
+    in India.
+NetApp India:
+  platform: SAP SuccessFactors
+  board_token: null
+  careers_url: https://jobs.netapp.com/
+  evidence: Found by hand; the SAP SuccessFactors adapter read 93 jobs on 2026-12-24, 51 of them clearly
+    in India.
+Reckitt India:
+  platform: SAP SuccessFactors
+  board_token: null
+  careers_url: https://careers.reckitt.com/
+  evidence: Found by hand; the SAP SuccessFactors adapter read 89 jobs on 2026-12-24, 87 of them clearly
+    in India.
+SKF India:
+  platform: SAP SuccessFactors
+  board_token: null
+  careers_url: https://career.skf.com/
+  evidence: Found by hand; the SAP SuccessFactors adapter read 48 jobs on 2026-12-24, 48 of them clearly
+    in India.
+Trent (Westside, Zudio):
+  platform: SAP SuccessFactors
+  board_token: null
+  careers_url: https://careers.trentlimited.com/
+  evidence: Found by hand; the SAP SuccessFactors adapter read 104 jobs on 2026-12-24, 104 of them clearly
+    in India.
+Tata AutoComp Systems:
+  platform: SAP SuccessFactors
+  board_token: null
+  careers_url: https://careers.tataautocomp.com/
+  evidence: Found by hand; the SAP SuccessFactors adapter read 20 jobs on 2026-12-24, 20 of them clearly
+    in India.
+ITC Limited:
+  platform: Zoho Recruit
+  board_token: recruitment.itcportal.com
+  careers_url: https://recruitment.itcportal.com/jobs/Careers
+  evidence: Found by hand; the Zoho Recruit adapter read 48 jobs on 2026-12-24, 47 of them clearly in
+    India.
+Schbang:
+  platform: Zoho Recruit
+  board_token: careers.schbang.com
+  careers_url: https://careers.schbang.com/jobs/Careers
+  evidence: Found by hand; the Zoho Recruit adapter read 1 jobs on 2026-12-24, 1 of them clearly in
+    India.
+CRISIL:
+  platform: Zwayam
+  board_token: career.crisil.com/crisil
+  careers_url: https://career.crisil.com/crisil/
+  evidence: Found by hand; the Zwayam adapter read 583 jobs on 2026-12-24, 537 of them clearly in India.
+Chandigarh University:
+  platform: Zwayam
+  board_token: careers.cuchd.in/cuchd
+  careers_url: https://careers.cuchd.in/cuchd/
+  evidence: Found by hand; the Zwayam adapter read 16 jobs on 2026-12-24, 16 of them clearly in India.
+Trianz:
+  platform: Zwayam
+  board_token: recruit.trianz.com/trianz
+  careers_url: https://recruit.trianz.com/trianz/
+  evidence: Found by hand; the Zwayam adapter read 13 jobs on 2026-12-24, 12 of them clearly in India.
+ANZ India:
+  platform: SAP SuccessFactors
+  board_token: null
+  careers_url: https://careers.anz.com/
+  evidence: Found by hand; the SAP SuccessFactors adapter read 15 jobs on 2026-12-24, 12 of them clearly
+    in India.
+Jubilant Pharmova:
+  platform: SAP SuccessFactors
+  board_token: null
+  careers_url: https://jubilantcareer.jubl.com/
+  evidence: Found by hand; the SAP SuccessFactors adapter read 205 jobs on 2026-12-24, 0 of them clearly
+    in India.
+Dr. Oetker India:
+  platform: SAP SuccessFactors
+  board_token: null
+  careers_url: https://jobs.oetker.com/
+  evidence: Found by hand; the SAP SuccessFactors adapter read 23 jobs on 2026-12-24, 0 of them clearly
+    in India.
+RHI Magnesita India:
+  platform: SAP SuccessFactors
+  board_token: null
+  careers_url: https://careers.rhimagnesita.com/
+  evidence: Found by hand; the SAP SuccessFactors adapter read 84 jobs on 2026-12-24, 0 of them clearly
+    in India.
+Raheja (K Raheja Corp):
+  platform: SAP SuccessFactors
+  board_token: null
+  careers_url: https://kraheja.jobs.hr.cloud.sap/
+  evidence: Found by hand; the SAP SuccessFactors adapter read 50 jobs on 2026-12-24, 50 of them clearly
+    in India.
+AstraZeneca India:
+  platform: Eightfold
+  board_token: astrazeneca.eightfold.ai|astrazeneca.com
+  careers_url: https://astrazeneca.eightfold.ai/careers
+  evidence: Found by hand; the Eightfold adapter read 21 jobs on 2026-12-24, 21 of them clearly in India.
+Corteva India:
+  platform: Eightfold
+  board_token: apply.corteva.com|corteva.com
+  careers_url: https://apply.corteva.com/careers
+  evidence: Found by hand; the Eightfold adapter read 3 jobs on 2026-12-24, 3 of them clearly in India.
+Ogilvy India:
+  platform: Greenhouse
+  board_token: ogilvy
+  careers_url: https://www.ogilvy.com/careers
+  evidence: Found by hand; the Greenhouse adapter read 121 jobs on 2026-12-24, 0 of them clearly in
+    India.
+GeBBS Healthcare:
+  platform: Zwayam
+  board_token: careers.gebbs.com/gebbs
+  careers_url: https://careers.gebbs.com/gebbs/
+  evidence: Found by hand; the Zwayam adapter read 45 jobs on 2026-12-24, 43 of them clearly in India.
+Alstom:
+  platform: SAP SuccessFactors
+  board_token: null
+  careers_url: https://jobsearch.alstom.com/
+  evidence: Found by hand; the SAP SuccessFactors adapter read 202 jobs on 2026-12-24, 173 of them clearly
+    in India.
+Dr. Reddy's Laboratories:
+  platform: SmartRecruiters
+  board_token: DrReddysLaboratoriesLimited
+  careers_url: https://careers.smartrecruiters.com/DrReddysLaboratoriesLimited
+  evidence: Found by hand; the SmartRecruiters adapter read 144 jobs on 2026-12-24, 99 of them clearly
+    in India.
+Rockstar Games India:
+  platform: Greenhouse
+  board_token: rockstargames
+  careers_url: https://www.rockstargames.com/careers/openings
+  evidence: Found by hand; the Greenhouse adapter read 18 jobs on 2026-12-24, 2 of them clearly in India.
+Akasa Air:
+  platform: Zoho Recruit
+  board_token: akasaair.zohorecruit.in
+  careers_url: https://akasaair.zohorecruit.in/jobs/Careers
+  evidence: Found by hand; the Zoho Recruit adapter read 20 jobs on 2026-12-24, 20 of them clearly in
+    India.
+Tata AIA Life Insurance:
+  platform: RippleHire
+  board_token: tataaia.ripplehire.com|sHL2jO0rtOvpftwOGDCp
+  careers_url: https://tataaia.ripplehire.com/candidate/?token=sHL2jO0rtOvpftwOGDCp#list
+  evidence: Found by hand; the RippleHire adapter read 799 jobs on 2026-12-24.
+Mahindra & Mahindra:
+  platform: SAP SuccessFactors
+  board_token: null
+  careers_url: https://jobs.mahindracareers.com/
+  evidence: Found by hand; the SAP SuccessFactors adapter read 580 jobs on 2026-12-24.
+ZF Group:
+  platform: SAP SuccessFactors
+  board_token: null
+  careers_url: https://jobs.zf.com/
+  evidence: Found by hand; the SAP SuccessFactors adapter read 87 jobs on 2026-12-24.
+Schaeffler India:
+  platform: SAP SuccessFactors
+  board_token: null
+  careers_url: https://jobs.schaeffler.com/
+  evidence: Found by hand; the SAP SuccessFactors adapter read 458 jobs on 2026-12-24.
+Indian Hotels Company (Taj):
+  platform: SAP SuccessFactors
+  board_token: null
+  careers_url: https://careers.ihcltata.com/
+  evidence: Found by hand; the SAP SuccessFactors adapter read 773 jobs on 2026-12-24.
+Sutherland:
+  platform: SmartRecruiters
+  board_token: Sutherland
+  careers_url: https://careers.smartrecruiters.com/Sutherland
+  evidence: Found by hand; the SmartRecruiters adapter read 480 jobs on 2026-12-24.
+Aster DM Healthcare:
+  platform: Oracle HCM
+  board_token: hcdt.fa.us2.oraclecloud.com|CX
+  careers_url: https://hcdt.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX
+  evidence: Found by hand; the Oracle HCM adapter read 2430 jobs on 2026-12-24.
+Turner & Townsend India:
+  platform: SmartRecruiters
+  board_token: TurnerTownsend
+  careers_url: https://careers.smartrecruiters.com/TurnerTownsend
+  evidence: Found by hand; the SmartRecruiters adapter read 3613 jobs on 2026-12-24.

@@ -1,0 +1,23 @@
+type: json
+evidence: The careers page loads this public feed. Titles are grades (Officer), as on the site. India
+  coverage discovery, checked 2026-12-24.
+request:
+  method: POST
+  url: https://www.ultratechcement.com/content/cq:graphql/global/endpoint.json
+  json:
+    query: '{ careerdatamodelList { items { _path req_identifier jobtitle designation min_years_of_exp
+      max_years_of_exp business_unit_name function location work_location_name } } }'
+    variables: {}
+items_path: data.careerdatamodelList.items
+fields:
+  job_id: req_identifier
+  role_title: designation
+  department: function
+  team: business_unit_name
+  location: work_location_name
+  experience_min: min_years_of_exp
+  experience_max: max_years_of_exp
+default_country: India
+default_country_reason: Every location in the feed starts with India.
+templates:
+  source_url: https://www.ultratechcement.com/corporate/careers#{req_identifier}

@@ -1,0 +1,11 @@
+type: browser
+evidence: The openings page links one page per vacancy; Godrej Interio is part of the same list. India
+  coverage, found by hand 2026-12-24.
+list_url: https://www.godrejenterprises.com/about-us/careers/openings
+job_link_regex: ^https://careeropportunities\.godrejenterprises\.com/CareerWEB/vacancy-details\?SRNO=\d+
+render_detail: true
+selectors:
+  title: .jobsummarydetails li:nth-child(4) .valuetext
+  location: .jobsummarydetails li:nth-child(5) .valuetext
+  department: .jobsummarydetails li:nth-child(3) .valuetext
+  description: .description

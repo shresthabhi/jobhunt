@@ -10,13 +10,14 @@ worked out every minute from the `companies` table and each company's run histor
 
 ## Step 0: the input CSV
 
-Company lists live in `data/input/`. Today there are three files:
+Company lists live in `data/input/`. Today there are four files:
 
 | File | Rows | What it is |
 |---|---|---|
 | `companies.csv` | 500 | The original list. `make seed` reads this one by default (`JOBHUNT_INPUT_CSV`) |
 | `companies_extra.csv` | 44 | Companies added on request on 2026-11-29 (only name, sector, focus, website filled) |
 | `companies_regions_2026-11-30.csv` | 194 | Companies added by region research (Bengaluru, Hyderabad, …), with an extra `regions` column |
+| `companies_india_2026-12-24.csv` | 894 | Employers in India across all fields, from NSE's listed-company files, the RBI and IRDAI lists, plus well-known private and multinational employers. Extra columns `official_source`, `official_name`, `nse_symbol`, `nse_industry`, `india_jobs_seen` (not read by code; empty `official_source` = added as a known employer). `BOARD_VERIFIED` rows with India jobs are registered in `overrides.yaml` |
 
 Every file has the same header (the regions file adds `regions` at the end). Only
 `company_name` is required. The columns, and **whether any code reads them**:

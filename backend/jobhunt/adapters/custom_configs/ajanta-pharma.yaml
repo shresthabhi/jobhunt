@@ -1,0 +1,16 @@
+type: json
+evidence: The careers table on ajantapharma.com loads this public feed (55 vacancies). India coverage
+  discovery, checked 2026-12-24.
+request:
+  method: GET
+  url: https://www.ajantapharma.com/ajanta/Career/work_with_us/data
+items_path: data
+fields:
+  job_id: id
+  role_title: position
+  department: department
+  location: location
+  experience: experince
+  description_text: qualification
+templates:
+  source_url: https://www.ajantapharma.com/ajanta/Career/work_with_us#{id}

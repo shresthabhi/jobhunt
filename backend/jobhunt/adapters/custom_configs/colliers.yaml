@@ -1,0 +1,9 @@
+type: browser
+evidence: Attrax careers site; its keyword search for India, limited to links whose place ends in India.
+  India coverage discovery, checked 2026-12-24.
+list_url: https://careers.colliers.com/jobs?q=India&page=1
+job_link_regex: ^https://careers\.colliers\.com/job/[^/?#]+-in-[^/?#]*india-jid-\d+$
+render_list: false
+paging:
+  url: https://careers.colliers.com/jobs?q=India&page={page}
+  start: 2

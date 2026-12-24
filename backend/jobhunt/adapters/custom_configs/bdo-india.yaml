@@ -1,0 +1,22 @@
+type: json
+evidence: The careers page loads this public feed and its total. It publishes no location. India coverage
+  discovery, checked 2026-12-24.
+request:
+  method: GET
+  url: https://www.bdo.in/api/en-gb/Careers/1d40a086-5594-41a4-befe-e8da9c1f37be/Get?currentPage={page}&pageSize=100
+items_path: data
+fields:
+  job_id: reference
+  role_title: title
+  employment_type: employmentType
+  posted_date: publishDate
+  source_url: applyURL
+  apply_url: applyURL
+pagination:
+  kind: page
+  start: 1
+  size: 100
+  total_path: totalCount
+base_url: https://www.bdo.in
+default_country: India
+default_country_reason: bdo.in lists only BDO India vacancies.

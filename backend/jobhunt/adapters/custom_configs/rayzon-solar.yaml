@@ -1,0 +1,8 @@
+type: browser
+evidence: Job links on the public careers page open one page per vacancy. India coverage discovery,
+  checked 2026-12-24.
+list_url: https://rayzonsolar.com/career
+job_link_regex: ^https://rayzonsolar\.com/careers/[^/?#]+
+selectors:
+  title: .ab-left-content h4.section__title
+  description: .ab-left-content

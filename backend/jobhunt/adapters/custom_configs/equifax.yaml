@@ -1,0 +1,9 @@
+type: browser
+evidence: Job links on the public careers page open one page per vacancy. India coverage discovery,
+  checked 2026-12-24.
+list_url: https://careers.equifax.com/en/jobs/?country=India&pagesize=20&page=1
+job_link_regex: ^https://careers\.equifax\.com/en/jobs/j\d+/[^?#]+
+render_list: false
+paging:
+  url: https://careers.equifax.com/en/jobs/?country=India&pagesize=20&page={page}
+  start: 2

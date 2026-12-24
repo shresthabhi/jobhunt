@@ -29,7 +29,7 @@ from jobhunt.crawl import progress
 from jobhunt.crawl.polite import PoliteClient
 
 API = "https://public.zwayam.com/jobs/search"
-MAX_PAGES = 200
+MAX_PAGES = 1000  # only a loop guard; the API itself stops at job 10,000
 
 
 def _site(company: CompanyRef) -> tuple[str, str] | None:

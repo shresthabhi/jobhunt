@@ -1,0 +1,5 @@
+type: browser
+evidence: Job links on the public careers page open one page per vacancy. India coverage discovery,
+  checked 2026-12-24.
+list_url: https://indianexpress.com/careers/
+job_link_regex: ^https://indianexpress\.com/careers/[^/?#]+

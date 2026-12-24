@@ -1,0 +1,24 @@
+type: json
+evidence: The careers page loads this public feed; the title is often only a grade (MGR), as on the
+  site. India coverage discovery, checked 2026-12-24.
+request:
+  method: GET
+  url: https://legacy.bajajauto.com/handlers/careers/get-requisitions.ashx
+items_path: jobRequisitions
+fields:
+  job_id: jobReqId
+  role_title: jobTitle
+  department: custjobFamily
+  team: custjobRole
+  location:
+  - location
+  - State
+  state: State
+  country: country
+  employment_type: jobType
+  experience_min: custMinexperience
+  experience_max: custMaxExperience
+  posted_date: postStartDate
+  description_html: jobDescription
+templates:
+  source_url: https://www.bajajauto.com/careers#{jobReqId}

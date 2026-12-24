@@ -1,0 +1,16 @@
+type: json
+evidence: The current-openings page loads this public feed. India coverage, found by hand 2026-12-24.
+request:
+  method: GET
+  url: https://nephroplus.com/api/current-openings
+items_path: data
+fields:
+  job_id: id
+  role_title: title
+  department: department
+  location: location
+  employment_type: position_type
+  experience: experience
+  description_html: description
+  source_url: link
+base_url: https://nephroplus.com

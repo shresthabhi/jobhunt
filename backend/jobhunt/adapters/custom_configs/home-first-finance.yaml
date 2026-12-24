@@ -1,0 +1,11 @@
+type: cards
+evidence: Openings are cards on the careers page; more may load on scrolling. India coverage, found
+  by hand 2026-12-24.
+list_url: https://homefirstindia.com/careers/job-listing
+render_list: true
+card: ul.list-unstyled > li.col-sm-6
+fields:
+  role_title: h3
+  department: .main_primary
+  location: .row .col-6:nth-child(1)
+partial: true

@@ -1,0 +1,10 @@
+type: browser
+evidence: Job links on the public careers page open one page per vacancy. India coverage, found by hand
+  2026-12-24.
+list_url: https://www.kirloskaroilengines.com/careers/job-opportunities
+job_link_regex: ^https://www\.kirloskaroilengines\.com/careers/job-detail\?jobid=\w+
+render_detail: true
+selectors:
+  title: .job-detail-container .job-title
+  location: .job-detail-container .job-location
+  description: .job-detail-container

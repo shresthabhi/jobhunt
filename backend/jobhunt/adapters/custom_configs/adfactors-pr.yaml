@@ -1,0 +1,9 @@
+type: browser
+evidence: Job links on the public careers page open one page per vacancy. India coverage discovery,
+  checked 2026-12-24.
+list_url: https://www.adfactorspr.com/careers/job-openings
+job_link_regex: ^https://www\.adfactorspr\.com/careers/job-openings/[^/?#]+
+selectors:
+  title: h1
+  location: .jobDetail p
+  description: .jobDetail

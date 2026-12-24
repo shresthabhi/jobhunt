@@ -1,0 +1,11 @@
+type: browser
+evidence: The careers page links this public Cornerstone site. India coverage, found by hand 2026-12-24.
+list_url: https://apollotyres.csod.com/ux/ats/careersite/1/home?c=apollotyres
+job_link_regex: ^https://apollotyres\.csod\.com/ux/ats/careersite/1/home/requisition/\d+
+render_detail: true
+paging:
+  next_click: button.page-nav-caret.next
+  item_selector: a[href*="/requisition/"]
+selectors:
+  title: h1
+  description: .p-htmlviewer

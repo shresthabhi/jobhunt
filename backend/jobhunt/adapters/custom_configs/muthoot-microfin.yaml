@@ -1,0 +1,7 @@
+type: browser
+evidence: Job links on the public careers page open one page per vacancy. India coverage, found by hand
+  2026-12-24.
+list_url: https://muthootmicrofin.com/current-openings/
+job_link_regex: ^https://muthootmicrofin\.com/current_opening/[^/?#]+
+selectors:
+  title: '#Subheader h1.title'

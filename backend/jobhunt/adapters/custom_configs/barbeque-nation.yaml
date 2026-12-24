@@ -1,0 +1,7 @@
+type: browser
+evidence: Job links on the public careers page open one page per vacancy. India coverage discovery,
+  checked 2026-12-24.
+list_url: https://www.barbequenation.com/careers
+job_link_regex: ^https://www\.barbequenation\.com/careers/barbeque-nation-job/[^/?#]+
+selectors:
+  title: h1

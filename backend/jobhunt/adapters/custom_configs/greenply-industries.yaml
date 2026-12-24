@@ -1,0 +1,17 @@
+type: json
+evidence: The careers page loads this public feed. India coverage discovery, checked 2026-12-24.
+request:
+  method: GET
+  url: https://www.greenply.com:5001/api/career/job/active/list
+items_path: data.rows
+fields:
+  job_id: id
+  role_title: title
+  department: department
+  location: location
+  employment_type: employmentType
+  description_html: description
+default_country: India
+default_country_reason: Every vacancy is at an Indian plant or office.
+templates:
+  source_url: https://www.greenply.com/career#{id}

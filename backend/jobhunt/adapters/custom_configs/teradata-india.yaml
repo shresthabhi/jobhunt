@@ -1,0 +1,7 @@
+type: browser
+evidence: The careers site's own India search. India coverage, found by hand 2026-12-24.
+list_url: https://careers.teradata.com/jobs?location=India&page=1
+job_link_regex: ^https://careers\.teradata\.com/jobs/\d+/[^/?#]+
+paging:
+  url: https://careers.teradata.com/jobs?location=India&page={page}
+  start: 2

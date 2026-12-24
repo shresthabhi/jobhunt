@@ -1,0 +1,8 @@
+type: browser
+evidence: Job links on the public careers page open one page per vacancy. India coverage discovery,
+  checked 2026-12-24.
+list_url: https://m3mindia.com/jobs-listing
+job_link_regex: ^https://m3mindia\.com/job/[^/?#]+
+selectors:
+  title: h1.banner-subHeading
+  description: .job-text

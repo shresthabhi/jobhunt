@@ -1,0 +1,9 @@
+type: browser
+evidence: Job links on the public careers page open one page per vacancy. India coverage discovery,
+  checked 2026-12-24.
+list_url: https://dil-rjcorp.com/current-openings/
+job_link_regex: ^https://dil-rjcorp\.com/opening/[^/?#]+
+selectors:
+  title: section.opening h2
+  location: section.opening h5
+  description: section.opening

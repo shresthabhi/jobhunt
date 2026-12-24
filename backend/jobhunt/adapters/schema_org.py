@@ -27,7 +27,8 @@ def jsonld_job_posting(html: str) -> dict | None:
     tree = HTMLParser(html)
     for node in tree.css('script[type="application/ld+json"]'):
         try:
-            data = json.loads(node.text(strip=False) or "")
+            # strict=False: some sites (Radisson) leave raw line breaks inside strings
+            data = json.loads(node.text(strip=False) or "", strict=False)
         except json.JSONDecodeError:
             continue
         for d in _walk(data):
@@ -72,15 +73,18 @@ def posting_location(p: dict) -> str | None:
     for loc in locs:
         if not isinstance(loc, dict):
             continue
-        addr = loc.get("address") or {}
-        if isinstance(addr, str):
-            out.append(addr)
-            continue
-        country = addr.get("addressCountry")
-        if isinstance(country, dict):
-            country = country.get("name")
-        parts = [addr.get("addressLocality"), addr.get("addressRegion"), country]
-        s = ", ".join(x for x in parts if x)
-        if s:
-            out.append(s)
+        address = loc.get("address") or {}
+        for addr in address if isinstance(address, list) else [address]:  # Hilti sends a list
+            if isinstance(addr, str):
+                out.append(addr)
+                continue
+            if not isinstance(addr, dict):
+                continue
+            country = addr.get("addressCountry")
+            if isinstance(country, dict):
+                country = country.get("name")
+            parts = [addr.get("addressLocality"), addr.get("addressRegion"), country]
+            s = ", ".join(x for x in parts if x)
+            if s:
+                out.append(s)
     return "; ".join(dict.fromkeys(out)) or None

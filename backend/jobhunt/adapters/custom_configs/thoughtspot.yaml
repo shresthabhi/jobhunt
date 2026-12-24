@@ -1,0 +1,16 @@
+type: json
+evidence: The careers page loads this public feed of its Rippling jobs. India coverage discovery, checked
+  2026-12-24.
+request:
+  method: GET
+  url: https://www.thoughtspot.com/api/getCareersListing
+items_path: data
+fields:
+  job_id: id
+  role_title: name
+  department: department.name
+  location: locations[*].name
+  country: locations[0].country
+  workplace_type: locations[0].workplaceType
+  source_url: url
+  apply_url: url

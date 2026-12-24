@@ -1,0 +1,22 @@
+type: json
+evidence: The careers page posts Activity=joblist to this public endpoint. India coverage discovery,
+  checked 2026-12-24.
+request:
+  method: POST
+  url: https://www.finolexpipes.com/apis/joblist/
+  form:
+    Activity: joblist
+items_path: $
+fields:
+  job_id: id
+  role_title: title
+  department: department
+  location:
+  - city
+  - state
+  city: city
+  state: state
+  experience: experience
+  description_html: summary
+templates:
+  source_url: https://www.finolexpipes.com/career/#{id}

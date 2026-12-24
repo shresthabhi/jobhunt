@@ -1,0 +1,9 @@
+type: browser
+evidence: bvgindia.com links this public BVG jobs site. India coverage, found by hand 2026-12-24.
+list_url: https://www.bvggroup.biz/jobs
+job_link_regex: ^https://www\.bvggroup\.biz/jobs/[^/?#]+$
+render_detail: false
+selectors:
+  title: h1
+  location: "#comp-m38j1cb4"
+  description: "#comp-liczptli5"

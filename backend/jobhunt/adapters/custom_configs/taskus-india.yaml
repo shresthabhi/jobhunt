@@ -1,0 +1,6 @@
+type: browser
+evidence: The site's own India view. India coverage, found by hand 2026-12-24. Shows 20 of 129 India
+  jobs without scrolling, so missing jobs are never closed.
+list_url: https://jobs.taskus.com/?lo=India
+job_link_regex: ^https://jobs\.taskus\.com/india/job/[^/?#]+/\d+
+partial: true

@@ -1,0 +1,13 @@
+type: json
+evidence: >-
+  somanyceramics.com/work-with-us links its Goodfit board, which embeds every open job (53) in the
+  page. India coverage discovery, checked 2026-12-24.
+embedded: {url: 'https://jobs.goodfit.so/jobs/somany-ceramics-tiles', marker: '"jobs":', next_rsc: true}
+items_path: $
+fields:
+  job_id: id
+  role_title: title
+  location: locations[*]
+  source_url: href
+  apply_url: href
+base_url: https://jobs.goodfit.so

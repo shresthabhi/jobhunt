@@ -1,0 +1,11 @@
+type: cards
+evidence: Openings are cards on the careers page; only its first page is read. India coverage, found
+  by hand 2026-12-24.
+list_url: https://www.lalpathlabs.com/career/job-opening-list
+render_list: true
+card: .package-item
+fields:
+  role_title: .job-body .font-semibold
+  location: li.sample-report span
+  experience: ul li:nth-child(1) span
+partial: true

@@ -1,0 +1,9 @@
+type: browser
+evidence: The doctors openings page links one page per vacancy; other staff groups are on separate pages.
+  India coverage, found by hand 2026-12-24.
+list_url: https://www.kokilabenhospital.com/contacts/careers/openings/doctors.html
+job_link_regex: ^https://www\.kokilabenhospital\.com/contacts/current_positions_detail/[^/?#]+\.html
+partial: true
+selectors:
+  title: .page-title-wrap h1
+  description: .job_content_wrap

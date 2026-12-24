@@ -1,0 +1,12 @@
+type: browser
+evidence: Radancy (TalentBrew) careers site; its own India search. India coverage, found by hand 2026-12-24.
+list_url: https://jobs.ikea.com/en/search-jobs/India/24107/2/1269750/22/79/50/2
+job_link_regex: ^https://jobs\.ikea\.com/en/job/[^/]+/[^/]+/\d+/\d+$
+render_list: false
+paging:
+  url: https://jobs.ikea.com/en/search-jobs/India/24107/2/1269750/22/79/50/2?p={page}
+  start: 2
+  next_selector: a.next:not(.disabled)
+  total:
+    css: '#search-results'
+    attr: data-total-job-results

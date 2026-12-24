@@ -1,0 +1,23 @@
+type: cards
+evidence: Openings are cards on Arvind's own careers page; their links go to Darwinbox, which is blocked,
+  so descriptions stay empty. India coverage, found by hand 2026-12-24.
+list_url: https://careers.arvind.com/
+render_list: true
+card: section.Job_Vacancy_Wrapper a
+fields:
+  job_id:
+    attr: href
+    regex: careers/(\w+)$
+  role_title: .job_title
+  location:
+    css: .job_description p:nth-child(1)
+    regex: Location\s*:\s*(.+)
+  employment_type: .job_description p:nth-child(2)
+  department:
+    css: .job_description p:nth-child(3)
+    regex: Division\s*:\s*(.+)
+  experience:
+    css: .job_description p:nth-child(4)
+    regex: :\s*(.+)
+  source_url:
+    attr: href

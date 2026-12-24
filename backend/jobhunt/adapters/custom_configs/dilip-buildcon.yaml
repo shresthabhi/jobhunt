@@ -1,0 +1,20 @@
+type: cards
+evidence: Openings are cards on the public careers page. India coverage, found by hand 2026-12-24.
+list_url: https://careers.dilipbuildcon.com/
+render_list: true
+card: article.dbl-job
+fields:
+  job_id: .dbl-job__code
+  role_title: .dbl-job__title
+  department:
+    css: .dbl-job__meta li:nth-child(1)
+    own_text: true
+  location:
+    css: .dbl-job__meta li:nth-child(2)
+    own_text: true
+  experience:
+    css: .dbl-job__meta li:nth-child(3)
+    own_text: true
+  description_html:
+  - css: .dbl-job__details
+    html: true

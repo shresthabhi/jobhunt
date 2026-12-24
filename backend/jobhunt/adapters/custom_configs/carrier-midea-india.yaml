@@ -1,0 +1,8 @@
+type: browser
+evidence: Job links on the public careers page open one page per vacancy. India coverage discovery,
+  checked 2026-12-24.
+list_url: https://carriermideaindia.com/job/
+job_link_regex: ^https://carriermideaindia\.com/jobs/[^/?#]+
+selectors:
+  title: h1.thjmf-job-title
+  description: .thjmf-single-job-content

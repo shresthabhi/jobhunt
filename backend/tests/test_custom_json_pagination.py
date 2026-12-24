@@ -178,3 +178,31 @@ def test_categories_reconcile_unique_jobs_and_decode_location(monkeypatch, total
     assert [job.source_id for job in jobs] == ["1", "2"]
     assert adapter.normalize(jobs[0], company).country == "India"
     assert adapter.partial is (total == 3)
+
+
+def _fetch_text_list(monkeypatch, reply):
+    config = {
+        "request": {"url": "https://portal.example/openings"},
+        "items_path": "d.obj1",
+        "items_as_text": True,
+        "fields": {"job_id": "ERFCode"},
+    }
+    monkeypatch.setattr(custom_json, "load_config", lambda *_: config)
+
+    class Client:
+        async def get(self, url, **_):
+            return CachedResponse(url, 200, {}, json.dumps(reply))
+
+    company = CompanyRef(name="Example", slug="example")
+    return asyncio.run(custom_json.CustomJsonAdapter().fetch_jobs(company, Client()))
+
+
+def test_list_sent_as_json_text_is_decoded(monkeypatch):
+    """Workline portals put the whole list of openings in one JSON string."""
+    jobs = _fetch_text_list(monkeypatch, {"d": {"obj1": json.dumps([{"ERFCode": 7}])}})
+    assert [job.source_id for job in jobs] == ["7"]
+
+
+def test_broken_json_text_fails_instead_of_reporting_no_jobs(monkeypatch):
+    with pytest.raises(custom_json.AdapterError, match="not JSON text"):
+        _fetch_text_list(monkeypatch, {"d": {"obj1": "<html>"}})

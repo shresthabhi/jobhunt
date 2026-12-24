@@ -1,0 +1,21 @@
+type: json
+evidence: The careers page loads this public feed. India coverage discovery, checked 2026-12-24.
+request:
+  method: GET
+  url: https://zenappcenter.com/talent-acquisition/api/v1/public/careers/jobs?limit=100&page={page}
+items_path: data.items
+fields:
+  job_id: jobCode
+  role_title: title
+  department: department
+  location: location
+  employment_type: employmentType
+  experience: experience
+  posted_date: postedOn
+  description_text: snippet
+pagination:
+  kind: page
+  start: 1
+  size: 100
+templates:
+  source_url: https://www.zentechnologies.com/careers#{jobCode}

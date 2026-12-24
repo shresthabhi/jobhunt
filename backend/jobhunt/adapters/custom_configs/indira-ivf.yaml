@@ -1,0 +1,15 @@
+type: json
+evidence: career.indiraivf.in loads this public feed. India coverage, found by hand 2026-12-24.
+request:
+  method: GET
+  url: https://career.indiraivf.in/api/jobs
+items_path: jobs
+fields:
+  job_id: id
+  role_title: title
+  location: location
+  description_text: description
+templates:
+  source_url: https://career.indiraivf.in/#{id}
+default_country: India
+default_country_reason: Every opening is at an Indian centre.

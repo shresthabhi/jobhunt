@@ -1,0 +1,8 @@
+type: browser
+evidence: Job links on the public careers page open one page per vacancy. India coverage, found by hand
+  2026-12-24.
+list_url: https://www.hccindia.com/career/current-opening
+job_link_regex: ^https://www\.hccindia\.com/careers/[^/?#]+$
+selectors:
+  title: .job-contant blockquote h2
+  description: .job-contant

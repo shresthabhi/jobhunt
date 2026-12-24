@@ -1,0 +1,17 @@
+type: cards
+evidence: Openings are cards on the public careers page. India coverage, found by hand 2026-12-24.
+list_url: https://spandanasphoorty.com/current-openings
+render_list: true
+card: div:has(> .blog-two__title-2)
+fields:
+  job_id:
+    css: .blog-two__btn-2 a
+    attr: href
+    regex: id=(\d+)
+  role_title: .blog-two__title-2
+  location:
+    css: li:nth-of-type(3)
+    regex: Location\W+(.+)
+  source_url:
+    css: .blog-two__btn-2 a
+    attr: href

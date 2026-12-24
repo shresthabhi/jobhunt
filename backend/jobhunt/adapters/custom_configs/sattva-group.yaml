@@ -1,0 +1,9 @@
+type: browser
+evidence: Job links on the public careers page open one page per vacancy. India coverage discovery,
+  checked 2026-12-24.
+list_url: https://sattvagroup.in/careers/
+job_link_regex: ^https://sattvagroup\.in/careers/[^/?#]+
+selectors:
+  title: .job-title
+  location: .job-location
+  description: .job-description

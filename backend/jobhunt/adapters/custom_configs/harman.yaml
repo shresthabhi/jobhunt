@@ -1,0 +1,12 @@
+type: browser
+evidence: Public Avature careers site. India coverage, found by hand 2026-12-24.
+list_url: https://jobsearch.harman.com/en_US/careers/SearchJobs/?jobRecordsPerPage=10
+job_link_regex: ^https://jobsearch\.harman\.com/en_US/careers/JobDetail/[^?#]+/\d+$
+render_list: false
+paging:
+  url: https://jobsearch.harman.com/en_US/careers/SearchJobs/?jobRecordsPerPage=10&jobOffset={offset}
+  start: 2
+  size: 10
+selectors:
+  location: .article__content__view__field__value
+  description: article.description-separator .article__content

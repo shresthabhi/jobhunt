@@ -1,0 +1,19 @@
+type: json
+evidence: The careers page loads this public feed (48 vacancies). India coverage discovery, checked
+  2026-12-24.
+request:
+  method: POST
+  url: https://www.kirloskarpneumatic.com/o/common-rest/getJobListData
+items_path: data.joblist
+fields:
+  job_id: jobid
+  role_title: title
+  department: departmentname
+  location: joblocation
+  country: country
+  experience_min: experiencefrom
+  experience_max: experienceto
+  posted_date: publishedtime
+  description_html: description
+  apply_url: applyurl
+  source_url: applyurl

@@ -1,0 +1,19 @@
+type: json
+evidence: The careers page links careers.mygranules.com, which loads this public feed. India coverage,
+  found by hand 2026-12-24.
+request:
+  method: GET
+  url: https://careers.mygranules.com/api/jobs
+items_path: jobs
+fields:
+  job_id: job_code
+  role_title: title
+  department: department
+  location: location
+  posted_date: posted_on
+  closing_date: closes_on
+  description_text: description
+templates:
+  source_url: https://careers.mygranules.com/jobs/{job_code}
+default_country: India
+default_country_reason: Every opening is for Granules India Limited.

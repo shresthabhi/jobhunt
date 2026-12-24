@@ -1,0 +1,10 @@
+type: browser
+evidence: The work-with-us page links this public staff openings site. India coverage, found by hand
+  2026-12-24.
+list_url: https://teachforindia.my.salesforce-sites.com/careers
+job_link_regex: ^https://teachforindia\.my\.salesforce-sites\.com/careers/job\?id=\w+
+selectors:
+  title: h1.career-pops-up
+  location: h4.small-headings
+  description: div[style*="box-shadow"]
+render_detail: true

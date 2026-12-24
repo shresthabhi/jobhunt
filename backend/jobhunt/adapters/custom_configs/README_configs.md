@@ -14,6 +14,7 @@ pagination: {kind: page|offset, start: 1, size: 100, total_path: hits}  # option
 detail: {url: "https://x.com/api/jobs/{slug}", item_path: data}  # optional per-job request; map its keys as _detail.<key>
 items_path: data.jobs          # dotted path; "$" = top-level list; [0] / [*] supported
 items_are_dict_values: true    # optional: items_path is {group: [jobs]}
+items_as_text: true            # optional: the list at items_path is itself JSON text (Workline)
 fields:                        # dotted paths into each item; unmapped fields stay null
   job_id, role_title, department, team, location, city, state, country, workplace_type,
   employment_type, experience | experience_min + experience_max | experience_in_text

@@ -1,0 +1,23 @@
+type: json
+evidence: The open-jobs page loads this public feed, 20 at a time, with its total. India coverage discovery,
+  checked 2026-12-24.
+request:
+  method: GET
+  url: https://www.hitachienergy.com/careers/open-jobs/_jcr_content/root/container/content_1/content/grid_0/joblist.listsearchresults.json?offset={offset}&calculatedOffset={offset}
+items_path: items
+fields:
+  job_id: url
+  role_title: title
+  department: jobFunction
+  location: primaryLocation
+  employment_type: jobType
+  workplace_type: remoteType
+  posted_date: publicationDate
+  source_url: url
+  apply_url: applyNowUrl
+job_id_regex: details/([^/?#]+)
+pagination:
+  kind: offset
+  start: 0
+  size: 20
+  total_path: totalNumber

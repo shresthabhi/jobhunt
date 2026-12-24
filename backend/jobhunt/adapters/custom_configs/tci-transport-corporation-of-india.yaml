@@ -1,0 +1,8 @@
+type: browser
+evidence: Job links on the public careers page open one page per vacancy. India coverage discovery,
+  checked 2026-12-24.
+list_url: https://tcil.com/careers/
+job_link_regex: ^https://tcil\.com/careers/[^/?#]+
+selectors:
+  title: h1
+  description: .job-body

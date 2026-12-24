@@ -1,0 +1,20 @@
+type: json
+evidence: The careers page links its Rekrutek (Fountain) site, which loads openings from this public
+  call. India coverage, found by hand 2026-12-24.
+source_platform: Rekrutek
+request:
+  method: GET
+  url: https://hire.rekrutek.ai/internal_api/career_site/openings?career_site%5Baccount_slug%5D=act&career_site%5Bbrand_id%5D=84eee9cf-de39-4f45-9e65-02c4c9154dd5&page={page}&radius=any&sort_by=title
+items_path: openings
+pagination:
+  kind: page
+  start: 1
+fields:
+  job_id: id
+  role_title: title
+  location: location
+  employment_type: job_type
+  apply_url: apply_url
+  source_url: apply_url
+default_country: India
+default_country_reason: The site lists only the Indian company's own openings.

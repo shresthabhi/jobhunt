@@ -1,0 +1,12 @@
+type: browser
+evidence: Public Avature careers site. India coverage, found by hand 2026-12-24.
+list_url: https://www.metlifecareers.com/en_US/ml/SearchJobs/?jobRecordsPerPage=6
+job_link_regex: ^https://www\.metlifecareers\.com/en_US/ml/JobDetail/[^?#]+/\d+$
+render_list: false
+paging:
+  url: https://www.metlifecareers.com/en_US/ml/SearchJobs/?jobRecordsPerPage=6&jobOffset={offset}
+  start: 2
+  size: 6
+selectors:
+  location: .article__content__view__field__value div:nth-child(2)
+  description: article.article--details:not(.regular-fields--cols-2Z) .article__content

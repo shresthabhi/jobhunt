@@ -1,0 +1,9 @@
+type: browser
+evidence: Public Avature careers site. India coverage, found by hand 2026-12-24.
+list_url: https://careers.envision-energy.com/en_US/careersmarketplace/SearchJobs/?jobRecordsPerPage=50
+job_link_regex: ^https://careers\.envision-energy\.com/en_US/careersmarketplace/JobDetail/[^?#]+/\d+$
+render_list: false
+paging:
+  url: https://careers.envision-energy.com/en_US/careersmarketplace/SearchJobs/?jobRecordsPerPage=50&jobOffset={offset}
+  start: 2
+  size: 50

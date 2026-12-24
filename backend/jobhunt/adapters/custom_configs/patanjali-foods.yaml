@@ -1,0 +1,14 @@
+type: cards
+evidence: Job links on the public careers page open one page per vacancy. India coverage, found by hand
+  2026-12-24.
+list_url: https://www.patanjalifoods.com/current-opportunities/
+render_list: true
+card: .jobsList .job
+fields:
+  role_title: h3
+  location: .moreInfo li:nth-child(1) span
+  experience: .moreInfo li:nth-child(2) span
+  department: .moreInfo li:nth-child(3) span
+  source_url:
+    css: a.apply
+    attr: href

@@ -1,0 +1,9 @@
+type: browser
+evidence: Job links on the public careers page open one page per vacancy. India coverage discovery,
+  checked 2026-12-24.
+list_url: https://www.247.ai/jobs/
+job_link_regex: ^https://www\.247\.ai/career/[^/?#]+
+selectors:
+  title: h1
+  location: .elementor-icon-list-text
+  description: '#applyforthisjob'

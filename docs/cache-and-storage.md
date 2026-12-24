@@ -257,7 +257,7 @@ data/jobs/{company_slug}/{job_dir}/
 | zoho_recruit | record id | Yes |
 | phenom | job id from the search API | Yes |
 | oracle_hcm | requisition id | Yes |
-| eightfold | position id (not `displayJobId`, which can repeat) | Yes |
+| eightfold | position id; with a `\|requisition` board token, `displayJobId` (a repeated one keeps the position id) | Yes |
 | workday | `jobReqId` (for example `R4047862`), else Workday's internal posting id | Yes |
 | smartrecruiters | job id from the listing, else the job URL | Mostly |
 | successfactors | trailing number in the job URL (`…/1234567/`), else the whole URL | Mostly |

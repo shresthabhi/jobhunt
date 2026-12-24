@@ -2,7 +2,7 @@
 
 One YAML file per company in adapters/custom_configs/{slug}.yaml (type: json). Mapping is
 explicit: a field is only filled if the config names the source key, and dates are only parsed
-with the format the config declares (iso / human / epoch_ms / epoch_s). See README_configs.md.
+with the format the config declares (iso / human / epoch_ms / epoch_s / posted_ago). See README_configs.md.
 """
 
 from __future__ import annotations
@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import re
 from collections.abc import Callable
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote, urljoin
@@ -36,6 +37,7 @@ from jobhunt.adapters.base import (
 )  # fmt: skip
 from jobhunt.crawl import progress
 from jobhunt.crawl.polite import PoliteClient, RobotsDisallowed
+from jobhunt.util import utcnow
 
 CONFIG_DIR = Path(__file__).parent / "custom_configs"
 PAGE_GUARD = 1000
@@ -89,10 +91,22 @@ def as_text(v: Any) -> str | None:
     return clean(v)
 
 
+def _posted_ago(text: str, today: date) -> date | None:
+    """'Posted within last 24 hours' / 'Posted 7 days ago'. 'More than 1 month ago' -> None."""
+    if re.search(r"\b(today|last 24 hours)\b", text, re.I):
+        return today
+    if re.search(r"\byesterday\b", text, re.I):
+        return today - timedelta(days=1)
+    m = re.fullmatch(r"\s*posted (\d+) days? ago\s*", text, re.I)
+    return today - timedelta(days=int(m[1])) if m else None
+
+
 def parse_with(fmt: str | None, value: Any):
     if value in (None, ""):
         return None
     match fmt:
+        case "posted_ago":
+            return _posted_ago(str(value), utcnow().date())
         case "epoch_ms":
             return parse_date(value, epoch_ms=True)
         case "epoch_s":
@@ -127,6 +141,10 @@ class CustomJsonAdapter:
 
     def can_handle(self, company: CompanyRef) -> bool:
         return load_config(company.slug, "json") is not None
+
+    def minimum_timeout_seconds(self, company: CompanyRef) -> int:
+        cfg = load_config(company.slug, "json") or {}
+        return int(cfg.get("minimum_timeout_seconds", 0))
 
     async def _request(self, client: PoliteClient, req: dict, values: dict):
         method = req.get("method", "GET").upper()
@@ -371,6 +389,8 @@ class CustomJsonAdapter:
             skipped = await self._details(
                 client, det, items, lambda item: job_id(item) in company.known_ids
             )
+        elif cfg.get("skip_known"):
+            skipped = [job_id(item) in company.known_ids for item in items]
         self.last_note = (
             f"{len(items)} items"
             + (f" from {collected} source records" if count_id_path or selection else "")

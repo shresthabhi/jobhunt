@@ -37,7 +37,7 @@ Reads a value by a dotted path: `a.b.c`, list index `[0]`, and `[*]` (every elem
 Turns any value into text: lists are joined with "; " (de-duplicated); dicts use the first present key of `rendered`, `name`, `label`, `valueLabel`, `title`, `value`, `city`.
 
 ### `parse_with(fmt, value) -> date | None`
-`epoch_ms`, `epoch_s`, `human` ("5 Nov 2026", "Nov 5, 2026"), anything else = ISO.
+`epoch_ms`, `epoch_s`, `human` ("5 Nov 2026", "Nov 5, 2026"), `posted_ago` ("Posted 7 days ago"; "more than 1 month ago" gives no date), anything else = ISO.
 
 ### `_fill(template, values)`
 Replaces `{name}` placeholders in strings (recursively in dicts/lists). Unknown placeholders are left as they are.
@@ -92,7 +92,9 @@ Maps fields as described in the config reference below, then:
 | `detail` | no (API mode) | `{url, item_path?}`; `url` uses `{dotted.path}` placeholders from each item; map fields as `_detail.<key>` |
 | `fields` | yes | Job field -> path in each item. Supported: `job_id`, `role_title`, `department`, `team`, `location` (path or list), `city`, `state`, `country`, `workplace_type`, `employment_type`, `experience` / `experience_min` + `experience_max` / `experience_in_text`, `salary_raw`, `posted_date`, `closing_date`, `description_html` (path or list), `description_text`, `apply_url`, `source_url` |
 | `job_id_regex` | no | group 1 of this regex on the `job_id` value becomes the id (API mode only) |
-| `date_formats` | no | `{posted_date: iso/human/epoch_ms/epoch_s, closing_date: ...}`; default iso |
+| `date_formats` | no | `{posted_date: iso/human/epoch_ms/epoch_s/posted_ago, closing_date: ...}`; default iso |
+| `skip_known` | no (API mode, no `detail`) | jobs already stored with a description are only marked as seen; for sources where a field such as a relative date changes every run |
+| `minimum_timeout_seconds` | no | lower bound for the company's time limit, within the scrape ceiling |
 | `templates` | no | `{source_url: "https://x.com/jobs/{id}", apply_url: ...}`; placeholders are item paths; any missing value -> null |
 | `base_url` | no | joins relative URLs (default: company `careers_url`) |
 | `default_country` | no | used when no country is found, and only if `default_country_reason` is also set |

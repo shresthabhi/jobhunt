@@ -1,0 +1,43 @@
+type: json
+source_platform: Accenture Careers
+evidence: >-
+  accenture.com/in-en/careers/jobsearch loads its results from this endpoint, 12 at a time. It
+  returns the full description and the same requisition ids as the Workday board. Its reported
+  total stops at 10,000 (overMaxHits), so there is no total_path: paging ends on a short page.
+minimum_timeout_seconds: 5400
+request:
+  method: POST
+  url: https://www.accenture.com/api/accenture/elastic/findjobs
+  form:
+    startIndex: '{offset}'
+    maxResultSize: '100'
+    jobKeyword: ''
+    jobCountry: India
+    jobLanguage: en
+    countrySite: in-en
+    sortBy: '1'  # newest first; the default relevance order has no stable tie-break
+    searchType: vectorSearch
+    enableQueryBoost: 'true'
+    minScore: '0.6'
+    totalHits: 'true'
+    debugQuery: 'false'
+    jobFilters: '[]'
+pagination: {kind: offset, start: 0, size: 100}
+items_path: data
+fields:
+  job_id: requisitionId
+  role_title: title
+  department: businessArea
+  location: location
+  country: country
+  workplace_type: remoteType
+  employment_type: employeeType
+  experience_in_text: jobDescriptionClean
+  posted_date: postedDateText
+  description_html: [jobDescription, qualificationClean]
+# "Posted 7 days ago" changes daily; without this every stored job would count as updated each run
+skip_known: true
+date_formats: {posted_date: posted_ago}
+templates:
+  source_url: 'https://www.accenture.com/in-en/careers/jobdetails?id={guid}'
+  apply_url: 'https://www.accenture.com/in-en/careers/jobdetails?id={guid}'

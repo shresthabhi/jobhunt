@@ -22,7 +22,11 @@ fields:                        # dotted paths into each item; unmapped fields st
   apply_url, source_url
   (location may also be a list of paths, joined with ", " in order: [addr.city, addr.state])
 job_id_regex: '/(\d+)-'         # optional: group 1 of this regex on the job_id value is the id
-date_formats: {posted_date: iso|human|epoch_ms|epoch_s}   # default iso; never guessed
+date_formats: {posted_date: iso|human|epoch_ms|epoch_s|posted_ago}   # default iso; never guessed
+                               # (posted_ago: "Posted 7 days ago"; "more than 1 month ago" stays raw)
+skip_known: true               # optional: jobs already stored are only marked as seen (use when a
+                               # field such as a relative date changes on every run)
+minimum_timeout_seconds: 3600   # optional: a long full-board run, subject to the scrape ceiling
 templates: {source_url: "https://x.com/jobs/{id}"}         # build URLs from item fields
 base_url: https://x.com        # for relative URLs (default: company careers_url)
 default_country: India         # only together with default_country_reason

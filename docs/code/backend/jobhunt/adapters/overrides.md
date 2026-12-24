@@ -10,6 +10,7 @@ Discovery (the automatic step that visits each company's careers page and works 
 - the careers page embeds another vendor's widget (CareerPuck showing a Greenhouse board, a Recruiterbox widget whose real client name differs);
 - the company's own site is blocked for crawlers, but the same jobs are on a public ATS board;
 - a platform tenant (a company's account on a shared platform such as Darwinbox) sits behind Cloudflare's bot wall, while the company's own site lists the same jobs and can be read with a [custom config](custom_configs/README.md);
+- a Workday board refuses us with a bot check, while the employer's own careers site lists the same requisitions (Accenture, Deutsche Bank, HPE, Micron, NVIDIA and others);
 - the company renamed or moved its site.
 
 Each entry is keyed by the **exact company name** in the `companies` table and may set any of `platform`, `board_token`, `api_endpoint`, `careers_url`. Every entry also has an `evidence` text (not read by code) explaining what was checked and when, as required by the comment at the top of the file: "Each entry must say why."
@@ -25,7 +26,7 @@ Each entry is keyed by the **exact company name** in the `companies` table and m
 
 ## Contents
 
-At the time of writing there are 66 entries, grouped in the file roughly by when they were added (original batch, "companies added beyond the original 500" on 2026-11-29, and a "Region triage" block dated 2026-12-01).
+At the time of writing there were 66 entries (more have been added since, including the eight companies moved off Workday on 2026-12-24), grouped in the file roughly by when they were added (original batch, "companies added beyond the original 500" on 2026-11-29, and a "Region triage" block dated 2026-12-01).
 
 | `platform` set to | Entries |
 |---|---|

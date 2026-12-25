@@ -9,7 +9,7 @@ Scraping ~740 companies means many thousands of requests. Sending them as fast a
 
 1. **robots.txt.** Before fetching any URL it reads that site's `robots.txt` (the file where a site says which paths automated clients may visit) and refuses disallowed URLs by raising `RobotsDisallowed`. This follows RFC 9309, the robots.txt standard. It can be switched off with `crawl.respect_robots_txt: false` in `config.yaml`.
 2. **Per-domain delay.** At most one request per `per_domain_delay_seconds` (default 1 s) to the same registrable domain. Some shared platforms get a longer delay (Workday: 3 s), and a site's own `Crawl-delay` in robots.txt is honoured (capped at 30 s).
-3. **Back-off on 429/503.** HTTP 429 ("Too Many Requests") and 503 ("Service Unavailable") mean "slow down". The client pauses **the whole host**, not just the one request, so every concurrent company on that host waits. It also doubles that host's delay for the rest of the run and records a cooldown on disk so the scheduler stays away for a while (see [cooldowns.py](cooldowns.md)).
+3. **Back-off on 429/503.** HTTP 429 ("Too Many Requests") and 503 ("Service Unavailable") mean "slow down". The client pauses **the whole host**, not just the one request, so every concurrent company on that host waits. It also doubles that host's delay for the rest of the run and records a cooldown on disk so the scheduler stays away for a while (see [cooldowns.py](cooldowns.md)). On Oracle (`PER_HOST_DOMAINS`) "the host" is one customer's host, so one failing customer does not slow the others.
    **Bot checks are different.** A 429 with the header `cf-mitigated: challenge` is Cloudflare asking for a browser, not a rate limit. It is never solved or worked around, and not retried. The host is paused for 30 s with its normal spacing kept; after `CHALLENGES_BEFORE_STOP` (4) in a row the host gets a 1-hour cooldown and further requests raise `HostDeferred` without being sent.
 4. **Retries.** Network errors and 5xx/429 responses are retried (default 3 retries) with growing waits.
 5. **Disk cache.** Successful responses (and 404s) are saved as JSON files. A repeat request within the TTL (time to live) is served from disk without touching the network. After the TTL, if the saved copy has an `ETag` or `Last-Modified` header, the client asks the site "has this changed?" and reuses the saved body on a `304 Not Modified` answer.
@@ -30,6 +30,8 @@ The same `DomainLimiter` also gates browser (Playwright) page loads in discovery
 - `ROBOTS_AGENT = "jobhunt-personal"`: the name matched against robots.txt `User-agent` groups.
 - `MAX_CRAWL_DELAY = 30.0`: upper limit for any per-host delay.
 - `DOMAIN_DELAYS = {"myworkdayjobs.com": 3.0, "myworkdaysite.com": 3.0}`: Workday throttles per client IP across all its customers, so all Workday tenants share one slower slot.
+- `PER_HOST_DOMAINS = {"oraclecloud.com"}`: platforms where a pause, back-off or cooldown applies to one customer's host instead of the whole domain. The customers still share the normal 1 s spacing.
+- `MAX_SHARED_DELAY = 4.0`: when a second (third, ...) host on such a platform refuses us, our IP may be the one limited, so the shared spacing doubles each time, up to this.
 - `MAX_BACKOFF_S = 300.0`: the longest single wait the client will sit through for a 429/503. If a site asks (via `Retry-After`) for more, the request is not retried this run.
 - `_KEPT_HEADERS = ("content-type", "etag", "last-modified")`: the only response headers stored in the cache.
 
@@ -40,8 +42,11 @@ The same `DomainLimiter` also gates browser (Playwright) page loads in discovery
 - Raised when robots.txt forbids a URL (or robots.txt could not be fetched). Carries `url` and `reason`.
 
 ### `rate_key(url) -> str`
-- **What it does:** the "registrable domain" of a URL, approximately (e.g. `acme.wd5.myworkdayjobs.com` -> `myworkdayjobs.com`; `careers.acme.co.in` -> `acme.co.in`). All rate limiting, pauses and cooldowns are keyed by this.
+- **What it does:** the "registrable domain" of a URL, approximately (e.g. `acme.wd5.myworkdayjobs.com` -> `myworkdayjobs.com`; `careers.acme.co.in` -> `acme.co.in`). Request spacing is keyed by this; pauses and cooldowns by `throttle_key`.
 - **Notes:** a small hard-coded list of two-level suffixes (`co.in`, `org.in`, `net.in`, `ac.in`, `gov.in`, `co.uk`, `com.au`, `com.sg`); other country suffixes like `co.jp` are treated as if the last two labels were the domain.
+
+### `throttle_key(url) -> str`
+- What a pause, back-off or cooldown applies to: `rate_key(url)`, or the full host on `PER_HOST_DOMAINS` (`acme.fa.em2.oraclecloud.com`).
 
 ### `origin_of(url) -> str`
 - `scheme://host[:port]`, lower-cased. robots.txt is cached per origin.
@@ -50,9 +55,9 @@ The same `DomainLimiter` also gates browser (Playwright) page loads in discovery
 Enforces spacing between requests to the same domain. Async-safe: one lock per domain, so concurrent tasks queue up.
 - `__init__(delay)`: base delay; Workday domains start at `max(3.0, delay)`.
 - `set_delay(host, delay)`: set a domain's delay (used for robots `Crawl-delay`), clamped to `[base delay, 30 s]`.
-- `delay_for(url) -> float`: current delay for that URL's domain.
-- `throttled(url, pause_s)`: the host said slow down. Every request to the domain now waits until `now + pause_s` (the later of any existing pause); the domain's delay doubles (max 30 s) for the rest of the run; and [cooldowns.record](cooldowns.md) writes a cross-run cooldown to disk.
-- `async wait(url)`: call before each request. Under the domain's lock: sleep out any pause, then sleep until `delay` seconds have passed since the last request to that domain, then record "now" as the last request time. Afterwards reports `progress.request_sent(url)`.
+- `delay_for(url) -> float`: current delay for that URL: the larger of its host's and its domain's.
+- `throttled(url, pause_s)`: the host said slow down. Every request to the same `throttle_key` now waits until `now + pause_s` (the later of any existing pause); its delay doubles (max 30 s) for the rest of the run; and [cooldowns.record](cooldowns.md) writes a cross-run cooldown to disk.
+- `async wait(url)`: call before each request. Under the domain's lock: sleep out any pause, then sleep until `delay` seconds have passed since the last request to that domain, then record "now" as the last request time. On `PER_HOST_DOMAINS` the host's lock is taken first, then the domain's just for the shared spacing, so a paused host does not block the others. Afterwards reports `progress.request_sent(url)`.
 
 ### `class RobotsVerdict` (dataclass)
 - `allowed: bool`, `reason: str`.
@@ -102,7 +107,7 @@ What every request returns, whether from the network or the cache.
 
 ## Gotchas and limits
 
-- **Rate limit is per registrable domain, not per host.** All subdomains of `example.com` share one slot. That is deliberate for multi-tenant platforms (all Workday customers), but also means two unrelated companies on the same platform domain wait for each other.
+- **Rate limit is per registrable domain, not per host.** All subdomains of `example.com` share one slot. That is deliberate for multi-tenant platforms (all Workday customers), but also means two unrelated companies on the same platform domain wait for each other. Back-off is per customer host on Oracle only (`PER_HOST_DOMAINS`).
 - **Final failure returns, not raises:** after retries on 429/5xx the caller gets a `CachedResponse` with that status and must check `status_code`. Only network errors raise.
 - **Downloads** are not cached, not retried, and do not react to 429/503 (no host pause).
 - **Cache key** covers method, URL, body and `Accept` only. Requests that differ only in other headers (cookies, auth tokens, custom headers) share one cache entry.

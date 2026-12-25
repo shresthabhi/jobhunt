@@ -1,7 +1,7 @@
 """Decide which companies the scheduler scrapes next, from their run history (company_runs).
 
 Companies are split into two lanes that run side by side: 'slow' (typical run >= SLOW_S, or a
-SLOW_ADAPTERS platform such as Workday) and 'fast' (the rest). Each scheduled scrape is a short chunk (about `chunk_minutes` of estimated work); when it ends the
+SLOW_ADAPTERS platform such as Workday, or a first scrape on SLOW_FIRST_RUN) and 'fast' (the rest). Each scheduled scrape is a short chunk (about `chunk_minutes` of estimated work); when it ends the
 next chunk is planned from fresh stats, so nothing waits for a fixed slot. Order:
 
   group 0  fast and healthy (last run OK, typical run < SLOW_S)      first, back to back
@@ -41,6 +41,9 @@ SLOW_S = 120.0  # typical duration above this = slow group / slow lane
 # Adapters that are slow by nature (rate-limited shared host, browser): always the slow lane, so
 # they run beside the fast companies instead of holding them up.
 SLOW_ADAPTERS = {"workday", "generic_browser", "smartrecruiters", "turbohire"}
+# Slow lane until the first success: the first scrape fetches every job's detail page, and big
+# employers here have thousands. Later runs skip the details already stored and are quick.
+SLOW_FIRST_RUN = {"oracle_hcm"}
 LANES = ("fast", "slow")
 DEFAULT_EST_S = 60.0  # never run: assume this
 FAILED_EST_CAP_S = 600.0  # estimate cap for a company with no successful run
@@ -177,7 +180,9 @@ def plan(now: datetime, tz: ZoneInfo) -> tuple[list[Plan], list[Skip]]:
             group, reason = -1, f"overdue ({reason}; no success for {stale_h:.0f}h)"
         elif stale_h > STALE_H and group > 0:
             group, reason = group - 1, f"{reason}; stale {stale_h:.0f}h"
-        lane = "slow" if est >= SLOW_S or adapter.name in SLOW_ADAPTERS else "fast"
+        first_run = last_ok is None and adapter.name in SLOW_FIRST_RUN
+        slow = est >= SLOW_S or adapter.name in SLOW_ADAPTERS or first_run
+        lane = "slow" if slow else "fast"
         due.append(Plan(c.name, group, est, stale_h, reason, lane, refused))
     due.sort(key=lambda p: p.key)
     return due, skipped

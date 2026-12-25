@@ -26,9 +26,9 @@ def _path():
 
 
 def key(url: str) -> str:
-    from jobhunt.crawl.polite import rate_key  # late: polite imports this module
+    from jobhunt.crawl.polite import throttle_key  # late: polite imports this module
 
-    return rate_key(url)
+    return throttle_key(url)
 
 
 def _load() -> dict[str, str]:

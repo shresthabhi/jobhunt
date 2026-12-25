@@ -13,7 +13,7 @@ import httpx
 import respx
 
 from jobhunt import batching
-from jobhunt.crawl import polite
+from jobhunt.crawl import cooldowns, polite
 from jobhunt.crawl.polite import DomainLimiter, PoliteClient, retry_after_seconds
 
 # ---------------------------------------------------------------- Retry-After / backoff
@@ -39,6 +39,46 @@ def test_throttled_pauses_host_and_doubles_delay():
         lim.throttled("https://a.example.com/", 5)
     assert lim.delay_for("https://a.example.com/") == polite.MAX_CRAWL_DELAY
     assert lim.delay_for("https://unrelated.org/") == 1.0
+
+
+ORACLE = "https://{}.fa.em2.oraclecloud.com/hcmRestApi/x"
+
+
+def test_one_failing_oracle_customer_does_not_slow_the_others():
+    bad, good, third = (ORACLE.format(h) for h in ("bad", "good", "third"))
+    lim = DomainLimiter(1.0)
+    for _ in range(10):
+        lim.throttled(bad, 5)
+    assert lim.delay_for(bad) == polite.MAX_CRAWL_DELAY
+    assert lim.delay_for(good) == 1.0
+    assert cooldowns.key(bad) in cooldowns.active()
+    assert cooldowns.key(good) not in cooldowns.active()
+    # several customers refusing us: maybe our IP is limited, so everyone slows, within a cap
+    lim.throttled(good, 5)
+    assert lim.delay_for(third) == 2.0
+    lim.throttled(good, 5)  # the same host again does not count twice
+    assert lim.delay_for(third) == 2.0
+    for i in range(5):
+        lim.throttled(ORACLE.format(f"more{i}"), 5)
+    assert lim.delay_for(third) == polite.MAX_SHARED_DELAY
+
+
+def test_oracle_hosts_share_spacing_but_not_a_pause():
+    bad, a, b = (ORACLE.format(h) for h in ("bad2", "a", "b"))
+
+    async def go():
+        lim = DomainLimiter(0.05)
+        lim.throttled(bad, 60)
+        stuck = asyncio.create_task(lim.wait(bad))
+        await asyncio.sleep(0)  # let it start sleeping out its pause
+        t0 = _time.monotonic()
+        await asyncio.wait_for(asyncio.gather(lim.wait(a), lim.wait(b), lim.wait(a)), 5)
+        took = _time.monotonic() - t0
+        assert not stuck.done()
+        stuck.cancel()
+        return took
+
+    assert asyncio.run(go()) >= 0.09  # three requests to one platform: two gaps of 0.05 s
 
 
 def _client(tmp_path, **kw) -> PoliteClient:

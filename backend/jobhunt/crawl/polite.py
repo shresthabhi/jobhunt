@@ -32,6 +32,12 @@ ROBOTS_AGENT = "jobhunt-personal"
 MAX_CRAWL_DELAY = 30.0
 # Shared ATS infrastructure that throttles per client IP across all tenants.
 DOMAIN_DELAYS = {"myworkdayjobs.com": 3.0, "myworkdaysite.com": 3.0}
+# Platforms where each customer has its own host and one failing customer says little about the
+# others (Oracle HCM). A 429/503 pauses and slows only that customer's host. All of them together
+# still share the normal spacing; when several hosts refuse us it may be our IP that is limited, so
+# each further one doubles the shared spacing, up to MAX_SHARED_DELAY.
+PER_HOST_DOMAINS = {"oraclecloud.com"}
+MAX_SHARED_DELAY = 4.0
 # Longest pause we sit through for one 429/503. A site asking for more than this is not retried
 # this run (the response is returned as-is and the company is recorded as failed).
 MAX_BACKOFF_S = 300.0
@@ -91,13 +97,21 @@ def rate_key(url: str) -> str:
     return ".".join(labels[-n:])
 
 
+def throttle_key(url: str) -> str:
+    """What a pause, back-off or cooldown applies to: the registrable domain, or the full host on
+    PER_HOST_DOMAINS."""
+    domain = rate_key(url)
+    return (urlsplit(url).hostname or "").lower() if domain in PER_HOST_DOMAINS else domain
+
+
 def origin_of(url: str) -> str:
     p = urlsplit(url)
     return f"{p.scheme}://{p.netloc}".lower()
 
 
 class DomainLimiter:
-    """At most one request per `delay` seconds per host (or the robots Crawl-delay if larger)."""
+    """At most one request per `delay` seconds per registrable domain (or the robots Crawl-delay
+    if larger). Pauses and back-off are kept per throttle_key()."""
 
     def __init__(self, delay: float):
         self.delay = delay
@@ -106,22 +120,34 @@ class DomainLimiter:
         self._custom_delay: dict[str, float] = {k: max(v, delay) for k, v in DOMAIN_DELAYS.items()}
         self._paused_until: dict[str, float] = {}
         self._challenges: dict[str, int] = {}  # bot checks in a row, per host
+        self._refusing: dict[str, set[str]] = {}  # PER_HOST_DOMAINS: hosts that throttled us
 
     def set_delay(self, host: str, delay: float) -> None:
         self._custom_delay[host] = min(max(delay, self.delay), MAX_CRAWL_DELAY)
 
     def delay_for(self, url: str) -> float:
-        return self._custom_delay.get(rate_key(url), self.delay)
+        return max(
+            self._custom_delay.get(throttle_key(url), self.delay),
+            self._custom_delay.get(rate_key(url), self.delay),
+        )
 
     def throttled(self, url: str, pause_s: float) -> None:
         """The host said slow down (429/503): every request to it waits `pause_s` (shared by all
         concurrent companies on that host), and its per-request delay doubles for the rest of
-        the run (capped at MAX_CRAWL_DELAY)."""
-        host = rate_key(url)
+        the run (capped at MAX_CRAWL_DELAY). On PER_HOST_DOMAINS only that customer's host is
+        affected, until a second one refuses us too."""
+        host = throttle_key(url)
         self._paused_until[host] = max(
             self._paused_until.get(host, 0.0), time.monotonic() + pause_s
         )
         self._custom_delay[host] = min(self.delay_for(url) * 2, MAX_CRAWL_DELAY)
+        domain = rate_key(url)
+        if host != domain:
+            refusing = self._refusing.setdefault(domain, set())
+            if refusing and host not in refusing:
+                shared = self._custom_delay.get(domain, self.delay)
+                self._custom_delay[domain] = max(shared, min(shared * 2, MAX_SHARED_DELAY))
+            refusing.add(host)
         from jobhunt.crawl import cooldowns
 
         cooldowns.record(url, pause_s)  # the scheduler keeps away from this host for a while
@@ -130,7 +156,7 @@ class DomainLimiter:
         """The host answered with a bot check. Pause it once, keep the normal request spacing
         (slowing down doesn't clear a challenge, it only makes the companies that do get through
         time out), and after CHALLENGES_BEFORE_STOP in a row leave the host alone for a while."""
-        host = rate_key(url)
+        host = throttle_key(url)
         self._challenges[host] = n = self._challenges.get(host, 0) + 1
         self._paused_until[host] = max(
             self._paused_until.get(host, 0.0), time.monotonic() + CHALLENGE_PAUSE_S
@@ -143,28 +169,35 @@ class DomainLimiter:
 
     def answered(self, url: str) -> None:
         """A normal answer: the host is serving us. An open breaker stays open for this run."""
-        host = rate_key(url)
+        host = throttle_key(url)
         if self._challenges.get(host, 0) < CHALLENGES_BEFORE_STOP:
             self._challenges[host] = 0
 
     def check_open(self, url: str) -> None:
-        host = rate_key(url)
+        host = throttle_key(url)
         if (n := self._challenges.get(host, 0)) >= CHALLENGES_BEFORE_STOP:
             raise HostDeferred(f"{host} answered {n} requests in a row with a bot check")
 
+    async def _space(self, key: str) -> None:
+        """Sleep until `key`'s delay has passed since its last request (caller holds its lock)."""
+        delay = self._custom_delay.get(key, self.delay)
+        elapsed = time.monotonic() - self._last.get(key, 0.0)
+        if elapsed < delay:
+            await asyncio.sleep(delay - elapsed)
+        self._last[key] = time.monotonic()
+
     async def wait(self, url: str) -> None:
-        host = rate_key(url)
+        host, domain = throttle_key(url), rate_key(url)
         lock = self._locks.setdefault(host, asyncio.Lock())
         async with lock:
             pause = self._paused_until.get(host, 0.0) - time.monotonic()
             if pause > 0:
                 await asyncio.sleep(pause)
             self.check_open(url)  # may have been decided while this request was queued
-            delay = self._custom_delay.get(host, self.delay)
-            elapsed = time.monotonic() - self._last.get(host, 0.0)
-            if elapsed < delay:
-                await asyncio.sleep(delay - elapsed)
-            self._last[host] = time.monotonic()
+            await self._space(host)
+            if domain != host:  # the domain's lock is not held during a host's pause or back-off
+                async with self._locks.setdefault(domain, asyncio.Lock()):
+                    await self._space(domain)
         progress.request_sent(url)
 
 

@@ -1,5 +1,8 @@
 type: browser
-auto_generated: true
+# React site: the list and the job pages only exist after rendering.
 list_url: https://www.deeptek.ai/careers
-job_link_regex: ^https://www\.deeptek\.ai/careers/[^?#]+
-evidence: 3 links matched on the rendered page during discovery
+job_link_regex: ^https://www\.deeptek\.ai/careers/[^/?#]+$
+render_detail: true
+selectors:
+  title: h1
+  description: main

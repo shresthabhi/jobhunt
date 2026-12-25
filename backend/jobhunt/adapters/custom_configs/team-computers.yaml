@@ -1,5 +1,11 @@
-type: browser
-auto_generated: true
+type: cards
 list_url: https://teamcomputers.com/career-work/
-job_link_regex: ^https://teamcomputers\.com/jobs/[^?#]+
-evidence: 9 links matched on the rendered page during discovery
+render_list: true
+card: div.job-box
+fields:
+  role_title: h4
+  source_url: {css: a, attr: href}
+  location: {css: p.job-location-meta, regex: 'Location:\s*(.+)$'}
+  employment_type: {css: h6, regex: '^\s*([^/]+)'}
+detail:
+  description: div.career-details

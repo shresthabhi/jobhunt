@@ -1,0 +1,12 @@
+type: json
+# Group feed (includes Swisslog and other KUKA companies); no description in the list.
+request: {method: GET, url: 'https://www.kuka.com/en-in/api/job/getjobs?searchrootpath=DCB6206EA76F4CCFAAC81F77D8E1FFC2&q='}
+items_path: items
+fields:
+  job_id: item_id
+  role_title: headline
+  location: facetsTop[0]
+  department: facetsBottom[0]
+  posted_date: date
+  source_url: href
+date_formats: {posted_date: human}

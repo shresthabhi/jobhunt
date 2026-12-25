@@ -1,0 +1,14 @@
+type: browser
+evidence: >-
+  Radancy (TalentBrew) careers site in front of the employer's Workday; the list is its own India
+  search (GeoNames country 1269750). Checked 2026-12-24.
+list_url: https://jobs.paloaltonetworks.com/en/search-jobs/India/47263/2/1269750/22/79/50/2
+job_link_regex: ^https://jobs\.paloaltonetworks\.com/en/job/[^/]+/[^/]+/47263/\d+$
+render_list: false
+paging:
+  url: https://jobs.paloaltonetworks.com/en/search-jobs/India/47263/2/1269750/22/79/50/2?p={page}
+  start: 2
+  next_selector: a.next:not(.disabled):not([data-display-type="Content"])
+  total:
+    css: '#search-results'
+    attr: data-total-job-results

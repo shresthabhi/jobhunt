@@ -1,0 +1,18 @@
+type: cards
+evidence: The bank lists each open recruitment as an accordion card with its advertisement; one card can
+  cover many vacancies. India coverage, found by hand 2026-12-25.
+list_url: https://www.idbi.bank.in/idbi-bank-careers-current-openings.aspx
+card: .classification-accord
+fields:
+  role_title:
+    css: a.card-title .ct-left
+    regex: ^\s*(?:\d+\.\s*)?(.+?)\s*(?:\(New\))?\s*$
+  job_id:
+    css: .card-header
+    attr: href
+    regex: '#?(.+)'
+  apply_url:
+    css: ul.inner-careers-list a[href]
+    attr: href
+default_country: India
+default_country_reason: An Indian bank hiring for its Indian offices.

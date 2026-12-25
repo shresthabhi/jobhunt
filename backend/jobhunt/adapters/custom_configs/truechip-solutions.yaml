@@ -1,0 +1,8 @@
+type: cards
+list_url: https://www.truechip.net/explore-careers
+card: div.csub_menu_box
+fields:
+  role_title: {css: .expjob_title, regex: '^(.+?)\s*(?:\(Job ID:.*)?$'}
+  source_url: {css: 'a[href*="career-details"]', attr: href}
+detail:
+  description: main, body

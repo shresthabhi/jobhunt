@@ -1,0 +1,15 @@
+type: cards
+evidence: The careers page carries every open role with its full description. India coverage, found by
+  hand 2026-12-25.
+list_url: https://www.zaggle.in/careers
+card: div.py-2:has(h4):has(span[class*="min-w-[80px]"])
+fields:
+  role_title: h4
+  experience: span[class*="min-w-[80px]"]
+  location: span[class*="min-w-[100px]"]
+  employment_type: span[class*="min-w-[100px]"] + span
+  description_html:
+    css: div.prose
+    html: true
+default_country: India
+default_country_reason: Every opening names an Indian city.

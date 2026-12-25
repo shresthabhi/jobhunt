@@ -1,0 +1,19 @@
+type: cards
+evidence: Pega's careers page has a public server-rendered job list, paged by a Load More button. India
+  coverage, found by hand 2026-12-25.
+list_url: https://www.pega.com/about/careers/job-listings
+paging:
+  url: https://www.pega.com/about/careers/job-listings?page={page}
+  start: 1
+  next_selector: button.js-search-load-more
+card: bolt-card-replacement[url^="/about/careers/"]
+fields:
+  job_id: {attr: url, regex: '/careers/(\d+)/'}
+  role_title: bolt-card-replacement-link span
+  source_url: {css: a.c-bolt-card-replacement__link, attr: href}
+  department: {css: h2, regex: '^\s*Job Category:\s*(.+)$'}
+detail:
+  description: .c-text-block
+  description_all: true
+  fields:
+    location: {css: 'div.u-bolt-margin-bottom-xsmall + div.u-bolt-margin-bottom-xsmall', regex: '^\s*Location:\s*(.+?)\s*$'}

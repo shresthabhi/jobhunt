@@ -1,0 +1,21 @@
+type: json
+source_platform: Dassault Systemes Careers
+evidence: >-
+  3ds.com/careers/jobs loads its cards from this public search; the country condition is the site's
+  own filter and gave 52 India jobs on 2026-12-24. Each card is a list of name/value pairs in a
+  fixed order (the same on all 52), so the fields are read by position.
+request:
+  method: GET
+  url: 'https://www.3ds.com/apisearch/card_search_api?q=%23all%20card_content_lang%3Aen%20(card_content_type%3D%22career%22)%20AND%20card_content_categories%3A%22country%2Findia%22&s=desc(card_content_start_datetime)&b={offset}&hf=100&output_format=json'
+pagination: {kind: offset, start: 0, size: 100, total_path: nhits}
+items_path: hits
+job_id_regex: '^(\d+)$'
+fields:
+  job_id: metas[1].value          # card_id
+  role_title: metas[21].value     # content_title
+  department: metas[23].value     # content_type_display_text
+  location: metas[17].value       # content_info_2_value
+  posted_date: metas[19].value    # content_start_datetime
+  description_html: metas[20].value
+  source_url: metas[5].value      # content_cta_1_url
+  apply_url: metas[7].value       # content_cta_2_url

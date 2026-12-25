@@ -1,0 +1,18 @@
+type: cards
+evidence: >-
+  Sandvik's own job list with its country filter set to India. The page loads count = 10 x page
+  jobs, so page=10 shows up to 100 at once (14 in India). Checked 2026-12-24.
+list_url: https://www.home.sandvik/en/careers/job-search/?type=India&page=10
+render_list: true
+card: 'li:has(> a[href*="/careers/job-search/"][href*="/R0"])'
+min_jobs: 1
+fields:
+  job_id: {css: a, attr: href, regex: '/(R[0-9]+)/'}
+  role_title: p.text-lg
+  department: 'a > div:first-child p:first-child'
+  location: 'a > div:last-child p:last-child'
+  posted_date: {css: p.text-sm, regex: 'Published: (.+)'}
+  source_url: {css: a, attr: href}
+detail:
+  description: main .prose
+date_formats: {posted_date: human}

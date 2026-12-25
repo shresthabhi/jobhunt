@@ -1,0 +1,11 @@
+type: cards
+evidence: Openings are cards on the careers page with a page per job. Found by hand 2026-12-25.
+list_url: https://srichaitanya.net/careers/
+card: div.rbt-card.card-list
+fields:
+  role_title: h5 a
+  source_url: {css: h5 a, attr: href}
+detail:
+  description: main
+default_country: India
+default_country_reason: The schools and colleges are in India.

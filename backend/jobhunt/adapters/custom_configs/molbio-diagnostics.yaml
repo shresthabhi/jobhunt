@@ -1,0 +1,7 @@
+type: cards
+list_url: https://www.molbiodiagnostics.com/careers/
+card: li.job__item
+fields:
+  role_title: h4.job__name
+  department: {css: p.dep__location, regex: '^(.+?)\s+-\s+[^-]+$'}
+  location: {css: p.dep__location, regex: '\s-\s+([^-]+)$'}

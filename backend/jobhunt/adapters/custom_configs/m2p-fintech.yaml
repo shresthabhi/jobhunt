@@ -1,0 +1,15 @@
+type: json
+# The list carries no description; job pages only fill in after rendering.
+request: {method: GET, url: https://careers.m2pfintech.com/api/job-list}
+items_path: data
+fields:
+  job_id: job_id
+  role_title: job_title
+  department: department
+  location: location
+  country: location_country
+  employment_type: employee_type
+  experience_min: experience_from
+  experience_max: experience_to
+templates:
+  source_url: https://careers.m2pfintech.com/job-description/{job_id}/

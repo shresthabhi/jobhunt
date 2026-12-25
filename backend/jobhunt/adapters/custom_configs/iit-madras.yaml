@@ -1,0 +1,21 @@
+type: json
+evidence: IIT Madras's ICSR careers site loads its project-staff openings from this public endpoint. Regular
+  staff and faculty posts are published as PDF notices and are not covered. Found by hand 2026-12-25.
+request:
+  method: POST
+  url: https://icandsr.iitm.ac.in/careers_api/getPublicAnnounceList
+  json: {page: "{page}", limit: 100}
+pagination: {kind: page, start: 1, size: 100, total_path: total}
+items_path: data
+partial: true
+fields:
+  job_id: announce_id
+  role_title: positions
+  department: DepartmentName
+  posted_date: announce_startdate
+  closing_date: announce_enddate
+  description_text: qualification_text
+  source_url: announce_file_url
+date_formats: {posted_date: human}
+default_country: India
+default_country_reason: The posts are project positions at IIT Madras in Chennai.

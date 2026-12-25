@@ -1,0 +1,21 @@
+type: cards
+evidence: The university's non-teaching page carries one job-description box per post. Faculty posts are
+  open calls by faculty with no job list, so only part of the hiring is covered. India coverage, found
+  by hand 2026-12-25.
+list_url: https://career-nt.siu.edu.in/non-teaching
+card: div.modal[id^="post"]
+fields:
+  job_id:
+    attr: id
+  role_title:
+    css: .modal-title
+    regex: ^(.+?)\s*(?:[-–]\s*Job Description.*)?$
+  description_html:
+    css: .modal-body
+    html: true
+  apply_url:
+    css: a.apply_btn
+    attr: href
+default_country: India
+default_country_reason: The university is in India.
+partial: true

@@ -1,0 +1,11 @@
+type: cards
+evidence: Aragen's own careers page lists its Darwinbox openings as cards. Found by hand 2026-12-25.
+list_url: https://www.aragen.com/careers/career-opportunities/
+card: div.job-block
+fields:
+  role_title: h5
+  location: {attr: data-loc}
+  department: {attr: data-dep}
+  experience: {css: "h6", label: EXPERIENCE}
+  source_url: {css: 'a[href*="job_id"]', attr: href}
+  job_id: {css: 'a[href*="job_id"]', attr: href, regex: 'job_id=(\w+)'}

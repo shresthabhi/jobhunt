@@ -1,0 +1,11 @@
+type: cards
+evidence: Alfa Laval's careers site (Clinch) serves a plain HTML results table, filtered to India. Job pages answer with a bot check (HTTP 202), so only the
+  list is read. Found by hand 2026-12-25.
+list_url: https://career.alfalaval.com/jobs/search?country_codes%5B%5D=IN&page=1
+paging: {url: "https://career.alfalaval.com/jobs/search?country_codes%5B%5D=IN&page={page}", start: 2}
+card: tr[data-job-url]
+fields:
+  role_title: .job-search-results-title a
+  source_url: {attr: data-job-url}
+  location: .job-search-results-location li
+  department: .job-search-results-department li

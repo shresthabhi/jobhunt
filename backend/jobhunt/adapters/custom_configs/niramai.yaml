@@ -1,5 +1,9 @@
-type: browser
-auto_generated: true
+type: cards
 list_url: https://niramai.com/careers/
-job_link_regex: ^https://niramai\.com/careers/[^?#]+
-evidence: 3 links matched on the rendered page during discovery
+card: div.sjb-listing div.list-data > div, div[class*="sjb-job-"], div.list-data
+fields:
+  role_title: .job-title
+  source_url: {css: h4 a, attr: href}
+  location: .job-location
+detail:
+  description: div.job-description

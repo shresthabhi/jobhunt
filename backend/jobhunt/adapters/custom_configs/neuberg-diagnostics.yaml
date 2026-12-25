@@ -1,0 +1,24 @@
+type: json
+evidence: The careers page loads its openings from this public call; the page shows createdAt as "Posted
+  on". India coverage, found by hand 2026-12-25.
+request:
+  method: GET
+  url: https://pweb.neubergdiagnostics.com/master/api/carrier?jobName=&categories=
+items_path: data
+fields:
+  job_id: _id
+  role_title: jobName
+  department: categories
+  location: city[*].cityName
+  employment_type: jobType
+  experience: experience
+  posted_date: createdAt
+  closing_date: jobClosing
+  description_text: jobDescription
+date_formats:
+  posted_date: iso
+  closing_date: iso
+templates:
+  source_url: https://www.neubergdiagnostics.com/careers#{_id}
+default_country: India
+default_country_reason: Every opening is at an Indian lab or office.

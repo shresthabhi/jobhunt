@@ -1,0 +1,35 @@
+type: json
+evidence: The careers page links the Adrenalin candidate site for RATNAMANI, which loads every opening
+  from this public call; the ids in the body are the ones the page itself sends. India coverage, found
+  by hand 2026-12-25.
+source_platform: Adrenalin
+request:
+  method: POST
+  url: https://raise.myadrenalin.com/CANDMICROSITE/CPVacancyDetails/GetVacancyInformationWithoutToken
+  json:
+    CompanyID: 7/NvgTrZxZqnzRJhz3ErzQ==
+    Flag: OP
+    OU_ID: vrr0nzxsgCyo6GkEF0XU1g==
+    JOBID: ''
+items_path: Data[0].VacancyInformation
+job_id_regex: -(\d+)\s*$
+fields:
+  job_id: FUNCTION_NAME
+  role_title: FUNCTION_NAME
+  department: FUNCTIONAL_AREA
+  location:
+  - CITY
+  city: CITY
+  experience: EXPERIENCE
+  posted_date: POSTED_ON
+  closing_date: APPLY_END_DATE
+  description_html:
+  - FUNCTION_DESC
+  - FUNCTION_RESPONSIBILITY
+date_formats:
+  posted_date: iso
+  closing_date: iso
+templates:
+  source_url: https://raise.myadrenalin.com/CANDMICROSITE/#/?CompanyID=RATNAMANI&GroupId=defaultOU&job={FUNCTION_ID}
+default_country: India
+default_country_reason: The portal lists only the Indian organisation's own openings.

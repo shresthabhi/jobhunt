@@ -104,6 +104,7 @@ class DarwinboxAdapter:
                 if len(batch) < PAGE:
                     break
             out = []
+            refused = False
             for it in items:
                 jid = it.get("id")
                 if not jid:
@@ -114,9 +115,14 @@ class DarwinboxAdapter:
                     continue
                 detail = None
                 d_url = f"https://{host}/ms/candidateapi/job/{jid}?companyId={cid}"
-                d = await client.get(d_url, detail=True)
-                if d.status_code == 200 and d.is_json:
+                # Cloudflare may allow the list but refuse job pages: stop asking after the first
+                # refusal. Jobs saved without a description are asked for again on the next run.
+                d = None if refused else await client.get(d_url, detail=True)
+                refused = refused or d.status_code == 403
+                if d and d.status_code == 200 and d.is_json:
                     detail = ((d.json() or {}).get("message") or {}).get("job")
+                    if not isinstance(detail, dict):  # Aragen sends a list here
+                        detail = None
                 out.append(
                     RawJob(
                         source_id=str(jid),
@@ -128,6 +134,8 @@ class DarwinboxAdapter:
         except RobotsDisallowed as e:
             raise AdapterError(str(e)) from e
         self.last_note = f"companyId={cid}; {len(out)} jobs (no server-side country filter used)"
+        if refused:
+            self.last_note += "; job pages refused (HTTP 403), so descriptions are missing"
         return out
 
     def normalize(self, raw: RawJob, company: CompanyRef) -> Job:

@@ -1,0 +1,11 @@
+type: cards
+evidence: The careers page lists openings as rows (role, level or team, place). India coverage, found
+  by hand 2026-12-25.
+list_url: https://www.bagmanegroup.com/careers
+card: div.row.contw
+fields:
+  role_title: div.contw > div:nth-child(1) h4
+  department: div.contw > div:nth-child(2) h4
+  location: div.contw > div:nth-child(3) h4
+default_country: India
+default_country_reason: The developer works in Bengaluru.

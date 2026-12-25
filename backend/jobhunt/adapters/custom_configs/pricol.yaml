@@ -1,0 +1,9 @@
+type: cards
+evidence: The current-vacancies page is server-rendered with full descriptions. Found by hand 2026-12-25.
+list_url: https://pricol.com/current-vacancies/
+card: div.job-wrapper
+fields:
+  role_title: .job-title-head
+  department: .job-title-dep
+  location: {attr: data-location}
+  description_html: {css: .job-description, html: true}

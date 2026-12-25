@@ -1,0 +1,15 @@
+type: json
+evidence: The careers page loads its open roles from this public file. Found by hand 2026-12-25.
+request: {method: GET, url: "https://www.capriloans.in/static-data/career-page-listing/career-page-listing_data.json"}
+items_path: "[0].content.jobListings"
+item_filter: {path: status, equals: approved}
+fields:
+  job_id: id
+  role_title: jobTitle
+  department: department
+  team: sbu
+  location: location
+  experience: experience
+  employment_type: jobType
+default_country: India
+default_country_reason: Capri Global lends only in India; every role is at an Indian branch.

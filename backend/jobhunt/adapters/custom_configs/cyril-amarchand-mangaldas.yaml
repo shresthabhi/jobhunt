@@ -1,0 +1,12 @@
+type: cards
+evidence: The firm's own careers page lists its openings for lawyers; its business services page had none.
+  India coverage, found by hand 2026-12-25.
+list_url: https://www.cyrilshroff.com/careers/legal-professionals/
+card: ul.legal-pro .block-content
+fields:
+  role_title: h2
+  source_url: {css: 'a[href*="/Careers/"]', attr: href}
+  description_html: {css: p, html: true}
+  location: {css: 'li + li', regex: '^\s*Location\s+(.+)$'}
+default_country: India
+default_country_reason: The firm's openings listed here are for its Indian offices.

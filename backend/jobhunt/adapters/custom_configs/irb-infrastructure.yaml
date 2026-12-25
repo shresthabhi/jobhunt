@@ -1,0 +1,24 @@
+type: json
+evidence: The careers page links this ZingHR portal, which loads every opening from this public call.
+  India coverage, found by hand 2026-12-25.
+source_platform: ZingHR
+request:
+  method: GET
+  url: https://mservices.zinghr.com/recruitment/api/v1/CareerConfig/GetCareerJobPostings?careerClientKey=BHSWY-NMS14-MMETX&pageIndex={page}&pageSize=50&searchText=
+pagination:
+  kind: page
+  start: 1
+  size: 50
+  total_path: data.totalCount
+items_path: data.careerJobPostings
+fields:
+  job_id: requisitionId
+  role_title: jobTitle
+  employment_type: eT_Desc
+  experience_min: minExp
+  experience_max: maxExp
+  description_html: description
+templates:
+  source_url: https://zingnext.zinghr.com/portal/embed/career-website?CareerClientKey=BHSWY-NMS14-MMETX#{requisitionId}
+default_country: India
+default_country_reason: The portal lists only the Indian company's own openings.

@@ -1,0 +1,22 @@
+type: json
+evidence: The careers page embeds this ZingHR career site (EHU9S-SS6A4-WD6D5), which loads its openings
+  from this public call. India coverage, found by hand 2026-12-25.
+source_platform: ZingHR
+request:
+  method: GET
+  url: https://mservices.zinghr.com/recruitment/api/v1/CareerConfig/GetCareerJobPostings?careerClientKey=EHU9S-SS6A4-WD6D5&pageIndex={page}&pageSize=100&searchText=
+pagination: {kind: page, start: 1, size: 100, total_path: data.totalCount}
+items_path: data.careerJobPostings
+fields:
+  job_id: requisitionId
+  role_title: jobTitle
+  employment_type: eT_Desc
+  experience_min: minExp
+  experience_max: maxExp
+  posted_date: startDate
+  closing_date: endDate
+  description_html: description
+templates:
+  source_url: https://zingnext.zinghr.com/portal/embed/career-website?CareerClientKey=EHU9S-SS6A4-WD6D5#{requisitionId}
+default_country: India
+default_country_reason: The foundation hires for its kitchens and offices in India.

@@ -1,0 +1,15 @@
+type: json
+evidence: careers.infor.com (Pinpoint) loads all postings from this public feed. Found by hand 2026-12-25.
+request: {method: GET, url: "https://careers.infor.com/postings.json"}
+items_path: data
+fields:
+  job_id: id
+  role_title: title
+  department: job.department.name
+  location: [location.city, location.province, job.structure_custom_group_one.name]
+  city: location.city
+  workplace_type: workplace_type_text
+  employment_type: employment_type_text
+  closing_date: deadline_at
+  description_html: [description, key_responsibilities, skills_knowledge_expertise, benefits]
+  source_url: url

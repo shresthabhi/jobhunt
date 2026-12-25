@@ -1,0 +1,20 @@
+type: cards
+evidence: The careers page renders its open positions as cards. India coverage, found by hand 2026-12-25.
+list_url: https://www.snowman.in/careers
+render_list: true
+card: div.space-y-2 > div.rounded-3xl
+fields:
+  job_id:
+    css: a[href^="/careers/"]
+    attr: href
+    regex: /careers/(.+)
+  role_title: .grid > div:nth-child(1) p + p
+  department: .grid > div:nth-child(2) p + p
+  location: .grid > div:nth-child(3) p + p
+  experience: .grid > div:nth-child(5) p + p
+  posted_date: .grid > div:nth-child(6) p + p
+  source_url:
+    css: a[href^="/careers/"]
+    attr: href
+default_country: India
+default_country_reason: The company works only in India.

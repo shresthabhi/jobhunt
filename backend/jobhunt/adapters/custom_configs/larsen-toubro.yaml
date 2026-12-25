@@ -1,0 +1,17 @@
+type: json
+evidence: L&T's own careers page reads this public list on larsentoubro.com (3,612 open roles on 2026-12-25);
+  descriptions are only on the PeopleStrong job pages, which are not read. Found by hand 2026-12-25.
+request: {method: GET, url: 'https://www.larsentoubro.com/api/job-listing?offset={offset}&limit=99'}
+pagination: {kind: offset, start: 0, size: 99, total_path: totalRecords}
+items_path: response
+fields:
+  job_id: jobCode
+  role_title: jobTitle
+  department: functionalArea
+  team: organizationUnit
+  location: locationHierarchyComplete
+  experience: expRange
+  posted_date: jobPostedDate
+  closing_date: jobClosureDate
+  source_url: jobDetailUrl
+  apply_url: jobDetailUrl

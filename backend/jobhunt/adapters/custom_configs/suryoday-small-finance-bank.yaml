@@ -1,0 +1,16 @@
+type: cards
+evidence: The careers page links this Workline portal; the page carries every opening in one table. India
+  coverage, found by hand 2026-12-25.
+source_platform: Workline
+list_url: https://suryoday.workline.hr/Candidate/GeneralOpening.aspx?Flag=C
+card: table#openpositions tbody tr
+fields:
+  job_id: td:nth-child(1)
+  role_title: td:nth-child(2)
+  department: td:nth-child(4)
+  location: td:nth-child(5)
+  source_url:
+    css: a[href*="PRFCode="]
+    attr: href
+default_country: India
+default_country_reason: An Indian bank with branches only in India.

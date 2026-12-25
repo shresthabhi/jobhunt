@@ -1,0 +1,11 @@
+type: browser
+evidence: Randstad's own server-rendered list (1,070 India jobs on 2026-12-25), each job page with schema.org
+  JobPosting. The Ceipal link on the page is only a sign-in. Found by hand 2026-12-25.
+list_url: https://www.randstad.in/jobs/
+job_link_regex: ^https://www\.randstad\.in/jobs/[^/]+_[0-9a-f]{8}-[0-9a-f-]{27}/?$
+render_list: false
+render_detail: false
+minimum_timeout_seconds: 5400
+paging:
+  url: https://www.randstad.in/jobs/page-{page}/
+  start: 2

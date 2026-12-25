@@ -1,0 +1,28 @@
+type: json
+evidence: The job-search page loads the company's whole list, with descriptions, from this public file.
+  India coverage, found by hand 2026-12-25.
+request:
+  method: GET
+  url: https://www.hitachivantara.com/en-us/company.workday.json
+items_path: Report_Entry
+item_filter:
+  path: Country
+  equals: India
+fields:
+  job_id: Job_Requisition_ID
+  role_title: Job_Posting_Title
+  department: Department
+  location:
+  - Primary_Location_City
+  - Country
+  city: Primary_Location_City
+  country: Country
+  workplace_type: Remote_Location
+  employment_type: Time_Type_Hiring_Requirement
+  posted_date: Job_Posting_Date
+  description_html: Job_Description
+  apply_url: External_Apply_URL
+date_formats:
+  posted_date: iso
+templates:
+  source_url: https://www.hitachivantara.com/en-us/company/careers/job-search#{Job_Requisition_ID}

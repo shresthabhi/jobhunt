@@ -1,0 +1,13 @@
+type: cards
+evidence: Dalberg's Deltek/HRsmart board lists all openings in one table (100 per page). Found by hand 2026-12-25.
+list_url: https://dalberg.hua.hrsmart.com/hr/ats/JobSearch/viewAll/jobSearchPaginationExternal_pageSize:100/jobSearchPaginationExternal_page:1
+card: table#jobSearchResultsGrid_table tbody tr
+fields:
+  role_title: td:nth-child(2) a
+  source_url: {css: "td:nth-child(2) a", attr: href}
+  job_id: {css: "td:nth-child(2) a", attr: href, regex: 'view/(\d+)'}
+  department: td:nth-child(3)
+  location: td:nth-child(5)
+  closing_date: td:nth-child(6)
+detail:
+  description: body

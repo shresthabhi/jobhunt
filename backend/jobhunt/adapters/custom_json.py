@@ -375,6 +375,12 @@ class CustomJsonAdapter:
             items = [
                 item for item in items if get_path(item, selection["path"]) == selection["equals"]
             ]
+        for item in items:  # personal data in the feed: gone before the raw record is stored
+            for path in cfg.get("drop_fields") or []:
+                *parents, name = path.split(".")
+                holder = get_path(item, ".".join(parents)) if parents else item
+                if isinstance(holder, dict):
+                    holder.pop(name, None)
         skipped = [False] * len(items)
         if det := cfg.get("detail"):
             skipped = await self._details(

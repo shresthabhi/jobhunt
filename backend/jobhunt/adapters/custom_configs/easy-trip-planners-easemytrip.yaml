@@ -1,0 +1,9 @@
+type: cards
+list_url: https://www.easemytrip.com/career.html
+render_list: true
+card: div.job-card
+fields:
+  role_title: h3
+  department: .job-badge
+  location: .job-meta span
+  employment_type: .job-meta span:nth-of-type(2)

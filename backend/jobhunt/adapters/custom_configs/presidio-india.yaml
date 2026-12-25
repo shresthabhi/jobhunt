@@ -1,0 +1,28 @@
+type: json
+source_platform: UKG Pro
+evidence: Presidio's public UKG Pro (UltiPro) job board, all countries (131 jobs on 2026-12-25). The list gives
+  only a short description; the full text is on each job page. Found by hand 2026-12-25.
+request:
+  method: POST
+  url: https://recruiting.ultipro.com/PRE1019PRSD/JobBoard/4c05f321-903e-43d5-a4c0-5d9dd55dc34d/JobBoardView/LoadSearchResults
+  json:
+    opportunitySearch:
+      Top: 50
+      Skip: "{offset}"
+      QueryString: ""
+      OrderBy: [{Value: postedDateDesc, PropertyName: PostedDate, Ascending: false}]
+      Filters: []
+    matchCriteria: {PreferredJobs: [], Educations: [], LicenseAndCertifications: [], Skills: [], hasNoLicenses: false,
+      SkippedSkills: []}
+pagination: {kind: offset, start: 0, size: 50, total_path: totalCount}
+items_path: opportunities
+fields:
+  job_id: RequisitionNumber
+  role_title: Title
+  department: JobCategoryName
+  location: ['Locations[0].LocalizedName', 'Locations[0].Address.Country.Name']
+  country: 'Locations[0].Address.Country.Name'
+  posted_date: PostedDate
+  description_text: BriefDescription
+templates:
+  source_url: 'https://recruiting.ultipro.com/PRE1019PRSD/JobBoard/4c05f321-903e-43d5-a4c0-5d9dd55dc34d/OpportunityDetail?opportunityId={Id}'

@@ -1,0 +1,23 @@
+type: cards
+evidence: The careers page lists openings as cards; the full text is on the View Details button. India
+  coverage, found by hand 2026-12-25.
+list_url: https://www.triveniturbines.com/Job-Opportunities/
+card: article.career-card
+fields:
+  job_id:
+    css: a[href*="job_id="]
+    attr: href
+    regex: job_id=(\d+)
+  role_title: h2
+  department:
+    css: button.js-job-details
+    attr: data-department
+  location:
+    css: button.js-job-details
+    attr: data-location
+  description_html:
+    css: button.js-job-details
+    attr: data-description
+  source_url:
+    css: a[href*="job_id="]
+    attr: href

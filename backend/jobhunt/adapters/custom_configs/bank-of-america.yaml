@@ -1,0 +1,24 @@
+type: json
+source_platform: Bank of America Careers
+evidence: >-
+  careers.bankofamerica.com fills its search from this public service: 2,088 jobs, 124 of them in
+  India, on 2026-12-24. The country parameter only changes the order, so the list is filtered here.
+  It answers only from start=0, so the whole list is read in one request.
+  Descriptions are not in the service, and its MM/DD/YYYY dates are kept as raw text only.
+request:
+  method: GET
+  url: 'https://careers.bankofamerica.com/services/jobssearchservlet?start={offset}&rows=5000&search=getAllJobs'
+pagination: {kind: offset, start: 0, size: 5000, total_path: totalMatches}
+items_path: jobsList
+item_filter: {path: country, equals: India}
+fields:
+  job_id: jobRequisitionId
+  role_title: postingTitle
+  department: lob
+  location: location
+  city: city
+  country: country
+  posted_date: postedDate
+  source_url: jcrURL
+  apply_url: jcrURL
+base_url: https://careers.bankofamerica.com

@@ -1,5 +1,14 @@
-type: browser
-auto_generated: true
+type: cards
 list_url: https://www.tataelxsi.com/careers/job-openings
-job_link_regex: ^https://www\.tataelxsi\.com/careers/[^?#]+
-evidence: 12 links matched on the rendered page during discovery
+card: div.jjbcdeo1
+fields:
+  job_id: h5
+  role_title: h3
+  location: {css: .jjbcdeo11 p, regex: '^\s*([^|]+?)\s*\|'}
+  experience: {css: .jjbcdeo11 p, regex: '^[^|]*\|\s*([^|]+?)\s*\|'}
+  posted_date: .jjbcdeo12 p
+  source_url: {css: a.jknmre, attr: href}
+date_formats: {posted_date: human}
+detail:
+  description: div.jbpam1
+paging: {url: "https://www.tataelxsi.com/careers/job-openings?page={page}", start: 2}

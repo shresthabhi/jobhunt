@@ -1,0 +1,12 @@
+type: cards
+evidence: Open positions are cards on the careers page (full text is on LinkedIn). Found by hand 2026-12-25.
+list_url: https://www.chaipoint.com/careers
+card: li.card-elevated
+fields:
+  role_title: {css: h3, regex: '^(.+?)\s*\|'}
+  department: {css: h3, regex: 'Department:\s*(.+)$'}
+  location: p + p
+  apply_url: {css: 'a[href*="linkedin.com/jobs/view"]', attr: href}
+  job_id: {css: 'a[href*="linkedin.com/jobs/view"]', attr: href, regex: 'view/(\d+)'}
+default_country: India
+default_country_reason: Chai Point operates only in India.

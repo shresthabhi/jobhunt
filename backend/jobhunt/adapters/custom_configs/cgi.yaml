@@ -1,0 +1,21 @@
+type: cards
+evidence: CGI's careers page links this public Njoyn board; CountryID=IN is the site's own country link.
+  India coverage, found by hand 2026-12-25.
+source_platform: Njoyn
+list_url: https://cgi.njoyn.com/CORP/xweb/xweb.asp?NTKN=c&page=joblisting&clid=21001&CountryID=IN&lang=1
+card: table tbody tr[hasmultiplelocations]
+fields:
+  job_id: td:nth-child(1) a
+  role_title: td:nth-child(2)
+  department: td:nth-child(3)
+  city: td:nth-child(4)
+  location: td:nth-child(4)
+  country: td:nth-child(5)
+  source_url:
+    css: td:nth-child(1) a
+    attr: href
+paging:
+  url: https://cgi.njoyn.com/CORP/xweb/xweb.asp?NTKN=c&page=joblisting&clid=21001&CountryID=IN&lang=1&pn={page}
+  start: 2
+default_country: India
+default_country_reason: The list is filtered to India.

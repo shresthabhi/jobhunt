@@ -34,7 +34,7 @@ from jobhunt.adapters.base import (
     unescape_html,
 )  # fmt: skip
 from jobhunt.adapters.custom_json import CustomJsonAdapter, as_text, get_path, load_config
-from jobhunt.adapters.generic_browser import GenericBrowserAdapter, listing_total
+from jobhunt.adapters.generic_browser import GenericBrowserAdapter, link_base, listing_total
 from jobhunt.adapters.schema_org import job_posting
 from jobhunt.crawl import progress
 from jobhunt.crawl.polite import PoliteClient, RobotsDisallowed
@@ -131,13 +131,14 @@ class HtmlCardsAdapter:
             """Parse one list page into `rows`; return how many new jobs it added."""
             nonlocal n_cards, total
             tree = HTMLParser(text)
+            base = link_base(tree, page_url)
             if paging.get("total") and not rows:
                 total = listing_total(tree, paging["total"])
             cards = tree.css(cfg["card"])
             n_cards += len(cards)
             before = len(rows)
             for card in cards:
-                row = {k: _pick(card, spec, page_url) for k, spec in fields.items()}
+                row = {k: _pick(card, spec, base) for k, spec in fields.items()}
                 skip = cfg.get("skip_title_regex")  # e.g. "Open Applications" placeholders
                 if skip and row.get("role_title") and re.search(skip, row["role_title"], re.I):
                     continue

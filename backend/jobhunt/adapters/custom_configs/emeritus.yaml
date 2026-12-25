@@ -1,0 +1,14 @@
+type: cards
+# Emeritus lists its openings on its own site; the job pages are on Darwinbox, which blocks us
+# (Cloudflare), so there is no description.
+list_url: https://careers.emeritus.org/jobs/
+render_list: true
+card: div.job-row:not(.job-header)
+fields:
+  job_id: {css: a, attr: href, regex: '/([a-z0-9]+)$'}
+  role_title: a
+  source_url: {css: a, attr: href}
+  department: .job-cell:nth-of-type(2)
+  location: {css: '.job-cell:nth-of-type(3)', regex: '^\s*(.+?)\s*(?:\(OL_\d+\))?\s*$'}
+  employment_type: .job-cell:nth-of-type(4)
+  posted_date: {css: ".job-cell:nth-of-type(5)"}

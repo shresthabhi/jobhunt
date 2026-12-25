@@ -1,0 +1,10 @@
+type: browser
+evidence: GM's own server-rendered job list filtered to India; job pages carry schema.org JobPosting. Avature
+  is only its talent network. Found by hand 2026-12-25.
+list_url: https://search-careers.gm.com/en/jobs/?country=India
+job_link_regex: ^https://search-careers\.gm\.com/en/jobs/jr-\d+/[^/?#]+/?$
+render_list: true
+render_detail: false
+paging:
+  url: https://search-careers.gm.com/en/jobs/?country=India&page={page}
+  start: 2

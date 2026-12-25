@@ -1,0 +1,36 @@
+type: json
+evidence: The Vacancies table on the careers page loads from this public call; one row can cover several
+  posts. India coverage, found by hand 2026-12-25.
+request:
+  method: POST
+  url: https://www.rites.com/Home/GetCareeerPublic
+  form:
+    draw: '1'
+    start: '{offset}'
+    length: '100'
+    search[value]: ''
+    search[regex]: 'false'
+    order[0][column]: '1'
+    order[0][dir]: desc
+    columns[1][data]: vacancyRefNo
+    CareerId: ''
+    DepartmentId: ''
+    ArchiveVacancy: ''
+pagination:
+  kind: offset
+  start: 0
+  size: 100
+  total_path: recordsFiltered
+items_path: data
+fields:
+  job_id: careerId
+  role_title: vacancyTitle
+  posted_date: firstAnnouncementDate
+  closing_date: lastDateOfCollection
+date_formats:
+  posted_date: human
+  closing_date: human
+templates:
+  source_url: https://www.rites.com/Career#{careerId}
+default_country: India
+default_country_reason: An Indian public company hiring in India.

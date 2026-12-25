@@ -1,0 +1,11 @@
+type: cards
+evidence: Vacancies are an accordion on the careers page with a label/value table each. Found by hand 2026-12-25.
+list_url: https://nangia.com/careers/
+card: section#vacancies .qodef-accordion-content
+fields:
+  role_title: {css: td, label: Designation}
+  location: {css: td, label: Location}
+  experience: {css: td, label: Experience}
+  description_html: {css: .job_description, html: true}
+default_country: India
+default_country_reason: Nangia's vacancies are in its Indian offices.

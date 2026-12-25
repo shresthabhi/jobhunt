@@ -1,0 +1,19 @@
+type: cards
+evidence: The university's own jobs pages are server-rendered, paged, and link one page per opening. India
+  coverage, found by hand 2026-12-25.
+list_url: https://azimpremjiuniversity.edu.in/jobs
+paging:
+  url: https://azimpremjiuniversity.edu.in/jobs/page/{page}
+  start: 2
+  next_selector: a[rel="next"]
+card: li > article
+fields:
+  role_title: h3 a
+  source_url: {css: h3 a, attr: href}
+  job_id: {css: h3 a, attr: href, regex: '/jobs/([^/?#]+)$'}
+  location: {css: 'a[href*="/jobs/at:"]', parent_text: true}
+detail:
+  description: 'main .prose'
+  description_all: true
+default_country: India
+default_country_reason: The university's campuses are Bengaluru, Bhopal and Ranchi.

@@ -1,5 +1,15 @@
-type: browser
-auto_generated: true
-list_url: https://www.apple.com/careers/in/
-job_link_regex: ^https://www\.apple\.com/careers/[^?#]+
-evidence: 9 links matched on the rendered page during discovery
+type: cards
+# The list page is server-rendered with a summary of each role; the full text on the job page is
+# built by script, so the summary (cut with "...") is the description.
+list_url: https://jobs.apple.com/en-in/search?location=india-INDC
+card: li.rc-accordion-item
+fields:
+  role_title: h3 a
+  source_url: {css: h3 a, attr: href}
+  job_id: {css: h3 a, attr: href, regex: '/details/([\d-]+)'}
+  department: .team-name
+  posted_date: .job-posted-date
+  location: '.job-title-location span:not(.a11y)'
+  description_html: {css: '[id*="job-summary"] p', html: true}
+date_formats: {posted_date: human}
+paging: {url: "https://jobs.apple.com/en-in/search?location=india-INDC&page={page}", start: 2}

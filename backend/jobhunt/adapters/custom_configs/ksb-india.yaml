@@ -1,0 +1,21 @@
+type: json
+evidence: KSB's own careers page loads its openings from this public API, which publishes the total. Used
+  because the Workday board behind it answers with a bot check. India coverage, found by hand 2026-12-25.
+request:
+  method: GET
+  url: https://www.ksb.com/_node/api/jobs?language=en&limit=30&offset={offset}
+pagination: {kind: offset, start: 0, size: 30, total_path: total}
+items_path: jobs
+fields:
+  job_id: applyUrl
+  role_title: title
+  department: categories[0].descriptor
+  location: [location, country]
+  country: country
+  workplace_type: remoteType
+  employment_type: timeType
+  posted_date: postingDate
+  description_html: shortDescription
+  apply_url: applyUrl
+  source_url: applyUrl
+job_id_regex: '_(JR_?\d+(?:-\d+)?)$'

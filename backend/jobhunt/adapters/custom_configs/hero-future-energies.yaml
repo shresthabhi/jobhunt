@@ -1,0 +1,13 @@
+type: cards
+evidence: The company's HRIS portal lists current vacancies as server-rendered cards. Found by hand 2026-12-25.
+list_url: https://hris.herofutureenergies.com/phrhfe/Recruitment/Profiles/JobList.aspx?Flg=1
+card: div.job-card
+fields:
+  role_title: .job-title
+  source_url: {css: a.apply-btn, attr: href}
+  job_id: {css: a.apply-btn, attr: href, regex: 'ReqTid=(.+)$'}
+  description_html: {css: div:nth-child(3), html: true}
+  department: div:nth-child(4)
+  location: div:nth-child(5)
+default_country: India
+default_country_reason: Openings are at the company's Indian sites and offices.

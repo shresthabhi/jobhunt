@@ -1,0 +1,13 @@
+type: cards
+evidence: The work-with-us page renders its current openings as cards, each with a job description PDF.
+  Found by hand 2026-12-25.
+list_url: https://www.tatatrusts.org/join-us/work-with-us
+render_list: true
+card: article.work-with-us-opening-card
+fields:
+  role_title: h4
+  source_url: {css: 'a[href$=".pdf"]', attr: href}
+  apply_url: {css: 'a[href*="docs.google.com/forms"]', attr: href}
+min_jobs: 1   # an empty render must not count as "no jobs"
+default_country: India
+default_country_reason: The Trusts' posts are at their Indian offices and programmes.

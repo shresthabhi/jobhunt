@@ -1,0 +1,22 @@
+type: cards
+evidence: Accor's careers site (Attrax) serves plain HTML results; the search is centred on India with a
+  radius, so a few jobs in neighbouring countries can appear.
+  25 pages at most, so 48 per page. Found by hand 2026-12-25.
+list_url: https://careers.accor.com/global/en/jobs?q=&options=&page=1&ln=India&la=20.59&lo=78.96&lr=1000&li=IN&size=48
+paging:
+  url: https://careers.accor.com/global/en/jobs?q=&options=&page={page}&ln=India&la=20.59&lo=78.96&lr=1000&li=IN&size=48
+  start: 2
+  total: {css: body, regex: 'Found\s+([\d,]+)\s+result'}
+card: div.attrax-vacancy-tile
+fields:
+  job_id: {attr: data-jobid}
+  role_title: a.attrax-vacancy-tile__title
+  source_url: {css: a.attrax-vacancy-tile__title, attr: href}
+  location: .attrax-vacancy-tile__location-freetext .attrax-vacancy-tile__item-value
+  department: .attrax-vacancy-tile__option-job-category .attrax-vacancy-tile__item-value
+  employment_type: .attrax-vacancy-tile__option-job-schedule .attrax-vacancy-tile__item-value
+detail:
+  description: .job-details__job
+  fields:
+    posted_date: {css: 'script[type="application/ld+json"]', regex: '"datePosted":\s*"(\d{4}-\d\d-\d\d)'}
+date_formats: {posted_date: iso}

@@ -1,0 +1,33 @@
+type: json
+evidence: The bank-housing company links this Workline portal, which loads every opening
+  from this public call. India coverage, found by hand 2026-12-25.
+source_platform: Workline
+request:
+  method: POST
+  url: https://app1563.workline.hr/CPortal/generalopening.aspx/GetCurrentopening
+  json:
+    JDFileName: ''
+    OrgCode: ''
+    KeyName: ''
+    Type: D
+    StateCode: ''
+items_path: d.obj1
+items_as_text: true
+fields:
+  job_id: ERFCode
+  role_title: Position_Name
+  department: Field1
+  location:
+  - LOCATIONNAME
+  - City_Name
+  - state_name
+  city: City_Name
+  state: state_name
+  country: Country_Name
+  posted_date: PublishDate
+date_formats:
+  posted_date: human
+templates:
+  source_url: https://app1563.workline.hr/CandidatePortal/{TrackToken}/{SearchKeyWord}
+default_country: India
+default_country_reason: The portal lists only the Indian company's own openings.

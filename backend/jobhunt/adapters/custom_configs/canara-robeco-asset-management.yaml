@@ -1,0 +1,11 @@
+type: cards
+evidence: The job-opportunities page is server-rendered with full descriptions. Found by hand 2026-12-25.
+list_url: https://www.canararobeco.com/careers/job-opportunities/
+card: div.current-openings-card
+fields:
+  job_id: {attr: data-id}
+  role_title: {attr: data-title}
+  location: {attr: data-location}
+  description_html: [{attr: data-description}, {attr: data-content}]
+default_country: India
+default_country_reason: Canara Robeco AMC operates only in India.

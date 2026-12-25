@@ -1,0 +1,8 @@
+type: browser
+source_platform: Jobvite
+evidence: DNEG's public Jobvite board lists every open job on one page; job pages carry schema.org JobPosting.
+  Found by hand 2026-12-25.
+list_url: https://jobs.jobvite.com/double-negative-visual-effects/jobs
+job_link_regex: ^https://jobs\.jobvite\.com/double-negative-visual-effects/job/\w+$
+render_list: false
+render_detail: false

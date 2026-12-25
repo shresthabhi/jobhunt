@@ -71,6 +71,12 @@ _BROWSER: Browser | None = None
 _BROWSER_LOCK = asyncio.Lock()
 
 
+def link_base(tree: HTMLParser, page_url: str) -> str:
+    """What the page's relative links are relative to: its <base href>, else its own URL."""
+    node = tree.css_first("base[href]")
+    return urljoin(page_url, node.attributes.get("href") or "") if node else page_url
+
+
 def listing_total(tree: HTMLParser, spec: dict) -> int | None:
     node = tree.css_first(spec["css"])
     if node is None:
@@ -163,6 +169,7 @@ class GenericBrowserAdapter:
             user_agent=browser_user_agent(browser.version), locale="en-IN"
         )
         pages = 0
+        covered = False
         throttle = None
         host = rate_key(url)
         item_selector = paging["item_selector"]
@@ -231,7 +238,13 @@ class GenericBrowserAdapter:
                     else await page.evaluate(PAGE_ITEMS, item_selector)
                 )
                 await client.limiter.wait(page.url)
-                await next_button.click(timeout=15_000)
+                if not covered:
+                    try:
+                        await next_button.click(timeout=15_000)
+                    except PWTimeout:  # e.g. a cookie banner lies over it: leave that unanswered
+                        covered = True
+                if covered:
+                    await next_button.dispatch_event("click", timeout=15_000)
                 if throttle:
                     return pages, throttle
                 if page_indicator:
@@ -271,12 +284,13 @@ class GenericBrowserAdapter:
             nonlocal total, has_next
             before = len(links)
             tree = HTMLParser(page)
+            base = link_base(tree, final)
             if paging.get("total") and not links:
                 total = listing_total(tree, paging["total"])
             if selector := paging.get("next_selector"):
                 has_next = tree.css_first(selector) is not None
             for a in tree.css("a[href]"):
-                href = urljoin(final, a.attributes.get("href") or "").split("#")[0]
+                href = urljoin(base, a.attributes.get("href") or "").split("#")[0]
                 if is_forbidden_host(href) or href in links:
                     continue
                 if not rx.search(href):
@@ -305,6 +319,10 @@ class GenericBrowserAdapter:
                                     "address": {"addressLocality": place.text(strip=True)}
                                 }
                 links[href] = summary
+            for loc in tree.css("loc"):  # list_url may be an XML sitemap
+                href = loc.text(strip=True)
+                if rx.search(href) and not is_forbidden_host(href):
+                    links.setdefault(href, {})
             return len(links) - before
 
         async def collect(url: str) -> int:
@@ -436,7 +454,7 @@ class GenericBrowserAdapter:
                         fetch_failed += 1
                         continue
                     page_html = r.text
-            except RobotsDisallowed:
+            except (RobotsDisallowed, PWTimeout):  # one slow page must not end the run
                 fetch_failed += 1
                 continue
             posting = job_posting(page_html)

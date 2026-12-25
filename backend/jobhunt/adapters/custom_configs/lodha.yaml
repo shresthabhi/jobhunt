@@ -1,0 +1,16 @@
+type: cards
+evidence: Lodha's own careers page lists its openings as cards; descriptions are only on the PeopleStrong pages, which
+  are not read. Found by hand 2026-12-25.
+list_url: https://www.lodhagroup.com/hr/explore-career
+card: div.expCard
+fields:
+  job_id: .expHeadingDiv h6
+  role_title: .expHeadingDiv h4
+  location: .worksite
+  department: .orgunit
+  posted_date: .expContentDiv p span
+  experience: .expContentDiv p small
+  source_url: {css: "a[href*='/job/detail/']", attr: href}
+date_formats: {posted_date: human}
+default_country: India
+default_country_reason: Lodha builds and hires in Indian cities; the cards name only the site.

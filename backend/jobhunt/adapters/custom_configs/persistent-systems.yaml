@@ -1,0 +1,25 @@
+type: json
+source_platform: Zwayam
+# Zwayam site whose API returns nothing unless the site's own companyId (base64, as published in the
+# page's settings) is sent with the domain. The zwayam adapter does not send it.
+request:
+  method: POST
+  url: https://public.zwayam.com/jobs/search
+  form:
+    filterCri: '{"paginationStartNo": {offset}, "selectedCall": "sort", "sortCriteria": {"name": "modifiedDate", "isAscending": false}, "anyOfTheseWords": ""}'
+    domain: careers.persistent.com
+    companyId: MTYzNDQ=
+# asks for 10 but serves 9 a page
+pagination: {kind: offset, start: 0, size: 9, total_path: data.totalCount}
+items_path: data.data[*]._source
+drop_fields: [candidateEmails, createdBy]  # staff details
+fields:
+  job_id: id
+  role_title: jobTitle
+  department: departmentName
+  location: location
+  experience_min: minYearOfExperience
+  experience_max: maxYearOfExperience
+  description_text: mediumDescriptionWithoutHtml
+templates:
+  source_url: https://careers.persistent.com/jobview/{jobUrl}

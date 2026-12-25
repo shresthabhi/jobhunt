@@ -1,5 +1,17 @@
-type: browser
-auto_generated: true
+type: cards
 list_url: https://www.globallogic.com/career-search-page/
-job_link_regex: ^https://www\.globallogic\.com/careers/[^?#]+
-evidence: 13 links matched on the rendered page during discovery
+card: a.job_box
+fields:
+  role_title: {css: h4, regex: '^(.+?)(?:\s+IRC\d+)?\s*$'}
+  job_id: {css: h4, regex: '(IRC\d+)'}
+  source_url: {attr: href}
+  location: {css: .top_area, regex: "^(.+?)\\s*(?:Remote|Hybrid|On-site)?\\s*$"}
+  workplace_type: span.job_tag
+detail:
+  description: section.career_detail_block
+paging:
+  url: https://www.globallogic.com/career-search-page/page/{page}/
+  start: 2
+  next_selector: a.next.page-numbers
+  total: {css: .career_open_roles_tag, regex: '(\d+)'}
+minimum_timeout_seconds: 3600

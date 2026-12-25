@@ -206,3 +206,28 @@ def test_list_sent_as_json_text_is_decoded(monkeypatch):
 def test_broken_json_text_fails_instead_of_reporting_no_jobs(monkeypatch):
     with pytest.raises(custom_json.AdapterError, match="not JSON text"):
         _fetch_text_list(monkeypatch, {"d": {"obj1": "<html>"}})
+
+
+def test_dropped_fields_never_reach_the_stored_record(monkeypatch):
+    """Concentrix: the feed carries recruiters' names and emails next to each job."""
+    config = {
+        "request": {"url": "https://jobs.example/list"},
+        "items_path": "jobs",
+        "drop_fields": ["staff", "team.lead"],
+        "fields": {"job_id": "id"},
+    }
+    monkeypatch.setattr(custom_json, "load_config", lambda *_: config)
+    reply = {
+        "jobs": [
+            {"id": 1, "staff": {"email": "a@example.com"}, "team": {"lead": "A", "name": "Ops"}},
+            {"id": 2},
+        ]
+    }
+
+    class Client:
+        async def get(self, url, **_):
+            return CachedResponse(url, 200, {}, json.dumps(reply))
+
+    company = CompanyRef(name="Example", slug="example")
+    jobs = asyncio.run(custom_json.CustomJsonAdapter().fetch_jobs(company, Client()))
+    assert [job.listing for job in jobs] == [{"id": 1, "team": {"name": "Ops"}}, {"id": 2}]

@@ -1,5 +1,13 @@
-type: browser
-auto_generated: true
+type: cards
 list_url: https://www.google.com/about/careers/applications/jobs/results?location=India
-job_link_regex: ^https://www\.google\.com/about/careers/[^?#]+
-evidence: 37 links matched on the rendered page during discovery
+card: li.lLd3Je
+fields:
+  role_title: h3
+  job_id: {css: 'a[href*="jobs/results/"]', attr: href, regex: 'results/(\d+)'}
+  source_url: {css: 'a[href*="jobs/results/"]', attr: href, regex: '^([^?]+)'}
+  location: span.r0wTof
+paging: {url: "https://www.google.com/about/careers/applications/jobs/results?location=India&page={page}", start: 2}
+detail:
+  description: .KwJkGe, .aG5W3, .BDNOWe
+  description_all: true
+minimum_timeout_seconds: 1800

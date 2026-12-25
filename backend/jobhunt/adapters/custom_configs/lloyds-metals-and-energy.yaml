@@ -1,0 +1,29 @@
+type: json
+evidence: The careers page links this Hono portal, whose Jobs page loads every opening from this public
+  call. India coverage, found by hand 2026-12-25.
+source_platform: Hono
+request:
+  method: GET
+  url: https://recruitment.honohr.com:3004/api/rfrs/getPublishedRFRV3?comp_code=lloyds&platform=career_portal
+  headers:
+    comp_code: lloyds
+    panel: career
+    version: V2
+    Origin: https://lloyds.hono.ai
+items_path: data.rows
+drop_fields: [positionDetail.AdministrativeManager, positionDetail.AdministrativeManager_Name, positionDetail.FunctionalManager, positionDetail.FunctionalManager_Name, positionDetail.CreatedBy]  # staff details
+fields:
+  job_id: rfrId
+  role_title: title
+  location: WLOC_NAME
+  experience: requiredExpFormatted
+  posted_date: publishingStartDate
+  closing_date: publishingEndDate
+  description_html: jobDescription
+date_formats:
+  posted_date: iso
+  closing_date: iso
+templates:
+  source_url: https://lloyds.hono.ai/recruitment/career/jobs#{rfrId}
+default_country: India
+default_country_reason: The portal lists only the Indian company's own openings.

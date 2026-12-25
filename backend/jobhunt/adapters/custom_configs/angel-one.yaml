@@ -1,0 +1,21 @@
+type: json
+# myNextHire career site (angelone.mynexthire.com/employer/jobs).
+request:
+  method: POST
+  url: https://angelone.mynexthire.com/employer/careers/reqlist/get
+  json: {source: careers, code: '', filterByBuId: -1}
+items_path: reqDetailsBOList
+fields:
+  job_id: reqId
+  role_title: reqTitle
+  department: buName
+  location: location
+  employment_type: employmentType
+  experience_min: expMin
+  experience_max: expMax
+  description_html: jdDisplay
+templates:
+  source_url: https://angelone.mynexthire.com/employer/jobs?src=careers&reqId={reqId}
+default_country: India
+default_country_reason: Angel One hires for its India offices only.
+source_platform: Custom (JSON API, myNextHire)

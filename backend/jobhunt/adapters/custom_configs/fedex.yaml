@@ -1,0 +1,26 @@
+type: json
+evidence: careers.fedex.com carries each result page as JSON; the India filter is the site's own (its
+  Workday boards answer with a bot check). India coverage, found by hand 2026-12-25.
+source_platform: Paradox
+embedded:
+  url: https://careers.fedex.com/jobs/page/{page}?filter[country][0]=India
+  marker: 'window.__PRELOAD_STATE__ = '
+pagination:
+  kind: page
+  start: 1
+  size: 25
+  total_path: jobSearch.totalJob
+  count_id_path: uniqueID
+items_path: jobSearch.jobs
+fields:
+  job_id: requisitionID
+  role_title: title
+  department: brandName
+  location: locations[0].locationParsedText
+  city: locations[0].city
+  state: locations[0].state
+  country: locations[0].country
+  employment_type: employmentType[0]
+  apply_url: applyURL
+templates:
+  source_url: https://careers.fedex.com/{originalURL}

@@ -1,0 +1,17 @@
+type: cards
+# Avature portal: server-rendered list, 20 results per page. The country filter is a script-only
+# autocomplete, so all locations are read and the country filter applies downstream.
+evidence: EA's careers page links this public Avature job search. India coverage, found by hand 2026-12-25.
+list_url: https://jobs.ea.com/en_US/careers/SearchJobs/?jobRecordsPerPage=20&jobOffset=0
+paging: {url: "https://jobs.ea.com/en_US/careers/SearchJobs/?jobRecordsPerPage=20&jobOffset={offset}", start: 2, size: 20}
+card: article.article--result
+fields:
+  role_title: h3 a
+  source_url: {css: h3 a, attr: href}
+  job_id: {css: h3 a, attr: href, regex: '/(\d+)$'}
+  location: .list-item-location
+  employment_type: .list-item-workerType
+  department: .list-item-department
+detail:
+  description: .article__content
+  description_all: true

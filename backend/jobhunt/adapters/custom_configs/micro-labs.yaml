@@ -1,0 +1,11 @@
+type: cards
+evidence: The company's own careers page lists its openings as cards with a PDF description. India coverage,
+  found by hand 2026-12-25.
+list_url: https://www.microlabsltd.com/careers
+card: .career-inner
+fields:
+  job_id: {css: 'a[href^="/uploads/Careers/"]', attr: href, regex: 'Careers/(\d+)_file'}
+  role_title: {css: h4, regex: '^\s*(?:Micro Labs is hiring for|Hiring for)?\s*(.+?)\s*$'}
+  description_html: {css: p, html: true}
+default_country: India
+default_country_reason: The company hires here for its Indian offices.

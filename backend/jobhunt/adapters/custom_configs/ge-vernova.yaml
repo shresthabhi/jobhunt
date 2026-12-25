@@ -1,0 +1,11 @@
+type: browser
+evidence: >-
+  Paradox careers site in front of the employer's Workday; the list is its own country filter, and
+  every job page carries schema.org data. Checked 2026-12-24.
+list_url: 'https://careers.gevernova.com/jobs?filter[country][0]=India'
+job_link_regex: ^https://careers\.gevernova\.com/[^/]+/job/[^/?#]+$
+render_list: false
+paging:
+  url: 'https://careers.gevernova.com/jobs?filter[country][0]=India&page_number={page}'
+  start: 2
+  next_selector: a.page-link-next[aria-disabled="false"]

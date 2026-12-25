@@ -1,0 +1,30 @@
+type: json
+evidence: The careers site is a Zwayam portal whose own settings point at apic2.zwayam.com instead of
+  the usual public.zwayam.com; this is the search call it makes. India coverage, found by hand 2026-12-25.
+source_platform: Zwayam
+request:
+  method: POST
+  url: https://apic2.zwayam.com/jobs/search
+  form:
+    domain: jobs.bajajgeneral.com
+    filterCri: '{"paginationStartNo": {offset}, "selectedCall": "sort", "sortCriteria": {"name": "modifiedDate",
+      "isAscending": false}, "anyOfTheseWords": ""}'
+pagination:
+  kind: offset
+  start: 0
+  size: 10
+  total_path: data.totalCount
+items_path: data.data
+drop_fields: [_source.candidateEmails, _source.createdBy]  # staff details
+fields:
+  job_id: _source.id
+  role_title: _source.jobTitle
+  department: _source.departmentName
+  location: _source.location
+  experience_min: _source.minYearOfExperience
+  experience_max: _source.maxYearOfExperience
+  description_text: _source.mediumDescriptionWithoutHtml
+templates:
+  source_url: https://jobs.bajajgeneral.com/bajajgeneral/jobview/{_source.jobUrl}
+default_country: India
+default_country_reason: The insurer hires only in India.

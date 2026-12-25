@@ -1,0 +1,18 @@
+type: cards
+source_platform: Avature
+evidence: Bloomberg's Avature portal, server-rendered, all countries (275 jobs on 2026-12-25). Found by hand
+  2026-12-25.
+list_url: https://bloomberg.avature.net/careers/SearchJobs/?jobRecordsPerPage=12&jobOffset=0
+paging:
+  url: https://bloomberg.avature.net/careers/SearchJobs/?jobRecordsPerPage=12&jobOffset={offset}
+  start: 2
+  size: 12
+card: article.article--result
+fields:
+  role_title: h3 a
+  source_url: {css: h3 a, attr: href}
+  job_id: {css: h3 a, attr: href, regex: '/(\d+)/?$'}
+  location: span.list-item-location
+detail:
+  description: .article--details
+  description_all: true

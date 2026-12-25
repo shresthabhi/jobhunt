@@ -1,0 +1,13 @@
+type: cards
+evidence: The company's own careers page lists its openings with labelled details. India coverage, found by
+  hand 2026-12-25.
+list_url: https://jyoti.co.in/career/
+card: .panel-group .panel
+fields:
+  role_title: .left-position
+  department: {css: .job-tit, label: Department}
+  experience: {css: .job-tit, label: Experience}
+  location: {css: .job-tit, label: Job Location}
+  description_html: {css: .panel-body, html: true}
+default_country: India
+default_country_reason: The openings are at the Indian company's offices.

@@ -1,0 +1,24 @@
+type: cards
+evidence: The careers page links this public uKnowva job portal. "Posted N hours ago" is kept raw. India
+  coverage, found by hand 2026-12-25.
+source_platform: uKnowva
+list_url: https://canarahsbclife.uknowva.com/job-portal/
+card: div.box-item
+fields:
+  job_id:
+    css: '#job_id'
+    regex: (\d+)
+  role_title: h3.job-title
+  location: .location-det
+  posted_date:
+    css: .posted_on
+    regex: Posted\s+(.+)
+  source_url:
+    css: .detail-box > a[href]
+    attr: href
+paging:
+  url: https://canarahsbclife.uknowva.com/job-portal/index.php?page={page}&s={offset}
+  start: 2
+  size: 20
+default_country: India
+default_country_reason: The insurer hires only in India.

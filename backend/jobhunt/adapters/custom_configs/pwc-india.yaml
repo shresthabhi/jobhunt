@@ -1,0 +1,18 @@
+type: json
+source_platform: PwC India Careers
+evidence: >-
+  pwc.in/careers/experienced-jobs.html embeds PwC India's open Workday requisitions (498 with
+  iso IND on 2026-12-24) and links each to its Workday application page. The embedded list has no
+  dates or descriptions.
+embedded: {url: 'https://www.pwc.in/careers/experienced-jobs.html', marker: 'var jsondata = '}
+items_path: $
+item_filter: {path: iso, equals: IND}
+fields:
+  job_id: jobreqid
+  role_title: title
+  department: los
+  location: location
+  source_url: apply
+  apply_url: apply
+default_country: India
+default_country_reason: Only rows whose own iso field is IND are kept.

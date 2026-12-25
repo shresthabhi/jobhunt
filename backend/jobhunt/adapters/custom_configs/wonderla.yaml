@@ -1,0 +1,14 @@
+type: cards
+evidence: The careers page renders its openings as cards, with a page per job. Found by hand 2026-12-25.
+list_url: https://www.wonderla.com/careers
+render_list: true
+card: 'a[href^="/careers/"]:has(h3)'
+fields:
+  role_title: h3
+  source_url: {attr: href}
+  location: 'div:nth-of-type(2) > div:nth-of-type(1)'
+detail:
+  description: main
+min_jobs: 1   # an empty render must not count as "no jobs"
+default_country: India
+default_country_reason: The parks, resort and offices are all in India.

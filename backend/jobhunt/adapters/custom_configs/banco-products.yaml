@@ -1,0 +1,16 @@
+type: cards
+evidence: The careers page lists openings as cards; the full text is on the Read more button. India coverage,
+  found by hand 2026-12-25.
+list_url: https://bancoindia.com/careers/
+card: .current-opening .highlights
+fields:
+  role_title: .position
+  location: .address
+  experience: .experience
+  description_html:
+  - css: a[data-jobrole]
+    attr: data-jobrole
+  - css: a[data-expertise]
+    attr: data-expertise
+default_country: India
+default_country_reason: The listed roles are at the Gujarat plants.

@@ -1,0 +1,9 @@
+type: cards
+list_url: https://tallysolutions.com/careers/opportunities/
+render_list: true
+card: .accordion-body > .row
+fields:
+  role_title: p.roboto-medium
+  department: {css: p.text-gray, regex: '^\s*([^|]+?)\s*\|'}
+  location: {css: p.text-gray, regex: '^[^|]*\|\s*([^|]+?)\s*\|'}
+  experience: {css: p.text-gray, regex: '([^|]+)$'}

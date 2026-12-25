@@ -1,0 +1,27 @@
+type: json
+source_platform: ZingHR
+evidence: The careers page embeds this public ZingHR list; the key is the one in the embed URL. Found by hand
+  2026-12-25.
+request:
+  method: GET
+  url: https://mservices.zinghr.com/recruitment/api/v1/CareerConfig/GetCareerJobPostings?careerClientKey=AHJX1-HGSAB-BSHB1&pageIndex={page}&pageSize=100&searchText=
+pagination: {kind: page, start: 1, size: 100, total_path: data.totalCount}
+items_path: data.careerJobPostings
+detail:
+  url: https://mservices.zinghr.com/recruitment/api/v1/CareerConfig/GetJobDescriptionByRequisitionId?careerClientKey=AHJX1-HGSAB-BSHB1&requisitionId={requisitionId}
+  item_path: data
+fields:
+  job_id: requisitionId
+  role_title: jobTitle
+  department: _detail.department
+  location: _detail.location
+  state: _detail.region
+  employment_type: eT_Desc
+  experience_min: minExp
+  experience_max: maxExp
+  closing_date: endDate
+  description_html: description
+default_country: India
+default_country_reason: ZingHR lists only this employer's India offices.
+templates:
+  source_url: https://zingnext.zinghr.com/portal/embed/career-website?CareerClientKey=AHJX1-HGSAB-BSHB1#{requisitionId}

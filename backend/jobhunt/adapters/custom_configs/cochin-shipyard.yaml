@@ -1,0 +1,12 @@
+type: cards
+evidence: The careers page lists current vacancy notifications in one table. Found by hand 2026-12-25.
+list_url: https://cochinshipyard.in/careers
+card: table#tblPendingHrResponse tbody tr
+fields:
+  role_title: td:nth-child(2)
+  closing_date: td:nth-child(3)
+  location: td:nth-child(4)
+  source_url: {css: a, attr: href}
+  job_id: {css: a, attr: href, regex: '/(\d+)$'}
+default_country: India
+default_country_reason: The shipyard and its units are in India.

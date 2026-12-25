@@ -1,0 +1,8 @@
+type: cards
+list_url: https://www.incedoinc.com/careers/
+card: div.e-loop-item.type-career
+fields:
+  role_title: h2.elementor-heading-title
+  source_url: {css: 'a[href*="/career/"]', attr: href}
+detail:
+  description: main, .elementor-location-single

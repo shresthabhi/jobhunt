@@ -1,0 +1,23 @@
+type: json
+source_platform: Teleperformance Careers
+evidence: >-
+  tp.com/en-in/locations/india/careers loads this public job list, with full descriptions and links
+  to the matching Workday requisitions. Its country filter gave 1,124 India rows on 2026-12-24;
+  the 88 rows from another, hand-kept list (source Umbraco) are left out.
+request:
+  method: GET
+  url: 'https://www.tp.com/Umbraco/Api/Careers/GetCareersBase?node=1780&country=India&culture=en-in&pageSize=100&page={page}'
+pagination: {kind: page, start: 0, size: 100, total_path: totalRegistros}
+items_path: resultado
+item_filter: {path: source, equals: Workday}
+job_id_regex: '_(REQ-[0-9-]+)$'
+fields:
+  job_id: url
+  role_title: title
+  department: category
+  location: [location, country]
+  country: country
+  posted_date: date
+  description_html: description
+  source_url: url
+  apply_url: url

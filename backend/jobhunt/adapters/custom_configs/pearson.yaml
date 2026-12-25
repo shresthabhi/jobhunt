@@ -1,0 +1,18 @@
+type: json
+evidence: pearson.jobs loads every posting from this public search feed. Found by hand 2026-12-25.
+request: {method: GET, url: "https://pearson.jobs/api/v1/solr/search?page={page}&num_items=15"}
+pagination: {kind: page, start: 1, size: 15, total_path: pagination.total}
+items_path: jobs
+fields:
+  job_id: guid
+  role_title: title_exact
+  department: job_category
+  location: [city_exact, country_exact]
+  city: city_exact
+  country: country_exact
+  employment_type: job_shift
+  posted_date: date_new
+  source_updated_date: date_updated
+  description_html: description
+templates:
+  source_url: "https://pearson.jobs/{title_slug}/{guid}/job/"

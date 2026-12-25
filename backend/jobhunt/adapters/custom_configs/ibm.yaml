@@ -1,5 +1,31 @@
-type: browser
-auto_generated: true
-list_url: https://www.ibm.com/in-en/careers/search
-job_link_regex: ^https://careers\.ibm\.com/en_IN/careers/[^?#]+
-evidence: 30 links matched on the rendered page during discovery
+type: json
+# The search API behind ibm.com/careers/search, filtered to India as the page does. The job pages on
+# careers.ibm.com answer with a bot check, so the description is the list's summary.
+request:
+  method: POST
+  url: https://www-api.ibm.com/search/api/v2
+  json:
+    appId: careers
+    scopes: [careers2]
+    query: {bool: {must: []}}
+    post_filter: {term: {field_keyword_05: India}}
+    size: 100
+    from: '{offset}'
+    sort: [{_id: asc}]   # a stable order; the page's own (score, pageviews) repeats and skips jobs
+    lang: zz
+    localeSelector: {}
+    sm: {query: '', lang: zz}
+    _source: [_id, title, url, description, language, entitled, field_keyword_05, field_keyword_17, field_keyword_08, field_keyword_18, field_keyword_19]
+pagination: {kind: offset, start: 0, size: 100, total_path: hits.total.value}
+items_path: hits.hits
+fields:
+  job_id: _source.url
+  role_title: _source.title
+  department: _source.field_keyword_08
+  location: _source.field_keyword_19
+  country: _source.field_keyword_05
+  workplace_type: _source.field_keyword_17
+  description_text: _source.description
+  source_url: _source.url
+  apply_url: _source.url
+job_id_regex: 'jobId=(\d+)'

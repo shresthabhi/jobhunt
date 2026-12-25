@@ -1,0 +1,17 @@
+type: json
+evidence: ICRA's careers page links three current-openings pages, each with its openings as JSON in the
+  page. India coverage, found by hand 2026-12-25.
+embedded:
+  url: https://www.icra.in/Media/Jobs?positionId={page}
+  marker: 'var JobsData = '
+pagination: {kind: page, start: 1, size: 1}
+items_path: $
+fields:
+  job_id: JobId
+  role_title: JobTitle
+  department: DepartmentName
+  description_html: JobDescription
+templates:
+  source_url: https://www.icra.in/Media/Jobs?positionId={DepartmentId}#{JobId}
+default_country: India
+default_country_reason: ICRA's openings are for its Indian offices.

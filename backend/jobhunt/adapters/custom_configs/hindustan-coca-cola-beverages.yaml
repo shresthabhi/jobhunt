@@ -1,0 +1,17 @@
+type: json
+evidence: HCCB's SenseHQ careers site embeds each page of its openings in the page. Found by hand 2026-12-25.
+embedded: {url: "https://hccb.sensehq.com/careers?page={page}", marker: '"jobsData":'}
+pagination: {kind: page, start: 0, size: 10, total_path: count}
+items_path: rows
+fields:
+  job_id: id
+  role_title: title
+  department: department
+  location: [location, office.country]
+  city: office.city
+  country: office.country
+  employment_type: job_type
+  experience_min: experience_start
+  experience_max: experience_end
+templates:
+  source_url: "https://hccb.sensehq.com/careers/jobs/{id}"

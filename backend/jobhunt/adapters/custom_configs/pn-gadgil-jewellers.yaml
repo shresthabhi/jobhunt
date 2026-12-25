@@ -1,0 +1,12 @@
+type: cards
+evidence: The careers page lists openings in one table (position, qualification, experience, requisition
+  number). India coverage, found by hand 2026-12-25.
+list_url: https://www.pngjewellers.com/pages/careers
+card: .table-wrapper table tbody tr
+fields:
+  job_id: td:nth-child(4)
+  role_title: td:nth-child(1)
+  experience: td:nth-child(3)
+default_country: India
+default_country_reason: The listed roles are at the Pune-based company.
+partial: true

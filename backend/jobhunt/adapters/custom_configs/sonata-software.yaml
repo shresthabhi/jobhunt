@@ -1,0 +1,18 @@
+type: json
+# Sonata's own page carries its openings as JSON; the job pages are on Darwinbox, which blocks us
+# (Cloudflare), so there is no description.
+embedded:
+  url: https://www.sonata-software.com/careers/explore
+  marker: '"jobs":'
+  next_rsc: true
+items_path: $
+fields:
+  job_id: id
+  role_title: title
+  department: department
+  location: locations[*].label
+  employment_type: type
+  experience_min: expFrom
+  experience_max: expTo
+  source_url: url
+  apply_url: url

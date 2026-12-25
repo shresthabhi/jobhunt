@@ -202,7 +202,7 @@ RULES: list[Rule] = [
     ),
     # Indian HR suites
     Rule("Darwinbox", _rx(r"//[\w.-]+\.darwinbox\.(?:in|com)\b"), _host),
-    Rule("Keka", _rx(r"//([\w-]+)\.keka\.com/careers"), _g(1)),
+    Rule("Keka", _rx(r"//(?!cdn\.)([\w-]+)\.keka\.com/careers"), _g(1)),
     Rule("Kula", _rx(r"//careers\.kula\.ai/([\w-]+)"), _g(1)),
     Rule("Zoho Recruit", _rx(r"//[\w.-]+\.zohorecruit\.(?:com|in|eu)\b"), _host),
     # Enterprise suites

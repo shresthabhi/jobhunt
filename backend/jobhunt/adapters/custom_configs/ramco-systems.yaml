@@ -1,5 +1,10 @@
-type: browser
-auto_generated: true
-list_url: https://www.ramco.com/careers
-job_link_regex: ^https://www\.ramco\.com/careers/[^?#]+
-evidence: 4 links matched on the rendered page during discovery
+type: cards
+list_url: https://www.ramco.com/careers/jobs-by-locations
+render_list: true
+card: a.job-listing__card
+fields:
+  role_title: .job-listing__job-title
+  location: .job-listing__job-description
+  source_url: {attr: href}
+detail:
+  description: .job-details__content

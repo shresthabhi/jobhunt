@@ -1110,3 +1110,513 @@ Turner & Townsend India:
   board_token: TurnerTownsend
   careers_url: https://careers.smartrecruiters.com/TurnerTownsend
   evidence: Found by hand; the SmartRecruiters adapter read 3613 jobs on 2026-12-24.
+
+# Coverage search 2026-12-25
+STMicroelectronics:
+  platform: Eightfold
+  board_token: stmicroelectronics.eightfold.ai|stmicroelectronics.com
+  careers_url: https://stmicroelectronics.eightfold.ai/careers
+  evidence: Coverage search 2026-12-25; the adapter read 20 jobs, 20 clearly in India.
+Procter & Gamble:
+  platform: Phenom
+  api_endpoint: null
+  careers_url: https://www.pgcareers.com/global/en/search-results
+  evidence: Coverage search 2026-12-25; the adapter read 36 jobs, 36 clearly in India.
+Societe Generale Global Solution Centre:
+  platform: Oracle HCM
+  board_token: fa-erng-saasfaprod1.fa.ocs.oraclecloud.com|CX_1
+  careers_url: https://careers.societegenerale.com
+  evidence: Coverage search 2026-12-25; the adapter read 175 jobs, 175 clearly in India.
+Ubisoft India:
+  platform: SmartRecruiters
+  board_token: Ubisoft2
+  careers_url: https://careers.smartrecruiters.com/Ubisoft2
+  evidence: Coverage search 2026-12-25; the adapter read 237 jobs, 8 clearly in India.
+Landor India:
+  platform: Greenhouse
+  board_token: landor
+  careers_url: https://job-boards.greenhouse.io/landor
+  evidence: Coverage search 2026-12-25; the adapter read 63 jobs, 20 clearly in India.
+Nestle India:
+  platform: SAP SuccessFactors
+  careers_url: https://jobdetails.nestle.com/
+  evidence: Coverage search 2026-12-25; the adapter read 683 jobs, 71 clearly in India.
+Emerson:
+  platform: Oracle HCM
+  board_token: hdjq.fa.us2.oraclecloud.com|CX_1
+  careers_url: https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs
+  evidence: Coverage search 2026-12-25; the adapter read 301 jobs, 301 clearly in India.
+Dell Technologies:
+  platform: Oracle HCM
+  board_token: enterpriseplatform.dell.com|careers
+  careers_url: https://enterpriseplatform.dell.com/hcmUI/CandidateExperience/en/sites/careers
+  evidence: Coverage search 2026-12-25; the adapter read 61 jobs, 61 clearly in India.
+Honeywell Automation India:
+  platform: Oracle HCM
+  board_token: ibqbjb.fa.ocs.oraclecloud.com|CX_1
+  careers_url: https://careers.honeywell.com/en/sites/Honeywell
+  evidence: Coverage search 2026-12-25; the adapter read 236 jobs, 236 clearly in India.
+Qualcomm:
+  platform: Eightfold
+  board_token: careers.qualcomm.com|qualcomm.com|requisition
+  careers_url: https://careers.qualcomm.com/careers
+  evidence: Coverage search 2026-12-25; the adapter read 613 jobs, 613 clearly in India.
+Snowflake:
+  platform: Ashby
+  board_token: snowflake
+  careers_url: https://jobs.ashbyhq.com/snowflake
+  evidence: Coverage search 2026-12-25; the adapter read 399 jobs, 10 clearly in India.
+Eli Lilly:
+  platform: Phenom
+  api_endpoint: null
+  careers_url: https://careers.lilly.com/us/en/search-results
+  evidence: Coverage search 2026-12-25; the adapter read 18 jobs, 18 clearly in India.
+Bunge India:
+  platform: SAP SuccessFactors
+  careers_url: https://jobs.bunge.com/
+  evidence: Coverage search 2026-12-25; the adapter read 227 jobs, 155 clearly in India.
+Carrier:
+  platform: Own site
+  api_endpoint: null
+  careers_url: https://jobs.carrier.com/en
+  evidence: Coverage search 2026-12-25; the adapter read 28 jobs, 28 clearly in India. Set so that custom_configs
+    is used instead of the detected platform.
+Palo Alto Networks:
+  platform: Own site
+  api_endpoint: null
+  careers_url: https://jobs.paloaltonetworks.com/en
+  evidence: Coverage search 2026-12-25; the adapter read 124 jobs, 124 clearly in India. Set so that
+    custom_configs is used instead of the detected platform.
+Synopsys:
+  platform: Own site
+  api_endpoint: null
+  careers_url: https://careers.synopsys.com
+  evidence: Coverage search 2026-12-25; the adapter read 264 jobs, 261 clearly in India. Set so that
+    custom_configs is used instead of the detected platform.
+Nutanix:
+  platform: Own site
+  api_endpoint: null
+  careers_url: https://careers.nutanix.com/en/
+  evidence: Coverage search 2026-12-25; the adapter read 40 jobs, 40 clearly in India. Set so that custom_configs
+    is used instead of the detected platform.
+Jabil:
+  platform: Own site
+  api_endpoint: null
+  careers_url: https://careers.jabil.com/
+  evidence: Coverage search 2026-12-25; the adapter read 105 jobs, 105 clearly in India. Set so that
+    custom_configs is used instead of the detected platform.
+Lenovo:
+  platform: Own site
+  api_endpoint: null
+  careers_url: https://jobs.lenovo.com/en_US/careers
+  evidence: Coverage search 2026-12-25; the adapter read 35 jobs, 35 clearly in India. Set so that custom_configs
+    is used instead of the detected platform.
+Sagility:
+  platform: Own site
+  api_endpoint: null
+  careers_url: https://career.sagilityhealth.com/in/en/current-openings
+  evidence: Coverage search 2026-12-25; the adapter read 52 jobs, 47 clearly in India. Set so that custom_configs
+    is used instead of the detected platform.
+Michelin India:
+  platform: Own site
+  api_endpoint: null
+  careers_url: https://jobs.michelin.in/
+  evidence: Coverage search 2026-12-25; the adapter read 2 jobs, 2 clearly in India. Set so that custom_configs
+    is used instead of the detected platform.
+Teleperformance India:
+  platform: Own site
+  api_endpoint: null
+  careers_url: https://www.tp.com/en-in/locations/india/careers/
+  evidence: Coverage search 2026-12-25; the adapter read 1036 jobs, 1036 clearly in India. Set so that
+    custom_configs is used instead of the detected platform.
+GSK India:
+  platform: Phenom
+  api_endpoint: null
+  careers_url: https://jobs.gsk.com/gb/en/search-results
+  evidence: Coverage search 2026-12-25; the adapter read 81 jobs, 81 clearly in India.
+Zurich India:
+  platform: SAP SuccessFactors
+  careers_url: https://www.careers.zurich.com/
+  evidence: Coverage search 2026-12-25; the adapter read 8 jobs, 3 clearly in India.
+Schindler India:
+  platform: SAP SuccessFactors
+  careers_url: https://job.schindler.com/Schindler
+  evidence: Coverage search 2026-12-25; the adapter read 11 jobs, 11 clearly in India.
+Adani Group:
+  platform: Oracle HCM
+  board_token: eibd.fa.em2.oraclecloud.com|CX_1
+  careers_url: https://eibd.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1
+  evidence: Coverage search 2026-12-25; the adapter read 1280 jobs, 1280 clearly in India.
+Manipal Hospitals:
+  platform: Zwayam
+  board_token: careers.manipalhospitals.com/manipalhospitals
+  careers_url: https://careers.manipalhospitals.com/manipalhospitals/
+  evidence: Coverage search 2026-12-25; the adapter read 277 jobs, 272 clearly in India.
+Legrand India:
+  platform: Oracle HCM
+  board_token: iadugs.fa.ocs.oraclecloud.com|CX_1001
+  careers_url: https://careers.legrand.com/en/sites/CX_1001/jobs
+  evidence: Coverage search 2026-12-25; the adapter read 112 jobs, 112 clearly in India.
+Vanguard:
+  platform: Workday
+  board_token: vanguard.wd5.myworkdayjobs.com|vanguard|vanguard_external
+  careers_url: https://vanguard.wd5.myworkdayjobs.com/vanguard_external
+  evidence: Coverage search 2026-12-25; the adapter read 90 jobs, 90 clearly in India.
+Novo Nordisk India:
+  platform: SAP SuccessFactors
+  careers_url: https://careers.novonordisk.com/search/
+  evidence: Coverage search 2026-12-25; the adapter read 39 jobs, 39 clearly in India.
+Pfizer India:
+  platform: Workday
+  board_token: pfizer.wd1.myworkdayjobs.com|pfizer|PfizerCareers
+  careers_url: https://pfizer.wd1.myworkdayjobs.com/PfizerCareers
+  evidence: Coverage search 2026-12-25; the adapter read 25 jobs, 20 clearly in India.
+Eviden India:
+  platform: SAP SuccessFactors
+  careers_url: https://jobs.atos.net/search/
+  evidence: Coverage search 2026-12-25; the adapter read 17 jobs, 16 clearly in India.
+Intas Pharmaceuticals:
+  platform: SAP SuccessFactors
+  careers_url: https://www.intasaccordcareers.com/intas/search/
+  evidence: Coverage search 2026-12-25; the adapter read 11 jobs, 11 clearly in India.
+HBL Engineering:
+  platform: Keka
+  board_token: hbl
+  careers_url: https://hbl.keka.com/careers/
+  evidence: Coverage search 2026-12-25; the adapter read 6 jobs, 0 clearly in India.
+The Coca-Cola Company:
+  platform: Workday
+  board_token: coke.wd1.myworkdayjobs.com|coke|coca-cola-careers
+  careers_url: https://coke.wd1.myworkdayjobs.com/coca-cola-careers
+  evidence: Coverage search 2026-12-25; the adapter read 5 jobs, 5 clearly in India.
+ASM India:
+  platform: Greenhouse
+  board_token: asm
+  careers_url: https://www.asm.com/open-vacancies
+  evidence: Coverage search 2026-12-25; the adapter read 547 jobs, 0 clearly in India.
+Airtable:
+  platform: Greenhouse
+  board_token: airtable
+  careers_url: https://job-boards.greenhouse.io/airtable
+  evidence: Coverage search 2026-12-25; the adapter read 10 jobs, 0 clearly in India.
+WNS:
+  platform: SmartRecruiters
+  board_token: WNSGlobalServices144
+  careers_url: https://careers.smartrecruiters.com/WNSGlobalServices144
+  evidence: Coverage search 2026-12-25; the adapter read 378 jobs, 67 clearly in India.
+KPMG:
+  platform: Oracle HCM
+  board_token: ejgk.fa.em2.oraclecloud.com|CX_1
+  careers_url: https://ejgk.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs
+  evidence: Coverage search 2026-12-25; the adapter read 470 jobs, 470 clearly in India.
+Experian India:
+  platform: SmartRecruiters
+  board_token: Experian
+  careers_url: https://careers.smartrecruiters.com/Experian
+  evidence: Coverage search 2026-12-25; the adapter read 367 jobs, 34 clearly in India.
+LinkedIn:
+  platform: SmartRecruiters
+  board_token: LinkedIn3
+  careers_url: https://careers.smartrecruiters.com/LinkedIn3
+  evidence: Coverage search 2026-12-25; the adapter read 185 jobs, 27 clearly in India.
+Aptiv India:
+  platform: Workday
+  board_token: aptiv.wd5.myworkdayjobs.com|aptiv|APTIV_CAREERS
+  careers_url: https://aptiv.wd5.myworkdayjobs.com/APTIV_CAREERS
+  evidence: Coverage search 2026-12-25; the adapter read 205 jobs, 202 clearly in India.
+IQVIA:
+  platform: Workday
+  board_token: iqvia.wd1.myworkdayjobs.com|iqvia|IQVIA
+  careers_url: https://iqvia.wd1.myworkdayjobs.com/IQVIA
+  evidence: Coverage search 2026-12-25; the adapter read 34 jobs, 24 clearly in India.
+Dow:
+  platform: Workday
+  board_token: dow.wd1.myworkdayjobs.com|dow|ExternalCareers
+  careers_url: https://dow.wd1.myworkdayjobs.com/ExternalCareers
+  evidence: Coverage search 2026-12-25; the adapter read 34 jobs, 1 clearly in India.
+Yext India:
+  platform: Greenhouse
+  board_token: yext
+  careers_url: https://job-boards.greenhouse.io/yext
+  evidence: Coverage search 2026-12-25; the adapter read 27 jobs, 8 clearly in India.
+Deloitte:
+  platform: SAP SuccessFactors
+  careers_url: https://southasiacareers.deloitte.com/
+  evidence: Coverage search 2026-12-25; the adapter read 2387 jobs, 2387 clearly in India.
+Cyient DLM:
+  platform: Zoho Recruit
+  board_token: careers.cyientdlm.com
+  careers_url: https://careers.cyientdlm.com/jobs/Careers
+  evidence: Coverage search 2026-12-25; the adapter read 61 jobs, 60 clearly in India.
+InMobi:
+  platform: Greenhouse
+  board_token: inmobi
+  careers_url: https://www.inmobi.com/company/careers
+  evidence: Coverage search 2026-12-25; the adapter read 55 jobs, 34 clearly in India.
+Restroworks:
+  platform: Zoho Recruit
+  board_token: careers.restroworks.com
+  careers_url: https://careers.restroworks.com/jobs/careers
+  evidence: Coverage search 2026-12-25; the adapter read 7 jobs, 6 clearly in India.
+Mastek:
+  platform: SAP SuccessFactors
+  careers_url: https://careers.mastek.com
+  evidence: Coverage search 2026-12-25; the adapter read 23 jobs, 23 clearly in India.
+Clarivate:
+  platform: Phenom
+  api_endpoint: null
+  careers_url: https://careers.clarivate.com/
+  evidence: Coverage search 2026-12-25; the adapter read 49 jobs, 49 clearly in India.
+Ripik.ai:
+  platform: Keka
+  board_token: ripiktechnologyprivatelimited
+  careers_url: https://ripiktechnologyprivatelimited.keka.com/careers/
+  evidence: Coverage search 2026-12-25; the adapter read 14 jobs, 14 clearly in India.
+Northern Trust:
+  platform: Workday
+  board_token: ntrs.wd1.myworkdayjobs.com|ntrs|northerntrust
+  careers_url: https://ntrs.wd1.myworkdayjobs.com/northerntrust
+  evidence: Coverage search 2026-12-25; the adapter read 78 jobs, 66 clearly in India.
+Cohesity:
+  platform: Workday
+  board_token: cohesity.wd5.myworkdayjobs.com|cohesity|Cohesity_Careers
+  careers_url: https://cohesity.wd5.myworkdayjobs.com/Cohesity_Careers
+  evidence: Coverage search 2026-12-25; the adapter read 14 jobs, 14 clearly in India.
+Adda247:
+  platform: Keka
+  board_token: adda247
+  careers_url: https://adda247.keka.com/careers/
+  evidence: Coverage search 2026-12-25; the adapter read 17 jobs, 17 clearly in India.
+AvenuesAI (CCAvenue, formerly Infibeam Avenues):
+  platform: Keka
+  board_token: avenuesai
+  careers_url: https://avenuesai.keka.com/careers/
+  evidence: Coverage search 2026-12-25; the adapter read 40 jobs, 35 clearly in India.
+Decentro:
+  platform: Keka
+  board_token: decentro
+  careers_url: https://decentro.keka.com/careers/
+  evidence: Coverage search 2026-12-25; the adapter read 10 jobs, 9 clearly in India.
+Fourth Partner Energy:
+  platform: Keka
+  board_token: fourthpartner
+  careers_url: https://fourthpartner.keka.com/careers/
+  evidence: Coverage search 2026-12-25; the adapter read 74 jobs, 43 clearly in India.
+Kuku FM:
+  platform: Keka
+  board_token: kukufm
+  careers_url: https://kukufm.keka.com/careers/
+  evidence: Coverage search 2026-12-25; the adapter read 25 jobs, 20 clearly in India.
+Mintifi:
+  platform: Keka
+  board_token: mintifi
+  careers_url: https://mintifi.keka.com/careers/
+  evidence: Coverage search 2026-12-25; the adapter read 6 jobs, 6 clearly in India.
+Zypp Electric:
+  platform: Keka
+  board_token: zypp
+  careers_url: https://zypp.keka.com/careers/
+  evidence: Coverage search 2026-12-25; the adapter read 18 jobs, 16 clearly in India.
+Truemeds:
+  platform: Keka
+  board_token: truemeds
+  careers_url: https://truemeds.keka.com/careers/
+  evidence: Coverage search 2026-12-25; the adapter read 2 jobs, 1 clearly in India.
+Unicommerce:
+  platform: Keka
+  board_token: unicommerce
+  careers_url: https://unicommerce.keka.com/careers/
+  evidence: Coverage search 2026-12-25; the adapter read 2 jobs, 2 clearly in India.
+Intangles:
+  platform: Keka
+  board_token: intangles
+  careers_url: https://intangles.keka.com/careers/
+  evidence: Coverage search 2026-12-25; the adapter read 28 jobs, 27 clearly in India.
+Ati Motors:
+  platform: Keka
+  board_token: atirobotics
+  careers_url: https://atirobotics.keka.com/careers/
+  evidence: Coverage search 2026-12-25; the adapter read 2 jobs, 0 clearly in India.
+Dhruva Space:
+  platform: Zoho Recruit
+  board_token: dhruvaspace.zohorecruit.in
+  careers_url: https://dhruvaspace.zohorecruit.in/jobs/Careers
+  evidence: Coverage search 2026-12-25; the adapter read 1 jobs, 1 clearly in India.
+Vedantu:
+  platform: Zoho Recruit
+  board_token: vedantu.zohorecruit.in
+  careers_url: https://vedantu.zohorecruit.in/jobs/Careers
+  evidence: Coverage search 2026-12-25; the adapter read 3 jobs, 2 clearly in India.
+LetsTransport:
+  platform: Freshteam
+  board_token: letstransport
+  careers_url: https://letstransport.freshteam.com/jobs
+  evidence: Coverage search 2026-12-25; the adapter read 3 jobs, 3 clearly in India.
+REA India (Housing.com, PropTiger):
+  platform: Freshteam
+  board_token: housing
+  careers_url: https://housing.freshteam.com/jobs
+  evidence: Coverage search 2026-12-25; the adapter read 2 jobs, 2 clearly in India.
+Newton School:
+  platform: Zwayam
+  board_token: careers.newtonschool.co/newtonschool
+  careers_url: https://careers.newtonschool.co/newtonschool/
+  evidence: Coverage search 2026-12-25; the adapter read 127 jobs, 120 clearly in India.
+Cult.fit:
+  platform: Zwayam
+  board_token: careers.cult.fit/cult
+  careers_url: https://careers.cult.fit/cult/
+  evidence: Coverage search 2026-12-25; the adapter read 134 jobs, 131 clearly in India.
+LoadShare Networks:
+  platform: Zwayam
+  board_token: careers.loadshare.net/loadshare
+  careers_url: https://careers.loadshare.net/loadshare/
+  evidence: Coverage search 2026-12-25; the adapter read 8 jobs, 8 clearly in India.
+Info Edge:
+  platform: Zwayam
+  board_token: careers.infoedge.com/infoedge
+  careers_url: https://careers.infoedge.com/infoedge/
+  evidence: Coverage search 2026-12-25; the adapter read 286 jobs, 280 clearly in India.
+Hughes Systique:
+  platform: Zwayam
+  board_token: careers.hsc.com/hsc
+  careers_url: https://careers.hsc.com/hsc/
+  evidence: Coverage search 2026-12-25; the adapter read 16 jobs, 12 clearly in India.
+R Systems:
+  platform: Zwayam
+  board_token: careers.rsystems.com/rsystems
+  careers_url: https://careers.rsystems.com/rsystems/
+  evidence: Coverage search 2026-12-25; the adapter read 14 jobs, 14 clearly in India.
+Danfoss India:
+  platform: SAP SuccessFactors
+  careers_url: https://jobs.danfoss.com
+  evidence: Coverage search 2026-12-25; the adapter read 256 jobs, 19 clearly in India.
+YASH Technologies:
+  platform: SAP SuccessFactors
+  careers_url: https://careers.yash.com
+  evidence: Coverage search 2026-12-25; the adapter read 345 jobs, 345 clearly in India.
+Blue Dart:
+  platform: Custom (JSON API)
+  api_endpoint: null
+  careers_url: https://careers.dhl.com/global/en
+  evidence: Coverage search 2026-12-25; the adapter read 200 jobs, 200 clearly in India. Set so that
+    custom_configs is used instead of the detected platform.
+Emeritus:
+  platform: Custom (HTML)
+  api_endpoint: null
+  careers_url: https://careers.emeritus.org/jobs/
+  evidence: Coverage search 2026-12-25; the adapter read 56 jobs, 54 clearly in India. Set so that custom_configs
+    is used instead of the detected platform.
+Sonata Software:
+  platform: Custom (JSON API)
+  api_endpoint: null
+  careers_url: https://www.sonata-software.com/careers/explore
+  evidence: Coverage search 2026-12-25; the adapter read 113 jobs, 53 clearly in India. Set so that
+    custom_configs is used instead of the detected platform.
+Virtusa:
+  platform: Phenom
+  api_endpoint: null
+  careers_url: https://www.virtusa.com/careers/job-search/global/en/search-results
+  evidence: Coverage search 2026-12-25; the adapter read 2088 jobs, 2088 clearly in India.
+HealthifyMe:
+  platform: Darwinbox
+  board_token: healthify.darwinbox.in
+  careers_url: https://healthify.darwinbox.in/ms/candidatev2/main/careers/allJobs
+  evidence: Coverage search 2026-12-25; the portal's job list answered an ordinary request. Cloudflare
+    refuses this platform on and off.
+EPL Limited:
+  platform: Darwinbox
+  board_token: epl.darwinbox.in
+  careers_url: https://epl.darwinbox.in/ms/candidatev2/main/careers/allJobs
+  evidence: Coverage search 2026-12-25; the portal's job list answered an ordinary request. Cloudflare
+    refuses this platform on and off.
+IIFL Finance:
+  platform: Darwinbox
+  board_token: iifl.darwinbox.in
+  careers_url: https://iifl.darwinbox.in/ms/candidatev2/main/careers/allJobs
+  evidence: Coverage search 2026-12-25; the portal's job list answered an ordinary request. Cloudflare
+    refuses this platform on and off.
+ManipalCigna Health Insurance:
+  platform: Darwinbox
+  board_token: mymanipalcigna.darwinbox.in
+  careers_url: https://mymanipalcigna.darwinbox.in/ms/candidatev2/main/careers/allJobs
+  evidence: Coverage search 2026-12-25; the portal's job list answered an ordinary request. Cloudflare
+    refuses this platform on and off.
+Orient Electric:
+  platform: Darwinbox
+  board_token: orientelectric.darwinbox.in
+  careers_url: https://orientelectric.darwinbox.in/ms/candidatev2/main/careers/allJobs
+  evidence: Coverage search 2026-12-25; the portal's job list answered an ordinary request. Cloudflare
+    refuses this platform on and off.
+Piramal Finance:
+  platform: Darwinbox
+  board_token: piramalgroup.darwinbox.in
+  careers_url: https://piramalgroup.darwinbox.in/ms/candidatev2/main/careers/allJobs
+  evidence: Coverage search 2026-12-25; the portal's job list answered an ordinary request. Cloudflare
+    refuses this platform on and off.
+Polycab India:
+  platform: Darwinbox
+  board_token: polycab.darwinbox.in
+  careers_url: https://polycab.darwinbox.in/ms/candidatev2/main/careers/allJobs
+  evidence: Coverage search 2026-12-25; the portal's job list answered an ordinary request. Cloudflare
+    refuses this platform on and off.
+Praj Industries:
+  platform: Darwinbox
+  board_token: praj.darwinbox.in
+  careers_url: https://praj.darwinbox.in/ms/candidatev2/main/careers/allJobs
+  evidence: Coverage search 2026-12-25; the portal's job list answered an ordinary request. Cloudflare
+    refuses this platform on and off.
+Sai Life Sciences:
+  platform: Darwinbox
+  board_token: sailifesciences.darwinbox.in
+  careers_url: https://sailifesciences.darwinbox.in/ms/candidatev2/main/careers/allJobs
+  evidence: Coverage search 2026-12-25; the portal's job list answered an ordinary request. Cloudflare
+    refuses this platform on and off.
+Shree Cement:
+  platform: Darwinbox
+  board_token: shreecement.darwinbox.in
+  careers_url: https://shreecement.darwinbox.in/ms/candidatev2/main/careers/allJobs
+  evidence: Coverage search 2026-12-25; the portal's job list answered an ordinary request. Cloudflare
+    refuses this platform on and off.
+Sonalika Tractors:
+  platform: Darwinbox
+  board_token: sonalika.darwinbox.in
+  careers_url: https://sonalika.darwinbox.in/ms/candidatev2/main/careers/allJobs
+  evidence: Coverage search 2026-12-25; the portal's job list answered an ordinary request. Cloudflare
+    refuses this platform on and off.
+Sterling and Wilson Renewable Energy:
+  platform: Darwinbox
+  board_token: sterlingone.darwinbox.in
+  careers_url: https://sterlingone.darwinbox.in/ms/candidatev2/main/careers/allJobs
+  evidence: Coverage search 2026-12-25; the portal's job list answered an ordinary request. Cloudflare
+    refuses this platform on and off.
+Thermax:
+  platform: Darwinbox
+  board_token: thermaxglobal.darwinbox.in
+  careers_url: https://thermaxglobal.darwinbox.in/ms/candidatev2/main/careers/allJobs
+  evidence: Coverage search 2026-12-25; the portal's job list answered an ordinary request. Cloudflare
+    refuses this platform on and off.
+UNO Minda:
+  platform: Darwinbox
+  board_token: inspire-unominda.darwinbox.in
+  careers_url: https://inspire-unominda.darwinbox.in/ms/candidatev2/main/careers/allJobs
+  evidence: Coverage search 2026-12-25; the portal's job list answered an ordinary request. Cloudflare
+    refuses this platform on and off.
+V-Guard Industries:
+  platform: Darwinbox
+  board_token: vguard.darwinbox.in
+  careers_url: https://vguard.darwinbox.in/ms/candidatev2/main/careers/allJobs
+  evidence: Coverage search 2026-12-25; the portal's job list answered an ordinary request. Cloudflare
+    refuses this platform on and off.
+Yashoda Hospitals:
+  platform: Darwinbox
+  board_token: yashoda.darwinbox.in
+  careers_url: https://yashoda.darwinbox.in/ms/candidatev2/main/careers/allJobs
+  evidence: Coverage search 2026-12-25; the portal's job list answered an ordinary request. Cloudflare
+    refuses this platform on and off.
+Zydus Lifesciences:
+  platform: Darwinbox
+  board_token: zydusgroup.darwinbox.in
+  careers_url: https://zydusgroup.darwinbox.in/ms/candidatev2/main/careers/allJobs
+  evidence: Coverage search 2026-12-25; the portal's job list answered an ordinary request. Cloudflare
+    refuses this platform on and off.

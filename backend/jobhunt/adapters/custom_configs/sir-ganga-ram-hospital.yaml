@@ -1,0 +1,12 @@
+type: cards
+evidence: The Talentrackr career page lists openings as server-rendered blocks. Found by hand 2026-12-25.
+list_url: https://sgrh.talentrackr.app/careerpage.aspx
+card: div.tm-description-box
+fields:
+  role_title: 'span[id*="_lblJobTitle"]'
+  department: 'span[id*="_lblCompany"]'
+  source_url: {css: 'a[href*="jobdetail"]', attr: href}
+  job_id: {css: 'span[id*="_lblJobCode"]'}
+  location: {css: 'span[id*="_lblCity"]'}
+default_country: India
+default_country_reason: The hospital is in New Delhi.

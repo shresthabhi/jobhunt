@@ -1,0 +1,14 @@
+type: cards
+evidence: Michael Page India's own job search, server-rendered with ?page=N. Found by hand 2026-12-25.
+list_url: https://www.michaelpage.co.in/jobs
+paging: {url: "https://www.michaelpage.co.in/jobs?page={page}", start: 1}
+card: div.job-tile
+fields:
+  role_title: .job-title h3
+  source_url: {css: .job-title h3 a, attr: href}
+  job_id: {css: .job-title h3 a, attr: href, regex: 'ref/([^/?]+)'}
+  location: .job-location
+  employment_type: .job-contract-type
+  description_html: [{css: .job-summary, html: true}, {css: .bullet_points, html: true}]
+default_country: India
+default_country_reason: The co.in site lists only roles in India.

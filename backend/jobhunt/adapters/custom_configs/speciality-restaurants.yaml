@@ -1,0 +1,15 @@
+type: cards
+evidence: Current openings are cards on the careers page with a page per job. Found by hand 2026-12-25.
+list_url: https://speciality.co.in/index.php/careers/
+card: li.sp-jobs__card
+fields:
+  role_title: .sp-jobs__title
+  source_url: {css: .sp-jobs__title a, attr: href}
+  team: .sp-jobs__restaurant
+  location: .sp-jobs__meta li:nth-child(2)
+  employment_type: .sp-jobs__meta li:nth-child(3)
+  posted_date: {css: ".sp-jobs__meta li:nth-child(4)", regex: 'Opened\s+(.+)'}
+  description_html: {css: .sp-jobs__summary, html: true}
+date_formats: {posted_date: human}
+default_country: India
+default_country_reason: Openings are at the company's restaurants in Indian cities.

@@ -1,0 +1,11 @@
+type: cards
+evidence: The agency's Teams page lists its current openings in full. India coverage, found by hand
+  2026-12-25.
+list_url: https://www.watconsult.com/teams/
+card: '#current-opening .accordion-item'
+fields:
+  role_title: .avl-position
+  location: .j-type
+  description_html: {css: .panel-body-jd, html: true}
+default_country: India
+default_country_reason: The agency's offices are Mumbai, Delhi and Bengaluru.

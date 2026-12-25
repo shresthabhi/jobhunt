@@ -1,0 +1,23 @@
+type: cards
+evidence: The careers page lists openings as cards with the full description. India coverage, found by
+  hand 2026-12-25.
+list_url: https://www.hcghospitals.com/careers
+card: div.job-card
+fields:
+  job_id:
+    css: a[href*="apply-now?job="]
+    attr: href
+    regex: job=(\d+)
+  role_title: button.job-card__trigger span.font-semibold
+  location: button.job-card__trigger div.flex-wrap span.font-medium
+  experience:
+    css: button.job-card__trigger div.flex-wrap
+    regex: (\d+\s*[–-]\s*\d+\s*years|\d+\+?\s*years)
+  description_html:
+    css: '[id$="-panel"]'
+    html: true
+  apply_url:
+    css: a[href*="apply-now?job="]
+    attr: href
+default_country: India
+default_country_reason: Every opening is at an Indian centre.

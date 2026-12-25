@@ -1,0 +1,22 @@
+type: json
+source_platform: Concentrix Careers
+evidence: >-
+  jobs.concentrix.com/job-search embeds the employer's whole list, with full descriptions and the
+  Workday requisition numbers, in its page. 72 of 1,778 jobs were in India on 2026-12-24. It
+  publishes only created/updated times, so there is no posted date.
+embedded: {url: 'https://jobs.concentrix.com/job-search/', marker: 'id="jobsData">'}
+items_path: data
+drop_fields: [workday_job_requisition_data]  # recruiter and hiring manager names and emails
+item_filter: {path: country, equals: India}
+fields:
+  job_id: ats_external_id
+  role_title: job_title
+  department: job_category
+  location: [city, state, country]
+  city: city
+  state: state
+  country: country
+  employment_type: job_type
+  description_html: long_description
+  apply_url: apply_url
+  source_url: apply_url

@@ -1,0 +1,12 @@
+type: cards
+evidence: The careers page is server-rendered with one card per opening. Found by hand 2026-12-25.
+list_url: https://www.sterlinghospitals.com/careers
+card: section.container > div:has(a[href^="/careers/"])
+fields:
+  role_title: span.font-bold
+  location: span.text-xs
+  source_url: {css: 'a[href^="/careers/"]', attr: href}
+detail:
+  description: main
+default_country: India
+default_country_reason: The hospitals are all in Gujarat, India.

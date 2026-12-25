@@ -1,5 +1,12 @@
-type: browser
-auto_generated: true
+type: cards
 list_url: https://corover.ai/company/careers
-job_link_regex: ^https://corover\.ai/company/careers/[^?#]+
-evidence: 4 links matched on the rendered page during discovery
+render_list: true
+card: a[href^="/company/careers/"]
+fields:
+  role_title: h3
+  source_url: {attr: href}
+  department: span.block
+  location: {css: svg.lucide-map-pin, parent_text: true}
+  employment_type: {css: svg.lucide-clock, parent_text: true}
+detail:
+  description: main

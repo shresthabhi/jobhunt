@@ -1,0 +1,22 @@
+type: cards
+evidence: The careers page links one page per opening. India coverage, found by hand 2026-12-25.
+list_url: https://www.ashokabuildcon.com/career.php
+card: a[href*="career-details.php?cid="]
+fields:
+  job_id:
+    attr: href
+    regex: cid=(\d+)
+  role_title: p b
+  location:
+    css: .job-bullets li
+    regex: Locations\s*:\s*(.+)
+  source_url:
+    attr: href
+detail:
+  description: .job-description
+  fields:
+    experience:
+      css: .job-bullets li
+      regex: Experience\s*:\s*(.+)
+default_country: India
+default_country_reason: Every opening names an Indian site.

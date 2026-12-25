@@ -1,0 +1,14 @@
+type: browser
+evidence: >-
+  Happydance careers site in front of the employer's Workday; the list is its own country filter.
+  Plain requests get the unfiltered first page, so the list pages are rendered. Checked 2026-12-24.
+list_url: https://careers.cushmanwakefield.com/en/jobs/?country=India&pagesize=20
+job_link_regex: ^https://careers\.cushmanwakefield\.com/en/jobs/[^/?#]*\d[^/?#]*/[^/?#]+/$
+render_list: true
+paging:
+  url: https://careers.cushmanwakefield.com/en/jobs/?country=India&pagesize=20&page={page}
+  start: 2
+  next_selector: a[aria-label="Next page"]
+  total:
+    css: '#js-job-search-results'
+    attr: data-results

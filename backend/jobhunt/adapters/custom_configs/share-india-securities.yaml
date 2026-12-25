@@ -1,0 +1,19 @@
+type: cards
+evidence: The careers page lists openings as cards with the full description. India coverage, found by
+  hand 2026-12-25.
+list_url: https://www.shareindia.com/about-us/careers
+card: .careers-wrapper > div[id^="career-id-"]
+fields:
+  job_id:
+    attr: id
+    regex: career-id-(.+)
+  role_title: .career-wrapper h4
+  department: .career-wrapper p span + span
+  location: .career-wrapper h5
+  description_html:
+  - css: .career-description
+    html: true
+  - css: .career-requirements
+    html: true
+default_country: India
+default_country_reason: An Indian broker; every opening names an Indian city.

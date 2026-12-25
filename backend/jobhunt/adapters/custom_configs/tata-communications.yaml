@@ -1,0 +1,23 @@
+type: json
+source_platform: Custom (JSON API, Spire)
+# Spire (spire2grow.com) candidate portal. The workspace id is the public one the site is given for
+# its domain (/ies/v1/p/workspaceId?domain=jobs.tatacommunications.com).
+request:
+  method: GET
+  url: https://io.spire2grow.com/ies/v1/p/requisition/_search?page={page}&size=50&selectedSortOrder=desc&selectedSortField=postedOn
+  headers: {workspaceid: TCLPROD-c62po, language: en}
+pagination: {kind: page, start: 1, size: 50, total_path: total}
+items_path: entities
+drop_fields: [recruiter]  # staff details
+fields:
+  job_id: displayId
+  role_title: jobTitle
+  department: departmentName
+  location: jobLocation[*].fqLocationName
+  employment_type: employmentType
+  posted_date: jobPosting.startDate
+  closing_date: jobPosting.endDate
+  description_html: jobDescription
+date_formats: {posted_date: epoch_ms, closing_date: epoch_ms}
+templates:
+  source_url: https://jobs.tatacommunications.com/jobs/{id}

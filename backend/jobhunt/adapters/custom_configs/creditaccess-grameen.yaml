@@ -1,0 +1,9 @@
+type: cards
+evidence: Openings are written out on one server-rendered page, each starting "Job Title:". Found by hand 2026-12-25.
+list_url: https://www.creditaccessgrameen.in/join-us/current-openings/
+card: div.entry-content > p
+fields:
+  role_title: {css: , regex: '^Job Title\s*:\s*(.+?)\s*(?:Location|Reporting To)\s*:'}
+  location: {css: , regex: 'Location\s*:\s*(.+?)(?:\s*(?:Reporting|Position|Department|Experience|No\.? of)\b.*)?$'}
+default_country: India
+default_country_reason: The lender operates only in India.

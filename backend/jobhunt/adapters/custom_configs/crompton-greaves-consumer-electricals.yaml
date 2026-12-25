@@ -1,0 +1,13 @@
+type: cards
+evidence: The careers page lists openings as rows; the place is part of the title. India coverage, found
+  by hand 2026-12-25.
+list_url: https://www.crompton.co.in/pages/careers
+render_list: true
+card: ul.career_list > li
+fields:
+  role_title:
+    css: span
+    own_text: true
+  department: .career_badge .badge
+default_country: India
+default_country_reason: The rows name Indian places or All India.

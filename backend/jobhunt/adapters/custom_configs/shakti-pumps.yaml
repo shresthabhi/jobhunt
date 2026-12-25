@@ -1,0 +1,12 @@
+type: cards
+evidence: The current-openings page is server-rendered with one card per vacancy. Found by hand 2026-12-25.
+list_url: https://shaktipumps.com/careers/current-openings.php
+card: div.job-item
+fields:
+  job_id: {attr: data-vacancy}
+  role_title: .job-title
+  location: {attr: data-location}
+  department: {attr: data-department}
+  team: {attr: data-subdomain}
+default_country: India
+default_country_reason: The page lists Shakti Pumps (India) group plants, offices and Indian sales territories.

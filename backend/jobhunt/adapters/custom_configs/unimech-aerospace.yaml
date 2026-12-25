@@ -1,0 +1,9 @@
+type: cards
+evidence: Current openings are server-rendered cards on the careers page. Found by hand 2026-12-25.
+list_url: https://www.unimechaerospace.com/careers
+card: 'div.grid.gap-6.max-w-6xl > div'
+fields:
+  role_title: h3
+  department: 'div.items-center.gap-6 > div:nth-child(1) span'
+  location: 'div.items-center.gap-6 > div:nth-child(2) span'
+  description_html: {css: "p", html: true}

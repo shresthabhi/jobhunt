@@ -1,5 +1,7 @@
 type: browser
-auto_generated: true
 list_url: https://idsnext.com/careers/
-job_link_regex: ^https://idsnext\.com/careers/[^?#]+
-evidence: 5 links matched on the rendered page during discovery
+render_list: false
+job_link_regex: ^https://idsnext\.com/careers/[^/?#]+/?$
+selectors:
+  title: h1
+  description: .et_pb_column_3_5

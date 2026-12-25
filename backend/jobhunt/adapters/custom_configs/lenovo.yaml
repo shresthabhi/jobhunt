@@ -1,0 +1,21 @@
+type: cards
+evidence: >-
+  Lenovo's Avature careers site searched for India; only cards whose own location line starts with
+  "India," are kept (the search also matches Indiana). Checked 2026-12-24.
+list_url: https://jobs.lenovo.com/en_US/careers/SearchJobs/India/?jobRecordsPerPage=10&jobOffset=0
+card: 'article.article--result:has(span:lexbor-contains("India, "))'
+fields:
+  job_id: {css: .article__header__text__subtitle, regex: 'Req #: ([^ ]+)'}
+  role_title: h3 a
+  department: .article__header__text > span.paragraph
+  location: .article__header__text__subtitle span
+  posted_date: {css: .article__header__text__subtitle, regex: 'Posted ([0-9]+-[A-Za-z]+-[0-9]+)'}
+  source_url: {css: h3 a, attr: href}
+detail:
+  description: main .main__content
+date_formats: {posted_date: human}
+paging:
+  url: https://jobs.lenovo.com/en_US/careers/SearchJobs/India/?jobRecordsPerPage=10&jobOffset={offset}
+  start: 2
+  size: 10
+  next_selector: a.paginationNextLink

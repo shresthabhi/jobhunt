@@ -1,0 +1,18 @@
+type: cards
+# TCS iBegin (India). The public job list renders without a login; its JSON API needs a token the
+# page is issued, so the page itself is read. The list has no description (it is only on the
+# rendered job page, /candidate/next/en-IN/jobs/{id}).
+list_url: https://ibegin.tcsapps.com/candidate/next/en-IN/jobs/search?page=1&size=50&regular=true&walkin=true
+render_list: true
+card: a[data-testid="job-link"]
+fields:
+  job_id: {attr: href, regex: '/jobs/(\w+)'}
+  source_url: {attr: href}
+  role_title: '[data-testid="job-title"]'
+  department: 'ib-job-search-result-facet[heading="Function"] [data-testid="facet-value"]'
+  experience: 'ib-job-search-result-facet[heading="Experience"] [data-testid="facet-value"]'
+  location: 'ib-job-search-result-facet[heading="Location"] [data-testid="facet-value"]'
+paging:
+  url: https://ibegin.tcsapps.com/candidate/next/en-IN/jobs/search?page={page}&size=50&regular=true&walkin=true
+  start: 2
+minimum_timeout_seconds: 1800

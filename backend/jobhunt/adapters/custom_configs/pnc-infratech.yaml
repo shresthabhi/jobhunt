@@ -1,0 +1,10 @@
+type: cards
+evidence: The careers page is one server-rendered table of posts. Found by hand 2026-12-25.
+list_url: https://www.pncinfratech.com/career.html
+card: tr:has(> td > a[href*="career-form"])
+fields:
+  job_id: td:nth-child(4)
+  role_title: td:nth-child(2)
+  description_html: {css: "td:nth-child(3)", html: true}
+default_country: India
+default_country_reason: The company builds roads and water projects in India only.

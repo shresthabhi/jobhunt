@@ -1,5 +1,12 @@
-type: browser
-auto_generated: true
+type: cards
 list_url: https://www.scaler.com/careers/
-job_link_regex: ^https://www\.scaler\.com/careers/[^?#]+
-evidence: 6 links matched on the rendered page during discovery
+card: div.opening__blocks__one
+fields:
+  role_title: h3.opening__blocks__heading
+  source_url: {css: a, attr: href}
+  posted_date: a > p.opening__blocks__desc
+  department: {css: .opening__blocks__bottom p, regex: '^\s*(.+?)\s+-\s'}
+  location: {css: .opening__blocks__bottom p, regex: '\s-\s+([^-]+?)\s+-\s'}
+  employment_type: {css: .opening__blocks__bottom p, regex: '\s-\s+([^-]+?)\s*$'}
+detail:
+  description: div#job-desc-page

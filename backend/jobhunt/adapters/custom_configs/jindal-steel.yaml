@@ -1,0 +1,12 @@
+type: cards
+evidence: The career-opportunity page renders its openings for experienced professionals as cards. Found by
+  hand 2026-12-25.
+list_url: https://www.jindalsteel.in/career-opportunity
+render_list: true
+card: .newListCard__item
+fields:
+  role_title: .c-content-24
+  location: {css: "span.u-text", label: "Location:"}
+  department: {css: "span.u-text", label: "Department:"}
+  description_html: {css: ".c-content-20:nth-of-type(4)", html: true}
+min_jobs: 1   # an empty render must not count as "no jobs"

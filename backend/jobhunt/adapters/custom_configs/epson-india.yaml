@@ -1,0 +1,17 @@
+type: cards
+evidence: The careers page lists each opening as an accordion with its full description. India coverage,
+  found by hand 2026-12-25.
+list_url: https://www.epson.co.in/careers
+card: article.dx-faq-accordion-item:has(button[data-label_text_1*="Position"])
+fields:
+  role_title:
+    css: button.js-dx-faq-accordion-button
+    regex: Position:\s*(.+?)\s*(?:Location:|$)
+  location:
+    css: button.js-dx-faq-accordion-button
+    regex: Location:\s*(.+)
+  description_html:
+    css: .dx-faq-accordion-body
+    html: true
+default_country: India
+default_country_reason: Every opening names an Indian city.

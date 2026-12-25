@@ -1,0 +1,26 @@
+type: json
+evidence: aecom.jobs, linked from AECOM's careers page, loads its India list from this public call. India
+  coverage, found by hand 2026-12-25.
+source_platform: DirectEmployers
+request:
+  method: GET
+  url: https://aecom.jobs/api/v1/solr/search?page={page}&location=ind&num_items=10
+pagination:
+  kind: page
+  start: 1
+  size: 10
+  total_path: pagination.total
+items_path: jobs
+fields:
+  job_id: reqid
+  role_title: title_exact
+  department: job_category
+  location: location_exact
+  country: country_exact
+  workplace_type: job_type
+  posted_date: date_new
+  description_text: description
+date_formats:
+  posted_date: iso
+templates:
+  source_url: https://aecom.jobs/{guid}/job/

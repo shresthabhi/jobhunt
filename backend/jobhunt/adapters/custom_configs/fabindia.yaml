@@ -1,0 +1,12 @@
+type: cards
+evidence: Open positions are server-rendered on the careers page. Found by hand 2026-12-25.
+list_url: https://www.fabindia.com/pages/careers
+card: article.cr-job
+fields:
+  role_title: .cr-job__title
+  department: {css: dt, label: Department}
+  location: {css: dt, label: Location}
+  experience: {css: dt, label: Experience}
+  description_html: {css: ul.cr-list, html: true}
+default_country: India
+default_country_reason: Fabindia's openings page is for its Indian stores and offices.

@@ -1,0 +1,22 @@
+type: cards
+evidence: The bank lists its openings in one table with the full description. India coverage, found by
+  hand 2026-12-25.
+list_url: https://www.utkarsh.bank.in/job-list
+card: table#job-table tbody tr
+fields:
+  job_id:
+    css: a[href*="jobkey="]
+    attr: href
+    regex: jobkey=([^&]+)
+  role_title: td:nth-child(2)
+  location: td:nth-child(3)
+  department: td:nth-child(4)
+  experience: td:nth-child(5)
+  description_html:
+    css: td:nth-child(6) div
+    html: true
+  source_url:
+    css: a[href*="jobkey="]
+    attr: href
+default_country: India
+default_country_reason: An Indian bank with branches only in India.

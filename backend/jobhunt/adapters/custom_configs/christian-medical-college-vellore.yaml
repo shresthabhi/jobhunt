@@ -1,0 +1,12 @@
+type: cards
+evidence: The careers page links this "Situations Vacant" table, which carries every vacancy with its
+  description. India coverage, found by hand 2026-12-25.
+list_url: https://clin.cmcvellore.ac.in/cmcapp/
+card: table[id$="grdApplicationList"] tr:has(span[id$="IADVTITLE"])
+fields:
+  role_title: span[id$="IADVTITLE"]
+  description_html:
+    css: span[id$="iADVMESSAGE"]
+    html: true
+default_country: India
+default_country_reason: The hospital is in India.

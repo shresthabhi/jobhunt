@@ -1,0 +1,10 @@
+type: cards
+evidence: The current-openings page loads these cards; all roles are in Indian cities. Found by hand 2026-12-25.
+list_url: https://www.clubmahindra.com/current-openings
+render_list: true
+card: .current_oping_career_inner
+fields:
+  role_title: .profile
+  location: {css: "span.profile + span", regex: 'Location\s*:\s*(.+)'}
+  description_html: {css: .career_body, html: true}
+min_jobs: 1   # the cards load after the page; an empty render must not count as "no jobs"

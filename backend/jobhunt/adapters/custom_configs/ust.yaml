@@ -1,0 +1,18 @@
+type: json
+# robots.txt disallows URLs with a query string (/*?), which covers this list.
+request:
+  method: GET
+  url: https://www.ust.com/services/job-search?q=&page={page}&pageSize=50
+pagination: {kind: page, start: 0, size: 50, total_path: totalCount}
+items_path: jobs
+fields:
+  job_id: jobId
+  role_title: jobTitle
+  location: [city, country]
+  city: city
+  country: country
+  experience: experienceRange
+  description_html: description
+  apply_url: applyUrl
+templates:
+  source_url: https://www.ust.com/en/jobsearch#jobid={jobId}

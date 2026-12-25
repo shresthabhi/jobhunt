@@ -1,0 +1,30 @@
+type: cards
+evidence: The careers site lists every opening here, ten to a page, with the site's own Next button. India
+  coverage, found by hand 2026-12-25.
+list_url: https://careers.ril.com/rilcareers/frmJobSearch.aspx
+render_list: true
+card: table#MainContent_rgJobs tbody tr:has(a[id*="hylUser"])
+fields:
+  job_id:
+    css: a[id*="hylUser"]
+    regex: \(\s*(\d+)\s*\)\s*$
+  role_title:
+    css: a[id*="hylUser"]
+    regex: ^(.*?)\s*\(\s*\d+\s*\)\s*$
+  department: td:nth-child(3)
+  location: td:nth-child(4)
+  posted_date: td:nth-child(5)
+  source_url:
+    css: a[id*="hylUser"]
+    attr: href
+date_formats:
+  posted_date: human
+detail:
+  description: '#MainContent_divDesc'
+paging:
+  next_click: input#MainContent_rgJobs_lnkNext:not([disabled])
+  item_selector: a[id*="hylUser"]
+  page_indicator: '#MainContent_rgJobs_CurrentPageLabel'
+  end_selector: input#MainContent_rgJobs_lnkNext[disabled]
+default_country: India
+default_country_reason: The list covers the Indian sites of Reliance Industries.

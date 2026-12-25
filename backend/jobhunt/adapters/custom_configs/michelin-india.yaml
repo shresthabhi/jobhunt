@@ -1,0 +1,18 @@
+type: cards
+evidence: >-
+  Michelin's own India careers site with its location filter set to India (Pune). The filter needs a
+  rendered page; plain requests get the worldwide list. Checked 2026-12-24.
+list_url: 'https://jobs.michelin.in/job-offer-result-list?criteria=%7B%22jobLocation%22%3A%7B%22level0%22%3A%5B%22clef9npi100080hwi9ulb6phu%22%5D%2C%22level1%22%3A%5B%22clef9npi100070hwig0b9b78r%22%5D%7D%7D&page=1'
+render_list: true
+card: 'a.ds__card-offer:has(dd:lexbor-contains("India"))'
+fields:
+  role_title: h2
+  location: dd
+  posted_date: {css: .ds__card-offer-publication, regex: 'published on (.+)'}
+  source_url: {attr: href}
+detail:
+  description: .ds__box-editorial
+  fields:
+    apply_url: {css: 'a[href*="myworkdayjobs.com"]', attr: href}
+paging:
+  url: 'https://jobs.michelin.in/job-offer-result-list?criteria=%7B%22jobLocation%22%3A%7B%22level0%22%3A%5B%22clef9npi100080hwi9ulb6phu%22%5D%2C%22level1%22%3A%5B%22clef9npi100070hwig0b9b78r%22%5D%7D%7D&page={page}'

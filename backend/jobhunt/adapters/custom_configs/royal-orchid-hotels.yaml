@@ -1,0 +1,12 @@
+type: json
+evidence: The Rekrutek careers page loads openings from this public feed. Found by hand 2026-12-25.
+request: {method: GET, url: "https://hire.rekrutek.ai/internal_api/career_site/v2/openings?career_site%5Baccount_slug%5D=royal-orchid-hotels&page={page}&sort_by=date_posted&query="}
+pagination: {kind: page, start: 1, size: 20, total_path: pagination.total_count}
+items_path: openings
+fields:
+  job_id: id
+  role_title: title
+  location: location
+  employment_type: job_type
+  apply_url: apply_url
+  source_url: apply_url

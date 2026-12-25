@@ -1,5 +1,16 @@
-type: browser
-auto_generated: true
-list_url: https://careers.techmahindra.com/
-job_link_regex: ^https://www\.techmahindra\.com/careers/[^?#]+
-evidence: 3 links matched on the rendered page during discovery
+type: cards
+# Public "IT Opportunities" list (ASP.NET pager, no page URLs, no per-job URL or description). The
+# BPS list (BPSOpportunity.aspx) has the same layout and is not read, so the board is partial.
+list_url: https://careers.techmahindra.com/CurrentOpportunity.aspx
+card: table[id$="DataListRecommended"] div.title2
+partial: true
+fields:
+  job_id: {css: 'input[id$="HdnJobCode"]', attr: value}
+  department: span
+  role_title: 'div[style*="font-size: 13px"]'
+  experience: {css: p, regex: 'Experience\s*:\s*(.+?)\s*Location'}
+  location: {css: p, regex: 'Location\s*:\s*(.+)$'}
+paging:
+  next_click: 'a[id*="rptPager"].page_disabled + a.page_enabled'
+  item_selector: 'table[id$="DataListRecommended"] div.title2'
+minimum_timeout_seconds: 3600

@@ -1,0 +1,10 @@
+type: browser
+evidence: >-
+  careers.bp.com/listing, bp's own board in front of Workday, read through its own Next button
+  (its search service refuses requests from outside the page). It lists all countries; every job
+  page has schema.org data. Checked 2026-12-24.
+list_url: https://careers.bp.com/listing
+job_link_regex: ^https://careers\.bp\.com/job-description/RQ\d+$
+paging:
+  item_selector: a[href*="/job-description/"]
+  next_click: li.ais-Pagination-item--nextPage:not(.ais-Pagination-item--disabled) a

@@ -1,0 +1,22 @@
+type: cards
+# Avature portal whose list is drawn by a script, 6 results per page, with Next as a button. Reading
+# all 558 jobs worldwide often stopped part way, so this reads the site's keyword search for "India",
+# which returned 126 against 116 jobs located in India in the one complete worldwide read.
+evidence: Sandisk's careers page links this public Avature job search. India coverage, found by hand 2026-12-25.
+list_url: https://avature.sandisk.com/Careers/SearchJobs/India
+render_list: true
+paging:
+  next_click: 'button[data-link-type="paginationNextLink"]:not([disabled])'
+  item_selector: article.article--result h3 a
+  total: {css: '[data-test="result-count"]', regex: 'of (\d+) results'}
+card: article.article--result
+fields:
+  role_title: h3 a
+  source_url: {css: h3 a, attr: href}
+  job_id: {css: h3 a, attr: href, regex: '/(\d+)$'}
+  location: .article__header__text__subtitle
+  department: {css: .list-item-schemaField_3_8_3, regex: 'Business Unit:\s*(.+)$'}
+  employment_type: {css: .list-item-schemaField_3_135_3, regex: 'Job Type:\s*(.+)$'}
+detail:
+  description: .article__content
+  description_all: true

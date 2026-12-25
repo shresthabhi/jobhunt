@@ -1,0 +1,23 @@
+type: json
+job_id_regex: ^(\d+)
+evidence: career.srf.com/Joblisting loads every vacancy from this public call. India coverage, found by
+  hand 2026-12-25.
+request:
+  method: GET
+  url: https://career.srf.com/careerapi/Career/Vacancylist/2/0/0
+items_path: value
+fields:
+  job_id: vacancyID
+  role_title: vacancyName
+  department: processName
+  location: vacancyLocation
+  experience: expRemarks
+  posted_date: postedOn
+  closing_date: lastDate
+date_formats:
+  posted_date: human
+  closing_date: human
+templates:
+  source_url: https://career.srf.com/Joblisting#{vacancyID}
+default_country: India
+default_country_reason: The list holds the Indian company's own plants and offices.

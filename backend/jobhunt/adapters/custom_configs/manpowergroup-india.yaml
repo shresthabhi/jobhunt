@@ -1,0 +1,27 @@
+type: cards
+evidence: ManpowerGroup India's own job portal, linked from its site, lists every opening (most are for
+  client companies) with a published count. India coverage, found by hand 2026-12-25.
+list_url: https://careers.manpower.co.in/jobs
+render_list: true
+card: div.horizontal-job-card
+fields:
+  job_id: .job-code
+  role_title: h6.job-title
+  experience:
+    css: .detail-item-compact:has(.experience-soft) .value-compact
+    attr: title
+  location:
+    css: .location-value
+    attr: title
+  employment_type:
+    css: .jobtype-value
+    attr: title
+paging:
+  next_click: ngb-pagination li.page-item:not(.disabled) a[aria-label="Next"]
+  item_selector: .job-code
+  end_selector: ngb-pagination li.page-item.disabled a[aria-label="Next"]
+  total:
+    css: .jobs-results-summary-heading
+    regex: of\s*(\d+)\s*jobs
+default_country: India
+default_country_reason: The portal serves the Indian market.

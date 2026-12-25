@@ -1,0 +1,9 @@
+type: cards
+evidence: The company's careers site lists its openings as cards in the page. India coverage, found by hand
+  2026-12-25.
+list_url: https://careers.lemontreehotels.com/current-openings
+card: .job_lists .single_jobs
+fields:
+  job_id: {css: a.cls-ds-popup, attr: data-id}
+  role_title: h4
+  location: .location p

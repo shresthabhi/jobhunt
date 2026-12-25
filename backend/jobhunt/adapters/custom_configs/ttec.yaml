@@ -1,0 +1,26 @@
+type: json
+source_platform: Taleo
+evidence: TTEC's public Taleo job search, filtered to India (Taleo location 200000081, 26 jobs on 2026-12-25). The
+  description is only in the job page's script, which this config cannot read. Found by hand 2026-12-25.
+request:
+  method: POST
+  url: https://ttec.taleo.net/careersection/rest/jobboard/searchjobs?lang=en&portal=160131726
+  headers: {tz: 'GMT+05:30', tzname: Asia/Kolkata}
+  json:
+    multilineEnabled: false
+    pageNo: "{page}"
+    sortingSelection: {ascendingSortingOrder: "false", sortBySelectionParam: "3"}
+    fieldData: {fields: {KEYWORD: "", LOCATION: ""}, valid: true}
+    filterSelectionParam: {searchFilterSelections: [{id: LOCATION, selectedValues: ["200000081"]}]}
+pagination: {kind: page, start: 1, size: 25, total_path: pagingData.totalCount, count_id_path: jobId}
+items_path: requisitionList
+fields:
+  job_id: contestNo
+  role_title: 'column[0]'
+  location: {json: 'column[1]', path: '[0]'}
+  posted_date: 'column[2]'
+date_formats: {posted_date: human}
+default_country: India
+default_country_reason: The search is filtered to Taleo's India location.
+templates:
+  source_url: 'https://ttec.taleo.net/careersection/2/jobdetail.ftl?job={contestNo}&lang=en'

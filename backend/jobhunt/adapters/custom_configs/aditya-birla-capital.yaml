@@ -1,0 +1,24 @@
+type: json
+evidence: Aditya Birla Capital's own job search page reads this public list; no login or token (4,271 open
+  roles on 2026-12-25, 10 a page). Descriptions are only on the job pages (4 MB each), so not read.
+request:
+  method: GET
+  url: https://www.adityabirlacapital.com/careers/jobs?blogAjax=1&jobTitle=&location=&businessline=&function=&experience=&page={page}
+  headers: {X-Requested-With: XMLHttpRequest}
+pagination: {kind: page, start: 0, size: 10, total_path: TotalResults}
+items_path: Results
+drop_fields: [AssignedRecruiter, CreatedBy_JS]  # staff details
+fields:
+  job_id: JobCode
+  role_title: JobTitle
+  department: Department
+  team: BusinessLine
+  location: [Location2, Location3]
+  city: Location2
+  country: Location3
+  experience_min: MinYearsOfExp
+  experience_max: MaxYearsOfExp
+  closing_date: EndDate
+templates:
+  source_url: https://www.adityabirlacapital.com/careers/jobs#{JobCode}
+minimum_timeout_seconds: 1800

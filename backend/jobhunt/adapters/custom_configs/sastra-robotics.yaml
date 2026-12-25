@@ -1,0 +1,12 @@
+type: cards
+# WP Job Openings plugin on the parent company's site (SGBI, formerly Sastra Robotics).
+list_url: https://sgbi.us/career/
+card: div.awsm-job-listing-item
+fields:
+  role_title: .awsm-job-post-title a
+  source_url: {css: .awsm-job-post-title a, attr: href}
+  department: .awsm-job-specification-job-category .awsm-job-specification-term
+  employment_type: .awsm-job-specification-job-type .awsm-job-specification-term
+  location: .awsm-job-specification-job-location .awsm-job-specification-term
+detail:
+  description: .awsm-job-entry-content, .entry-content

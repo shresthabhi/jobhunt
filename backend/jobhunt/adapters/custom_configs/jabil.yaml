@@ -1,0 +1,18 @@
+type: json
+source_platform: Jabil Careers
+evidence: >-
+  careers.jabil.com/jobs.html loads the whole board, with descriptions and Workday requisition
+  numbers, from this public feed: 2,144 jobs, 105 with India as first location, on 2026-12-24.
+  Its Start_Date is not stated to be the posting date, so no date is mapped.
+request: {method: GET, url: 'https://careers.jabil.com/.rest/delivery/jobs?all=true'}
+items_path: jobs
+item_filter: {path: 'All_Job_Posting_Locations_for_Job_Requisition_group[0].Location_Address_-_Country', equals: India}
+fields:
+  job_id: Job_Requisition_ID
+  role_title: Job_Posting_Title
+  department: Job_Family_Group
+  location: ['All_Job_Posting_Locations_for_Job_Requisition_group[0].Location_Address_-_City', 'All_Job_Posting_Locations_for_Job_Requisition_group[0].Location_Address_-_State_Province_Region', 'All_Job_Posting_Locations_for_Job_Requisition_group[0].Location_Address_-_Country']
+  employment_type: Time_Type
+  description_html: [Job_Description, Additional_Job_Description]
+  source_url: External_Apply_URL
+  apply_url: External_Apply_URL

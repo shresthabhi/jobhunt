@@ -1,0 +1,8 @@
+type: cards
+list_url: https://jumbotail.com/careers/
+card: a.vc_btn3[title]
+fields:
+  role_title: {attr: title}
+  source_url: {attr: href}
+detail:
+  description: .wpb-content-wrapper, .entry-content, main

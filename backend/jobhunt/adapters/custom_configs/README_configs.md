@@ -15,6 +15,8 @@ detail: {url: "https://x.com/api/jobs/{slug}", item_path: data}  # optional per-
 items_path: data.jobs          # dotted path; "$" = top-level list; [0] / [*] supported
 items_are_dict_values: true    # optional: items_path is {group: [jobs]}
 items_as_text: true            # optional: the list at items_path is itself JSON text (Workline)
+drop_fields: [recruiter]       # optional: item fields (dotted paths) removed before anything is stored
+                               # (use it when a feed carries names or emails of staff)
 fields:                        # dotted paths into each item; unmapped fields stay null
   job_id, role_title, department, team, location, city, state, country, workplace_type,
   employment_type, experience | experience_min + experience_max | experience_in_text
@@ -83,6 +85,9 @@ capture and CSS selectors for `title` and `employment_type`.
 A cards adapter can include a subsidiary's published JSON listing in `supplemental_embedded`.
 Each source provides its name, ID prefix, listing URL, JSON marker, item and count paths, and
 field mappings. An optional `structured_detail` reads the posting description from the job page.
+
+`list_url` can also be the employer's XML sitemap (`render_list: false`): its `<loc>` addresses are
+matched against `job_link_regex` like links (MSCI).
 
 ## type: table
 For a careers page that is only a server-rendered HTML table (no per-job pages we can read).

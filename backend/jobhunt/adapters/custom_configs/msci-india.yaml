@@ -1,0 +1,7 @@
+type: browser
+evidence: MSCI's own sitemap lists every open job (74 on 2026-12-25) and each job page carries schema.org JobPosting;
+  the search page itself uses a keyed Algolia API, not used here. Found by hand 2026-12-25.
+list_url: https://careers.msci.com/sitemap.xml
+job_link_regex: ^https://careers\.msci\.com/job/[^/]+/[^/]+/[^/]+/\d{4}-\d+$
+render_list: false
+render_detail: false

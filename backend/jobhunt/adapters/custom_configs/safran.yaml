@@ -1,0 +1,21 @@
+type: cards
+# Note: robots.txt on this host disallows all crawlers; only read while crawl.respect_robots_txt is false.
+evidence: Safran's own Talentsoft job site, filtered to India (facet_JobCountry=81), which publishes the
+  count. India coverage, found by hand 2026-12-25.
+list_url: https://careers.safran-group.com/offre-de-emploi/liste-offres.aspx?page=1&LCID=2057&facet_JobCountry=81
+paging:
+  url: https://careers.safran-group.com/offre-de-emploi/liste-offres.aspx?page={page}&LCID=2057&facet_JobCountry=81
+  start: 2
+  total: {css: title, regex: '\((\d+) vacanc'}
+card: li.ts-offer-list-item
+fields:
+  role_title: a.ts-offer-list-item__title-link
+  source_url: {css: a.ts-offer-list-item__title-link, attr: href}
+  job_id: {css: a.ts-offer-list-item__title-link, attr: href, regex: '_(\d+)\.aspx'}
+  location: li.noBorder
+  employment_type: .ts-offer-list-item__description li:nth-child(3)
+detail:
+  description: '#fldjobdescription_description1, #fldjobdescription_longtext2, #fldjobdescription_description2'
+  description_all: true
+default_country: India
+default_country_reason: The list is filtered to India by the site's own country facet.

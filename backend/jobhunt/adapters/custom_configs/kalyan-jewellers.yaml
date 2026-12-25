@@ -1,0 +1,17 @@
+type: json
+evidence: The public careers page careers.kalyanjewellers.company/explore/INDIA loads its openings from this
+  call. India coverage, found by hand 2026-12-25.
+request:
+  method: GET
+  url: https://careers.kalyanjewellers.company/v3/api/master/OnlineCandidate/CareerList?CandidateId=00000000-0000-0000-0000-000000000000&filterval=&territory=INDIA
+items_path: data
+fields:
+  job_id: id
+  role_title: name
+  location: branchesName
+  experience: criteriaDetails.experience
+  description_text: description
+templates:
+  source_url: https://careers.kalyanjewellers.company/explore/INDIA#{id}
+default_country: India
+default_country_reason: The request asks for the site's INDIA territory only.

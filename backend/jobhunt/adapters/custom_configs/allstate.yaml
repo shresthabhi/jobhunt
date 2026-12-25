@@ -1,0 +1,26 @@
+type: json
+source_platform: Allstate Careers
+evidence: >-
+  The employer's careers site (Symphony Talent CWS, org 2030) loads its search from this public
+  feed, which carries the Workday requisitions with full descriptions. compliment is the site's
+  Country filter; offset counts from 1. Checked 2026-12-24.
+request:
+  method: GET
+  url: 'https://jobsapi-internal.m-cloud.io/api/job?Organization=2030&Limit=100&offset={offset}&sortfield=open_date&sortorder=descending&facet[]=primary_country:IN'
+pagination: {kind: offset, start: 1, size: 100, total_path: totalHits}
+items_path: queryResult
+fields:
+  job_id: ref
+  role_title: title
+  department: primary_category
+  location: [primary_city, primary_state, compliment]
+  city: primary_city
+  state: primary_state
+  country: compliment
+  workplace_type: location_type
+  employment_type: employment_type
+  posted_date: open_date
+  description_html: description
+  source_url: url
+  apply_url: seo_url
+date_formats: {posted_date: iso}

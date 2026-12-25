@@ -1,0 +1,16 @@
+type: json
+evidence: Netflix's Eightfold site refuses /api/pcsx but serves the public /api/apply/v2/jobs feed its own
+  page uses (allowed in robots.txt). Filtered to India. Found by hand 2026-12-25.
+request: {method: GET, url: "https://explore.jobs.netflix.net/api/apply/v2/jobs?domain=netflix.com&start={offset}&num=10&location=India"}
+pagination: {kind: offset, start: 0, size: 10, total_path: count}
+detail: {url: "https://explore.jobs.netflix.net/api/apply/v2/jobs/{id}?domain=netflix.com"}
+items_path: positions
+fields:
+  job_id: ats_job_id
+  role_title: name
+  department: department
+  team: business_unit
+  location: location
+  workplace_type: work_location_option
+  description_html: _detail.job_description
+  source_url: canonicalPositionUrl

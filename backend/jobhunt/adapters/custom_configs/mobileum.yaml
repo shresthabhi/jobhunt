@@ -1,0 +1,13 @@
+type: cards
+evidence: The Salesforce Fairsail portal lists current vacancies in one server-rendered table. Found by hand 2026-12-25.
+list_url: https://mobileum-node.my.salesforce-sites.com/Recruit/
+card: table.jobListPanel tr.dataRow
+fields:
+  role_title: td:nth-child(1) a
+  source_url: {css: "td:nth-child(1) a", attr: href}
+  job_id: td:nth-child(2)
+  employment_type: td:nth-child(3)
+  country: td:nth-child(4)
+  location: td:nth-child(5)
+detail:
+  description: body

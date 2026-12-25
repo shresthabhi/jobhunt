@@ -1,5 +1,13 @@
-type: browser
-auto_generated: true
-list_url: https://jobs.siemens.com/en_US/externaljobs/SearchJobs
-job_link_regex: ^https://jobs\.siemens\.com/en_US/externaljobs/[^?#]+
-evidence: 6 links matched on the rendered page during discovery
+type: cards
+# Avature portal filtered to India (42386 = country), 6 results a page.
+list_url: https://jobs.siemens.com/en_US/externaljobs/SearchJobs/?42386=%5B812053%5D&42386_format=17546&listFilterMode=1&folderRecordsPerPage=6&folderOffset=0
+card: article.article--result
+fields:
+  role_title: h3 a
+  source_url: {css: h3 a, attr: href}
+  job_id: {css: h3 a, attr: href, regex: '/(\d+)/?$'}
+  location: span.list-item-location
+  department: span.list-item-family
+paging: {url: "https://jobs.siemens.com/en_US/externaljobs/SearchJobs/?42386=%5B812053%5D&42386_format=17546&listFilterMode=1&folderRecordsPerPage=6&folderOffset={offset}", start: 2, size: 6}
+detail: {description: .article--details, description_all: true}
+minimum_timeout_seconds: 3600

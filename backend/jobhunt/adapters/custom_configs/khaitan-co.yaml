@@ -1,0 +1,20 @@
+type: json
+evidence: The firm's candidate portal loads all openings from this public endpoint. Found by hand 2026-12-25.
+request:
+  method: POST
+  url: https://peoplepower.khaitanco.com/CPortal/generalopening.aspx/GetCurrentopening
+  json: {JDFileName: "", OrgCode: "", KeyName: "", JobType: 0}
+items_path: d.obj1
+items_as_text: true
+fields:
+  job_id: Req_No
+  role_title: Position_Name
+  department: FunctionName
+  location: LOCATIONNAME
+  state: state_name
+  country: Country_Name
+  experience: Experience
+  posted_date: PublishDate
+date_formats: {posted_date: human}
+templates:
+  source_url: "https://peoplepower.khaitanco.com/CandidatePortal/{TrackToken}/{SearchKeyWord}"

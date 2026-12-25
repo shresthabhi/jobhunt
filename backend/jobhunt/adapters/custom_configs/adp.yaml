@@ -1,0 +1,9 @@
+type: browser
+evidence: ADP's own jobs site filters to India only when its list is rendered in a browser, and each job page carries JobPosting
+  data. India coverage, found by hand 2026-12-25.
+list_url: https://jobs.adp.com/en/jobs/?orderby=0&pagesize=20&page=1&mylocation=India&radius=100&rType=0
+job_link_regex: ^https://jobs\.adp\.com/en/jobs/\d+/[^/?#]+/?$
+paging:
+  url: https://jobs.adp.com/en/jobs/?orderby=0&pagesize=20&page={page}&mylocation=India&radius=100&rType=0
+  start: 2
+  next_selector: a[rel~="next"]

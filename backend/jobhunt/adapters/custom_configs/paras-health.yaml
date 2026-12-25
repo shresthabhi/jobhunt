@@ -1,0 +1,13 @@
+type: cards
+evidence: The hospital group lists every opening on this page. India coverage, found by hand 2026-12-25.
+list_url: https://www.parashospitals.com/jobs?cate=all
+card: div.job-item
+fields:
+  job_id:
+    css: button.job-btn
+    attr: onclick
+    regex: (\d+)
+  role_title: .parasmdheading
+  location: .job-location
+default_country: India
+default_country_reason: Every opening is at an Indian hospital.

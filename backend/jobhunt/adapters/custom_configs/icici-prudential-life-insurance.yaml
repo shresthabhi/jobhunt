@@ -1,0 +1,18 @@
+type: cards
+evidence: The insurer's own iSmartHire career site lists all openings, 15 per page, paged by numbered
+  postback links (10 pages at most, so partial). Job links are re-encrypted on every load, so they are not
+  stored; jobs are told apart by title, department, location and experience. Found by hand 2026-12-25.
+list_url: https://ismarthire.icicilife.com/Career/ReqList.aspx
+card: div.job-inshort
+fields:
+  role_title: h3.req-title
+  department: h4
+  location: {css: small, label: Location}
+  experience: {css: small, label: Experience}
+partial: true
+paging:
+  next_click: 'li.page-item:has(a.active) + li.page-item a'
+  item_selector: div.job-inshort h3.req-title
+  page_indicator: 'li.page-item a.active'
+default_country: India
+default_country_reason: The insurer hires only for its branches and offices in India.

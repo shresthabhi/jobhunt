@@ -1,0 +1,15 @@
+type: cards
+# Rendered list with ids, dates and a one-paragraph summary; the job page is built by script, so the
+# summary is the description.
+list_url: https://www.sasken.com/careers
+render_list: true
+card: article.sj-card
+fields:
+  role_title: h3 a
+  source_url: {css: h3 a, attr: href}
+  job_id: {css: .sj-meta, regex: 'Job ID:\s*(\w+)'}
+  location: {css: .sj-meta, regex: '•\s*(.+?)\s*•'}
+  posted_date: {css: .sj-meta time, attr: datetime}
+  experience: .sj-exp
+  description_html: {css: .sj-sum, html: true}
+date_formats: {posted_date: iso}

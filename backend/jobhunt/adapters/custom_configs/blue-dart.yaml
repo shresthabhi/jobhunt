@@ -1,0 +1,23 @@
+type: json
+source_platform: Phenom
+# Blue Dart is a DHL company: its vacancies are on careers.dhl.com, found by the
+# keyword search: every hit has jobCompany "Blue Dart Express Limited" (200 of the 209 that facet
+# counts; the facet itself can't be put in the URL). The list has only a teaser of the description.
+embedded:
+  url: https://careers.dhl.com/global/en/search-results?sortBy=Most%20recent&keywords=blue%20dart&qcountry=India&from={offset}
+  marker: '"eagerLoadRefineSearch":'
+pagination: {kind: offset, start: 0, size: 10, total_path: totalHits}
+items_path: data.jobs
+fields:
+  job_id: jobId
+  role_title: title
+  department: multi_category[0]
+  location: cityStateCountry
+  city: city
+  country: country
+  employment_type: workHours
+  posted_date: postedDate
+  description_text: descriptionTeaser
+  apply_url: applyUrl
+templates:
+  source_url: https://careers.dhl.com/global/en/job/{jobId}

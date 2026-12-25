@@ -1,0 +1,16 @@
+type: json
+source_platform: Shazamme
+evidence: Zoom's careers site reads this public Shazamme list, which holds every job (49 on 2026-12-25) with its
+  description. Found by hand 2026-12-25.
+request: {method: GET, url: 'https://shazamme.io/job-results/a5bcebfa-981b-46cd-b46f-ad91a50505b8'}
+items_path: $
+fields:
+  job_id: data.referenceNumber
+  role_title: data.jobName
+  department: data.category
+  location: data.fullAddress
+  country: data.country
+  posted_date: data.postedDate
+  description_html: data.fullDescription
+  source_url: data.jobURL
+date_formats: {posted_date: human}

@@ -1,5 +1,10 @@
-type: browser
-auto_generated: true
-list_url: https://www.indusface.com/careers/
-job_link_regex: ^https://www\.indusface\.com/careers/current\-openings/[^?#]+
-evidence: 7 links matched on the rendered page during discovery
+type: cards
+list_url: https://www.indusface.com/careers/current-openings/
+card: div.card
+fields:
+  role_title: h5.card-title
+  source_url: {css: 'a[href*="current-openings/"]', attr: href}
+  location: {css: p.text-muted span, regex: '([A-Za-z].*)$'}
+detail:
+  description: ._careerSingle .col-md-8
+skip_title_regex: ^Category$

@@ -1,0 +1,15 @@
+type: cards
+evidence: The careers page lists each role with its city. India coverage, found by hand 2026-12-25.
+list_url: https://www.vijaysales.com/careers
+card: article.cmp-contentfragment
+fields:
+  role_title: h3.title
+  location: h4.city
+  source_url:
+    css: .appynow-wrapper a[href]
+    attr: href
+  description_html:
+    css: p.description
+    html: true
+default_country: India
+default_country_reason: The retailer has stores only in India.

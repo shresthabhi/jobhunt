@@ -1,5 +1,10 @@
-type: browser
-auto_generated: true
+type: cards
 list_url: https://www.aspiresys.com/openings
-job_link_regex: ^https://www\.aspiresys\.com/openings/[^?#]+
-evidence: 10 links matched on the rendered page during discovery
+card: div.opening-oppourtunity
+fields:
+  role_title: .op-oppourtunity-title a
+  source_url: {css: .op-oppourtunity-title a, attr: href}
+  location: .op-location
+  employment_type: .op-job-type
+detail:
+  description: .opening-details-section

@@ -1,5 +1,8 @@
-type: browser
-auto_generated: true
-list_url: https://www.accesshealthcare.com/careers
-job_link_regex: ^https://www\.accesshealthcare\.com/careers/[^?#]+
-evidence: 6 links matched on the rendered page during discovery
+type: cards
+list_url: https://www.accesshealthcare.com/careers/jobs-india/
+card: div.summary-item
+fields:
+  role_title: .summary-title
+  source_url: {css: .summary-title a, attr: href}
+detail:
+  description: article .sqs-layout

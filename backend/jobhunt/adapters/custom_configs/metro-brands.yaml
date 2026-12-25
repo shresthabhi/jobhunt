@@ -1,0 +1,15 @@
+type: cards
+evidence: The company's own careers page lists each opening as a card with a page of its own (Apply Online
+  plugin). India coverage, found by hand 2026-12-25.
+list_url: https://metrobrands.com/careers
+card: .aol-ad-inner-wrapper
+fields:
+  job_id: {attr: class, regex: 'aol_ad_(\d+)'}
+  role_title: .panel-heading
+  source_url: {css: .panel-body a, attr: href}
+  department: {css: .panel-footer, regex: 'Category:\s*(.+?),\s*(?:\w+:|$)'}
+  location: {css: .panel-footer, regex: 'Location:\s*(.+?),\s*(?:\w+:|$)'}
+  employment_type: {css: .panel-footer, regex: 'Type:\s*(.+?),?\s*$'}
+  description_html: {css: .panel-body p, html: true}
+default_country: India
+default_country_reason: The openings are at the Indian company's offices and stores.

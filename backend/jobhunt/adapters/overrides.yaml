@@ -1620,3 +1620,67 @@ Zydus Lifesciences:
   careers_url: https://zydusgroup.darwinbox.in/ms/candidatev2/main/careers/allJobs
   evidence: Coverage search 2026-12-25; the portal's job list answered an ordinary request. Cloudflare
     refuses this platform on and off.
+
+# TurboHire, 2026-12-25 (default_country: these employers hire in India; some jobs only say "Head Office")
+CEAT:
+  platform: TurboHire
+  board_token: ceat|4ae530fb-afba-4926-bdf9-9040b0e8774c
+  careers_url: https://ceat.turbohire.co/
+  default_country: India
+  evidence: TurboHire board, read with the visitor token its public page fetches; 1 jobs on 2026-12-25.
+Honda Motorcycle & Scooter India:
+  platform: TurboHire
+  board_token: hmsi|ac210007-77a2-4e11-91b9-79697a126680
+  careers_url: https://hmsi.turbohire.co/
+  default_country: India
+  evidence: TurboHire board, read with the visitor token its public page fetches; 4 jobs on 2026-12-25.
+JSW Energy:
+  platform: TurboHire
+  board_token: jswgroup|9b510aa7-a9f2-46a7-aeb7-8853d81bcf10
+  careers_url: https://jswgroup.turbohire.co/
+  default_country: India
+  evidence: TurboHire board, read with the visitor token its public page fetches; 37 jobs on 2026-12-25.
+    The board covers the JSW group, so JSW Steel, Cement and Infrastructure are not set up separately.
+Britannia Industries:
+  platform: TurboHire
+  board_token: britannia|c143932d-0df7-4856-9dc5-0a9f1ca26dc5
+  careers_url: https://britannia.turbohire.co/
+  default_country: India
+  evidence: TurboHire board, read with the visitor token its public page fetches; 5 jobs on 2026-12-25.
+Flipkart (including Myntra and Cleartrip):
+  platform: TurboHire
+  board_token: flipkart|4d757ba0-3d57-448a-b82c-238ed87ac90f
+  careers_url: https://flipkart.turbohire.co/
+  default_country: India
+  evidence: TurboHire board, read with the visitor token its public page fetches; 4 jobs on 2026-12-25.
+Marico:
+  platform: TurboHire
+  board_token: marico
+  careers_url: https://marico.turbohire.co/
+  default_country: India
+  evidence: TurboHire board, read with the visitor token its public page fetches; 0 jobs on 2026-12-25.
+Stellapps:
+  platform: TurboHire
+  board_token: stellapps
+  careers_url: https://stellapps.turbohire.co/
+  default_country: India
+  evidence: TurboHire board, read with the visitor token its public page fetches; 0 jobs on 2026-12-25.
+ANI Technologies (Ola Consumer):
+  platform: TurboHire
+  board_token: olacareers|e0c1eb37-eb7a-4ca4-bcc5-d59ce4ce9212
+  careers_url: https://olacareers.turbohire.co/
+  default_country: India
+  evidence: TurboHire board, read with the visitor token its public page fetches; 0 jobs on 2026-12-25.
+    Shared with Ola Electric, which is not set up separately.
+Motilal Oswal Financial Services:
+  platform: TurboHire
+  board_token: motilaloswal
+  careers_url: https://motilaloswal.turbohire.co/
+  default_country: India
+  evidence: TurboHire board, read with the visitor token its public page fetches; about 63 jobs on 2026-12-25.
+IDfy:
+  platform: TurboHire
+  board_token: idfy|e73676a8-bc5a-4b43-b9c6-d3fc7a60b572
+  careers_url: https://idfy.turbohire.co/
+  default_country: India
+  evidence: TurboHire board, read with the visitor token its public page fetches; 32 jobs on 2026-12-25.

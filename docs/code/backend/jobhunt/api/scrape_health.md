@@ -37,7 +37,7 @@ Plus flags:
 - `jobs_drop`: latest attempt was OK but returned fewer than 50% of the median job count of earlier OK attempts in the last 30 days (only when that median is at least 5). This catches "silent failures" where a scraper still runs but misses most jobs.
 - `slow`: latest duration more than 2x the median of earlier attempts and at least 30 s slower.
 
-`missing_text` lists the companies with the most open jobs that have no description, and `paused` counts the companies in `adapters/paused.yaml`.
+`missing_text` lists the companies with the most open jobs that have no description, and `paused` counts the companies in `adapters/paused.yaml`. The counts come from the indexes `ix_jobs_missing_text` and `ix_jobs_active_company`, so no description is read.
 
 Finally, `not_in_window` lists companies that have an adapter (so could be scraped) but no attempt in the window: coverage gaps.
 

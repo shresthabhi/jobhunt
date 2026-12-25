@@ -15,6 +15,7 @@ from sqlalchemy import (
     String,
     Text,
     UniqueConstraint,
+    text,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -67,6 +68,15 @@ class Job(Base):
         # default Jobs list sort reads one page from this index instead of sorting every row
         Index("ix_jobs_active_sort", "is_active", "sort_date", "id"),
         Index("ix_jobs_active_first_seen", "is_active", "first_seen_at"),  # "new since" count
+        Index("ix_jobs_active_company", "is_active", "company_id"),  # open jobs per company
+        # open jobs without a description (scrape health); lets the count skip reading any text
+        Index(
+            "ix_jobs_missing_text",
+            "is_active",
+            "company_id",
+            sqlite_where=text("coalesce(description_text, '') = ''"),
+            postgresql_where=text("coalesce(description_text, '') = ''"),
+        ),
         # covers /jobs/facets: the dropdown counts never read the table itself
         Index(
             "ix_jobs_facets",

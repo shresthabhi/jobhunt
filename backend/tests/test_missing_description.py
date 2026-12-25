@@ -10,14 +10,15 @@ import numpy as np
 import pytest
 import yaml
 from fastapi.testclient import TestClient
-from sqlalchemy import delete, select
+from sqlalchemy import delete, func, select, text
 
 from jobhunt import planner, scrape
 from jobhunt.adapters import runner
 from jobhunt.adapters import workday as wd
 from jobhunt.adapters.base import CompanyRef
+from jobhunt.api.scrape_health import _missing_text_query
 from jobhunt.crawl.polite import CachedResponse
-from jobhunt.db import SessionLocal
+from jobhunt.db import SessionLocal, engine
 from jobhunt.main import app
 from jobhunt.matching import run as match_run
 from jobhunt.matching.config import config_from_body, load_config
@@ -94,6 +95,18 @@ def test_scrape_health_counts_jobs_without_text(companies):
     rows = TestClient(app).get("/analytics/scrape").json()["missing_text"]
     got = {r["name"]: (r["without_text"], r["open_jobs"]) for r in rows}
     assert got["MD Open"] == (2, 3) and got["MD Paused"] == (1, 1)
+
+
+def test_missing_text_query_uses_its_indexes_and_matches_a_full_count(companies):
+    query = _missing_text_query()
+    sql = str(query.compile(engine, compile_kwargs={"literal_binds": True}))
+    with SessionLocal() as s:
+        plan = " ".join(r[3] for r in s.execute(text("EXPLAIN QUERY PLAN " + sql)))
+        no_text = func.count(Job.id).filter(func.coalesce(Job.description_text, "") == "")
+        full = select(Job.company_id, func.count(Job.id), no_text).where(Job.is_active.is_(True))
+        full = full.group_by(Job.company_id).having(no_text > 0)
+        assert sorted(map(tuple, s.execute(query))) == sorted(map(tuple, s.execute(full)))
+    assert "ix_jobs_missing_text" in plan and "COVERING INDEX ix_jobs_active_company" in plan
 
 
 class FakeEmbedder:

@@ -429,6 +429,7 @@ Alembic, in [`backend/alembic/versions/`](../backend/alembic/versions/). Chain (
 | `c9f5a7b1e4d3` | `resume_profiles.reasoning_tokens`, `cost_usd` |
 | `d2a4c6e8f0b1` | Job matching: `match_configs`, `match_runs`, `match_results`, `match_first_seen` + their indexes |
 | `f7b2d9c4e6a1` | `job_events` (per-job history) + indexes; `jobs.edited_date` |
+| `a6e1c8d4b7f3` | `ix_jobs_active_company` and the partial index `ix_jobs_missing_text`, for the "Open jobs without a description" table on Scrape health |
 
 ```bash
 make migrate                                        # apply all

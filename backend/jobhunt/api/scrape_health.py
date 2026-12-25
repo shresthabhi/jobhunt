@@ -36,7 +36,7 @@ from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, Depends, Query
 from pydantic import BaseModel
-from sqlalchemy import and_, func, or_, select
+from sqlalchemy import Select, and_, func, literal_column, or_, select
 from sqlalchemy.orm import Session
 
 from jobhunt.adapters.registry import adapter_for
@@ -199,6 +199,32 @@ def _median(vals: list[float]) -> float | None:
     return round(statistics.median(vals), 1) if vals else None
 
 
+def _missing_text_query() -> Select:
+    """(company_id, open jobs, open jobs without a description), most without first.
+
+    Counts from two indexes instead of reading every open job's text. SQLite picks the wrong
+    index by itself, so it is named here. The '' must stay literal: with a bound parameter the
+    partial index can't be used.
+    """
+    lacking = (
+        select(Job.company_id, func.count().label("n"))
+        .with_hint(Job, "INDEXED BY ix_jobs_missing_text", "sqlite")
+        .where(
+            Job.is_active.is_(True),
+            func.coalesce(Job.description_text, literal_column("''")) == literal_column("''"),
+        )
+        .group_by(Job.company_id)
+        .cte("lacking")
+    )
+    open_jobs = (
+        select(func.count())
+        .select_from(Job)
+        .where(Job.is_active.is_(True), Job.company_id == lacking.c.company_id)
+        .scalar_subquery()
+    )
+    return select(lacking.c.company_id, open_jobs, lacking.c.n).order_by(lacking.c.n.desc())
+
+
 @router.get("/analytics/scrape", response_model=ScrapeHealth)
 def scrape_health(
     days: int = Query(14, ge=1, le=120, description="Days shown in the daily series"),
@@ -358,16 +384,9 @@ def scrape_health(
                                          last_attempt=last.day if last else None,
                                          last_status=last.status if last else None))  # fmt: skip
 
-    no_text = func.count(Job.id).filter(func.coalesce(Job.description_text, "") == "")
     missing = [
         MissingText(id=c.id, name=c.name, open_jobs=n, without_text=m, paused=paused().get(c.name))
-        for cid, n, m in session.execute(
-            select(Job.company_id, func.count(Job.id), no_text)
-            .where(Job.is_active.is_(True))
-            .group_by(Job.company_id)
-            .having(no_text > 0)
-            .order_by(no_text.desc())
-        )
+        for cid, n, m in session.execute(_missing_text_query())
         if (c := companies.get(cid))
     ]
 

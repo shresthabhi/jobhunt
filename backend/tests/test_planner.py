@@ -77,6 +77,24 @@ def test_plan_orders_by_history_and_skips():
     assert lanes["pl-overdue-slow"] == "slow" and lanes["pl-new"] == "fast"
 
 
+def test_first_oracle_scrape_runs_in_the_slow_lane():
+    ago = NOW_UTC - timedelta(hours=20)
+    with SessionLocal() as s:
+        for name, last_ok in (("ora-new", None), ("ora-known", ago)):
+            s.add(Company(name=name, slug=name, detected_platform="Oracle HCM", status="OK",
+                          board_token=f"{name}.fa.em2.oraclecloud.com|CX_1",
+                          last_success_at=last_ok))  # fmt: skip
+        s.commit()
+    due, _ = planner.plan(NOW, NY)
+    lanes = {p.name: p.lane for p in due if p.name.startswith("ora-")}
+    assert lanes == {"ora-new": "slow", "ora-known": "fast"}
+    # one customer's cooldown skips that customer only
+    cooldowns.record("https://ora-new.fa.em2.oraclecloud.com/x", 0, now=NOW_UTC)
+    due, skipped = planner.plan(NOW, NY)
+    assert "ora-known" in {p.name for p in due}
+    assert any(k.name == "ora-new" and "cooling down" in k.reason for k in skipped)
+
+
 def test_next_chunk_fills_budget_and_always_takes_one():
     ps = [planner.Plan(f"c{i}", 0, est, 1.0, "") for i, est in enumerate([100, 200, 400, 50])]
     assert [p.name for p in planner.next_chunk(ps, 350, 25)] == ["c0", "c1"]

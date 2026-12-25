@@ -9,7 +9,7 @@ The scheduler ([api/scheduler.py](api/scheduler.md)) does not scrape all ~740 co
 
 For every company that has an adapter, `plan()` looks at its recent `company_runs` rows and either **skips** it (with a reason) or puts it in the **due** list with a *group* (priority), an *estimated duration*, and a *lane*.
 
-**Lanes.** Two scrapes run side by side: `slow` and `fast`. A company goes in the slow lane if its typical run takes at least `SLOW_S` (120 s), or if its adapter is slow by nature (`workday`, `generic_browser`: a rate-limited shared host or a real browser). Everything else is fast. This way one long Workday company never holds up dozens of quick Greenhouse ones.
+**Lanes.** Two scrapes run side by side: `slow` and `fast`. A company goes in the slow lane if its typical run takes at least `SLOW_S` (120 s), or if its adapter is slow by nature (`workday`, `generic_browser`: a rate-limited shared host or a real browser). A company's first scrape on Oracle also goes there, because it fetches every job's detail page and can take hours. Everything else is fast. This way one long Workday company never holds up dozens of quick Greenhouse ones.
 
 **Groups (lower runs first):**
 
@@ -53,6 +53,7 @@ still apply first.
 - `HISTORY = 5`: runs per company used for duration statistics.
 - `SLOW_S = 120.0`: typical duration at or above this is "slow" (group 1, slow lane).
 - `SLOW_ADAPTERS = {"workday", "generic_browser"}`: always in the slow lane.
+- `SLOW_FIRST_RUN = {"oracle_hcm"}`: in the slow lane until the company's first success.
 - `LANES = ("fast", "slow")`.
 - `DEFAULT_EST_S = 60.0`: estimate for a company that has never run.
 - `FAILED_EST_CAP_S = 600.0`: estimate cap for a company with no successful run.
@@ -80,7 +81,7 @@ still apply first.
   3. Skip checks in the order listed above. "Failures in a row" counts rows from the newest back to the first `OK`.
   4. `est = estimate(history)`; `stale_h` from `companies.last_success_at`.
   5. Group: 2 with reason `unfinished Workday pagination` for a Workday paging retry; else 2 if the last run was not `OK`; else 1 if `est ≥ 120 s`; else 0. Then overdue (> 48 h) → -1; else stale (> 24 h) and group > 0 → group − 1.
-  6. Lane: slow if `est ≥ 120 s` or the adapter is in `SLOW_ADAPTERS`.
+  6. Lane: slow if `est ≥ 120 s` or the adapter is in `SLOW_ADAPTERS`, or it is in `SLOW_FIRST_RUN` and the company has never succeeded.
 - **Side effects:** reads the database and the cooldown file. Loads all `company_runs` rows (newest first) to build the histories.
 
 ### `estimate(hist) -> float`

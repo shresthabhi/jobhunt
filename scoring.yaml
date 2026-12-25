@@ -114,6 +114,9 @@ title:
 requirements:
   keyword_weight: 0.7
   min_skill_count: 3
+  # Used when the job was saved without a description, so nothing about its requirements is known.
+  # At tier B's bar: a good title can reach B, never A, and does not outrank a measured match.
+  no_description_score: 0.35
   rescale: {low: 0.55, high: 0.75}          # requirements vs experience cosine, rescaled
   fallback_chars: 3000                      # used when no requirements heading is found
   heading_max_chars: 60                     # a longer line is a sentence, not a heading

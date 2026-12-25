@@ -89,6 +89,9 @@ function ResultRow({ r, newView }: { r: MatchResult | MatchNewItem; newView: boo
             {r.role_title ?? <i className="text-gray-400">untitled</i>}
           </Link>
           <RemoteBadge workplace={r.workplace_type} />
+          {r.no_description && (
+            <Badge className="bg-gray-100 text-gray-700">No description, check the posting</Badge>
+          )}
           {!newView && r.new_in_run && <Badge className="bg-amber-100 text-amber-800">new in run</Badge>}
           {(newView || r.new_in_day) && <Badge className="bg-orange-100 text-orange-800">new today</Badge>}
         </div>
@@ -104,7 +107,14 @@ function ResultRow({ r, newView }: { r: MatchResult | MatchNewItem; newView: boo
         )}
       </td>
       <ScoreCell value={r.title_score} title={`overlap ${pct(r.title_overlap)} · embedding ${pct(r.title_emb)}`} />
-      <ScoreCell value={r.req_score} title={`keywords ${pct(r.req_keyword)} · embedding ${pct(r.req_embedding)}`} />
+      <ScoreCell
+        value={r.no_description ? null : r.req_score}
+        title={
+          r.no_description
+            ? `unknown: scored as ${pct(r.req_score)}`
+            : `keywords ${pct(r.req_keyword)} · embedding ${pct(r.req_embedding)}`
+        }
+      />
       <td className="px-2 py-2 text-right tabular-nums" title={EXP_SOURCE[r.exp_source]}>
         {pct(r.exp_score)}
         {years(r) && <div className="text-xs text-gray-400">{years(r)}</div>}

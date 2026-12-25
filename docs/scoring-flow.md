@@ -51,7 +51,7 @@ flowchart TD
         rq{"which exist?"}
         both["requirements =<br/>0.7 × keyword + 0.3 × embedding"]
         one["requirements = the one that exists"]
-        zero["requirements = 0"]
+        zero["requirements = 0<br/>(0.35 when the job has no description at all)"]
         cut --> kw & emb
         kw --> rq
         emb --> rq
@@ -170,6 +170,7 @@ title, `Senior Backend Engineer`, with full word overlap) **and** an experience 
 | Skills to count more than text similarity, or less | `requirements.keyword_weight` (0.7) |
 | Older postings to fall less | `recency` (`full_days` 3, `half_at_days` 30, `old_score` 0.2) |
 | Being under-qualified to hurt less | `experience.under_penalty_per_year` (0.25) |
+| Jobs without a description to rank higher or lower | `requirements.no_description_score` (0.35; at 0.50 or more they could reach tier A) |
 | A skill the dictionary misses | add it under `requirements.skills` |
 
 Every run stores the config it used, so changing a number never changes old runs; the

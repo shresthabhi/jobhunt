@@ -15,6 +15,7 @@ A separate service (onboarding, suggestions) will consume the jobs through
 | [System design](system-design.md) | The architecture, processes, life of a scrape run, job matching, scheduling, how stopping/resuming works, how to extend it and how it scales |
 | [Database design](database-design.md) | Every table and column (jobs, runs, resumes, match runs and results), how a job row changes over time, indexes, transactions, migrations, moving to Postgres |
 | [Job matching design](designs/job-matching.md) | The reviewed design of job matching: goals, the config file, runs and match days, the vector interfaces, alternatives considered |
+| [Missing descriptions](improvement/missing-descriptions.md) | To revisit: companies whose jobs are saved without a description or a country, why, and what to try |
 | [How a job is scored](scoring-flow.md) | The full scoring flow as one diagram, with the real numbers from `scoring.yaml`, where text is cut, tiers, the final score, and a worked example |
 | [Cache and storage](cache-and-storage.md) | What `data/cache/http`, `data/cache/pages` and `data/jobs` hold, file formats, TTLs, job IDs per adapter, edge cases, disk use |
 | [Integration](integration.md) | The change-feed contract for the matching service, with a reference sync loop |

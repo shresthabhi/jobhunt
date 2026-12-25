@@ -31,7 +31,7 @@ from sqlalchemy import func, select
 from jobhunt import attachments, batching, checkpoint, live, planner, reports, run_history
 from jobhunt.adapters.base import finalize_job
 from jobhunt.adapters.registry import adapter_for
-from jobhunt.adapters.runner import company_ref
+from jobhunt.adapters.runner import company_ref, paused
 from jobhunt.crawl import progress
 from jobhunt.crawl.polite import HostDeferred, PoliteClient, RobotsDisallowed
 from jobhunt.db import SessionLocal
@@ -233,6 +233,8 @@ def select_companies(args) -> list[Company]:
     elif args.company:
         needles = [n.lower() for n in args.company]
         companies = [c for c in companies if any(n in c.name.lower() for n in needles)]
+    else:  # not asked for by name
+        companies = [c for c in companies if c.name not in paused()]
     if args.adapter:
         companies = [
             c for c in companies if (a := adapter_for(company_ref(c))) and a.name in args.adapter

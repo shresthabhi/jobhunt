@@ -306,7 +306,7 @@ Configured in `config.yaml` → `schedule` (window, timezone, chunk size). The p
 | group 0 | fast and healthy | most jobs per minute |
 | group 1 | slow but healthy | mid-day |
 | group 2 | failed last time | late, after hosts have recovered |
-| skipped | no adapter, done today, host cooling down after a 429/503, failure backoff (1, 2, 4… ≤ 7 days), BLOCKED and tried within 7 days, tried twice today | don't waste requests |
+| skipped | no adapter, paused (`adapters/paused.yaml`), done today, host cooling down after a 429/503, failure backoff (1, 2, 4… ≤ 7 days), BLOCKED and tried within 7 days, tried twice today | don't waste requests |
 
 A chunk is about `chunk_minutes` of *estimated* work (median of the company's last five
 durations). When a chunk ends, the next is planned from fresh numbers within a minute. The window

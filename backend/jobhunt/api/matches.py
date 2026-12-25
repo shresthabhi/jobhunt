@@ -16,7 +16,7 @@ from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import StreamingResponse
-from sqlalchemy import Select, func, select
+from sqlalchemy import Select, and_, func, select
 from sqlalchemy.orm import Session
 
 from jobhunt.db import get_session
@@ -112,10 +112,19 @@ def _page(session: Session, stmt: Select, page: int, page_size: int) -> tuple[in
     return total or 0, [dict(r) for r in rows]
 
 
+# The run had no text to score, and the job still has none.
+NO_DESCRIPTION = and_(
+    MatchResult.req_keyword.is_(None),
+    MatchResult.req_embedding.is_(None),
+    func.coalesce(Job.description_text, "") == "",
+).label("no_description")
+
+
 def _result_select(*extra: Any) -> Select:
     return select(
         *(getattr(MatchResult, c) for c in RESULT_COLUMNS),
         *(getattr(Job, c) for c in JOB_COLUMNS),
+        NO_DESCRIPTION,
         *extra,
     ).join(Job, Job.id == MatchResult.job_id)
 
@@ -133,6 +142,7 @@ CSV_FIELDS: list[tuple[str, Any]] = [
     ("score", "score"),
     ("title_score", "title_score"),
     ("requirements_score", "req_score"),
+    ("description_missing", lambda r: "yes" if r["no_description"] else "no"),
     ("experience_score", "exp_score"),
     ("recency_score", "recency_score"),
     ("job_title", "role_title"),

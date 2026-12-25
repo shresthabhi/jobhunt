@@ -314,4 +314,6 @@ export type ScrapeHealth = {
   companies: CompanyHealth[]
   with_adapter: number
   not_in_window: { id: number; name: string; adapter: string; last_attempt: string | null; last_status: string | null }[]
+  paused: number
+  missing_text: { id: number; name: string; open_jobs: number; without_text: number; paused: string | null }[]
 }

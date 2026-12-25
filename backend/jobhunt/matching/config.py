@@ -104,6 +104,7 @@ class EvidenceWeights(_Strict):
 class RequirementsConfig(_Strict):
     keyword_weight: Score
     min_skill_count: PositiveInt
+    no_description_score: Score = 0.0  # default: runs saved before 2026-12-25 scored these 0
     rescale: Rescale
     fallback_chars: PositiveInt
     heading_max_chars: PositiveInt

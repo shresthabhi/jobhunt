@@ -1,0 +1,146 @@
+# To revisit: jobs saved without a description
+
+Companies whose jobs come without any description, why, and what to try. A job without a
+description can't be compared with a resume beyond its title and years of experience.
+
+**122 companies are paused since 2026-12-25** ([`paused.yaml`](../../backend/jobhunt/adapters/paused.yaml)):
+
+| Group | Companies | Where below |
+|---|---|---|
+| Set up in the coverage search of 2026-12-25 | 49 | sections 1, 2, 4, 5 and 6 |
+| Darwinbox, which refuses job pages | 24 | section 2 |
+| Already in production, no stored job has ever had text | 49 | section 8 |
+
+Workday companies (section 3) and companies where only some jobs have text (sections 7 and 9) are
+**not** paused. Numbers are jobs in all countries on 2026-12-25.
+
+What paused means: the scheduler and whole-list scrapes skip the company, and matching leaves out
+its stored jobs. Those jobs stay in the job list, but nobody checks any more whether they are open.
+
+To bring one back:
+
+1. Fix its settings, then run `make scrape ARGS="--company 'Name' --exact"` (naming a company works
+   while it is paused).
+2. Check that its jobs have text.
+3. Delete its line in `paused.yaml` and restart the API.
+
+How jobs without text are handled for everyone else is in the last section.
+
+## 1. The text is readable, we just don't open the job page yet
+
+| Company | Jobs | What was seen | What to do |
+|---|---|---|---|
+| Canara HSBC Life Insurance | 3,139 | Text is in `.dis-leftsect` on `job-detail.php` | Add a `detail` step; about 3,100 extra requests on the first run. Many posts are up to 2 years old, so consider recent ones only |
+| Aditya Birla Capital | 4,157 | Job pages exist but are about 4 MB each | Fetch for new jobs only, or find a lighter source |
+| Tata Consultancy Services | 1,261 | Text is only on job pages that need a browser to load | Open the job pages in our browser; about 1,260 pages on the first run |
+| CGI | 196 | One job page opened on a plain request, with schema.org JobPosting (the search agent had noted that a session is needed) | Try a `detail` step or `type: browser` |
+| KUKA | 194 | Same, on swisslog.com. Only 1 India job, so low value | Same |
+| Bank of America | 124 | Same | Same |
+| FedEx | 95 | Same | Same |
+| Khaitan & Co | 92 | Job page has some text; the full description is a PDF | Check whether the page text is enough |
+| AB InBev India | 30 | Text is on the SenseHQ job page | Add a `detail` step |
+| TTEC | 24 | Text is inside a script on the Taleo page | Small Taleo adapter |
+| Shakti Pumps | 109 | Text is behind `jd.php`; 81 of the 109 also have no location | Add a `detail` step |
+| Jumbotail | 9 | Job page is readable; the config has a `detail` step that returns nothing | Fix the selector |
+
+One page per company was opened to check this, so confirm on more before relying on it.
+
+## 2. The job page refuses us
+
+We don't get past bot checks, logins or access tokens, so these stay empty unless the employer
+publishes the text somewhere else.
+
+| Why | Companies (jobs) |
+|---|---|
+| Darwinbox allows some job lists but refuses job pages (HTTP 403) | RateGain (20), MobiKwik (18), Thermax (15), KreditBee (12), Praj Industries (10), Redington (7), Delhivery (7), Piramal Finance (5), Moneyview (5), Orient Electric (5), Sai Life Sciences (3), BharatPe (1), HealthifyMe (1), V-Guard Industries (1), EPL Limited (1) |
+| List is on the employer's own site, job pages are on Darwinbox | Sonata Software (113), Emeritus (56) |
+| List is on the employer's own site, job pages are on PeopleStrong | Larsen & Toubro (3,612), Lodha (45) |
+| Job pages are on Workday, which answered HTTP 429 | PwC India (498) |
+| Job pages answer with a bot check (HTTP 202) | Alfa Laval India (22), Willis Towers Watson (WTW) (14) |
+| Job pages fail on the employer's side (HTTP 500) | Aragen Life Sciences (9) |
+
+Nine more Darwinbox companies are paused for the same reason but listed no jobs when last tried:
+IIFL Finance, ManipalCigna Health Insurance, Polycab India, Shree Cement, Sonalika Tractors, Sterling and Wilson Renewable Energy, UNO Minda, Yashoda Hospitals, Zydus Lifesciences.
+
+## 3. Workday: partly our own setting
+
+Aptiv India (205), Vanguard (90), Northern Trust (78), IQVIA (34), Dow (34), Pfizer India (25),
+Cohesity (14), The Coca-Cola Company (5).
+
+Two causes. `scrape.workday_detail_days: 7` in `config.yaml` skips the text of jobs older than 7
+days, to keep the number of requests down. And Workday stops answering job pages after a number of
+requests (HTTP 429); in these tests even new jobs got no text. Normal daily runs should fill in new
+jobs, and each run also asks for the text of 10 older jobs per company
+(`scrape.workday_catch_up_per_run`). Check a week after the first production run.
+
+## 4. The page format isn't handled
+
+| Company | Jobs | Note |
+|---|---|---|
+| Schindler India | 11 | SuccessFactors pages opened but were not understood; cause not checked |
+| Mastek | 23, of which 3 have text | Same |
+
+## 5. Notices or PDFs instead of a description
+
+RITES (18), IDBI Bank (12), Tata Trusts (11), Cochin Shipyard (1). The text is in a PDF or a general
+recruitment notice. Needs PDF reading, which we don't do for descriptions today.
+
+## 6. The list has no text, and the reason isn't worked out yet
+
+Tech Mahindra (503), Royal Orchid Hotels (378), Zee Entertainment (163), ICICI Prudential Life
+Insurance (145; its job links change on every load), ManpowerGroup India (66), Can Fin Homes (63; job
+page has only a few lines), Suryoday Small Finance Bank (43), Paras Health (35), Capri Global Capital
+(20), Tally Solutions (20), M2P Fintech (18), CreditAccess Grameen (14), SRF (13), Easy Trip Planners
+(EaseMyTrip) (12), C5i (formerly Course5 Intelligence) (11), Bagmane (9), PN Gadgil Jewellers (7), Chai
+Point (7), Crompton Greaves Consumer Electricals (5), Molbio Diagnostics (3), Hindustan Coca-Cola
+Beverages (3), Sir Ganga Ram Hospital (2), Snowman Logistics (1), Lemon Tree Hotels (1).
+
+Start with Tech Mahindra, Royal Orchid Hotels and Zee, which have the most jobs.
+
+## 7. Only some jobs have text
+
+| Company | With text | Note |
+|---|---|---|
+| Teleperformance India | 485 of 1,036 | The feed leaves it out for the rest |
+| GlobalLogic | 328 of 379 | Not checked |
+| Info Edge | 224 of 286 | Not checked |
+| Zypp Electric | 16 of 18 | Not checked |
+| Adda247 | 14 of 17 | Not checked |
+| Vedantu | 2 of 3 | Not checked |
+
+Mastek (section 4) is the seventh.
+
+**Siemens** had text for 248 of 961 in one test; that was not confirmed in a second one.
+
+## 8. Already in production: no stored job has ever had text
+
+5,318 open jobs. The reasons have not been looked into one by one yet. Start from the top: the first
+seven hold most of the jobs.
+
+Moglix (2,300), Blue Star (562), Decathlon India (350), CMS Info Systems (325), ACT Fibernet (298), Compass Group India (244), Goldman Sachs (157), ValueLabs (148), Swiggy (130), Barclays (92), Rippling (91), Fynd (67), ideaForge Technology (58), Mercedes-Benz Research and Development India (49), Thoughtworks (45), Garuda Aerospace (44), Lava International (39), Searce (38), BDO India (32), Gnani.ai (27), Sify Technologies (26), Dezerv (19), Arvind Limited (17), Addverb (15), Chalo (15), Data Patterns (12), HyperVerge (12), River (12), PierSight (10), BillDesk (9), Blowhorn (8), CavinKare (8), Mercer Mettl (8), Barbeque Nation (7), Wysa (6), Xpressbees (6), Envision Energy India (5), Muthoot Microfin (5), Agnikul Cosmos (4), Appknox (3), TakeMe2Space (3), AXISCADES (2), Bitwise (2), CARE Ratings (2), ESDS Software Solution (2), CynLr (1), Exide Industries (1), Genesys International (1), Pratilipi (1).
+
+## 9. Already in production: many jobs without text, not paused
+
+Jio (1,842 of 4,569 open jobs), Aster DM (1,796 of 2,430) and Genpact (1,050 of 1,822) are the
+largest. For the current list, see "Open jobs without a description" on the Scrape health page.
+
+# What happens to jobs without a description (companies that are not paused)
+
+* **Asking again.** Only a job with stored text counts as known. The others are asked for again on
+  every run where the adapter opens job pages. Workday does this for 10 older jobs per company and
+  run. Companies read from a job list alone never ask again: the list is all there is.
+* **Matching.** Missing text counts as unknown (`requirements.no_description_score`, 0.35), not as a
+  mismatch (0). Such a job can reach tier B on title and experience, never tier A, and the match
+  page marks it "No description, check the posting".
+* **Seeing it.** The Scrape health page lists the companies with the most open jobs without text.
+
+# Related: jobs with no country
+
+These boards don't say where the job is, so the country is empty. The jobs are saved, but views and
+searches that filter on India won't show them: Access Healthcare (28), Truechip Solutions (20),
+Jumbotail (9), HBL Engineering (6), Incedo (6), IDS Next (5), DeepTek (3), and Jindal Steel (2, which says
+only "Delhi NTH").
+
+To fix: set `default_country: India` with a `default_country_reason` in the config, but only where the
+employer clearly hires only in India or the list is its India page. Truechip also has a job titled
+"Full-Time", so its title selector needs a fix.

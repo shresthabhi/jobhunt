@@ -45,6 +45,7 @@ Add a module with a class that has `name`, `can_handle`, `fetch_jobs` and `norma
 | [registry.py](registry.md) | Auto-discovers adapter classes, orders them by priority, and picks the adapter for a company. |
 | [runner.py](runner.md) | Builds a `CompanyRef` from a database company, applying `overrides.yaml`. |
 | [overrides.yaml](overrides.md) | Hand-checked corrections to discovered platform / board token / URLs, each with evidence. |
+| `paused.yaml` | Companies not scraped for now and left out of matching, each with a reason. See [missing descriptions](../../../../improvement/missing-descriptions.md). |
 | [custom_configs/](custom_configs/README.md) | Per-company YAML configs for the config-driven adapters (`json`, `cards`, `table`, `browser`). |
 | [schema_org.py](schema_org.md) | Helper (not an adapter): extracts schema.org `JobPosting` data (JSON-LD, then microdata) from a page. |
 | [record_fixture.py](record_fixture.md) | Dev command: record a live adapter run as an offline test fixture, or rebuild its expected result. |
@@ -74,6 +75,7 @@ Add a module with a class that has `name`, `can_handle`, `fetch_jobs` and `norma
 | [ripplehire.py](ripplehire.md) | RippleHire career-site endpoints: paged job search plus job detail. |
 | [smartrecruiters.py](smartrecruiters.md) | SmartRecruiters via public careers pages only (API is robots-disallowed); always partial. |
 | [successfactors.py](successfactors.md) | SAP SuccessFactors Recruiting Marketing career sites, server-rendered HTML. |
+| [turbohire.py](turbohire.md) | TurboHire careers pages: opened in our browser, whose visitor token the job API needs. |
 | [workable.py](workable.md) | Workable widget list plus v2 job detail per job. |
 | [workday.py](workday.md) | Workday CXS API; incremental (re-fetches details only for recent or unknown jobs). |
 | [zoho_recruit.py](zoho_recruit.md) | Zoho Recruit career sites: job list embedded in the page. |

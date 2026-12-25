@@ -92,7 +92,7 @@ Step by step:
 5. **Page through the list.** Request offsets 20, 40, and so on using the first page's total. Workday results can mix newer and older listings on the same page. A failed page stops paging and detail fetches. A count mismatch or a changed first page during a resumed listing keeps the result partial.
 6. **Decide which jobs get a detail request.** Use `scrape.workday_detail_days` when it is configured. Otherwise use `detail_window`.
    - If the job's `_req_id` is in `company.known_ids` (a description is already stored): skip, counted as "already stored".
-   - If the listing's age is known and exceeds the detail window, count it as "older than N days".
+   - If the listing's age is known and exceeds the detail window, count it as "older than N days". The first `scrape.workday_catch_up_per_run` (10) such jobs per run are fetched anyway, so older jobs get their text over time.
    - Fetch details for the other listings using `GET {base}{externalPath}` with `detail=True`. On 401, 403, 429 or 503, keep the remaining listings and stop requesting details.
 7. **Build `RawJob`s.** `source_id` = detail `jobReqId`, else `_req_id`. `source_url` = detail `externalUrl`, else `https://{host}/{site}{externalPath}`. `listing_only=True` whenever no detail was obtained.
 8. **Write `last_note`**, e.g. `"country facet ['locationCountry']; details only for new jobs posted in the last 7 days; 412 jobs listed, 412 fetched, 412 kept; details skipped: 400 already stored, 3 older than 7 days"`, plus a count of jobs left without details and why.

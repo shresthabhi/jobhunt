@@ -7,7 +7,7 @@ next chunk is planned from fresh stats, so nothing waits for a fixed slot. Order
   group 0  fast and healthy (last run OK, typical run < SLOW_S)      first, back to back
   group 1  slow but healthy                                          mid-day
   group 2  failed last time (timeout, 429, 5xx...)                   late, after hosts recover
-  skipped  no adapter, host cooling down after a 429, in failure backoff, done today, or
+  skipped  no adapter, paused (adapters/paused.yaml), host cooling down after a 429, in failure backoff, done today, or
            BLOCKED (bot wall / 403) and tried within the last BLOCKED_RETRY_DAYS
 
 Starvation guard: a company not scraped successfully for > STALE_H hours moves up one group, and
@@ -30,7 +30,7 @@ from zoneinfo import ZoneInfo
 from sqlalchemy import select
 
 from jobhunt.adapters.registry import adapter_for
-from jobhunt.adapters.runner import company_ref
+from jobhunt.adapters.runner import company_ref, paused
 from jobhunt.adapters.workday import BOT_CHECK, PAGING_RETRY_NOTE
 from jobhunt.crawl import cooldowns
 from jobhunt.db import SessionLocal
@@ -40,7 +40,7 @@ HISTORY = 5  # runs per company used for the stats
 SLOW_S = 120.0  # typical duration above this = slow group / slow lane
 # Adapters that are slow by nature (rate-limited shared host, browser): always the slow lane, so
 # they run beside the fast companies instead of holding them up.
-SLOW_ADAPTERS = {"workday", "generic_browser", "smartrecruiters"}
+SLOW_ADAPTERS = {"workday", "generic_browser", "smartrecruiters", "turbohire"}
 LANES = ("fast", "slow")
 DEFAULT_EST_S = 60.0  # never run: assume this
 FAILED_EST_CAP_S = 600.0  # estimate cap for a company with no successful run
@@ -118,6 +118,9 @@ def plan(now: datetime, tz: ZoneInfo) -> tuple[list[Plan], list[Skip]]:
         adapter = adapter_for(company_ref(c))
         if adapter is None:
             continue  # nothing to run (discovery status stays as it is)
+        if why := paused().get(c.name):
+            skipped.append(Skip(c.name, f"paused: {why}"))
+            continue
         hist = [r for r in runs.get(c.id, []) if r.status != "NO_ADAPTER"]
         if c.status == "BLOCKED":
             last = hist[0].finished_at if hist else c.last_run_at

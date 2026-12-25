@@ -27,6 +27,7 @@ class CompanyRef(BaseModel):
     board_token: str | None = None
     api_endpoint: str | None = None
     careers_url: str | None = None
+    default_country: str | None = None  # for jobs that name none (turbohire); set in overrides
     # incremental-scrape hints (filled by scrape.run_company before every company)
     last_success_at: datetime | None = None  # end of this company's last OK run, UTC
     known_ids: frozenset[str] = frozenset()  # job ids already stored with a description

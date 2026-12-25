@@ -36,13 +36,13 @@ from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, Depends, Query
 from pydantic import BaseModel
-from sqlalchemy import and_, or_, select
+from sqlalchemy import and_, func, or_, select
 from sqlalchemy.orm import Session
 
 from jobhunt.adapters.registry import adapter_for
-from jobhunt.adapters.runner import company_ref
+from jobhunt.adapters.runner import company_ref, paused
 from jobhunt.db import get_session
-from jobhunt.models import Company, CompanyRun, ScrapeRun
+from jobhunt.models import Company, CompanyRun, Job, ScrapeRun
 from jobhunt.settings import load_user_config
 from jobhunt.util import utcnow
 
@@ -121,6 +121,14 @@ class Unattempted(BaseModel):
     last_status: str | None
 
 
+class MissingText(BaseModel):
+    id: int
+    name: str
+    open_jobs: int
+    without_text: int
+    paused: str | None  # the reason in adapters/paused.yaml, if it is paused
+
+
 class ScrapeHealth(BaseModel):
     generated_at: datetime
     timezone: str
@@ -133,6 +141,8 @@ class ScrapeHealth(BaseModel):
     companies: list[CompanyHealth]
     with_adapter: int
     not_in_window: list[Unattempted]  # have an adapter but no attempt inside the window
+    paused: int  # companies with an adapter that are switched off for now
+    missing_text: list[MissingText]  # companies with open jobs that have no description
 
 
 @dataclass
@@ -332,18 +342,34 @@ def scrape_health(
 
     # ---------------------------------------------------------------- coverage gaps
     seen = {h.id for h in health}
-    not_in_window, with_adapter = [], 0
+    not_in_window, with_adapter, n_paused = [], 0, 0
     for c in sorted(companies.values(), key=lambda c: c.name.lower()):
         a = adapter_for(company_ref(c))
         if a is None:
             continue
         with_adapter += 1
+        if c.name in paused():
+            n_paused += 1
+            continue
         if c.id in seen:
             continue
         last = max(per[c.id].values(), key=lambda r: r.finished_at) if per.get(c.id) else None
         not_in_window.append(Unattempted(id=c.id, name=c.name, adapter=a.name,
                                          last_attempt=last.day if last else None,
                                          last_status=last.status if last else None))  # fmt: skip
+
+    no_text = func.count(Job.id).filter(func.coalesce(Job.description_text, "") == "")
+    missing = [
+        MissingText(id=c.id, name=c.name, open_jobs=n, without_text=m, paused=paused().get(c.name))
+        for cid, n, m in session.execute(
+            select(Job.company_id, func.count(Job.id), no_text)
+            .where(Job.is_active.is_(True))
+            .group_by(Job.company_id)
+            .having(no_text > 0)
+            .order_by(no_text.desc())
+        )
+        if (c := companies.get(cid))
+    ]
 
     latest_day = max((d.date for d in out_days if d.attempted), default=None)
     cats = dict.fromkeys(CATEGORIES, 0)
@@ -353,4 +379,5 @@ def scrape_health(
         generated_at=utcnow(), timezone=str(tz), full_runs_only=full_runs_only,
         window_days=window, window_start=win_start, latest_day=latest_day, days=out_days,
         categories=cats, companies=health, with_adapter=with_adapter, not_in_window=not_in_window,
+        paused=n_paused, missing_text=missing,
     )  # fmt: skip

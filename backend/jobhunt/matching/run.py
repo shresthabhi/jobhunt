@@ -21,6 +21,7 @@ import numpy as np
 from sqlalchemy import insert, select
 from sqlalchemy.orm import Session
 
+from jobhunt.adapters.runner import paused
 from jobhunt.db import SessionLocal
 from jobhunt.matching import scores, text, vectors
 from jobhunt.matching.config import ScoringConfig, config_from_body
@@ -134,7 +135,7 @@ def _execute(session: Session, run: MatchRun) -> None:
             Job.sort_date,
             Job.experience_min_years,
             Job.experience_max_years,
-        ).where(Job.is_active.is_(True))
+        ).where(Job.is_active.is_(True), Job.company_name.not_in(paused()))
     ).all()
     run.active_jobs = len(rows)
     jobs: list[_Job] = []
@@ -220,7 +221,12 @@ def _execute(session: Session, run: MatchRun) -> None:
             cos = float((exp_vecs @ req_vec_by_key[req_key[j.id]]).max())
             emb = scores.rescale(cos, rescale.low, rescale.high)
         j.row["req_embedding"] = emb
-        j.row["req_score"] = scores.requirement_score(j.row["req_keyword"], emb, cfg.requirements)
+        if (descriptions.get(j.id) or "").strip():
+            j.row["req_score"] = scores.requirement_score(
+                j.row["req_keyword"], emb, cfg.requirements
+            )
+        else:  # unknown is not a mismatch
+            j.row["req_score"] = cfg.requirements.no_description_score
 
     # --- step 5: recency --------------------------------------------------------------------
     _set_stage(session, run, "scoring recency")

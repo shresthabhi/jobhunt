@@ -55,6 +55,7 @@ export type MatchResult = {
   req_score: number
   req_keyword: number | null
   req_embedding: number | null
+  no_description: boolean
   skills_matched: string[]
   skills_missing: string[]
   exp_score: number

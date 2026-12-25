@@ -409,7 +409,8 @@ class WorkdayAdapter:
         notes.append("first run: details for all jobs" if window is None else
                      f"details for jobs posted in the last {window} days or with unknown age")  # fmt: skip
         out = []
-        skipped_known = skipped_old = 0
+        skipped_known = skipped_old = caught_up = 0
+        catch_up = int(config.get("workday_catch_up_per_run") or 0)
         for p, observed in matched:
             path = p.get("externalPath")
             age = _posted_age_days(p)
@@ -427,8 +428,12 @@ class WorkdayAdapter:
                 skipped_known += 1
                 path = None
             elif window is not None and age is not None and age > window:
-                skipped_old += 1
-                path = None
+                # too old for the window but still without text: a few per run, in list order
+                if path and detail_stop is None and caught_up < catch_up:
+                    caught_up += 1
+                else:
+                    skipped_old += 1
+                    path = None
             if path and detail_stop is None:
                 try:
                     d = await client.get(f"{base}{path}", detail=True, retry_on_throttle=False)
@@ -459,6 +464,8 @@ class WorkdayAdapter:
         if skipped_known or skipped_old:
             notes.append(f"details skipped: {skipped_known} already stored, "
                          f"{skipped_old} older than {window} days")  # fmt: skip
+        if caught_up:
+            notes.append(f"{caught_up} older jobs asked for their missing text")
         if without > 0:
             notes.append(f"{without} without details ({detail_stop or 'detail request failed'})")
         self.last_note = "; ".join(notes)

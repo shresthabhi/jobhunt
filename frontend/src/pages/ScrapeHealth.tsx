@@ -603,7 +603,7 @@ export default function ScrapeHealth() {
         title="Company verdicts · last 7 days"
         note={
           <>
-            Each company's attempted days in the window, compared with its last attempted day before it. {fmt(d.with_adapter)} companies have an adapter;{' '}
+            Each company's attempted days in the window, compared with its last attempted day before it. {fmt(d.with_adapter)} companies have an adapter ({fmt(d.paused)} paused);{' '}
             {fmt(d.companies.length)} were tried this week. "Needs attention" = regressed, flaky, or an OK run that returned under half its usual jobs or took over twice as long.
           </>
         }
@@ -652,8 +652,50 @@ export default function ScrapeHealth() {
           </>
         )}
       </Section>
+      <Section
+        title="Open jobs without a description"
+        note="These can't be matched on requirements. Paused companies are not scraped for now and are left out of matching; docs/improvement/missing-descriptions.md has the reasons."
+      >
+        <MissingText rows={d.missing_text} />
+      </Section>
       <p className="text-xs text-gray-400">Generated {fmtDateTime(d.generated_at)}</p>
     </div>
+  )
+}
+
+function MissingText({ rows }: { rows: Data['missing_text'] }) {
+  if (!rows.length) return <p className="py-4 text-sm text-gray-500">Every open job has a description.</p>
+  const total = rows.reduce((s, r) => s + r.without_text, 0)
+  return (
+    <>
+      <p className="mb-2 text-sm text-gray-600">
+        {fmt(total)} jobs at {fmt(rows.length)} companies
+      </p>
+      <div className="max-h-96 overflow-y-auto">
+        <table className="w-full text-sm">
+          <thead className="sticky top-0 bg-white text-xs text-gray-500">
+            <tr className="border-b text-left">
+              <th className="px-2 py-1 font-normal">Company</th>
+              <th className="px-2 py-1 text-right font-normal">Without description</th>
+              <th className="px-2 py-1 text-right font-normal">Open jobs</th>
+              <th className="px-2 py-1 font-normal">Paused</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.id} className="border-b last:border-0">
+                <td className="px-2 py-1">{r.name}</td>
+                <td className="px-2 py-1 text-right tabular-nums">
+                  {fmt(r.without_text)} ({pctOf(r.without_text, r.open_jobs)})
+                </td>
+                <td className="px-2 py-1 text-right tabular-nums text-gray-600">{fmt(r.open_jobs)}</td>
+                <td className="px-2 py-1 text-gray-600">{r.paused ?? ''}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
   )
 }
 

@@ -24,6 +24,9 @@ scrape:
   # fetch jobs in these countries. Empty list = fetch everything.
   countries: ["India"]
   workday_detail_days: 7       # fetch missing details up to 7 days old; null uses the catch-up policy
+  # Older Workday jobs still without a description: ask for this many more per company and run, so
+  # the backlog shrinks. Keep it low: too many job pages make the shared host refuse everyone.
+  workday_catch_up_per_run: 10
 
 crawl:
   respect_robots_txt: false    # true = fetch robots.txt and skip disallowed URLs

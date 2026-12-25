@@ -1,0 +1,134 @@
+# Companies we do not scrape for now, by exact company name, each with the reason.
+# The scheduler and whole-list scrapes skip them, and matching leaves out the jobs already stored
+# for them (nobody checks any more whether those jobs are still open). To try one by hand, name it:
+#   make scrape ARGS="--company 'Name' --exact"
+# To switch one back on, delete its line and restart the API (this file is read at start-up).
+# Why each one has no text and what to try: docs/improvement/missing-descriptions.md
+
+# Added 2026-12-25; the job list works but gives no text
+AB InBev India: No description from the settings added 2026-12-25
+Aditya Birla Capital: No description from the settings added 2026-12-25
+Alfa Laval India: No description from the settings added 2026-12-25
+Aragen Life Sciences: No description from the settings added 2026-12-25
+Bagmane: No description from the settings added 2026-12-25
+Bank of America: No description from the settings added 2026-12-25
+C5i (formerly Course5 Intelligence): No description from the settings added 2026-12-25
+CGI: No description from the settings added 2026-12-25
+Can Fin Homes: No description from the settings added 2026-12-25
+Canara HSBC Life Insurance: No description from the settings added 2026-12-25
+Capri Global Capital: No description from the settings added 2026-12-25
+Chai Point: No description from the settings added 2026-12-25
+Cochin Shipyard: No description from the settings added 2026-12-25
+CreditAccess Grameen: No description from the settings added 2026-12-25
+Crompton Greaves Consumer Electricals: No description from the settings added 2026-12-25
+Easy Trip Planners (EaseMyTrip): No description from the settings added 2026-12-25
+Emeritus: No description from the settings added 2026-12-25
+FedEx: No description from the settings added 2026-12-25
+Hindustan Coca-Cola Beverages: No description from the settings added 2026-12-25
+ICICI Prudential Life Insurance: No description from the settings added 2026-12-25
+IDBI Bank: No description from the settings added 2026-12-25
+Jumbotail: No description from the settings added 2026-12-25
+KUKA: No description from the settings added 2026-12-25
+Khaitan & Co: No description from the settings added 2026-12-25
+Larsen & Toubro: No description from the settings added 2026-12-25
+Lemon Tree Hotels: No description from the settings added 2026-12-25
+Lodha: No description from the settings added 2026-12-25
+M2P Fintech: No description from the settings added 2026-12-25
+ManpowerGroup India: No description from the settings added 2026-12-25
+Molbio Diagnostics: No description from the settings added 2026-12-25
+PN Gadgil Jewellers: No description from the settings added 2026-12-25
+Paras Health: No description from the settings added 2026-12-25
+PwC India: No description from the settings added 2026-12-25
+RITES: No description from the settings added 2026-12-25
+Royal Orchid Hotels: No description from the settings added 2026-12-25
+SRF: No description from the settings added 2026-12-25
+Schindler India: No description from the settings added 2026-12-25
+Shakti Pumps: No description from the settings added 2026-12-25
+Sir Ganga Ram Hospital: No description from the settings added 2026-12-25
+Snowman Logistics: No description from the settings added 2026-12-25
+Sonata Software: No description from the settings added 2026-12-25
+Suryoday Small Finance Bank: No description from the settings added 2026-12-25
+TTEC: No description from the settings added 2026-12-25
+Tally Solutions: No description from the settings added 2026-12-25
+Tata Consultancy Services: No description from the settings added 2026-12-25
+Tata Trusts: No description from the settings added 2026-12-25
+Tech Mahindra: No description from the settings added 2026-12-25
+Willis Towers Watson (WTW): No description from the settings added 2026-12-25
+Zee Entertainment: No description from the settings added 2026-12-25
+
+# Darwinbox: the list sometimes answers, job pages are refused (HTTP 403)
+BharatPe: Darwinbox refuses its job pages (HTTP 403)
+Delhivery: Darwinbox refuses its job pages (HTTP 403)
+EPL Limited: Darwinbox refuses its job pages (HTTP 403)
+HealthifyMe: Darwinbox refuses its job pages (HTTP 403)
+IIFL Finance: Darwinbox refuses its job pages (HTTP 403)
+KreditBee: Darwinbox refuses its job pages (HTTP 403)
+ManipalCigna Health Insurance: Darwinbox refuses its job pages (HTTP 403)
+MobiKwik: Darwinbox refuses its job pages (HTTP 403)
+Moneyview: Darwinbox refuses its job pages (HTTP 403)
+Orient Electric: Darwinbox refuses its job pages (HTTP 403)
+Piramal Finance: Darwinbox refuses its job pages (HTTP 403)
+Polycab India: Darwinbox refuses its job pages (HTTP 403)
+Praj Industries: Darwinbox refuses its job pages (HTTP 403)
+RateGain: Darwinbox refuses its job pages (HTTP 403)
+Redington: Darwinbox refuses its job pages (HTTP 403)
+Sai Life Sciences: Darwinbox refuses its job pages (HTTP 403)
+Shree Cement: Darwinbox refuses its job pages (HTTP 403)
+Sonalika Tractors: Darwinbox refuses its job pages (HTTP 403)
+Sterling and Wilson Renewable Energy: Darwinbox refuses its job pages (HTTP 403)
+Thermax: Darwinbox refuses its job pages (HTTP 403)
+UNO Minda: Darwinbox refuses its job pages (HTTP 403)
+V-Guard Industries: Darwinbox refuses its job pages (HTTP 403)
+Yashoda Hospitals: Darwinbox refuses its job pages (HTTP 403)
+Zydus Lifesciences: Darwinbox refuses its job pages (HTTP 403)
+
+# Scraped before 2026-12-25; no stored job has ever had text
+ACT Fibernet: No stored job has ever had a description
+AXISCADES: No stored job has ever had a description
+Addverb: No stored job has ever had a description
+Agnikul Cosmos: No stored job has ever had a description
+Appknox: No stored job has ever had a description
+Arvind Limited: No stored job has ever had a description
+BDO India: No stored job has ever had a description
+Barbeque Nation: No stored job has ever had a description
+Barclays: No stored job has ever had a description
+BillDesk: No stored job has ever had a description
+Bitwise: No stored job has ever had a description
+Blowhorn: No stored job has ever had a description
+Blue Star: No stored job has ever had a description
+CARE Ratings: No stored job has ever had a description
+CMS Info Systems: No stored job has ever had a description
+CavinKare: No stored job has ever had a description
+Chalo: No stored job has ever had a description
+Compass Group India: No stored job has ever had a description
+CynLr: No stored job has ever had a description
+Data Patterns: No stored job has ever had a description
+Decathlon India: No stored job has ever had a description
+Dezerv: No stored job has ever had a description
+ESDS Software Solution: No stored job has ever had a description
+Envision Energy India: No stored job has ever had a description
+Exide Industries: No stored job has ever had a description
+Fynd: No stored job has ever had a description
+Garuda Aerospace: No stored job has ever had a description
+Genesys International: No stored job has ever had a description
+Gnani.ai: No stored job has ever had a description
+Goldman Sachs: No stored job has ever had a description
+HyperVerge: No stored job has ever had a description
+Lava International: No stored job has ever had a description
+Mercedes-Benz Research and Development India: No stored job has ever had a description
+Mercer Mettl: No stored job has ever had a description
+Moglix: No stored job has ever had a description
+Muthoot Microfin: No stored job has ever had a description
+PierSight: No stored job has ever had a description
+Pratilipi: No stored job has ever had a description
+Rippling: No stored job has ever had a description
+River: No stored job has ever had a description
+Searce: No stored job has ever had a description
+Sify Technologies: No stored job has ever had a description
+Swiggy: No stored job has ever had a description
+TakeMe2Space: No stored job has ever had a description
+Thoughtworks: No stored job has ever had a description
+ValueLabs: No stored job has ever had a description
+Wysa: No stored job has ever had a description
+Xpressbees: No stored job has ever had a description
+ideaForge Technology: No stored job has ever had a description

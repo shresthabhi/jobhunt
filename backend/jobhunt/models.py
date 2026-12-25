@@ -362,7 +362,7 @@ class MatchResult(Base):
     title_overlap: Mapped[float] = mapped_column(Float)
     title_emb: Mapped[float] = mapped_column(Float)  # rescaled embedding part
     matched_resume_title: Mapped[str] = mapped_column(String(255))
-    req_score: Mapped[float] = mapped_column(Float)  # 0 when nothing could be measured
+    req_score: Mapped[float] = mapped_column(Float)  # no text: scoring.yaml no_description_score
     # null when the requirements text names no dictionary skill (else sum / max(found, min_count))
     req_keyword: Mapped[float | None] = mapped_column(Float)
     # null when the resume has no experience entries, or the requirements text is empty

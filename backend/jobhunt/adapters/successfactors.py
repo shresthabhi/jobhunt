@@ -251,7 +251,7 @@ def parse_job_page(html: str) -> dict | None:
         pid = val_el.attributes.get("data-careersite-propertyid")
         is_desc = (
             pid == "description"
-            or (label or "").lower() == "description"
+            or _DESCRIPTION_LABEL.match(label or "")
             or val_el.attributes.get("itemprop") == "description"
         )
         if is_desc:
@@ -266,8 +266,14 @@ def parse_job_page(html: str) -> dict | None:
         if label and label not in labels:
             labels[label] = value
     desc_html = "\n".join(descs) or md.get("description")
+    # A page with text but no title token is still a job page (Knorr-Bremse puts the title inside the
+    # text): the title then comes from the list row.
     if not (
-        md.get("title") or props.get("title") or labels.get("Title") or labels.get("Job Title")
+        desc_html
+        or md.get("title")
+        or props.get("title")
+        or labels.get("Title")
+        or labels.get("Job Title")
     ):
         return None
     return {"md": md, "props": props, "labels": labels, "description_html": desc_html}
@@ -297,6 +303,11 @@ def _code_country(code: str | None) -> str | None:
     if c.upper() in _ISO2 and len(c) == 2:
         return _ISO2[c.upper()]
     return COUNTRIES.get(c.lower()) if c else None
+
+
+# Token labels that head the job text. Sites without property ids on their tokens name it only here
+# (Sansera, Jubilant: "Job Description"; Jubilant's French pages: "Description de l’emploi").
+_DESCRIPTION_LABEL = re.compile(r"^(job )?description$|^description de l['’]emploi$", re.I)
 
 
 def _label(labels: dict[str, str], pattern: str) -> tuple[str, str] | None:
@@ -521,8 +532,12 @@ class SuccessFactorsAdapter:
             job_id=raw.source_id or raw.source_url,
             company_name=company.name,
             role_title=clean(
-                md.get("title") or props.get("title") or labels.get("Title") or row.get("title")
-            ),  # fmt: skip
+                md.get("title")
+                or props.get("title")
+                or labels.get("Title")
+                or labels.get("Job Title")
+                or row.get("title")
+            ),
             department=clean(
                 row.get("department")
                 or props.get("department")

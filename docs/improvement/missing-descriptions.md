@@ -75,10 +75,10 @@ jobs, and each run also asks for the text of 10 older jobs per company
 
 ## 4. The page format isn't handled
 
-| Company | Jobs | Note |
-|---|---|---|
-| Schindler India | 11 | SuccessFactors pages opened but were not understood; cause not checked |
-| Mastek | 23, of which 3 have text | Same |
+None left. Schindler India (11 jobs), Mastek (21), Knorr-Bremse India, Jubilant Pharmova and Sansera
+Engineering use SuccessFactors pages that our reader missed until 2026-12-26: the text is labelled
+"Job Description", or the page has no title field. About 40 Jubilant jobs still hold the employer's
+unfilled template ("add text here"). Schindler stays in `paused.yaml` until a scrape has stored its text.
 
 ## 5. Notices or PDFs instead of a description
 
@@ -108,7 +108,7 @@ Start with Tech Mahindra, Royal Orchid Hotels and Zee, which have the most jobs.
 | Adda247 | 14 of 17 | Not checked |
 | Vedantu | 2 of 3 | Not checked |
 
-Mastek (section 4) is the seventh.
+Mastek was the seventh; fixed (section 4).
 
 **Siemens** had text for 248 of 961 in one test; that was not confirmed in a second one.
 

@@ -12,6 +12,8 @@ embedded: {url: page, marker: '"initialJobs":', next_rsc: true}  # instead of re
 prefetch: {url: page, regex: 'const nonce = "(\w+)"', name: nonce}   # optional; fills {nonce}
 pagination: {kind: page|offset, start: 1, size: 100, total_path: hits}  # optional; no page cap
 detail: {url: "https://x.com/api/jobs/{slug}", item_path: data}  # optional per-job request; map its keys as _detail.<key>
+#   HTML job page instead of an API: detail: {url: '{url}', css: {description: .job-text}} puts the
+#   inner HTML of every match in _detail.description; a url that is only a placeholder is used as is
 items_path: data.jobs          # dotted path; "$" = top-level list; [0] / [*] supported
 items_are_dict_values: true    # optional: items_path is {group: [jobs]}
 items_as_text: true            # optional: the list at items_path is itself JSON text (Workline)

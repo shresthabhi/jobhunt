@@ -55,7 +55,7 @@ Sends the configured request with placeholders filled: GET; POST with a JSON bod
 GETs `emb.url` as HTML; applies `unescape: angular_state` (`&q;` -> `"`, `&s;` -> `'`, `&l;` -> `<`, `&g;` -> `>`, `&a;` -> `&`) and/or `next_rsc: true` (decode and join every `self.__next_f.push([1,"..."])` chunk); finds `marker`; decodes the JSON value right after it. Errors -> `AdapterError`.
 
 #### `async _details(client, det, items)`
-For each item, fills `{dotted.path}` placeholders in `det.url` from the item (URL-encoded), GETs it (`detail=True`) and stores the response (or its `item_path` part) on the item as `_detail`. Fields can then map `_detail.<key>`. Missing placeholder values or failed requests are counted in `detail_failed`; the item is kept without `_detail`.
+For each item, fills `{dotted.path}` placeholders in `det.url` from the item (URL-encoded), GETs it (`detail=True`) and stores the response (or its `item_path` part) on the item as `_detail`. Fields can then map `_detail.<key>`. Missing placeholder values or failed requests are counted in `detail_failed`; the item is kept without `_detail`. With `det.css` the page is read as HTML: `_detail.<name>` is the inner HTML of every match of that selector, and an HTTP 429/503 or bot check leaves the remaining pages for the next run.
 
 #### `async fetch_jobs(company, client) -> list[RawJob]`
 - **Embedded mode:** read the embedded value, take `items_path` (or the value itself when `items_path` is `$`), require a list, set `source_id` from `fields.job_id`. `partial = False`. (Detail requests and `job_id_regex` are not applied in this mode.)
@@ -89,7 +89,7 @@ Maps fields as described in the config reference below, then:
 | `items_path` | yes | path to the job list; `$` = the response itself |
 | `items_are_dict_values` | no | the list is a dict of groups (`{"Sales": [...]}`); flatten its values |
 | `group_items_key` | no | with the above: each group is a dict whose `key` holds the list (`{"Sales": {"jobs": [...]}}`) |
-| `detail` | no (API mode) | `{url, item_path?}`; `url` uses `{dotted.path}` placeholders from each item; map fields as `_detail.<key>` |
+| `detail` | no (API mode) | `{url, item_path?}` or, for HTML job pages, `{url, css: {name: selector}}`; `url` uses `{dotted.path}` placeholders from each item; map fields as `_detail.<key>` |
 | `fields` | yes | Job field -> path in each item. Supported: `job_id`, `role_title`, `department`, `team`, `location` (path or list), `city`, `state`, `country`, `workplace_type`, `employment_type`, `experience` / `experience_min` + `experience_max` / `experience_in_text`, `salary_raw`, `posted_date`, `closing_date`, `description_html` (path or list), `description_text`, `apply_url`, `source_url` |
 | `job_id_regex` | no | group 1 of this regex on the `job_id` value becomes the id (API mode only) |
 | `date_formats` | no | `{posted_date: iso/human/epoch_ms/epoch_s, closing_date: ...}`; default iso |

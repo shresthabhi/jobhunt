@@ -1,0 +1,80 @@
+"""custom_json `detail.css`: the job text is read from each job's HTML page (Hitachi Energy)."""
+
+import asyncio
+import json
+
+import httpx
+import pytest
+
+from jobhunt.adapters import custom_json
+from jobhunt.adapters.base import CompanyRef
+from jobhunt.crawl.polite import CachedResponse
+
+CONFIG = {
+    "request": {"url": "https://jobs.example/feed"},
+    "items_path": "items",
+    "fields": {
+        "job_id": "url",
+        "role_title": "title",
+        "source_url": "url",
+        "description_html": "_detail.description",
+    },
+    "job_id_regex": r"details/(\w+)",
+    "detail": {"url": "{url}", "css": {"description": ".text"}},
+}
+PAGE = (
+    '<div class="text"><p>First part.</p></div><nav>Menu</nav><div class="text">Second part.</div>'
+)
+
+
+class Client:
+    def __init__(self, pages: dict):
+        self.pages = pages  # job id -> (status, html), or an exception to raise
+        self.opened: list[str] = []
+
+    async def get(self, url, **_):
+        items = [
+            {"title": f"Job {j}", "url": f"https://jobs.example/details/{j}"} for j in self.pages
+        ]
+        return CachedResponse(url, 200, {}, json.dumps({"items": items}))
+
+    async def get_html(self, url, **_):
+        jid = url.removeprefix("https://jobs.example/details/")  # the address is used unquoted
+        self.opened.append(jid)
+        if isinstance(self.pages[jid], Exception):
+            raise self.pages[jid]
+        status, html = self.pages[jid]
+        return CachedResponse(url, status, {}, html)
+
+
+def run(monkeypatch, pages, known=()):
+    monkeypatch.setattr(custom_json, "load_config", lambda *_: CONFIG)
+    adapter, client = custom_json.CustomJsonAdapter(), Client(pages)
+    ref = CompanyRef(name="Example", slug="example", known_ids=frozenset(known))
+    raws = asyncio.run(adapter.fetch_jobs(ref, client))
+    return adapter, client, raws, [adapter.normalize(r, ref) for r in raws]
+
+
+def test_reads_every_match_and_skips_known_jobs(monkeypatch):
+    _, client, raws, jobs = run(monkeypatch, {"A": (200, PAGE), "B": (200, PAGE)}, known=["B"])
+    assert client.opened == ["A"]
+    assert "First part." in jobs[0].description_text and "Second part." in jobs[0].description_text
+    assert "Menu" not in jobs[0].description_text
+    assert [r.listing_only for r in raws] == [False, True]
+
+
+def test_page_without_the_text_or_gone_keeps_the_job(monkeypatch):
+    pages = {"A": (200, "<p>x</p>"), "B": (404, ""), "C": httpx.ConnectError("x"), "D": (200, PAGE)}
+    adapter, client, _, jobs = run(monkeypatch, pages)
+    assert client.opened == ["A", "B", "C", "D"]
+    assert [bool(j.description_text) for j in jobs] == [False, False, False, True]
+    assert adapter.last_note == "4 items; 2 detail requests failed"
+
+
+@pytest.mark.parametrize("status", [429, 503])
+def test_stops_opening_pages_when_the_site_says_slow_down(monkeypatch, status):
+    pages = {"A": (200, PAGE), "B": (status, ""), "C": (200, PAGE), "D": (200, PAGE)}
+    adapter, client, _, jobs = run(monkeypatch, pages, known=["D"])
+    assert client.opened == ["A", "B"]
+    assert len(jobs) == 4 and jobs[0].description_text
+    assert adapter.last_note == "4 items; 2 detail requests failed"

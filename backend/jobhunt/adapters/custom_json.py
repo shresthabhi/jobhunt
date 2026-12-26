@@ -256,8 +256,14 @@ class CustomJsonAdapter:
         stored on the item as `_detail`, so fields can map `_detail.<key>`. A failed detail call
         leaves `_detail` unset (those fields stay null) and is counted in the note. Items for
         which `skip(item)` is true (description already stored) get no request; the returned
-        list says, per item, whether it was skipped."""
+        list says, per item, whether it was skipped.
+
+        With `css` (`{name: selector}`) the job page is HTML: `_detail.<name>` is the inner HTML of
+        every match, in page order. Once the site asks us to slow down, the rest of the pages are
+        left for the next run: stopping keeps the job list, a time-out would lose it."""
         failed = 0
+        selectors = det.get("css")
+        whole_url = re.fullmatch(r"\{([\w.]+)\}", det["url"])  # the item holds the full address
         skipped = [skip(it) for it in items]
         for i, it in enumerate(items, 1):
             if skipped[i - 1]:
@@ -267,7 +273,29 @@ class CustomJsonAdapter:
             if any(v is None for v in vals.values()):
                 failed += 1
                 continue
-            url = re.sub(r"\{([\w.]+)\}", lambda m, v=vals: quote(v[m[1]], safe=""), det["url"])
+            url = (
+                vals[whole_url[1]]
+                if whole_url
+                else re.sub(r"\{([\w.]+)\}", lambda m, v=vals: quote(v[m[1]], safe=""), det["url"])
+            )
+            if selectors:
+                try:
+                    r = await client.get_html(url, detail=True, retry_on_throttle=False)
+                except httpx.TransportError:  # one page that won't load must not end the run
+                    failed += 1
+                    continue
+                if r.status_code in (429, 503) or r.challenged:
+                    failed += sum(not s for s in skipped[i - 1 :])
+                    break
+                if r.status_code != 200:
+                    failed += 1
+                    continue
+                page = LexborHTMLParser(r.text)
+                it["_detail"] = {
+                    name: "\n".join(n.inner_html for n in page.css(css)) or None
+                    for name, css in selectors.items()
+                }
+                continue
             r = await client.get(url, detail=True)
             try:
                 body = r.json() if r.status_code == 200 else None

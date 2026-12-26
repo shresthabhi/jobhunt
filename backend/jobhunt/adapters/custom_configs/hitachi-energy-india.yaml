@@ -15,6 +15,11 @@ fields:
   posted_date: publicationDate
   source_url: url
   apply_url: applyNowUrl
+  description_html: _detail.description
+detail:  # the feed has no text; the page's JSON-LD description is only a one-line advert
+  url: '{url}'
+  css: {description: .cmp-job-details__description-block}
+minimum_timeout_seconds: 10800  # first run: about 2,300 job pages at 1.8 s each (70 min)
 job_id_regex: details/([^/?#]+)
 pagination:
   kind: offset

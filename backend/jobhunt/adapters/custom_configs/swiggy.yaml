@@ -1,9 +1,8 @@
 type: json
 verified_from: >-
-  https://careers.swiggy.in/api/jobs.json (GET, robots allows) is the feed behind Swiggy's careers
-  page: 152 jobs on 2026-11-28, one file. Apply links go to SmartRecruiters, whose API robots.txt
-  disallows crawlers, so descriptions are not fetched. Field "d" is an unlabelled epoch timestamp:
-  not mapped as a posting date.
+  https://careers.swiggy.in/api/jobs.json (GET) is the feed behind Swiggy's careers page, one file:
+  152 jobs on 2026-11-28, 122 on 2026-12-26. It has no text. Apply links go to SmartRecruiters pages,
+  which do (read since 2026-12-26). Field "d" is the page's datePosted, compared 2026-12-26.
 request:
   url: https://careers.swiggy.in/api/jobs.json
   method: GET
@@ -15,7 +14,16 @@ fields:
   location: l
   city: c
   employment_type: e
+  posted_date: d
   apply_url: u
   source_url: u
-# the URL carries a per-request ?trid= tracking id; the SmartRecruiters posting id is the stable part
+  description_html: _detail.description
+date_formats: {posted_date: epoch_ms}
+# the URL carries a ?trid= tracking id; the SmartRecruiters posting id is the stable part
 job_id_regex: /SWIGGY/(\d+)-
+# the four text sections by id: the page's other section is a video notice
+detail:
+  url: '{u}'
+  css:
+    description: '#st-companyDescription, #st-jobDescription, #st-qualifications, #st-additionalInformation'
+minimum_timeout_seconds: 1800

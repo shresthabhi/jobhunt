@@ -3,13 +3,13 @@
 Companies whose jobs come without any description, why, and what to try. A job without a
 description can't be compared with a resume beyond its title and years of experience.
 
-**114 companies are paused since 2026-12-25** ([`paused.yaml`](../../backend/jobhunt/adapters/paused.yaml)):
+**113 companies are paused since 2026-12-25** ([`paused.yaml`](../../backend/jobhunt/adapters/paused.yaml)):
 
 | Group | Companies | Where below |
 |---|---|---|
 | Set up in the coverage search of 2026-12-25 | 47 | sections 1, 2, 4, 5 and 6 |
 | Darwinbox, which refuses job pages | 24 | section 2 |
-| Already in production, no stored job has ever had text | 43 | section 8 |
+| Already in production, no stored job has ever had text | 42 | section 8 |
 
 Workday companies (section 3) and companies where only some jobs have text (sections 7 and 9) are
 **not** paused. Numbers are jobs in all countries on 2026-12-25.
@@ -122,10 +122,10 @@ Mastek was the seventh; fixed (section 4).
 
 ## 8. Already in production: no stored job has ever had text
 
-1,644 open jobs. The reasons have not been looked into one by one yet. Start from the top: the first
+1,514 open jobs. The reasons have not been looked into one by one yet. Start from the top: the first
 five hold most of the jobs.
 
-Blue Star (562), ValueLabs (148), Swiggy (130), Barclays (92), Rippling (91), Fynd (67), ideaForge Technology (58), Mercedes-Benz Research and Development India (49), Thoughtworks (45), Garuda Aerospace (44), Lava International (39), Searce (38), BDO India (32), Gnani.ai (27), Sify Technologies (26), Dezerv (19), Arvind Limited (17), Addverb (15), Chalo (15), Data Patterns (12), HyperVerge (12), River (12), PierSight (10), BillDesk (9), Blowhorn (8), CavinKare (8), Mercer Mettl (8), Barbeque Nation (7), Wysa (6), Xpressbees (6), Envision Energy India (5), Muthoot Microfin (5), Agnikul Cosmos (4), Appknox (3), TakeMe2Space (3), AXISCADES (2), Bitwise (2), CARE Ratings (2), ESDS Software Solution (2), CynLr (1), Exide Industries (1), Genesys International (1), Pratilipi (1).
+Blue Star (562), ValueLabs (148), Barclays (92), Rippling (91), Fynd (67), ideaForge Technology (58), Mercedes-Benz Research and Development India (49), Thoughtworks (45), Garuda Aerospace (44), Lava International (39), Searce (38), BDO India (32), Gnani.ai (27), Sify Technologies (26), Dezerv (19), Arvind Limited (17), Addverb (15), Chalo (15), Data Patterns (12), HyperVerge (12), River (12), PierSight (10), BillDesk (9), Blowhorn (8), CavinKare (8), Mercer Mettl (8), Barbeque Nation (7), Wysa (6), Xpressbees (6), Envision Energy India (5), Muthoot Microfin (5), Agnikul Cosmos (4), Appknox (3), TakeMe2Space (3), AXISCADES (2), Bitwise (2), CARE Ratings (2), ESDS Software Solution (2), CynLr (1), Exide Industries (1), Genesys International (1), Pratilipi (1).
 
 ## 9. Already in production: many jobs without text, not paused
 
@@ -143,6 +143,10 @@ Systems 49 of 325. The rest are really blank: their pages show only an applicati
 
 **Goldman Sachs** was fixed on 2026-12-26: 154 of 155 jobs have text. Its list sends the text when our
 request asks for that field, so no job page is opened. Worth trying first at other GraphQL lists.
+
+**Swiggy** was fixed on 2026-12-26: its list has no text, the SmartRecruiters page of each job does. 117 of
+122 jobs have a real description; the other 5 hold only a standard footer or "NA". SmartRecruiters'
+robots.txt asks crawlers to stay out, so this needs `crawl.respect_robots_txt: false`.
 
 # What happens to jobs without a description (companies that are not paused)
 

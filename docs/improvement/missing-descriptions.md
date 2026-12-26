@@ -3,13 +3,13 @@
 Companies whose jobs come without any description, why, and what to try. A job without a
 description can't be compared with a resume beyond its title and years of experience.
 
-**122 companies are paused since 2026-12-25** ([`paused.yaml`](../../backend/jobhunt/adapters/paused.yaml)):
+**115 companies are paused since 2026-12-25** ([`paused.yaml`](../../backend/jobhunt/adapters/paused.yaml)):
 
 | Group | Companies | Where below |
 |---|---|---|
-| Set up in the coverage search of 2026-12-25 | 49 | sections 1, 2, 4, 5 and 6 |
+| Set up in the coverage search of 2026-12-25 | 47 | sections 1, 2, 4, 5 and 6 |
 | Darwinbox, which refuses job pages | 24 | section 2 |
-| Already in production, no stored job has ever had text | 49 | section 8 |
+| Already in production, no stored job has ever had text | 44 | section 8 |
 
 Workday companies (section 3) and companies where only some jobs have text (sections 7 and 9) are
 **not** paused. Numbers are jobs in all countries on 2026-12-25.
@@ -67,18 +67,26 @@ IIFL Finance, ManipalCigna Health Insurance, Polycab India, Shree Cement, Sonali
 Aptiv India (205), Vanguard (90), Northern Trust (78), IQVIA (34), Dow (34), Pfizer India (25),
 Cohesity (14), The Coca-Cola Company (5).
 
-Two causes. `scrape.workday_detail_days: 7` in `config.yaml` skips the text of jobs older than 7
-days, to keep the number of requests down. And Workday stops answering job pages after a number of
-requests (HTTP 429); in these tests even new jobs got no text. Normal daily runs should fill in new
-jobs, and each run also asks for the text of 10 older jobs per company
-(`scrape.workday_catch_up_per_run`). Check a week after the first production run.
+Two causes. Our own limit skips the text of jobs older than 7 days, to keep the number of requests
+down. And Workday stops answering job pages after a number of requests (HTTP 429); in these tests even
+new jobs got no text.
+
+**Decided 2026-12-26: keep 7 days for normal runs.** Most missing texts date from when scraping began or
+from a gap, and they shrink by themselves: new jobs are covered, old ones close, and each run also asks
+for the 10 newest of the older jobs per company (`scrape.workday_catch_up_per_run`). What time alone does
+not fix is a gap: after more than 7 days without a successful run, the next run now goes back 30 days
+(`scrape.workday_detail_days: null`). Pages are opened newest first. Details:
+[workday.md](../code/backend/jobhunt/adapters/workday.md#how-old-a-job-may-be-and-still-get-its-description).
+
+Open Genpact, Jio and other Workday jobs without text on 2026-12-26: 4,219, of which 939 were posted in
+the last 30 days. Look again before going live, about 2027-01-26.
 
 ## 4. The page format isn't handled
 
 None left. Schindler India (11 jobs), Mastek (21), Knorr-Bremse India, Jubilant Pharmova and Sansera
 Engineering use SuccessFactors pages that our reader missed until 2026-12-26: the text is labelled
 "Job Description", or the page has no title field. About 40 Jubilant jobs still hold the employer's
-unfilled template ("add text here"). Schindler stays in `paused.yaml` until a scrape has stored its text.
+unfilled template ("add text here"). Schindler was switched back on 2026-12-26.
 
 ## 5. Notices or PDFs instead of a description
 
@@ -87,7 +95,7 @@ recruitment notice. Needs PDF reading, which we don't do for descriptions today.
 
 ## 6. The list has no text, and the reason isn't worked out yet
 
-Tech Mahindra (503), Royal Orchid Hotels (378), Zee Entertainment (163), ICICI Prudential Life
+Tech Mahindra (503), Zee Entertainment (163), ICICI Prudential Life
 Insurance (145; its job links change on every load), ManpowerGroup India (66), Can Fin Homes (63; job
 page has only a few lines), Suryoday Small Finance Bank (43), Paras Health (35), Capri Global Capital
 (20), Tally Solutions (20), M2P Fintech (18), CreditAccess Grameen (14), SRF (13), Easy Trip Planners
@@ -95,7 +103,7 @@ page has only a few lines), Suryoday Small Finance Bank (43), Paras Health (35),
 Point (7), Crompton Greaves Consumer Electricals (5), Molbio Diagnostics (3), Hindustan Coca-Cola
 Beverages (3), Sir Ganga Ram Hospital (2), Snowman Logistics (1), Lemon Tree Hotels (1).
 
-Start with Tech Mahindra, Royal Orchid Hotels and Zee, which have the most jobs.
+Start with Tech Mahindra and Zee, which have the most jobs.
 
 ## 7. Only some jobs have text
 
@@ -114,15 +122,24 @@ Mastek was the seventh; fixed (section 4).
 
 ## 8. Already in production: no stored job has ever had text
 
-5,318 open jobs. The reasons have not been looked into one by one yet. Start from the top: the first
-seven hold most of the jobs.
+1,801 open jobs. The reasons have not been looked into one by one yet. Start from the top: the first
+five hold most of the jobs.
 
-Moglix (2,300), Blue Star (562), Decathlon India (350), CMS Info Systems (325), ACT Fibernet (298), Compass Group India (244), Goldman Sachs (157), ValueLabs (148), Swiggy (130), Barclays (92), Rippling (91), Fynd (67), ideaForge Technology (58), Mercedes-Benz Research and Development India (49), Thoughtworks (45), Garuda Aerospace (44), Lava International (39), Searce (38), BDO India (32), Gnani.ai (27), Sify Technologies (26), Dezerv (19), Arvind Limited (17), Addverb (15), Chalo (15), Data Patterns (12), HyperVerge (12), River (12), PierSight (10), BillDesk (9), Blowhorn (8), CavinKare (8), Mercer Mettl (8), Barbeque Nation (7), Wysa (6), Xpressbees (6), Envision Energy India (5), Muthoot Microfin (5), Agnikul Cosmos (4), Appknox (3), TakeMe2Space (3), AXISCADES (2), Bitwise (2), CARE Ratings (2), ESDS Software Solution (2), CynLr (1), Exide Industries (1), Genesys International (1), Pratilipi (1).
+Blue Star (562), Goldman Sachs (157), ValueLabs (148), Swiggy (130), Barclays (92), Rippling (91), Fynd (67), ideaForge Technology (58), Mercedes-Benz Research and Development India (49), Thoughtworks (45), Garuda Aerospace (44), Lava International (39), Searce (38), BDO India (32), Gnani.ai (27), Sify Technologies (26), Dezerv (19), Arvind Limited (17), Addverb (15), Chalo (15), Data Patterns (12), HyperVerge (12), River (12), PierSight (10), BillDesk (9), Blowhorn (8), CavinKare (8), Mercer Mettl (8), Barbeque Nation (7), Wysa (6), Xpressbees (6), Envision Energy India (5), Muthoot Microfin (5), Agnikul Cosmos (4), Appknox (3), TakeMe2Space (3), AXISCADES (2), Bitwise (2), CARE Ratings (2), ESDS Software Solution (2), CynLr (1), Exide Industries (1), Genesys International (1), Pratilipi (1).
 
 ## 9. Already in production: many jobs without text, not paused
 
 Jio (1,842 of 4,569 open jobs), Aster DM (1,796 of 2,430) and Genpact (1,050 of 1,822) are the
 largest. For the current list, see "Open jobs without a description" on the Scrape health page.
+
+**Moglix** was fixed on 2026-12-26: it has 141 jobs, all with text. The 2,300 counted before were the
+same jobs stored again on every scrape under new ids; those rows are closed.
+
+**Decathlon India** was fixed on 2026-12-26: it has 351 jobs, all with text, read from its per-job call.
+
+**Rekrutek companies** were fixed on 2026-12-26; the text is only in the per-job call. Compass Group India
+has text for 244 of 244 jobs, Royal Orchid Hotels 280 of 378, ACT Fibernet 115 of 298 and CMS Info
+Systems 49 of 325. The rest are really blank: their pages show only an application form.
 
 # What happens to jobs without a description (companies that are not paused)
 

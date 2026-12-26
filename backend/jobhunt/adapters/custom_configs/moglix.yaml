@@ -1,17 +1,30 @@
 type: cards
 source_platform: Flexiele
-evidence: The rendered public vacancy grid exposes a stable row ID, job fields, and a count.
+evidence: >-
+  The public vacancy page shows 9 cards per page. Clicking one opens a panel with the text and puts the
+  job's permanent number in the address; the page already holds the text, so this sends no request.
+  The grid behind the cards (.MuiDataGrid-row) holds only the first 100 jobs and gives each a new
+  random id on every visit. Checked 2026-12-26.
 list_url: https://moglix.flexiele.com/careers/moglix/jobs
-card: '.MuiDataGrid-row[data-id]:has(h6)'
+card: '.MuiCard-root:has([aria-label="Copy Job Link"])'
 min_jobs: 1
 paging:
   next_click: 'nav.MuiPagination-root button[aria-label="Go to next page"]:not([disabled])'
   end_selector: 'nav.MuiPagination-root button[aria-label="Go to next page"][disabled]'
   page_indicator: 'nav.MuiPagination-root button[aria-current="page"]'
-  item_selector: '.MuiDataGrid-row[data-id] h6'
+  item_selector: '.MuiCard-root:has([aria-label="Copy Job Link"]) p'
   total: {css: '.MuiTablePagination-displayedRows', regex: 'of\s+(\d+)\s*$'}
+  open_card:
+    card: '.MuiCard-root:has([aria-label="Copy Job Link"])'
+    panel: '.MuiDrawer-paper[role="dialog"]'
+    text: '.MuiDrawer-paper[role="dialog"] > .MuiBox-root, .MuiDrawer-paper[role="dialog"] > .MuiStack-root'
 fields:
-  job_id: {attr: data-id}
-  role_title: h6
-  location: 'p:has(svg) + p:has(svg)'
-  posted_date: {css: '.MuiTypography-caption', regex: 'Date Posted:\s*(.+)'}
+  job_id: {attr: data-panel-url, regex: '@_(.+)_$'}
+  source_url: {attr: data-panel-url}
+  description_html: {attr: data-panel-html}
+  role_title: p
+  department: '[aria-label="Functional Area"] + p'
+  location: '[aria-label="Location"] + p'
+  posted_date: {css: '.MuiTypography-caption', regex: 'Date Posted:\s*(\S+)'}
+  experience: {css: '.MuiTypography-caption + .MuiTypography-caption', regex: 'Experience:\s*(.+)'}
+date_formats: {posted_date: dmy}  # 25-12-2026

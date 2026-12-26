@@ -301,8 +301,15 @@ class HtmlCardsAdapter:
         posted_raw = row.get("posted_date")
         fmt = row.get("_posted_date_format") or (cfg.get("date_formats") or {}).get("posted_date")
         # only absolute dates are parsed; "3 months ago" style values are kept raw
-        posted = (parse_human_date(posted_raw) if fmt == "human" else parse_date(posted_raw)
-                  if fmt == "iso" else None) if posted_raw else None  # fmt: skip
+        posted = None
+        if posted_raw and fmt == "human":
+            posted = parse_human_date(posted_raw)
+        elif posted_raw and fmt == "iso":
+            posted = parse_date(posted_raw)
+        elif fmt == "dmy" and (  # "25-12-2026", for a site known to write the day first
+            m := re.fullmatch(r"(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})", posted_raw or "")
+        ):
+            posted = parse_date(f"{m[3]}-{m[2]:0>2}-{m[1]:0>2}")
         html = row.get("_description_html") or row.get("description_html")
         title = row.get("role_title")
         return Job(

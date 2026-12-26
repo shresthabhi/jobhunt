@@ -128,7 +128,7 @@ detail:                                  # optional: fetch each source_url
   description: .jobContent
   label_css: small                       # elements that hold labels
   labels: {department: Department, posted_date: Job posted on}
-date_formats: {posted_date: human|iso}   # omitted: kept raw only (e.g. "3 months ago")
+date_formats: {posted_date: human|iso|dmy}   # dmy = 25-12-2026; omitted: kept raw only (e.g. "3 months ago")
 paging: {url: "https://x.com/careers?page={page}", start: 2}   # optional: more list pages until
 #   one adds no new job ({offset} = (page - 1) * size with `size: N`, e.g. Avature jobOffset)
 # Set paging.next_selector when every nonfinal page has an explicit next-page control.
@@ -136,6 +136,9 @@ paging: {url: "https://x.com/careers?page={page}", start: 2}   # optional: more 
 # detail.description_all: true joins every match of detail.description; detail.fields maps
 # field -> spec (same forms as `fields`) read from the job page.
 # Cards with no job_id/source_url are merged only when every field matches.
+# Text and link appear only after clicking a card (Moglix): with paging.next_click, set
+# paging.open_card: {card, panel, text}. Each card is opened, and its panel's address and `text`
+# HTML can be read as {attr: data-panel-url} and {attr: data-panel-html}.
 # {css: td, label: Job Title} reads the value immediately after that label within the card.
 # {ancestor: 'div.tab-pane', attr: id, map: {deeplearning: Deep Learning}} reads an enclosing
 # element; `map` turns a value into the label the page shows for it (unmapped -> null).

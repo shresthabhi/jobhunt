@@ -111,7 +111,7 @@ min_jobs: 1
 |---|---|
 | `job_id` | `job_id`, else a hash of company + `source_url` (or of title + location when the job has no URL of its own) |
 | `role_title`, `department` | as mapped |
-| `posted_date` | parsed only when `date_formats.posted_date` is `human` or `iso`; raw text always kept |
+| `posted_date` | parsed only when `date_formats.posted_date` is `human`, `iso` or `dmy` (`25-12-2026`); raw text always kept |
 | location | `location` parsed; `workplace_type` normalised; optional default country |
 | experience | `experience` text parsed as a range; raw kept if not parseable |
 | `description_html` | detail `_description_html`, else mapped `description_html` |
@@ -123,5 +123,5 @@ Left null: `team`, `closing_date`, salary.
 ## Gotchas and limits
 
 - Without `min_jobs`, a broken `card` selector returns zero jobs as a successful run (see report).
-- Dates like `10/11/2025` are never parsed here unless declared `iso` (and even then only ISO shapes parse).
+- Dates like `10/11/2025` are never parsed here unless declared `dmy`.
 - A job without its own URL gets an id from title + location; renaming the job creates a "new" job.

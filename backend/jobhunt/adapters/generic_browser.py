@@ -153,6 +153,33 @@ class GenericBrowserAdapter:
         finally:
             await ctx.close()
 
+    @staticmethod
+    async def _open_cards(page, spec: dict) -> None:
+        """For lists whose text and link only show once a card is clicked (Moglix): open each card
+        `spec.card`, and put the address and the `spec.text` HTML of its panel `spec.panel` on the
+        card as `data-panel-url` / `data-panel-html`, where the card's fields can read them."""
+        cards, panel = page.locator(spec["card"]), page.locator(spec["panel"])
+        list_url = page.url
+        opened = []
+        for i in range(await cards.count()):
+            await cards.nth(i).click(timeout=15_000)
+            await panel.wait_for(timeout=15_000)
+            await page.wait_for_function("u => location.href !== u", arg=list_url, timeout=15_000)
+            parts = await page.locator(spec["text"]).evaluate_all(
+                "els => els.map(e => e.innerHTML)"
+            )
+            opened.append([page.url, "\n".join(parts)])
+            await page.keyboard.press("Escape")
+            await panel.wait_for(state="detached", timeout=15_000)
+            await page.wait_for_function("u => location.href === u", arg=list_url, timeout=15_000)
+        await cards.evaluate_all(
+            """(els, opened) => els.forEach((e, i) => {
+                e.dataset.panelUrl = opened[i][0];
+                e.dataset.panelHtml = opened[i][1];
+            })""",
+            opened,
+        )
+
     async def _click_through(
         self,
         client: PoliteClient,
@@ -220,6 +247,8 @@ class GenericBrowserAdapter:
             while pages < max_pages:
                 if throttle:
                     return pages, throttle
+                if paging.get("open_card"):
+                    await self._open_cards(page, paging["open_card"])
                 if not collect(page.url, await page.content()) and not page_indicator:
                     return pages, "page contained no new jobs"
                 pages += 1

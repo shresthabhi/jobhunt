@@ -131,3 +131,22 @@ def test_description_ends_with_the_recruiters_note(monkeypatch):
         "Hi"
     )
     assert text({"text": "<p>Sell bikes</p>", "note": None}) == "Sell bikes"
+
+
+def test_newest_jobs_are_opened_first(monkeypatch):
+    dates = {"A": "2026-12-01", "B": "2026-12-20", "C": None, "D": "2026-12-10"}
+
+    class Dated(Client):
+        async def get(self, url, **_):
+            items = [{"title": j, "url": f"https://jobs.example/details/{j}", "posted": d}
+                     for j, d in dates.items()]  # fmt: skip
+            return CachedResponse(url, 200, {}, json.dumps({"items": items}))
+
+    config = {**CONFIG, "fields": {**CONFIG["fields"], "posted_date": "posted"}}
+    monkeypatch.setattr(custom_json, "load_config", lambda *_: config)
+    client = Dated({"A": (429, ""), "B": (200, PAGE), "C": (200, PAGE), "D": (200, PAGE)})
+    adapter = custom_json.CustomJsonAdapter()
+    raws = asyncio.run(adapter.fetch_jobs(CompanyRef(name="Example", slug="example"), client))
+    assert client.opened == ["B", "D", "A"]  # stopped at A, before the undated one
+    assert [r.source_id for r in raws] == ["A", "B", "C", "D"]
+    assert "2 detail requests failed" in adapter.last_note

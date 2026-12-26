@@ -379,7 +379,7 @@ A job links to its files through its `attachments` list (the `jobs.attachments` 
 | Attachment download fails | Recorded in the job's `attachments` list with the error. The job itself still saves. |
 | Two jobs link the same file | One copy in `data/attachments/`, both jobs link it (§4.5). |
 | Workday job already has a description | Detail request skipped (`known_ids`, `scrape.py:100-115`, `workday.py:352`). |
-| Workday job older than 7 days | Detail request skipped. The listing data only is kept. |
+| Workday job older than 7 days (30 after more than 7 days without a successful run; no limit on the first run) | Detail request skipped, except for the 10 newest per run (`workday_catch_up_per_run`). The listing data only is kept. |
 | generic_browser job older than `detail_days` (when the config has a listing summary) | Listing-only, no detail request. |
 
 ---

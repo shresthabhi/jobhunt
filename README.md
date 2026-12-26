@@ -149,11 +149,11 @@ curl 'http://localhost:8427/jobs?platform=Workday&posted_within_days=7'
 ```
 
 In the Jobs UI, select **Workday** and set **Posted within (days)** to **7**.
-`scrape.workday_detail_days` defaults to 7 in the repo config and controls which missing
-descriptions the scraper fetches, including on a company's first run. The scraper pages through
-the country's listings to track which jobs are still open. If a detail request is throttled, it
-saves the listings and leaves the remaining details for a later run. Set the detail window to
-`null` to use the previous first-run and catch-up policy.
+`scrape.workday_detail_days` controls which missing descriptions the scraper fetches. It is `null` in
+the repo config: jobs up to 7 days old, up to 30 days after more than 7 days without a successful
+scrape of that company, and every job on its first scrape. A number is used as it is. Newest jobs come
+first. The scraper pages through the country's listings to track which jobs are still open. If a
+detail request is throttled, it saves the listings and leaves the remaining details for a later run.
 
 Tests: every adapter replays a recorded real response from `backend/tests/fixtures/<adapter>/`
 (no network). Record / rebuild:

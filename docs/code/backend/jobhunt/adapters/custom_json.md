@@ -54,8 +54,8 @@ Sends the configured request with placeholders filled: GET; POST with a JSON bod
 #### `async _embedded(client, emb)`
 GETs `emb.url` as HTML; applies `unescape: angular_state` (`&q;` -> `"`, `&s;` -> `'`, `&l;` -> `<`, `&g;` -> `>`, `&a;` -> `&`) and/or `next_rsc: true` (decode and join every `self.__next_f.push([1,"..."])` chunk); finds `marker`; decodes the JSON value right after it. Errors -> `AdapterError`.
 
-#### `async _details(client, det, items)`
-For each item, fills `{dotted.path}` placeholders in `det.url` from the item (URL-encoded), GETs it (`detail=True`) and stores the response (or its `item_path` part) on the item as `_detail`. Fields can then map `_detail.<key>`. Missing placeholder values or failed requests are counted in `detail_failed`; the item is kept without `_detail`. With `det.css` the page is read as HTML: `_detail.<name>` is the inner HTML of every match of that selector, and an HTTP 429/503 or bot check leaves the remaining pages for the next run.
+#### `async _details(client, det, items, skip, posted)`
+For each item, fills `{dotted.path}` placeholders in `det.url` from the item (URL-encoded), GETs it (`detail=True`) and stores the response (or its `item_path` part) on the item as `_detail`. Fields can then map `_detail.<key>`. Missing placeholder values or failed requests are counted in `detail_failed`; the item is kept without `_detail`. With `det.css` the page is read as HTML: `_detail.<name>` is the inner HTML of every match of that selector, and an HTTP 429/503 or bot check leaves the remaining pages for the next run. Items are asked for newest first when the list gives a posting date (`posted`), so the jobs left out are the oldest.
 
 #### `async fetch_jobs(company, client) -> list[RawJob]`
 - **Embedded mode:** read the embedded value, take `items_path` (or the value itself when `items_path` is `$`), require a list, set `source_id` from `fields.job_id`. `partial = False`. (Detail requests and `job_id_regex` are not applied in this mode.)

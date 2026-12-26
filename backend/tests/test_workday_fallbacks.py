@@ -148,6 +148,7 @@ def test_seven_day_window_on_first_run_uses_cached_page_date(monkeypatch):
     adapter, raws = _run(client)
     assert client.details == ["R0", "R3"]
     assert len(raws) == 4 and not adapter.partial
+    raws.sort(key=lambda r: r.source_id)  # jobs come back newest first, not in list order
     assert [r.listing_posted_date for r in raws] == [
         date(2026, 11, 24), date(2026, 11, 23), None, None
     ]  # fmt: skip
@@ -226,3 +227,59 @@ def test_resumed_listing_validates_cached_pages(monkeypatch, recheck):
 
 async def _ok(url):
     return _resp(url, 200, {"total": 3, "facets": FACETS, "jobPostings": POSTINGS})
+
+
+AGES = {"R1": "Posted 20 Days Ago", "R2": "Posted 3 Days Ago", "R3": "Posted 30+ Days Ago",
+        "R4": "Unknown", "R5": "Posted Today", "R6": "Posted 12 Days Ago"}  # fmt: skip
+
+
+def _asked(monkeypatch, scrape, last_ok_days_ago, stop_after=None):
+    """The jobs whose pages were opened, in order, and the jobs returned."""
+    now = datetime(2026, 12, 26, 12)
+    monkeypatch.setattr(wd, "load_user_config", lambda: {"scrape": scrape})
+    monkeypatch.setattr(wd, "utcnow", lambda: now)
+    postings = [{"title": j, "externalPath": f"/job/X/T_{j}", "postedOn": a}
+                for j, a in AGES.items()]  # fmt: skip
+
+    class Client(FakeClient):
+        async def post(self, url, **kw):
+            return _resp(url, 200, {"total": len(postings), "jobPostings": postings})
+
+        async def get(self, url, **kw):
+            self.details.append(url.rsplit("_", 1)[-1])
+            if stop_after is not None and len(self.details) > stop_after:
+                return _resp(url, 429)
+            return _resp(url, 200, {"jobPostingInfo": {"jobDescription": "<p>Text</p>"}})
+
+    client = Client()
+    last_ok = None if last_ok_days_ago is None else now - timedelta(days=last_ok_days_ago)
+    _, raws = _run(client, last_success_at=last_ok)
+    return client.details, raws
+
+
+@pytest.mark.parametrize(
+    ("days", "last_ok_days_ago", "asked"),
+    [
+        (None, 1, ["R5", "R2", "R4"]),  # normal day: 7 days, plus unknown ages
+        (None, 14, ["R5", "R2", "R6", "R1", "R4"]),  # after a gap: 30 days
+        (None, None, ["R5", "R2", "R6", "R1", "R3", "R4"]),  # first scrape: everything
+        (7, 14, ["R5", "R2", "R4"]),  # a number is used as it is
+    ],
+)
+def test_null_window_catches_up_after_a_gap_newest_first(
+    monkeypatch, days, last_ok_days_ago, asked
+):
+    got, raws = _asked(monkeypatch, {"workday_detail_days": days}, last_ok_days_ago)
+    assert got == asked
+    assert {r.source_id for r in raws} == set(AGES)
+
+
+def test_older_jobs_are_caught_up_newest_first(monkeypatch):
+    got, _ = _asked(monkeypatch, {"workday_catch_up_per_run": 2}, 1)
+    assert got == ["R5", "R2", "R4", "R6", "R1"]
+
+
+def test_a_stop_leaves_the_oldest_jobs_without_text(monkeypatch):
+    got, raws = _asked(monkeypatch, {}, 14, stop_after=2)
+    assert got == ["R5", "R2", "R6"]
+    assert {r.source_id for r in raws if r.detail} == {"R5", "R2"} and len(raws) == len(AGES)

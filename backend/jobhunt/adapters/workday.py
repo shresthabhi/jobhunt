@@ -46,7 +46,8 @@ PAGE = 20
 BOT_CHECK = "bot check"  # in the error text; planner.py treats these as the host's state
 FILTER_MEMORY = timedelta(days=7)  # then the board's facets are read again (new cities)
 PAGING_RETRY_NOTE = "listing pagination incomplete"
-# Use the previous incremental policy when scrape.workday_detail_days is unset.
+# When scrape.workday_detail_days is null: jobs up to RECENT_DAYS old, or CATCH_UP_DAYS after more
+# than RECENT_DAYS without a successful run (those jobs would otherwise never get their text).
 RECENT_DAYS = 7
 CATCH_UP_DAYS = 30
 _POSTED_AGO = re.compile(r"(?:posted )?(\d+)(\+)?\s+days?\s+ago", re.I)
@@ -148,6 +149,18 @@ def _posted_age_days(p: dict) -> int | None:
     if m := _POSTED_AGO.fullmatch(text):
         return int(m.group(1)) + bool(m.group(2))
     return None
+
+
+def _posted(p: dict, observed: date, today: date) -> tuple[date | None, int | None]:
+    """(posting date, age in days today) of a listing read on `observed`; "30+" has no exact date."""
+    age = _posted_age_days(p)
+    posted_on = clean(p.get("postedOn"))
+    posted = parse_date(posted_on)
+    if age is not None:
+        if "+" not in (posted_on or ""):
+            posted = observed - timedelta(days=age)
+        return posted, age + (today - observed).days
+    return posted, (today - posted).days if posted is not None else None
 
 
 def _listing_date(response: CachedResponse, today: date) -> date:
@@ -411,24 +424,20 @@ class WorkdayAdapter:
         out = []
         skipped_known = skipped_old = caught_up = 0
         catch_up = int(config.get("workday_catch_up_per_run") or 0)
-        for p, observed in matched:
+        dated = [(p, *_posted(p, observed, today)) for p, observed in matched]
+        # Newest first: when the site stops us part-way, the jobs left without text are the oldest.
+        # Unknown ages come after the window (they are asked for too) and before the older jobs.
+        unknown_age = float("inf") if window is None else window + 0.5
+        dated.sort(key=lambda x: unknown_age if x[2] is None else x[2])
+        for p, posted, age in dated:
             path = p.get("externalPath")
-            age = _posted_age_days(p)
-            posted_on = clean(p.get("postedOn"))
-            posted = parse_date(posted_on)
-            if age is not None:
-                if "+" not in (posted_on or ""):
-                    posted = observed - timedelta(days=age)
-                age += (today - observed).days
-            elif posted is not None:
-                age = (today - posted).days
             detail = None
             jid = _req_id(p)
             if jid in company.known_ids:
                 skipped_known += 1
                 path = None
             elif window is not None and age is not None and age > window:
-                # too old for the window but still without text: a few per run, in list order
+                # too old for the window but still without text: a few per run, newest first
                 if path and detail_stop is None and caught_up < catch_up:
                     caught_up += 1
                 else:

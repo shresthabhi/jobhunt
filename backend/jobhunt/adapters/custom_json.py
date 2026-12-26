@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import re
 from collections.abc import Callable
+from datetime import date
 from html import escape
 from pathlib import Path
 from typing import Any
@@ -262,6 +263,7 @@ class CustomJsonAdapter:
         det: dict,
         items: list[dict],
         skip: Callable[[dict], bool] = lambda item: False,
+        posted: Callable[[dict], date | None] | None = None,
     ) -> list[bool]:
         """Per-job detail request (e.g. the full description): the response's `item_path` value is
         stored on the item as `_detail`, so fields can map `_detail.<key>`. A failed detail call
@@ -276,10 +278,11 @@ class CustomJsonAdapter:
         selectors = det.get("css")
         whole_url = re.fullmatch(r"\{([\w.]+)\}", det["url"])  # the item holds the full address
         skipped = [skip(it) for it in items]
-        for i, it in enumerate(items, 1):
-            if skipped[i - 1]:
-                continue
-            progress.stage(f"fetching job details {i}/{len(items)}")
+        wanted = [it for it, s in zip(items, skipped, strict=True) if not s]
+        if posted:  # newest first, so stopping early leaves out the oldest; undated ones last
+            wanted.sort(key=lambda it: posted(it) or date.min, reverse=True)
+        for i, it in enumerate(wanted):
+            progress.stage(f"fetching job details {i + 1}/{len(wanted)}")
             vals = {p: as_text(get_path(it, p)) for p in re.findall(r"\{([\w.]+)\}", det["url"])}
             if any(v is None for v in vals.values()):
                 failed += 1
@@ -296,7 +299,7 @@ class CustomJsonAdapter:
                     failed += 1
                     continue
                 if r.status_code in (429, 503) or r.challenged:
-                    failed += sum(not s for s in skipped[i - 1 :])
+                    failed += len(wanted) - i
                     break
                 if r.status_code != 200:
                     failed += 1
@@ -416,8 +419,15 @@ class CustomJsonAdapter:
             ]
         skipped = [False] * len(items)
         if det := cfg.get("detail"):
+            path = (cfg.get("fields") or {}).get("posted_date")
+            fmt = (cfg.get("date_formats") or {}).get("posted_date")
+            in_list = isinstance(path, str) and not path.startswith("_detail")
             skipped = await self._details(
-                client, det, items, lambda item: job_id(item) in company.known_ids
+                client,
+                det,
+                items,
+                lambda item: job_id(item) in company.known_ids,
+                (lambda item: parse_with(fmt, as_text(get_path(item, path)))) if in_list else None,
             )
         # personal data in the feed or the detail: gone before the raw record is stored
         for item in items:

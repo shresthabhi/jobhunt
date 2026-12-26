@@ -10,7 +10,27 @@ Workday is an ATS (applicant tracking system: the software companies use to post
 Two things make Workday harder than most platforms:
 
 1. **Country filtering is site-specific.** The project only wants jobs in the countries listed in `config.yaml` under `scrape.countries` (for example `["India"]`). Workday lets a caller narrow the list with "facets" (filters such as country or location), but each company configures its facets differently, and some sites reject certain filters with HTTP 422 ("unprocessable request"). The adapter therefore builds a list of candidate filters, tries them best-first, and if all are rejected it fetches everything and filters by the location text itself.
-2. **Detail requests are expensive and rate-limited.** Workday throttles many requests with HTTP 429. With the repo's `scrape.workday_detail_days: 7`, the adapter fetches missing details for jobs posted up to seven days ago or whose age is unknown. The window applies from the first run.
+2. **Detail requests are expensive and rate-limited.** Workday throttles many requests with HTTP 429. So the adapter opens the pages of recent jobs only, newest first, and never those whose description is stored. How far back it goes depends on the company's last successful run; see [How old a job may be](#how-old-a-job-may-be-and-still-get-its-description).
+
+### How old a job may be and still get its description
+
+`scrape.workday_detail_days` is `null` in `config.yaml` since 2026-12-26 (it was `7`):
+
+| The company's last successful scrape | Job pages opened |
+|---|---|
+| 7 days ago or less (a normal day) | jobs posted in the last 7 days |
+| more than 7 days ago | jobs posted in the last 30 days, for this one run |
+| never (a new company) | every job |
+
+Jobs of unknown age are always included, and each run also opens `scrape.workday_catch_up_per_run` (10) older jobs.
+
+**Why not a fixed 7 days.** A job that is first seen when it is already more than 7 days old was left to the slow catch-up. That happens after every long gap: Genpact's scrapes timed out from 11 to 17 December 2026, the next one that worked was on the 24th, and 294 of its 937 new jobs got no text. There were 17 such gaps at Workday companies in the month before.
+
+**Why not a fixed 30 days.** Of the 4,219 open jobs without text at the companies with gaps (Workday and Jio), 939 were posted in the last 30 days, and most come from when scraping began or from a gap. Daily runs cover new jobs with 7 days, and opening more pages makes Workday refuse us.
+
+**Newest first.** Pages are opened from the newest job to the oldest: first the jobs within the window, then unknown ages, then the older catch-up jobs. When Workday stops us part-way, the jobs left without text are the oldest.
+
+**Limits.** The wider window lasts one successful run. If Workday stops us during that run, the rest is left to the 10 a run. A company's first scrape opens every page, so it takes longer and is more likely to be refused.
 
 The country filter that worked is remembered per board for 7 days (`data/scrape/workday_filters.json`), so a run starts with one request instead of two. If the board rejects it or returns nothing, the facets are read again.
 
@@ -62,6 +82,9 @@ The adapter scans all listing pages and reconciles unique requisitions against t
   - `30` otherwise (a catch-up after a gap).
 - **Side effects:** none. Public so it can be tested.
 
+### `_posted(p, observed, today) -> (date | None, int | None)`
+- **What it does:** The posting date and the age in days today of a listing read on `observed`. "30+ Days Ago" gives an age (31) but no date.
+
 ### `_facet_candidates(facets, countries) -> list[tuple[dict, str]]`
 - **What it does:** Calls `_facet_filter` repeatedly, each time telling it to skip the variants already returned, and collects every distinct filter variant in best-first order, each with a human-readable note.
 - **Returns:** a list of `(appliedFacets, note)`; empty when no usable facet exists or no countries are configured.
@@ -90,14 +113,14 @@ Step by step:
    - Other errors fail the company and leave its existing jobs available.
 4. **Fallback.** If no filter was accepted, page through all jobs unfiltered and keep only listings that pass `_listing_matches` (location text check). If no countries are configured, nothing is filtered.
 5. **Page through the list.** Request offsets 20, 40, and so on using the first page's total. Workday results can mix newer and older listings on the same page. A failed page stops paging and detail fetches. A count mismatch or a changed first page during a resumed listing keeps the result partial.
-6. **Decide which jobs get a detail request.** Use `scrape.workday_detail_days` when it is configured. Otherwise use `detail_window`.
+6. **Decide which jobs get a detail request.** Use `scrape.workday_detail_days` when it is configured. Otherwise (`null`, the repo's setting) use `detail_window`. Jobs are handled newest first.
    - If the job's `_req_id` is in `company.known_ids` (a description is already stored): skip, counted as "already stored".
-   - If the listing's age is known and exceeds the detail window, count it as "older than N days". The first `scrape.workday_catch_up_per_run` (10) such jobs per run are fetched anyway, so older jobs get their text over time.
+   - If the listing's age is known and exceeds the detail window, count it as "older than N days". The newest `scrape.workday_catch_up_per_run` (10) such jobs per run are fetched anyway, so older jobs get their text over time.
    - Fetch details for the other listings using `GET {base}{externalPath}` with `detail=True`. On 401, 403, 429 or 503, keep the remaining listings and stop requesting details.
 7. **Build `RawJob`s.** `source_id` = detail `jobReqId`, else `_req_id`. `source_url` = detail `externalUrl`, else `https://{host}/{site}{externalPath}`. `listing_only=True` whenever no detail was obtained.
 8. **Write `last_note`**, e.g. `"country facet ['locationCountry']; details only for new jobs posted in the last 7 days; 412 jobs listed, 412 fetched, 412 kept; details skipped: 400 already stored, 3 older than 7 days"`, plus a count of jobs left without details and why.
 
-- **Returns:** one `RawJob` per kept posting (no cap).
+- **Returns:** one `RawJob` per kept posting (no cap), newest first.
 - **Side effects:** network requests; sets `self.partial` and `self.last_note`.
 
 #### `normalize(raw, company) -> Job`

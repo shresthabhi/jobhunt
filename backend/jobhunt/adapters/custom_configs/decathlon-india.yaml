@@ -1,6 +1,7 @@
 type: json
 evidence: joinus.decathlon.in loads its vacancies from this public DigitalRecruiters feed (350 vacancies).
-  India coverage discovery, checked 2026-12-24.
+  India coverage discovery, checked 2026-12-24. The text is only in the per-job call; job pages are
+  under /en/ (/en_GB/ answers 404), checked 2026-12-26.
 request:
   method: POST
   url: https://api.digitalrecruiters.com/public/v1/careers-site/job-ads?domainName=joinus.decathlon.in&limit=100&page={page}&locale=en_GB
@@ -16,6 +17,17 @@ fields:
   department: job
   location: location
   employment_type: contract
+  description_html:  # ends with the store leader's public note, so candidates know whom to contact
+    - _detail.description
+    - _detail.profile
+    - '<p><b>A message from the recruiter</b></p><p>{_detail.word_from.text}</p>'
+    - '<p>Recruiter: {_detail.word_from.author.name}</p>'
+    - '<p>{_detail.word_from.author.job_title}</p>'
+  experience: _detail.job_experience
+  posted_date: _detail.republished_at
+detail: {url: 'https://api.digitalrecruiters.com/public/v1/careers-site/job-ads/{job_ad_id}?domainName=joinus.decathlon.in&locale=en_GB'}
+drop_fields: [_detail.word_from.author.photo]
+minimum_timeout_seconds: 1800
 pagination:
   kind: page
   start: 1
@@ -24,4 +36,4 @@ pagination:
 default_country: India
 default_country_reason: joinus.decathlon.in lists only Decathlon India vacancies.
 templates:
-  source_url: https://joinus.decathlon.in/en_GB/annonce/{url}
+  source_url: https://joinus.decathlon.in/en/annonce/{url}

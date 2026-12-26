@@ -18,6 +18,8 @@ items_path: data.jobs          # dotted path; "$" = top-level list; [0] / [*] su
 items_are_dict_values: true    # optional: items_path is {group: [jobs]}
 items_as_text: true            # optional: the list at items_path is itself JSON text (Workline)
 drop_fields: [recruiter]       # optional: item fields (dotted paths) removed before anything is stored
+# In a description_html list, an entry with {dotted.path} placeholders is HTML filled with plain
+#   text from the item, left out when a value is missing: '<p>Recruiter: {contact.name}</p>'
                                # (use it when a feed carries names or emails of staff)
 fields:                        # dotted paths into each item; unmapped fields stay null
   job_id, role_title, department, team, location, city, state, country, workplace_type,

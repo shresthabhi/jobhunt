@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import re
 from collections.abc import Callable
+from html import escape
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote, urljoin
@@ -104,6 +105,16 @@ def parse_with(fmt: str | None, value: Any):
             return parse_human_date(str(value))
         case _:
             return parse_date(value)
+
+
+def _fill_html(item: dict, template: str) -> str | None:
+    """HTML such as "<p>Recruiter: {contact.name}</p>" filled with an item's plain-text values;
+    None when one of them is missing."""
+    paths = re.findall(r"\{([\w.]+)\}", template)
+    vals = {p: as_text(get_path(item, p)) for p in paths}
+    if any(v is None for v in vals.values()):
+        return None
+    return re.sub(r"\{([\w.]+)\}", lambda m: escape(vals[m[1]]), template)
 
 
 def _fill(template: Any, values: dict) -> Any:
@@ -403,17 +414,18 @@ class CustomJsonAdapter:
             items = [
                 item for item in items if get_path(item, selection["path"]) == selection["equals"]
             ]
-        for item in items:  # personal data in the feed: gone before the raw record is stored
-            for path in cfg.get("drop_fields") or []:
-                *parents, name = path.split(".")
-                holder = get_path(item, ".".join(parents)) if parents else item
-                if isinstance(holder, dict):
-                    holder.pop(name, None)
         skipped = [False] * len(items)
         if det := cfg.get("detail"):
             skipped = await self._details(
                 client, det, items, lambda item: job_id(item) in company.known_ids
             )
+        # personal data in the feed or the detail: gone before the raw record is stored
+        for item in items:
+            for path in cfg.get("drop_fields") or []:
+                *parents, name = path.split(".")
+                holder = get_path(item, ".".join(parents)) if parents else item
+                if isinstance(holder, dict):
+                    holder.pop(name, None)
         self.last_note = (
             f"{len(items)} items"
             + (f" from {collected} source records" if count_id_path or selection else "")
@@ -458,7 +470,7 @@ class CustomJsonAdapter:
 
         dpath = f.get("description_html")
         if isinstance(dpath, list):  # description split over several fields: join in order
-            parts = [as_text(get_path(it, p)) for p in dpath]
+            parts = [_fill_html(it, p) if "{" in p else as_text(get_path(it, p)) for p in dpath]
             html = "\n".join(p for p in parts if p) or None
         else:
             html = as_text(g("description_html"))

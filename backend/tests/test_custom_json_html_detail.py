@@ -7,7 +7,7 @@ import httpx
 import pytest
 
 from jobhunt.adapters import custom_json
-from jobhunt.adapters.base import CompanyRef
+from jobhunt.adapters.base import CompanyRef, RawJob
 from jobhunt.crawl.polite import CachedResponse
 
 CONFIG = {
@@ -78,3 +78,56 @@ def test_stops_opening_pages_when_the_site_says_slow_down(monkeypatch, status):
     assert client.opened == ["A", "B"]
     assert len(jobs) == 4 and jobs[0].description_text
     assert adapter.last_note == "4 items; 2 detail requests failed"
+
+
+def test_drop_fields_also_removes_them_from_the_detail(monkeypatch):
+    """A field dropped from the per-job answer must not reach the raw record either."""
+    config = {
+        "request": {"url": "https://jobs.example/feed"},
+        "items_path": "items",
+        "fields": {"job_id": "id", "description_html": "_detail.text"},
+        "detail": {"url": "https://jobs.example/api/{id}"},
+        "drop_fields": ["_detail.recruiter"],
+    }
+    monkeypatch.setattr(custom_json, "load_config", lambda *_: config)
+
+    class ApiClient:
+        async def get(self, url, **_):
+            data = {"items": [{"id": "7"}]}
+            if url.endswith("/api/7"):
+                data = {"text": "Sell bikes", "recruiter": {"name": "A Person"}}
+            return CachedResponse(url, 200, {}, json.dumps(data))
+
+    adapter = custom_json.CustomJsonAdapter()
+    ref = CompanyRef(name="Example", slug="example")
+    raws = asyncio.run(adapter.fetch_jobs(ref, ApiClient()))
+    assert raws[0].listing == {"id": "7", "_detail": {"text": "Sell bikes"}}
+    assert adapter.normalize(raws[0], ref).description_text == "Sell bikes"
+
+
+def test_description_ends_with_the_recruiters_note(monkeypatch):
+    """Decathlon: the note and name are kept for candidates; jobs without them get no empty label."""
+    config = {
+        "fields": {
+            "description_html": [
+                "text",
+                "<p>{note.text}</p>",
+                "<p>Recruiter: {note.author.name}</p>",
+            ]
+        }
+    }
+    monkeypatch.setattr(custom_json, "load_config", lambda *_: config)
+    ref = CompanyRef(name="Example", slug="example")
+
+    def text(item):
+        raw = RawJob(source_id="1", source_url=None, listing=item)
+        return custom_json.CustomJsonAdapter().normalize(raw, ref).description_text
+
+    note = {"text": "Skills < attitude", "author": {"name": "A Person"}}
+    assert text({"text": "<p>Sell bikes</p>", "note": note}).split("\n\n") == [
+        "Sell bikes", "Skills < attitude", "Recruiter: A Person"
+    ]  # fmt: skip
+    assert text({"text": "<p>Sell bikes</p>", "note": {"text": "Hi", "author": None}}).endswith(
+        "Hi"
+    )
+    assert text({"text": "<p>Sell bikes</p>", "note": None}) == "Sell bikes"

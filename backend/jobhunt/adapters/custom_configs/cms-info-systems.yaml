@@ -1,6 +1,6 @@
 type: json
 evidence: The careers page links its Rekrutek (Fountain) site, which loads openings from this public
-  call. India coverage, found by hand 2026-12-24.
+  call. India coverage, found by hand 2026-12-24. The text is only in the per-job call, checked 2026-12-26.
 source_platform: Rekrutek
 request:
   method: GET
@@ -9,6 +9,8 @@ items_path: openings
 pagination:
   kind: page
   start: 1
+  size: 10
+  total_path: pagination.total_count
 fields:
   job_id: id
   role_title: title
@@ -16,5 +18,9 @@ fields:
   employment_type: job_type
   apply_url: apply_url
   source_url: apply_url
+  salary_raw: pay_rate
+  description_html: _detail.position_description_html
 default_country: India
 default_country_reason: The site lists only the Indian company's own openings.
+detail: {url: 'https://hire.rekrutek.ai/internal_api/portal/cms/application_forms/new?funnel_id={id}', item_path: funnel}
+minimum_timeout_seconds: 1800

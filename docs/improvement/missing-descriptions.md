@@ -26,6 +26,71 @@ To bring one back:
 
 How jobs without text are handled for everyone else is in the last section.
 
+# Continue here (status on 2026-12-26)
+
+The work goes one company at a time: find out why the text is missing, fix it in `jobhunt-dev`, test it
+on every live job, then merge, scrape that company, check the stored jobs and unpause it.
+
+**Fixed so far:** Knorr-Bremse, Jubilant Pharmova, Sansera, Mastek, Schindler, Moglix, Decathlon,
+Compass Group, Royal Orchid Hotels, ACT Fibernet, CMS, Goldman Sachs, Swiggy.
+
+**Not finished: Hitachi Energy India** (2,339 jobs). The fix is live, but its site is slow and a scrape
+stops at 3 hours without saving anything. Job pages it has read are kept for 72 hours, so run it again
+until it finishes: `make scrape ARGS="--company 'Hitachi Energy India' --exact"`.
+
+| Where they stand | Companies | Jobs without text |
+|---|---|---|
+| Cause unknown, still to investigate | 68 | about 1,950 |
+| Cause known, fix not built | 26 | about 19,700 |
+| Site refuses or hides the text | 35 | about 5,200 |
+| Looks blank on the employer's side | 6 | about 5,000 |
+
+Not in the table: Hitachi; Jio and 42 Workday companies (left to time, section 3); 59 companies missing
+about 4 texts each. Numbers for companies added on 2026-12-25 are from that day.
+
+**Next, in this order**
+
+1. The four quick fixes: Barclays, Rippling, Fynd, Thoughtworks (295 jobs). Where the text is:
+
+   | Company | Where |
+   |---|---|
+   | Barclays (92) | schema.org JobPosting on the job page; one of the links tried had expired |
+   | Rippling (91) | `https://api.rippling.com/platform/api/ats/v1/board/rippling/jobs/{id}`, `description.company` and `description.role` |
+   | Fynd (67) | `https://hiring.fynd.com/api/public/jobs/{publicToken}` |
+   | Thoughtworks (45) | `https://www.thoughtworks.com/careers/jobs/{sourceSystemId}` |
+
+2. Tech Mahindra (503) and Zee (163), the largest with an unknown cause (section 6).
+3. Canara HSBC Life (3,139) and TCS (1,261), which recover the most jobs (section 1).
+4. The Workline reader (below).
+5. The very small companies can wait until after launch.
+
+First check whether the list itself can send the text (Goldman Sachs did): that needs no job pages.
+
+**The 68 with an unknown cause:** 35 in section 8 (all except Blue Star, ValueLabs, Barclays, Rippling,
+Fynd, Thoughtworks and CARE Ratings), the 23 in section 6, and 10 that are not paused: Dalmia Bharat (68),
+Somany Ceramics (49), ThoughtSpot (38), eClerx (31), PhonePe (25), Azim Premji University (24), Home First
+Finance (20), Dr Lal PathLabs (10), Patanjali Foods (9), Spandana Sphoorty (7).
+
+**The 26 with a known cause:** the four above; the 12 in section 1; the 4 in section 5 (PDFs or notices);
+and 6 on Workline: PNB MetLife (8,824, mostly blank), Blue Star (562, has text), Dr. Agarwals Eye Hospital
+(523, mostly blank), SBI Funds Management (35, text), Pidilite (20, text), CARE Ratings (2).
+
+**The 35 that refuse or hide it:** section 2 (24 Darwinbox companies and 8 others), ValueLabs (encrypted
+feed, which we don't decrypt), Teleperformance (552; Workday HTTP 429) and Info Edge (62; HTTP 403).
+
+**The 6 that look blank:** Aster DM (1,796), Fortis (1,338), Startek (1,213), Havells (429), Berger Paints
+(136), all on Oracle, and UltraTech (84; its feed has no description field).
+
+## Ideas agreed but not built
+
+* **Workline reader**, one for all Workline companies. Take the text from the list, else from the
+  `JobSpecificationFile` PDF. Never use `MRFDetailFile`. Experience is in months: divide by 12.
+* **`jobs.description_checked_at`**, to come last, once links and readers are fixed. Use the list's text if it
+  has one. Otherwise open the job page (and its PDF) once, save any text and set the date either way. Never
+  open that job again unless another route is found. Set the date only when the page really loaded, allow
+  clearing the dates of one company, and list the companies whose pages were opened without finding text.
+  Until then, blank jobs are asked for again on later scrapes (up to 557 at the Rekrutek companies).
+
 ## 1. The text is readable, we just don't open the job page yet
 
 | Company | Jobs | What was seen | What to do |

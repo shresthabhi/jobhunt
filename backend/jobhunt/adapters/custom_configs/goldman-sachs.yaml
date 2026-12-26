@@ -1,6 +1,7 @@
 type: json
 source_platform: Goldman Sachs Higher
 evidence: Goldman's India careers page links to Higher and the public country filter returns distinct role pages.
+  The list returns the full text when the query asks for descriptionHtml, checked 2026-12-26.
 request:
   method: POST
   url: https://api-higher.gs.com/gateway/api/v1/graphql
@@ -24,6 +25,7 @@ request:
             corporateTitle
             jobTitle
             jobFunction
+            descriptionHtml
             locations {
               primary
               state
@@ -56,6 +58,7 @@ fields:
   department: division
   location: ['locations[0].city', 'locations[0].state', 'locations[0].country']
   employment_type: jobType.description
+  description_html: descriptionHtml
 templates:
   source_url: 'https://higher.gs.com/roles/{externalSource.sourceId}'
   apply_url: 'https://higher.gs.com/roles/{externalSource.sourceId}'

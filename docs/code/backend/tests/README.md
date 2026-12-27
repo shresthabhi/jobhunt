@@ -61,10 +61,10 @@ Each adapter is tested against real responses captured once from a real company 
 - **`tests/fixtures/darwinbox_import/list_item.json`** is not an adapter fixture: it is one real
   Darwinbox list item used to build fake captures in `test_manual_import.py`.
 
-Fixtures exist today for 27 adapters: ashby, custom_json, eightfold, freshteam, gem, generic_browser,
+Fixtures exist today for 28 adapters: ashby, custom_json, eightfold, freshteam, gem, generic_browser,
 greenhouse, html_cards, html_table, jazzhr, keka, klimb, kula, lever, oracle_hcm, peoplestrong,
-phenom, pyjamahr, recruiterbox, recruiterflow, ripplehire, smartrecruiters, successfactors, workable,
-workday, zoho_recruit, zwayam. An adapter may skip a fixture only if it declares an
+phenom, pyjamahr, recruiterbox, recruiterflow, ripplehire, smartrecruiters, successfactors, tech_mahindra
+(real pages trimmed to one job), workable, workday, zoho_recruit, zwayam. An adapter may skip a fixture only if it declares an
 `unverified_reason` (Darwinbox does: its API returns a Cloudflare block page).
 
 ## How to run

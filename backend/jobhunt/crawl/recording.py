@@ -40,6 +40,7 @@ class RecordingClient:
         use_cache=True,
         detail=False,
         retry_on_throttle=True,
+        store=True,
     ):
         r = await self.inner.request(
             method,
@@ -50,6 +51,7 @@ class RecordingClient:
             use_cache=use_cache,
             detail=detail,
             retry_on_throttle=retry_on_throttle,
+            store=store,
         )
         k = _key(method, url, json_body, (headers or {}).get("Accept", ""), form)
         (self.dir / f"{k}.json").write_text(json.dumps(r.__dict__ | {"from_cache": False}))
@@ -99,6 +101,7 @@ class ReplayClient:
         use_cache=True,
         detail=False,
         retry_on_throttle=True,
+        store=True,
     ):
         k = _key(method, url, json_body, (headers or {}).get("Accept", ""), form)
         p = self.dir / f"{k}.json"

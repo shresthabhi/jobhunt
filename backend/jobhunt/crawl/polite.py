@@ -330,11 +330,13 @@ class PoliteClient:
         use_cache: bool = True,
         detail: bool = False,
         retry_on_throttle: bool = True,
+        store: bool = True,
     ) -> CachedResponse:
         """`detail=True` marks a per-job detail fetch: its cached copy is reused for
         `detail_ttl` instead of `cache_ttl`. A stale cached copy carrying an ETag or
         Last-Modified is revalidated; a 304 reuses it without downloading the body again.
-        Set `retry_on_throttle=False` to pause the host on 429/503 and return immediately."""
+        Set `retry_on_throttle=False` to pause the host on 429/503 and return immediately.
+        `store=False` keeps the answer out of the disk cache (one address, many answers)."""
         body = (
             json.dumps(json_body if json_body is not None else form, sort_keys=True)
             if (json_body is not None or form is not None)
@@ -433,7 +435,7 @@ class PoliteClient:
                     {k.lower(): v for k, v in r.headers.items() if k.lower() in _KEPT_HEADERS},
                     r.text,
                 )
-                if r.status_code < 300 or r.status_code == 404:
+                if store and (r.status_code < 300 or r.status_code == 404):
                     path.parent.mkdir(parents=True, exist_ok=True)
                     path.write_text(json.dumps(resp.__dict__))
                 return resp

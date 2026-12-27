@@ -249,6 +249,7 @@ data/jobs/{company_slug}/{job_dir}/
 | freshteam | card `id` | Yes |
 | zwayam | job `id` | Yes |
 | kula | job id from the listing | Yes |
+| tech_mahindra | `HdnJobCode` of the card | Yes |
 | pyjamahr | job `id` | Yes |
 | recruiterflow | `job_id` | Yes |
 | peoplestrong | `jobCode` | Yes |
@@ -359,6 +360,7 @@ A job links to its files through its `attachments` list (the `jobs.attachments` 
 | 404 | Stored and reused until the TTL expires. |
 | 202 Accepted | Stored like a 200 (202 counts as 2xx). A 202 often means "not ready yet", so this is probably unintended. |
 | 429 / 503 | Not stored. The whole host is paused (`DomainLimiter.throttled`). With `retry_on_throttle=False` the adapter gets the response at once and can defer the job. |
+| `store=False` | Not stored. For a site that shows every job at one address (Tech Mahindra). |
 | Server asks to wait > 300 s | Not retried this run. The company is recorded as failed. |
 | Expired file with ETag | Conditional request. A 304 resets the file's age and reuses the body. |
 | Expired file without ETag | Downloaded again in full, file overwritten. |

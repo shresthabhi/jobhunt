@@ -1,0 +1,6 @@
+{
+ "1c3d438f72d3ab1d": "GET https://careers.techmahindra.com/CurrentOpportunity.aspx",
+ "5339b058696342d7": "GET https://careers.techmahindra.com/JobDetails.aspx",
+ "b75fe5c98ff70b3f": "GET https://careers.techmahindra.com/BPSOpportunity.aspx",
+ "cc27cf07907a917d": "POST https://careers.techmahindra.com/CurrentOpportunity.aspx"
+}

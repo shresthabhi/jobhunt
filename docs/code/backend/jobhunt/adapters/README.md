@@ -75,6 +75,7 @@ Add a module with a class that has `name`, `can_handle`, `fetch_jobs` and `norma
 | [ripplehire.py](ripplehire.md) | RippleHire career-site endpoints: paged job search plus job detail. |
 | [smartrecruiters.py](smartrecruiters.md) | SmartRecruiters via public careers pages only (API is robots-disallowed); always partial. |
 | [successfactors.py](successfactors.md) | SAP SuccessFactors Recruiting Marketing career sites, server-rendered HTML. |
+| [tech_mahindra.py](tech_mahindra.md) | Tech Mahindra: job pages that open only through the list's form. |
 | [turbohire.py](turbohire.md) | TurboHire careers pages: opened in our browser, whose visitor token the job API needs. |
 | [workable.py](workable.md) | Workable widget list plus v2 job detail per job. |
 | [workday.py](workday.md) | Workday CXS API; incremental (re-fetches details only for recent or unknown jobs). |

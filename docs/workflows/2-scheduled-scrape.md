@@ -22,11 +22,13 @@ flowchart TD
     W -->|yes| L
     L["<b>3. For each lane</b> (fast, then slow)<br/>Is this lane already busy, or is a manual scrape running?"] -->|busy| Z
     L -->|idle| P
-    P["<b>4. Plan</b><br/>rank every company that has an adapter;<br/>skip: done today, tried twice today, failing (back off),<br/>blocked (weekly), host cooling down after a 429"] --> C
+    P["<b>4. Plan</b><br/>rank every company that has an adapter;<br/>skip: paused by you, done today, tried twice today,<br/>failing (back off), blocked (weekly),<br/>host cooling down after refusing us"] --> C
     C["<b>5. Cut a chunk</b><br/>take companies from the top of the list until<br/>~10 minutes of work for that lane (max 25)"] -->|empty| Z
     C --> S
     S["<b>6. Start a scrape process</b> for the chunk<br/>(separate program, survives API restarts)"] --> E
     E["<b>7. For each company, several at once</b><br/>pick the adapter → read the job list (politely) →<br/>clean every job → download attached JDs →<br/>save: new / changed / unchanged / reopened / closed"] --> K
+    E -->|"its host only answers<br/>with bot checks"| DF["<b>Put off</b><br/>not contacted, nothing recorded,<br/>still due"]
+    DF --> F
     K["<b>8. Checkpoint the company</b><br/>'done for this run', its status, counts and errors"] --> E
     K --> F["<b>9. Finish the chunk</b><br/>mark the run done, write the new-jobs CSV<br/>and the coverage CSV"]
     F --> Z
@@ -48,6 +50,8 @@ Things worth knowing about this picture:
 
 ### How the planner orders companies
 
+[Page 7](7-scrape-planner.md) covers the planner on its own, with a real day and how to explain gaps.
+
 Every company with an adapter is either skipped (with a reason) or put in a group. Lower
 groups run first; inside a group, the company that has gone longest without a success first.
 
@@ -58,9 +62,32 @@ groups run first; inside a group, the company that has gone longest without a su
 | 1 | Last run OK but usually 2 minutes or more |
 | 2 | Last run failed (timeout, 429, 5xx…), or a Workday board whose paging did not finish |
 
-A company with no success for over 24 h moves up one group. Skipped, checked in this order:
-`BLOCKED` and tried in the last 7 days; already `OK` today; two attempts today; two or more
-failures in a row (wait 1, 2, 4… days, at most 7); a host it uses is cooling down.
+A company with no success for over 24 h moves up one group. Inside a group, companies that got a
+bot check today go after those that did not. The scrape process then starts them in this order.
+
+A company is skipped for the first of these reasons that applies:
+
+1. **Paused**: listed in `adapters/paused.yaml`, with the reason.
+2. **Blocked**: status `BLOCKED` and tried in the last 7 days.
+3. **Done today**: already `OK` today (except a Workday board whose paging did not finish).
+4. **Six bot checks today.**
+5. **Two other attempts today.** Bot checks do not count here.
+6. **Backing off**: two or more failures in a row. Wait 1, 2, 4… days, at most 7. A 429 or a bot
+   check does not count as a failure, and after a connection error the wait is at most 1 day.
+7. **Host cooling down**: a host it uses refused us recently.
+
+### When a shared host refuses us
+
+Hundreds of employers share one Workday host, so one refusal concerns all of them. There are two
+kinds, and they are handled differently ([polite.py](../code/backend/jobhunt/crawl/polite.md)):
+
+| | Rate limit (429/503) | Bot check (a Cloudflare "are you a browser?" page, sent as 429) |
+|---|---|---|
+| Meaning | "Too fast" | "Prove you are a browser". Waiting does not clear it, and it is never bypassed |
+| During the run | Pause the host, then double the delay between requests | One 30 s pause, normal delay, no retry |
+| After several | The same again | After 4 in a row the run stops contacting the host, and companies not reached yet are **put off** (`DEFERRED`) |
+| The scheduler keeps away for | At least 30 minutes | 1 hour, once there were 4 in a row |
+| The company's record | `FAILED: … HTTP 429` | `FAILED: … bot check`. Put-off companies get no record at all |
 
 ---
 
@@ -84,6 +111,8 @@ flowchart TD
         SH["api/scrape_health.py<br/>/analytics/scrape"]
         SCHED["api/scheduler.py<br/>_make_tick() every 60 s:<br/>_recover() then _tick()"]
         PLANNER["planner.py<br/>plan(), next_chunk()"]
+        PAUSE["adapters/runner.py paused()<br/>adapters/paused.yaml"]
+        PLANNER --> PAUSE
         LAUNCH["api/launcher.py<br/>recover(), lane_busy(), start(), cancel()"]
         MLAUNCH["matching/launcher.py recover()"]
         LIVEPY["live.py read_snapshot(), from_log()"]
@@ -129,10 +158,10 @@ Reading it as a sequence, for one chunk:
 3. `launcher.start(trigger="schedule", companies=[…], scope="auto fast: 25 companies, ~5 min",
    concurrency=8, lane="fast")` spawns `python -m jobhunt.scrape --exact --company A --company B …`.
 4. In the child, `scrape.run()` → `checkpoint.create_run()` (the `scrape_runs` row, with the
-   planned company ids) → `_scrape_all()` with a semaphore of 8.
+   planned company ids, in the planner's order) → `_scrape_all()` with a semaphore of 8.
 5. Per company, `run_company()`: `company_ref()` → `adapter_for()` → `adapter.fetch_jobs()` with
-   a time limit of 3× its usual duration (10 min to 3 h) → `normalize()` + `finalize_job()` →
-   attachments → `storage.persist_company()` → `checkpoint.record_company()`.
+   a time limit of 3× its usual duration (at least 10 min, doubled for each timeout in a row, at
+   most 3 h) → `normalize()` + `finalize_job()` → attachments → `storage.persist_company()` → `checkpoint.record_company()`.
 6. `finish_run()` → run `done`, `reports.write_new_jobs_csv()`, `reports.write_coverage_csv()`.
 
 Meanwhile the console only reads: the scrape process never talks to the API, and the API never
@@ -149,19 +178,22 @@ flowchart LR
         CO[("companies")]
         CR[("company_runs")]
         HC[/"data/scrape/host_cooldowns.json"/]
+        PZ[/"adapters/paused.yaml, overrides.yaml<br/>(read once, at API start-up)"/]
     end
-    CFG & CO & CR & HC --> PLAN["planner (in the API)"]
+    CFG & CO & CR & HC & PZ --> PLAN["planner (in the API)"]
     PLAN -->|"company names, lane, scope"| WK["scrape process"]
 
     SITE(("careers site / ATS API")) -->|"JSON / HTML"| PC["PoliteClient"]
     PC <-->|"bodies + ETag / Last-Modified<br/>(listings 1 h, details 72 h)"| HTTP[/"data/cache/http/"/]
-    PC -->|"429/503 → host paused 30 min"| HC
+    PC -->|"429/503 → keep away 30 min;<br/>4 bot checks in a row → 1 h"| HC
     PC --> WK
 
     WK -->|"create_run: planned ids, options, pid, host"| SR[("scrape_runs")]
     WK -->|"every 30 s: heartbeat_at"| SR
-    WK -->|"upsert on (company_name, job_id):<br/>fields, content_hash, is_active,<br/>first/last_seen_at, updated_at"| JOBS[("jobs<br/>(+ jobs_fts via triggers)")]
+    WK -->|"upsert on (company_name, job_id):<br/>fields, content_hash, is_active,<br/>first/last_seen_at, updated_at, edited_date"| JOBS[("jobs<br/>(+ jobs_fts via triggers)")]
     WK -->|"first time a job is seen"| NJE[("new_job_events")]
+    WK -->|"opened / edited / closed / reopened,<br/>with the fields that changed"| JE[("job_events")]
+    WK <-->|"country filter per Workday board, 7 days"| WF[/"data/scrape/workday_filters.json"/]
     WK -->|"job.json, description.txt/.html,<br/>raw_response.json, page.html"| JF[/"data/jobs/company-slug/job-id/"/]
     WK -->|"attached JD files, one copy per file"| ATT[/"data/attachments/"/]
     WK -->|"checkpoint per company:<br/>status, counts, duration, requests, error"| CR2[("company_runs")]
@@ -174,7 +206,7 @@ flowchart LR
     WK -->|"at the end, all companies"| CSV2[/"data/discovery/adapter_coverage.csv"/]
 
     LIVEF --> UI["console pages"]
-    SR & CR2 & CO2 & JOBS & RE --> UI
+    SR & CR2 & CO2 & JOBS & JE & RE --> UI
     JOBS -->|"GET /feed/jobs ordered by (updated_at, id)"| EXT["outside service"]
 ```
 
@@ -186,13 +218,16 @@ flowchart LR
 | `scrape_runs.heartbeat_at` | Now | Every 30 s and at each checkpoint |
 | `jobs` | **New**: inserted, `first_seen_at`, `updated_at`. **Changed** (different `content_hash`): fields and `updated_at`. **Unchanged**: only `last_seen_at`. **Reopened**: `is_active = true`, `updated_at`. **Missing**: `is_active = false`, `updated_at`, but only after a complete fetch that did not collapse below half of the active jobs | Per company, one transaction |
 | `new_job_events` | One row per job the first time it is ever seen, with the run id | Same transaction |
-| `data/jobs/{slug}/{job}/` | The job's files rewritten | Same step |
+| `job_events` | The job's history: `opened`, `edited` (by the employer, with before and after), `closed`, `reopened`. Only ever added to; starts 2026-12-24 | Same transaction |
+| `jobs.edited_date` | The day the employer last edited the open posting; shows the "Updated" badge | Same transaction |
+| `data/jobs/{slug}/{job}/` | All files, when this run read the job's text. Only `job.json`, when the job was just seen in the list or closed | Same step |
 | `company_runs` | One row: adapter, status, jobs, new, closed, listing-only, complete or partial, duration, requests, error. **This row is the checkpoint** | The moment the company finishes |
-| `companies` | Latest outcome (status, error, note, last run, last success, job count) | Same transaction as the checkpoint |
+| `companies` | Latest outcome (status, error, note, last run, last success, job count) | Same transaction as the checkpoint. Not touched for a put-off company |
 | `run_errors` | `FAILED: …` / `BLOCKED: …` with the URL | Same transaction, non-OK only |
 | `scrape_runs` totals | `companies_ok/failed`, `jobs_seen/new/updated/closed` incremented | Same transaction |
 | `scrape_runs.status` | `done`, or `interrupted` (stopped), `failed` (crashed), `cancelled` (by you) | At the end |
-| `host_cooldowns.json` | A host that answered 429/503 is left alone for 30 minutes | When it happens |
+| `host_cooldowns.json` | A host that answered 429/503 is left alone for at least 30 minutes; after 4 bot checks in a row, for 1 hour | When it happens |
+| `workday_filters.json` | The country filter that worked for each Workday board, so the next run saves a request | Workday companies only |
 
 ### What the console shows, and from where
 
@@ -200,9 +235,10 @@ flowchart LR
 |---|---|---|
 | Header (every page) | A pulsing blue dot next to "Live scrape" while anything runs | `GET /scrape` → live child or a live `scrape_runs` row |
 | Companies | Every company with status, adapter, active jobs, last success, error; the schedule box (window, next run, due now, skipped reasons, next up per lane); recent runs | `GET /companies`, `GET /schedule` (calls the planner), `GET /runs` |
-| Live scrape | Companies in flight with their stage and request count, finished companies with new/closed counts | `GET /scrape/live` → `data/scrape/live/run_{id}.json`; for old runs rebuilt from `scrape.log` |
-| Scrape health | Day-by-day outcomes, regressions, recoveries, per-company 7-day history | `GET /analytics/scrape` → `company_runs` |
+| Live scrape | Companies in flight with their stage and request count, finished companies with new/closed counts, and a "Put off (site refusing)" count | `GET /scrape/live` → `data/scrape/live/run_{id}.json`; for old runs rebuilt from `scrape.log` |
+| Scrape health | Day-by-day outcomes, regressions, recoveries, per-company 7-day history; how many companies are paused, and which have open jobs without a description | `GET /analytics/scrape` → `company_runs`, `jobs`, `paused.yaml` |
 | Jobs | The jobs themselves; "new since last visit" | `GET /jobs` → `jobs` (+ `jobs_fts` for search) |
+| Job detail | One job, with its "Updated" badge and its history | `GET /jobs/{id}` → `jobs`; `GET /jobs/{id}/history` → `job_events` |
 
 ---
 
@@ -213,8 +249,9 @@ flowchart LR
 | Scrape process killed, crashed, laptop shut down | Next tick: pid gone → run `interrupted` → relaunched with `--resume <id>`. `checkpoint.claim` computes *planned − companies with a `company_runs` row* and scrapes only those. Up to 5 automatic resumes, within 48 h |
 | API restarted (including `--reload` after a code edit) | Nothing: the scrape runs in its own OS session and keeps going |
 | Laptop asleep | The process is paused; the pid check says it is alive, so it is not resumed twice. It continues after wake |
-| A company hangs | Its time limit (3× its usual time, 10 min to 3 h) stops it; it is `FAILED` with "stopped after N min" and the rest of the chunk continues |
-| A host says 429/503 | That host is paused (Retry-After, else 30/60/120 s), its delay doubles for the rest of the run, and the planner leaves it alone for 30 minutes |
+| A company hangs or is too big | Its time limit (3× its usual time, 10 min to 3 h) stops it; it is `FAILED` with "stopped after N min", nothing of it is saved, and the rest of the chunk continues. The limit doubles for each timeout in a row, so a big backlog gets through in the end (Genpact, [page 6](6-scrape-methods.md#genpact-a-big-backlog)) |
+| A host says 429/503 | That host is paused (Retry-After, else 30/60/120 s), its delay doubles for the rest of the run, and the planner leaves it alone for at least 30 minutes. Workday requests are not retried in the same run |
+| A host sends bot checks | See [above](#when-a-shared-host-refuses-us). After 4 in a row, companies on that host that were not reached yet are put off and stay due |
 | You cancel (`POST /runs/{id}/cancel`) | Marked `cancelled` first, then SIGTERM; never resumed |
 
 The company that was in flight when a process died is scraped again on resume. That is safe:

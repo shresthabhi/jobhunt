@@ -11,12 +11,13 @@ A separate service (onboarding, suggestions) will consume the jobs through
 
 | Document | Read it to learn… |
 |---|---|
-| [Workflows](workflows/README.md) | **Start here if you are new.** Adding companies, a scheduled scrape, four worked company examples, and job matching from upload to the daily list, each drawn three ways (plain language, which file calls which, where data is stored), plus edge cases to remember |
+| [Workflows](workflows/README.md) | **Start here if you are new.** Adding companies, a scheduled scrape, four worked company examples, three scraping methods with three companies each, and job matching from upload to the daily list, each drawn three ways (plain language, which file calls which, where data is stored), plus edge cases to remember |
 | [System design](system-design.md) | The architecture, processes, life of a scrape run, job matching, scheduling, how stopping/resuming works, how to extend it and how it scales |
 | [Database design](database-design.md) | Every table and column (jobs, runs, resumes, match runs and results), how a job row changes over time, indexes, transactions, migrations, moving to Postgres |
 | [Job matching design](designs/job-matching.md) | The reviewed design of job matching: goals, the config file, runs and match days, the vector interfaces, alternatives considered |
 | [Missing descriptions](improvement/missing-descriptions.md) | To revisit: companies whose jobs are saved without a description or a country, why, and what to try |
 | [How a job is scored](scoring-flow.md) | The full scoring flow as one diagram, with the real numbers from `scoring.yaml`, where text is cut, tiers, the final score, and a worked example |
+| [Page data map](page-data-map/README.md) | Every page of the admin console with numbered boxes showing which table, folder or settings file each part comes from |
 | [Cache and storage](cache-and-storage.md) | What `data/cache/http`, `data/cache/pages` and `data/jobs` hold, file formats, TTLs, job IDs per adapter, edge cases, disk use |
 | [Integration](integration.md) | The change-feed contract for the matching service, with a reference sync loop |
 | [Code reference](code/) | One page per source file, mirroring the repository layout, explaining every function in plain terms |

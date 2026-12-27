@@ -35,6 +35,10 @@ The scoring rules and their numbers are drawn step by step in
 target roles (core, adjacent, stretch, each weighted) plus its past job titles (the most recent
 weighted more; internships left out).
 
+Two exceptions since 2026-12-25: jobs of paused companies (`adapters/paused.yaml`) are left out of
+the run, and a job stored without a description gets a fixed requirements score instead of 0
+(see [edge cases](5-edge-cases.md#job-matching-workflow-4)).
+
 File-level detail: [api/resumes.py](../code/backend/jobhunt/api/resumes.md), the
 [resume/ package](../code/backend/jobhunt/resume/README.md) (schema, the LLM call, computed years),
 [api/matches.py](../code/backend/jobhunt/api/matches.md) and the

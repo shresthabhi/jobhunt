@@ -16,6 +16,8 @@ drawn three times, so you can read it at the level you need:
 | 3 | [Worked examples](3-worked-examples.md) | Razorpay (Greenhouse API), Target (Workday), Cognizant (browser) and Tata 1mg (blocked), followed through workflows 1 and 2 with their real numbers |
 | 4 | [Job matching](4-job-matching.md) | Resume upload, Extract, starting a match, the match process, "new today", and the CSV download |
 | 5 | [Edge cases to remember](5-edge-cases.md) | Behaviour that is easy to forget and has bitten before |
+| 6 | [Three ways to scrape](6-scrape-methods.md) | Easy (Greenhouse), complicated (Workday) and different (web pages), with three real companies each and the exact database rows and files every one touched |
+| 7 | [The scrape planner](7-scrape-planner.md) | How the next companies are chosen (skips, order, lanes, chunks), a real day explained, and what to check when nothing is running |
 
 ## Reading the diagrams
 
@@ -40,4 +42,5 @@ that go deeper:
 - [scoring-flow.md](../scoring-flow.md): how one job is scored against a resume, with the numbers
 - [cache-and-storage.md](../cache-and-storage.md): the HTTP cache and the job folders
 
-Facts and numbers on these pages were checked against the code and the database on 2026-12-22.
+Facts and numbers were checked against the code and the database on 2026-12-22 (pages 1, 3 and 4),
+2026-12-25 (pages 2, 5 and 6) and 2026-12-27 (page 7).

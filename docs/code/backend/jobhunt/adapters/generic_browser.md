@@ -116,7 +116,7 @@ Left null: `team`, salary, experience (unless the shared `finalize_job` finds it
 
 ## Opening job pages from a list
 
-`_open_job_pages` serves lists whose cards lead to a job page and where going back lands on page 1
-(ManpowerGroup, `paging.open_card.page_links`). It opens each card that isn't already stored, checks the job
+`_open_job_pages` serves lists whose cards lead to a job page (going back may land on page 1)
+(ManpowerGroup, TCS; `paging.open_card.page_id`). It opens each card that isn't already stored, checks the job
 number on the page, notes its address, text and `values` on the card, then returns to the same list page
 through the pager's numbers (`_go_to_page`).

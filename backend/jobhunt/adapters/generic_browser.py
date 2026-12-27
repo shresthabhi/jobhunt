@@ -31,7 +31,6 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
-import json
 import re
 from collections.abc import Callable
 from datetime import timedelta
@@ -185,13 +184,28 @@ class GenericBrowserAdapter:
     async def _open_job_pages(
         page, spec: dict, indicator: str, wait: Callable, skip: Callable[[str], bool]
     ) -> None:
-        """For lists where a click on a card leaves the list, and going back lands on its first
-        page (ManpowerGroup): open the page of each card whose `spec.id` text isn't `skip`ped, and
-        put its address, `spec.text` HTML (one selector or several, in order) and `spec.values` on
-        the card as `data-panel-url`, `data-panel-html` and `data-panel-<name>`."""
+        """For lists where a click on a card leaves the list for a job page: open the page of each
+        card whose job number isn't `skip`ped, and put its address, `spec.text` HTML (one selector
+        or several, in order) and `spec.values` on the card as `data-panel-url`, `data-panel-html`
+        and `data-panel-<name>`. `spec.id` is where the card has the number: a selector, or
+        {attr, regex} of the card itself (TCS). Going back may land on page 1 (ManpowerGroup): then
+        `spec.page_links` are the pager's numbers."""
         cards = page.locator(spec["card"])
-        ids = page.locator(f"{spec['card']} {spec['id']}")
-        codes = [" ".join(c.split()) for c in await ids.all_text_contents()]
+        where = spec["id"] if isinstance(spec["id"], dict) else {"css": spec["id"]}
+
+        async def read_codes() -> list[str]:
+            texts = await cards.evaluate_all(
+                """(els, [css, attr]) => els.map(e => {
+                    const n = css ? e.querySelector(css) : e;
+                    return (n && (attr ? n.getAttribute(attr) : n.textContent)) || '';
+                })""",
+                [where.get("css"), where.get("attr")],
+            )
+            if rx := where.get("regex"):
+                texts = [m[1] if (m := re.search(rx, t)) else "" for t in texts]
+            return [" ".join(t.split()) for t in texts]
+
+        codes = await read_codes()
         number = int(re.search(r"\d+", await page.locator(indicator).first.text_content())[0])
         texts = [spec["text"]] if isinstance(spec["text"], str) else spec["text"]
         found: list[dict | None] = [None] * len(codes)
@@ -201,9 +215,10 @@ class GenericBrowserAdapter:
             progress.stage(f"list page {number}: opening job {i + 1}/{len(codes)}")
             await wait(page.url)
             await cards.nth(i).click(timeout=15_000)
-            shown = page.locator(spec["page_id"]).filter(has_text=code)  # not the previous job
+            on_page = re.search(spec.get("page_id_regex", ".*"), code)[0]
+            shown = page.locator(spec["page_id"]).filter(has_text=on_page)  # not another job's page
             await shown.first.wait_for(timeout=20_000)
-            await page.locator(texts[0]).first.wait_for(timeout=20_000)
+            await page.locator(texts[0]).first.wait_for(state="attached", timeout=20_000)
             found[i] = {"url": page.url} | {
                 name: " ".join(await page.locator(css).all_text_contents())
                 for name, css in (spec.get("values") or {}).items()
@@ -219,14 +234,14 @@ class GenericBrowserAdapter:
             )
             await page.go_back(timeout=20_000)
             await cards.first.wait_for(timeout=20_000)
-            await GenericBrowserAdapter._go_to_page(page, spec["page_links"], indicator, number)
+            await GenericBrowserAdapter._go_to_page(page, spec.get("page_links"), indicator, number)
             # the pager shows the new number before the new cards have loaded
-            await page.wait_for_function(
-                """([css, codes]) => JSON.stringify([...document.querySelectorAll(css)]
-                    .map(e => e.textContent.trim().split(/\\s+/).join(' '))) === codes""",
-                arg=[f"{spec['card']} {spec['id']}", json.dumps(codes, separators=(",", ":"))],
-                timeout=20_000,
-            )
+            for _ in range(200):
+                if await read_codes() == codes:
+                    break
+                await page.wait_for_timeout(100)
+            else:
+                raise PWTimeout(f"list page {number} did not come back")
         await cards.evaluate_all(
             """(els, found) => els.forEach((e, i) => {
                 for (const [k, v] of Object.entries(found[i] || {}))
@@ -236,12 +251,14 @@ class GenericBrowserAdapter:
         )
 
     @staticmethod
-    async def _go_to_page(page, links: str, indicator: str, number: int) -> None:
+    async def _go_to_page(page, links: str | None, indicator: str, number: int) -> None:
         """Click page numbers, each time the shown one closest to `number`, until it is current."""
         for _ in range(PAGE_GUARD):
             now = await page.locator(indicator).first.text_content()
             if int(re.search(r"\d+", now)[0]) == number:
                 return
+            if not links:
+                raise AdapterError(f"going back left list page {number}")
             labels = [re.search(r"\d+", t) for t in await page.locator(links).all_text_contents()]
             shown = [(abs(int(m[0]) - number), i) for i, m in enumerate(labels) if m]
             await page.locator(links).nth(min(shown)[1]).click(timeout=15_000)
@@ -321,7 +338,7 @@ class GenericBrowserAdapter:
             while pages < max_pages:
                 if throttle:
                     return pages, throttle
-                if (opening := paging.get("open_card")) and opening.get("page_links"):
+                if (opening := paging.get("open_card")) and opening.get("page_id"):
                     await self._open_job_pages(
                         page, opening, page_indicator, client.limiter.wait, skip
                     )
@@ -366,7 +383,7 @@ class GenericBrowserAdapter:
                         arg=[page_indicator, previous],
                         timeout=20_000,
                     )
-                    if opening and opening.get("page_links"):  # the cards load after the number
+                    if opening and opening.get("page_id"):  # the cards load after the number
                         await items_changed(shown)
                 else:
                     await items_changed(previous)

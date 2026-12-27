@@ -1,10 +1,11 @@
 type: cards
 # TCS iBegin (India). The public job list renders without a login; its JSON API needs a token the
-# page is issued, so the page itself is read. The list has no description (it is only on the
-# rendered job page, /candidate/next/en-IN/jobs/{id}).
+# page is issued, so the page itself is read. The text is only on the job page. A click on a card
+# opens it with 5 requests (loading its address takes 94), and going back keeps the list page.
+# 14 of 16 pages sampled on 2026-12-27 had a description, the others only skills and qualifications.
 list_url: https://ibegin.tcsapps.com/candidate/next/en-IN/jobs/search?page=1&size=50&regular=true&walkin=true
-render_list: true
 card: a[data-testid="job-link"]
+min_jobs: 1
 fields:
   job_id: {attr: href, regex: '/jobs/(\w+)'}
   source_url: {attr: href}
@@ -12,7 +13,23 @@ fields:
   department: 'ib-job-search-result-facet[heading="Function"] [data-testid="facet-value"]'
   experience: 'ib-job-search-result-facet[heading="Experience"] [data-testid="facet-value"]'
   location: 'ib-job-search-result-facet[heading="Location"] [data-testid="facet-value"]'
+  description_html: {attr: data-panel-html}
+  closing_date: {attr: data-panel-closing, regex: 'Apply By\s*:?\s*(.+)'}
 paging:
-  url: https://ibegin.tcsapps.com/candidate/next/en-IN/jobs/search?page={page}&size=50&regular=true&walkin=true
-  start: 2
-minimum_timeout_seconds: 1800
+  next_click: button.mat-mdc-paginator-navigation-next:not(.mat-mdc-button-disabled)
+  end_selector: button.mat-mdc-paginator-navigation-next.mat-mdc-button-disabled
+  page_indicator: .mat-mdc-paginator-range-label
+  item_selector: a[data-testid="job-link"]
+  total: {css: .ib-result-count, regex: '(\d+)\s*Results'}
+  open_card:
+    card: a[data-testid="job-link"]
+    id: {attr: href, regex: '/jobs/(\w+)'}
+    page_id: ib-job-details .grid  # shows the number without the letter
+    page_id_regex: '\d+'
+    text:
+      - ib-job-details p.break-words
+      - ib-job-details .grid > div:nth-last-child(-n+2)  # skills
+      - ib-job-details [data-testid="desired-candidate-profile-text"] + div  # qualifications
+    values: {closing: '[data-testid="apply-by"]'}
+default_country: India
+default_country_reason: This is TCS's careers site for India.

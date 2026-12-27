@@ -241,7 +241,7 @@ class HtmlCardsAdapter:
                 return True
             return False
 
-        if (paging.get("open_card") or {}).get("page_links"):
+        if (paging.get("open_card") or {}).get("page_id"):
             for row in rows.values():  # jobs whose page wasn't opened, as their text is stored
                 is_known(row)
         if det := cfg.get("detail"):
@@ -368,6 +368,8 @@ class HtmlCardsAdapter:
             department=row.get("department"),
             posted_date=posted,
             posted_date_raw=posted_raw,
+            closing_date=parse_human_date(row.get("closing_date")),
+            closing_date_raw=row.get("closing_date"),
             location_raw=loc.raw,
             city=loc.city,
             state=loc.state,

@@ -47,7 +47,7 @@ list(3);
 </script>"""
 
 
-def read(skip):
+def read(skip, html=PAGE, spec=SPEC):
     waits = []
 
     async def wait(url):
@@ -60,12 +60,12 @@ def read(skip):
             except PlaywrightError:
                 pytest.skip("Chromium is not installed")
             page = await browser.new_page()
-            await page.route("**/*", lambda r: r.fulfill(body=PAGE, content_type="text/html"))
+            await page.route("**/*", lambda r: r.fulfill(body=html, content_type="text/html"))
             await page.goto(URL)
-            await GenericBrowserAdapter._open_job_pages(page, SPEC, ".pager .on", wait, skip)
-            html = await page.content()
+            await GenericBrowserAdapter._open_job_pages(page, spec, ".pager .on", wait, skip)
+            result = await page.content()
             await browser.close()
-            return LexborHTMLParser(html)
+            return LexborHTMLParser(result)
 
     return asyncio.run(run()), waits
 
@@ -84,3 +84,25 @@ def test_a_job_whose_text_is_stored_is_not_opened():
     tree, waits = read(lambda code: code == "JOB/5")
     assert len(waits) == 1
     assert ["data-panel-url" in c.attributes for c in tree.css(".card")] == [False, True]
+
+
+def test_job_number_in_the_link_and_back_stays_on_the_page():
+    """TCS: the card's link holds the number, the page shows it without the letter, and some
+    pages have an empty text."""
+    html = (
+        PAGE.replace("popstate', () => list(1)", "popstate', () => list(3)")
+        .replace(
+            '<div class="card" onclick="job(${i})">',
+            '<div class="card" data-n="/jobs/${i}J" onclick="job(${i})">',
+        )
+        .replace("Text ${i}", "")
+    )
+    spec = {k: v for k, v in SPEC.items() if k != "page_links"} | {
+        "id": {"attr": "data-n", "regex": r"/jobs/(\w+)"},
+        "page_id_regex": r"\d+",
+    }
+    tree, _ = read(lambda code: code == "5J", html, spec)
+    known, opened = (c.attributes for c in tree.css(".card"))
+    assert "data-panel-url" not in known
+    assert opened["data-panel-url"] == "https://jobs.example/job/106"
+    assert opened["data-panel-html"] == "<div></div>\n<div>A</div>\n<div>B</div>"

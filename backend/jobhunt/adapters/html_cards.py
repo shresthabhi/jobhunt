@@ -178,7 +178,11 @@ class HtmlCardsAdapter:
         stopped = None
         if paging.get("next_click"):
             pages, stopped = await GenericBrowserAdapter()._click_through(
-                client, url, paging, lambda page_url, html: add_cards(html, page_url)
+                client,
+                url,
+                paging,
+                lambda page_url, html: add_cards(html, page_url),
+                skip=lambda job_id: job_id in company.known_ids,
             )
             self.partial |= stopped is not None
         else:
@@ -225,6 +229,9 @@ class HtmlCardsAdapter:
                 return True
             return False
 
+        if (paging.get("open_card") or {}).get("page_links"):
+            for row in rows.values():  # jobs whose page wasn't opened, as their text is stored
+                is_known(row)
         if det := cfg.get("detail"):
             for i, row in enumerate(rows.values(), 1):
                 page_url = links.get(id(row)) or row.get("source_url")

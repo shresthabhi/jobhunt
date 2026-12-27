@@ -149,6 +149,9 @@ paging: {url: "https://x.com/careers?page={page}", start: 2}   # optional: more 
 # Text and link appear only after clicking a card (Moglix): with paging.next_click, set
 # paging.open_card: {card, panel, text}. Each card is opened, and its panel's address and `text`
 # HTML can be read as {attr: data-panel-url} and {attr: data-panel-html}.
+# A click that leaves the list for a job page (ManpowerGroup): add page_links (the pager's numbers),
+# id (job number on the card), page_id (the same on the job page) and optionally values: {name: css},
+# read as {attr: data-panel-<name>}. Needs paging.page_indicator. Jobs with stored text aren't opened.
 # {css: td, label: Job Title} reads the value immediately after that label within the card.
 # {ancestor: 'div.tab-pane', attr: id, map: {deeplearning: Deep Learning}} reads an enclosing
 # element; `map` turns a value into the label the page shows for it (unmapped -> null).

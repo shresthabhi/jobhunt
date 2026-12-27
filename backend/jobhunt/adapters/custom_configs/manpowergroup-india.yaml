@@ -6,6 +6,9 @@ render_list: true
 card: div.horizontal-job-card
 fields:
   job_id: .job-code
+  source_url: {attr: data-panel-url}
+  description_html: {attr: data-panel-html}
+  posted_date: {attr: data-panel-posted, regex: 'Posted:\s*(\d+-\w+-\d+)'}
   role_title: h6.job-title
   experience:
     css: .detail-item-compact:has(.experience-soft) .value-compact
@@ -19,9 +22,18 @@ fields:
 paging:
   next_click: ngb-pagination li.page-item:not(.disabled) a[aria-label="Next"]
   item_selector: .job-code
+  page_indicator: ngb-pagination li.page-item.active a
+  open_card:  # the text is only on the job page, which a click on the card opens (2026-12-27)
+    card: div.horizontal-job-card
+    id: .job-code
+    page_id: .job-header-compact .job-code
+    text: [.description-content-compact, .requirement-item-compact, .skills-header, .skill-tag-compact]
+    values: {posted: .job-header-compact .posted-date}
+    page_links: ngb-pagination li.page-item:not(.disabled) a.page-link
   end_selector: ngb-pagination li.page-item.disabled a[aria-label="Next"]
   total:
     css: .jobs-results-summary-heading
     regex: of\s*(\d+)\s*jobs
+date_formats: {posted_date: human}
 default_country: India
 default_country_reason: The portal serves the Indian market.

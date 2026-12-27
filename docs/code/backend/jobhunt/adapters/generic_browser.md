@@ -113,3 +113,10 @@ Left null: `team`, salary, experience (unless the shared `finalize_job` finds it
 - Rendering is slow (up to about 45 s per page); `render_detail: true` multiplies that by the number of jobs.
 - When a page has schema.org data, selectors act only as fallbacks: title, description and posted date fall back to them if the JobPosting lacks those fields, `department` always comes from the selector, but the selector `location` is never used (location comes only from the JobPosting, even if it has none).
 - `job_id` from the "4+ digits in the path" rule can collide if a site's URLs contain other numbers (e.g. a year).
+
+## Opening job pages from a list
+
+`_open_job_pages` serves lists whose cards lead to a job page and where going back lands on page 1
+(ManpowerGroup, `paging.open_card.page_links`). It opens each card that isn't already stored, checks the job
+number on the page, notes its address, text and `values` on the card, then returns to the same list page
+through the pager's numbers (`_go_to_page`).

@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+import json
 import re
 from collections.abc import Callable
 from datetime import timedelta
@@ -180,12 +181,85 @@ class GenericBrowserAdapter:
             opened,
         )
 
+    @staticmethod
+    async def _open_job_pages(
+        page, spec: dict, indicator: str, wait: Callable, skip: Callable[[str], bool]
+    ) -> None:
+        """For lists where a click on a card leaves the list, and going back lands on its first
+        page (ManpowerGroup): open the page of each card whose `spec.id` text isn't `skip`ped, and
+        put its address, `spec.text` HTML (one selector or several, in order) and `spec.values` on
+        the card as `data-panel-url`, `data-panel-html` and `data-panel-<name>`."""
+        cards = page.locator(spec["card"])
+        ids = page.locator(f"{spec['card']} {spec['id']}")
+        codes = [" ".join(c.split()) for c in await ids.all_text_contents()]
+        number = int(re.search(r"\d+", await page.locator(indicator).first.text_content())[0])
+        texts = [spec["text"]] if isinstance(spec["text"], str) else spec["text"]
+        found: list[dict | None] = [None] * len(codes)
+        for i, code in enumerate(codes):
+            if skip(code):
+                continue
+            progress.stage(f"list page {number}: opening job {i + 1}/{len(codes)}")
+            await wait(page.url)
+            await cards.nth(i).click(timeout=15_000)
+            shown = page.locator(spec["page_id"]).filter(has_text=code)  # not the previous job
+            await shown.first.wait_for(timeout=20_000)
+            await page.locator(texts[0]).first.wait_for(timeout=20_000)
+            found[i] = {"url": page.url} | {
+                name: " ".join(await page.locator(css).all_text_contents())
+                for name, css in (spec.get("values") or {}).items()
+            }
+            found[i]["html"] = "\n".join(
+                [
+                    f"<div>{part}</div>"
+                    for css in texts
+                    for part in await page.locator(css).evaluate_all(
+                        "els => els.map(e => e.innerHTML)"
+                    )
+                ]
+            )
+            await page.go_back(timeout=20_000)
+            await cards.first.wait_for(timeout=20_000)
+            await GenericBrowserAdapter._go_to_page(page, spec["page_links"], indicator, number)
+            # the pager shows the new number before the new cards have loaded
+            await page.wait_for_function(
+                """([css, codes]) => JSON.stringify([...document.querySelectorAll(css)]
+                    .map(e => e.textContent.trim().split(/\\s+/).join(' '))) === codes""",
+                arg=[f"{spec['card']} {spec['id']}", json.dumps(codes, separators=(",", ":"))],
+                timeout=20_000,
+            )
+        await cards.evaluate_all(
+            """(els, found) => els.forEach((e, i) => {
+                for (const [k, v] of Object.entries(found[i] || {}))
+                    e.setAttribute('data-panel-' + k, v);
+            })""",
+            found,
+        )
+
+    @staticmethod
+    async def _go_to_page(page, links: str, indicator: str, number: int) -> None:
+        """Click page numbers, each time the shown one closest to `number`, until it is current."""
+        for _ in range(PAGE_GUARD):
+            now = await page.locator(indicator).first.text_content()
+            if int(re.search(r"\d+", now)[0]) == number:
+                return
+            labels = [re.search(r"\d+", t) for t in await page.locator(links).all_text_contents()]
+            shown = [(abs(int(m[0]) - number), i) for i, m in enumerate(labels) if m]
+            await page.locator(links).nth(min(shown)[1]).click(timeout=15_000)
+            await page.wait_for_function(
+                "([css, old]) => { const e = document.querySelector(css);"
+                " return e && e.textContent !== old; }",
+                arg=[indicator, now],
+                timeout=20_000,
+            )
+        raise AdapterError(f"could not return to list page {number}")
+
     async def _click_through(
         self,
         client: PoliteClient,
         url: str,
         paging: dict,
         collect: Callable[[str, str], int],
+        skip: Callable[[str], bool] = lambda job_id: False,
     ) -> tuple[int, str | None]:
         """Collect rendered pages in one session and report any premature stop."""
         verdict = await client.robots.check(url)
@@ -247,8 +321,14 @@ class GenericBrowserAdapter:
             while pages < max_pages:
                 if throttle:
                     return pages, throttle
-                if paging.get("open_card"):
-                    await self._open_cards(page, paging["open_card"])
+                if (opening := paging.get("open_card")) and opening.get("page_links"):
+                    await self._open_job_pages(
+                        page, opening, page_indicator, client.limiter.wait, skip
+                    )
+                    if throttle:
+                        return pages, throttle
+                elif opening:
+                    await self._open_cards(page, opening)
                 if not collect(page.url, await page.content()) and not page_indicator:
                     return pages, "page contained no new jobs"
                 pages += 1
@@ -266,6 +346,7 @@ class GenericBrowserAdapter:
                     if page_indicator
                     else await page.evaluate(PAGE_ITEMS, item_selector)
                 )
+                shown = await page.evaluate(PAGE_ITEMS, item_selector)
                 await client.limiter.wait(page.url)
                 if not covered:
                     try:
@@ -285,6 +366,8 @@ class GenericBrowserAdapter:
                         arg=[page_indicator, previous],
                         timeout=20_000,
                     )
+                    if opening and opening.get("page_links"):  # the cards load after the number
+                        await items_changed(shown)
                 else:
                     await items_changed(previous)
         except PWTimeout as exc:

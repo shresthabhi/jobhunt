@@ -3,11 +3,11 @@
 Companies whose jobs come without any description, why, and what to try. A job without a
 description can't be compared with a resume beyond its title and years of experience.
 
-**104 companies are paused** (113 on 2026-12-25) ([`paused.yaml`](../../backend/jobhunt/adapters/paused.yaml)):
+**103 companies are paused** (113 on 2026-12-25) ([`paused.yaml`](../../backend/jobhunt/adapters/paused.yaml)):
 
 | Group | Companies | Where below |
 |---|---|---|
-| Set up in the coverage search of 2026-12-25 | 42 | sections 1, 2, 4, 5 and 6 |
+| Set up in the coverage search of 2026-12-25 | 41 | sections 1, 2, 4, 5 and 6 |
 | Darwinbox, which refuses job pages | 24 | section 2 |
 | Already in production, no stored job has ever had text | 38 | section 8 |
 
@@ -34,7 +34,7 @@ on every live job, then merge, scrape that company, check the stored jobs and un
 **Fixed so far:** Knorr-Bremse, Jubilant Pharmova, Sansera, Mastek, Schindler, Moglix, Decathlon,
 Compass Group, Royal Orchid Hotels, ACT Fibernet, CMS, Goldman Sachs, Swiggy, Barclays, Rippling, Fynd,
 Thoughtworks, Tech Mahindra, Zee, ICICI Prudential Life, Can Fin Homes,
-ManpowerGroup.
+ManpowerGroup, Canara HSBC Life.
 
 **Not finished: Hitachi Energy India** (2,339 jobs). The fix is live, but its site is slow and a scrape
 stops at 3 hours without saving anything. Job pages it has read are kept for 72 hours, so run it again
@@ -43,7 +43,7 @@ until it finishes: `make scrape ARGS="--company 'Hitachi Energy India' --exact"`
 | Where they stand | Companies | Jobs without text |
 |---|---|---|
 | Cause unknown, still to investigate | 63 | about 1,010 |
-| Cause known, fix not built | 22 | about 19,400 |
+| Cause known, fix not built | 21 | about 16,300 |
 | Site refuses or hides the text | 35 | about 5,200 |
 | Looks blank on the employer's side | 6 | about 5,000 |
 
@@ -52,7 +52,8 @@ about 4 texts each. Numbers for companies added on 2026-12-25 are from that day.
 
 **Next, in this order**
 
-1. Canara HSBC Life (3,139) and TCS (1,261), which recover the most jobs (section 1).
+1. TCS (1,261) and Aditya Birla Capital (4,157), the largest left (section 1). Sample 15 or more job pages of all
+   ages first: Canara looked readable from one page, but two jobs in three were blank.
 2. The Workline reader (below).
 3. The very small companies can wait until after launch.
 
@@ -63,7 +64,7 @@ section 6, and 10 that are not paused: Dalmia Bharat (68),
 Somany Ceramics (49), ThoughtSpot (38), eClerx (31), PhonePe (25), Azim Premji University (24), Home First
 Finance (20), Dr Lal PathLabs (10), Patanjali Foods (9), Spandana Sphoorty (7).
 
-**The 22 with a known cause:** the 12 in section 1; the 4 in section 5 (PDFs or notices);
+**The 21 with a known cause:** the 11 in section 1; the 4 in section 5 (PDFs or notices);
 and 6 on Workline: PNB MetLife (8,824, mostly blank), Blue Star (562, has text), Dr. Agarwals Eye Hospital
 (523, mostly blank), SBI Funds Management (35, text), Pidilite (20, text), CARE Ratings (2).
 
@@ -87,7 +88,6 @@ feed, which we don't decrypt), Teleperformance (552; Workday HTTP 429) and Info 
 
 | Company | Jobs | What was seen | What to do |
 |---|---|---|---|
-| Canara HSBC Life Insurance | 3,139 | Text is in `.dis-leftsect` on `job-detail.php` | Add a `detail` step; about 3,100 extra requests on the first run. Many posts are up to 2 years old, so consider recent ones only |
 | Aditya Birla Capital | 4,157 | Job pages exist but are about 4 MB each | Fetch for new jobs only, or find a lighter source |
 | Tata Consultancy Services | 1,261 | Text is only on job pages that need a browser to load | Open the job pages in our browser; about 1,260 pages on the first run |
 | CGI | 196 | One job page opened on a plain request, with schema.org JobPosting (the search agent had noted that a session is needed) | Try a `detail` step or `type: browser` |
@@ -198,6 +198,10 @@ Systems 49 of 325. The rest are really blank: their pages show only an applicati
 
 **Goldman Sachs** was fixed on 2026-12-26: 154 of 155 jobs have text. Its list sends the text when our
 request asks for that field, so no job page is opened. Worth trying first at other GraphQL lists.
+
+**Canara HSBC Life** was fixed on 2026-12-27: 994 of 3,137 jobs have text, the rest are blank on its site. The list
+shows the start of the text, so only the 829 cut-off ones need their page. All ages are kept (decided
+2026-12-27); posts older than a week have no exact date, so they are sorted by the day we first saw them.
 
 **ManpowerGroup India** was fixed on 2026-12-27: a browser opens each job page from the list. All 66 jobs have
 text; three only say "JD attached". Its data feed is encrypted, which we don't decrypt.

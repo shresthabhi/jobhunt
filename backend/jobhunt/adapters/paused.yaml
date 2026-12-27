@@ -112,3 +112,7 @@ ValueLabs: No stored job has ever had a description
 Wysa: No stored job has ever had a description
 Xpressbees: No stored job has ever had a description
 ideaForge Technology: No stored job has ever had a description
+
+# For 2026-12-26 only: its first full read takes hours and is run by hand outside the schedule window.
+# Delete this line once that run has saved the descriptions.
+Hitachi Energy India: First full read is run by hand in off hours (2026-12-26)

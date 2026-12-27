@@ -3,11 +3,11 @@
 Companies whose jobs come without any description, why, and what to try. A job without a
 description can't be compared with a resume beyond its title and years of experience.
 
-**108 companies are paused** (113 on 2026-12-25) ([`paused.yaml`](../../backend/jobhunt/adapters/paused.yaml)):
+**105 companies are paused** (113 on 2026-12-25) ([`paused.yaml`](../../backend/jobhunt/adapters/paused.yaml)):
 
 | Group | Companies | Where below |
 |---|---|---|
-| Set up in the coverage search of 2026-12-25 | 46 | sections 1, 2, 4, 5 and 6 |
+| Set up in the coverage search of 2026-12-25 | 43 | sections 1, 2, 4, 5 and 6 |
 | Darwinbox, which refuses job pages | 24 | section 2 |
 | Already in production, no stored job has ever had text | 38 | section 8 |
 
@@ -33,7 +33,7 @@ on every live job, then merge, scrape that company, check the stored jobs and un
 
 **Fixed so far:** Knorr-Bremse, Jubilant Pharmova, Sansera, Mastek, Schindler, Moglix, Decathlon,
 Compass Group, Royal Orchid Hotels, ACT Fibernet, CMS, Goldman Sachs, Swiggy, Barclays, Rippling, Fynd,
-Thoughtworks, Tech Mahindra.
+Thoughtworks, Tech Mahindra, Zee, ICICI Prudential Life, Can Fin Homes.
 
 **Not finished: Hitachi Energy India** (2,339 jobs). The fix is live, but its site is slow and a scrape
 stops at 3 hours without saving anything. Job pages it has read are kept for 72 hours, so run it again
@@ -41,8 +41,8 @@ until it finishes: `make scrape ARGS="--company 'Hitachi Energy India' --exact"`
 
 | Where they stand | Companies | Jobs without text |
 |---|---|---|
-| Cause unknown, still to investigate | 67 | about 1,450 |
-| Cause known, fix not built | 22 | about 19,400 |
+| Cause unknown, still to investigate | 63 | about 1,010 |
+| Cause known, fix not built | 23 | about 19,500 |
 | Site refuses or hides the text | 35 | about 5,200 |
 | Looks blank on the employer's side | 6 | about 5,000 |
 
@@ -51,19 +51,21 @@ about 4 texts each. Numbers for companies added on 2026-12-25 are from that day.
 
 **Next, in this order**
 
-1. Zee (163), the largest with an unknown cause (section 6).
+1. ManpowerGroup India (66): its job pages (`careers.manpower.co.in/job/{number}`) show the full text, but
+   the number appears only after clicking a card, and going back always lands on page 1 of the list. Needs a
+   small browser reader. Its data feed is encrypted, which we don't decrypt.
 2. Canara HSBC Life (3,139) and TCS (1,261), which recover the most jobs (section 1).
 3. The Workline reader (below).
 4. The very small companies can wait until after launch.
 
 First check whether the list itself can send the text (Goldman Sachs did): that needs no job pages.
 
-**The 67 with an unknown cause:** 35 in section 8 (all except Blue Star, ValueLabs and CARE Ratings), the 22 in
+**The 63 with an unknown cause:** 35 in section 8 (all except Blue Star, ValueLabs and CARE Ratings), the 18 in
 section 6, and 10 that are not paused: Dalmia Bharat (68),
 Somany Ceramics (49), ThoughtSpot (38), eClerx (31), PhonePe (25), Azim Premji University (24), Home First
 Finance (20), Dr Lal PathLabs (10), Patanjali Foods (9), Spandana Sphoorty (7).
 
-**The 22 with a known cause:** the 12 in section 1; the 4 in section 5 (PDFs or notices);
+**The 23 with a known cause:** ManpowerGroup; the 12 in section 1; the 4 in section 5 (PDFs or notices);
 and 6 on Workline: PNB MetLife (8,824, mostly blank), Blue Star (562, has text), Dr. Agarwals Eye Hospital
 (523, mostly blank), SBI Funds Management (35, text), Pidilite (20, text), CARE Ratings (2).
 
@@ -152,15 +154,13 @@ recruitment notice. Needs PDF reading, which we don't do for descriptions today.
 
 ## 6. The list has no text, and the reason isn't worked out yet
 
-Zee Entertainment (163), ICICI Prudential Life
-Insurance (145; its job links change on every load), ManpowerGroup India (66), Can Fin Homes (63; job
-page has only a few lines), Suryoday Small Finance Bank (43), Paras Health (35), Capri Global Capital
+Suryoday Small Finance Bank (43), Paras Health (35), Capri Global Capital
 (20), Tally Solutions (20), M2P Fintech (18), CreditAccess Grameen (14), SRF (13), Easy Trip Planners
 (EaseMyTrip) (12), C5i (formerly Course5 Intelligence) (11), Bagmane (9), PN Gadgil Jewellers (7), Chai
 Point (7), Crompton Greaves Consumer Electricals (5), Molbio Diagnostics (3), Hindustan Coca-Cola
 Beverages (3), Sir Ganga Ram Hospital (2), Snowman Logistics (1), Lemon Tree Hotels (1).
 
-Start with Zee, which has the most jobs.
+Start with Suryoday, which has the most jobs.
 
 ## 7. Only some jobs have text
 
@@ -200,6 +200,10 @@ Systems 49 of 325. The rest are really blank: their pages show only an applicati
 
 **Goldman Sachs** was fixed on 2026-12-26: 154 of 155 jobs have text. Its list sends the text when our
 request asks for that field, so no job page is opened. Worth trying first at other GraphQL lists.
+
+**Zee, ICICI Prudential Life and Can Fin Homes** were fixed on 2026-12-27. Zee: 117 of 163 have text, the
+other 46 are blank on its own pages. ICICI: all 145, but its site shows at most 150 openings, so closed jobs
+can't be detected. Can Fin: all 63, a line or two each, which is all it publishes.
 
 **Tech Mahindra** was fixed on 2026-12-27: its job pages open only through the list's button, so it has its
 own reader. 494 of 501 jobs have text; the other 7 are in Japan and answer "This job does not belong to your

@@ -28,6 +28,7 @@ fields:
   experience_min: JobExp_from
   experience_max: JobExp_To
   description_html: [_detail.description, _detail.qualifications]
+experience_zero_is_blank: true  # 0-0 is sent for a Chief Audit Officer
 experience_unit: months  # the "Experience" label is a year too high at the top end
 # the list has no text; the job page has a line or two (2026-12-27)
 detail:

@@ -151,8 +151,8 @@ matters, and what to do. Most of them have caused a real problem at least once.
     recorded as an edit.
 
 28. **`data/discovery/adapter_coverage.csv` is rewritten after every scrape run**, for every
-    company. That is why it is almost always modified in `git status`; commit it on purpose or
-    leave it.
+    company. Git ignores it, because it is only a report: no code reads it, and it can be rebuilt
+    from the database and `discovery_results.csv` with `reports.write_coverage_csv()`.
 
 29. **Long jobs have long time limits.** A company's limit is 3× its usual successful duration,
     between 10 minutes and 3 hours; a company that has never succeeded gets the full 3 hours.

@@ -18,6 +18,7 @@ data/jobhunt-*.db*
 .DS_Store
 # generated run output (rebuilt by scrapes / discovery)
 data/scrape/
+data/discovery/adapter_coverage.csv
 data/discovery/raw/
 data/discovery/network/
 reports/

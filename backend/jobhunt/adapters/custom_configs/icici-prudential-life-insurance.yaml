@@ -1,7 +1,7 @@
 type: cards
 evidence: The insurer's own iSmartHire career site lists all openings, 15 per page, paged by numbered
-  postback links (10 pages at most, so partial). Job links are re-encrypted on every load, so they are not
-  stored; jobs are told apart by title, department, location and experience. Found by hand 2026-12-25.
+  postback links (10 pages at most, so partial). Job links are re-encrypted on every load, so they are only
+  used to open the job page (detail.link); jobs are told apart by title, department, location and experience. Found by hand 2026-12-25.
 list_url: https://ismarthire.icicilife.com/Career/ReqList.aspx
 card: div.job-inshort
 fields:
@@ -9,6 +9,12 @@ fields:
   department: h4
   location: {css: small, label: Location}
   experience: {css: small, label: Experience}
+id_fields: [role_title, department, location, experience]  # 18 of 145 share title and city
+detail:
+  link: {css: a, attr: href}
+  # own text; sales jobs instead share one page of requirements in two blocks
+  description: .custom-job-description, .jd-look, .apply-if .MS-content
+  description_all: true
 partial: true
 paging:
   next_click: 'li.page-item:has(a.active) + li.page-item a'

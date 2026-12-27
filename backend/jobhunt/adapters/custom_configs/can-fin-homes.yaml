@@ -25,6 +25,16 @@ fields:
   state: state_name
   country: Country_Name
   posted_date: PublishDate
+  experience_min: JobExp_from
+  experience_max: JobExp_To
+  description_html: [_detail.description, _detail.qualifications]
+experience_unit: months  # the "Experience" label is a year too high at the top end
+# the list has no text; the job page has a line or two (2026-12-27)
+detail:
+  url: https://app1563.workline.hr/CandidatePortal/{TrackToken}/{SearchKeyWord}
+  css:
+    description: .description-info
+    qualifications: '.job-short-info li:lexbor-contains("Qualifications")'
 date_formats:
   posted_date: human
 templates:

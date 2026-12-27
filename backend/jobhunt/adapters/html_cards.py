@@ -102,6 +102,17 @@ def _labelled(tree: HTMLParser | LexborNode, label_css: str, label: str) -> str 
     return None
 
 
+def _row_id(company: CompanyRef, row: dict, cfg: dict) -> str:
+    """The id of a card without one of its own: from its link, else from its title and place, or
+    from the config's `id_fields` where several jobs share those."""
+    if (link := row.get("source_url")) and link != cfg.get("list_url"):
+        return fallback_job_id(company.name, link)
+    texts = [row.get(f) for f in cfg.get("id_fields") or ("role_title", "location")]
+    return fallback_job_id(
+        company.name, "|".join(t for t in (_norm(unescape_html(v)) for v in texts if v) if t)
+    )
+
+
 PAGE_GUARD = 1000
 
 
@@ -123,6 +134,10 @@ class HtmlCardsAdapter:
         url = cfg["list_url"]
         fields = cfg.get("fields") or {}
         rows: dict[str, dict] = {}
+        # id() of a row -> address of its job page, when that changes on every load (detail.link):
+        # used to open the page, never stored and never part of the job's identity
+        links: dict[int, str] = {}
+        link_spec = (cfg.get("detail") or {}).get("link")
         n_cards = 0
         total = None
         paging = cfg.get("paging") or {}
@@ -147,7 +162,8 @@ class HtmlCardsAdapter:
                 # the same job can appear twice (e.g. two buttons); without an id or link, only a
                 # card whose every field matches is the same job (same title in two cities = two)
                 key = row.get("job_id") or row.get("source_url") or repr(sorted(row.items()))
-                rows.setdefault(key, row)
+                if rows.setdefault(key, row) is row and link_spec:
+                    links[id(row)] = _pick(card, link_spec, base)
             return len(rows) - before
 
         async def list_page(page_url: str) -> tuple[str, str]:
@@ -203,21 +219,19 @@ class HtmlCardsAdapter:
         known: set[int] = set()  # id() of rows whose description is already stored
 
         def is_known(row: dict) -> bool:
-            # The id normalize() will give this row: the card's job_id, else the hash of its
-            # own URL (a row without a per-job URL never gets a detail request anyway).
-            if (jid := row.get("job_id")) is None and row.get("source_url") not in (None, url):
-                jid = fallback_job_id(company.name, row["source_url"])
-            if jid in company.known_ids:
+            # the id normalize() will give this row
+            if (row.get("job_id") or _row_id(company, row, cfg)) in company.known_ids:
                 known.add(id(row))
                 return True
             return False
 
         if det := cfg.get("detail"):
             for i, row in enumerate(rows.values(), 1):
-                if not row.get("source_url") or is_known(row):
+                page_url = links.get(id(row)) or row.get("source_url")
+                if not page_url or is_known(row):
                     continue
                 progress.stage(f"fetching job pages {i}/{len(rows)}")
-                pr = await client.get_html(row["source_url"], detail=True)
+                pr = await client.get_html(page_url, detail=True)
                 if pr.status_code != 200:
                     continue
                 page = HTMLParser(pr.text)
@@ -228,8 +242,8 @@ class HtmlCardsAdapter:
                 for field, spec in (det.get("fields") or {}).items():  # read from the job page
                     row[field] = (
                         row.get(field)
-                        or _pick(page.body, spec, row["source_url"])
-                        or _pick(page.root, spec, row["source_url"])  # data in the page's <head>
+                        or _pick(page.body, spec, page_url)
+                        or _pick(page.root, spec, page_url)  # data in the page's <head>
                     )
                 for field, label in (det.get("labels") or {}).items():
                     row.setdefault(field, None)
@@ -317,13 +331,7 @@ class HtmlCardsAdapter:
         html = row.get("_description_html") or row.get("description_html")
         title = row.get("role_title")
         return Job(
-            job_id=raw.source_id
-            or fallback_job_id(
-                company.name,
-                raw.source_url
-                if raw.source_url != cfg.get("list_url")
-                else "|".join(p for p in (title, row.get("location")) if p),
-            ),
+            job_id=raw.source_id or _row_id(company, raw.listing, cfg),
             company_name=company.name,
             role_title=title,
             department=row.get("department"),

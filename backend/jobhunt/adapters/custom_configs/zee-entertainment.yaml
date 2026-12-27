@@ -13,5 +13,12 @@ fields:
   employment_type: job_type
   experience_min: experience_start
   experience_max: experience_end
+  # the list has the text of about two jobs in three; the rest are blank on their job page too (2026-12-27)
+  description_html: [description_external, _detail.skills_and_expertise_external]
+experience_zero_is_blank: true  # 0-0 is sent when it isn't stated, also for directors
+detail:  # only for the skills; the page carries its data as JSON
+  url: "https://zee.sensehq.com/careers/jobs/{id}"
+  json_css: script#__NEXT_DATA__
+  item_path: props.pageProps.job
 templates:
   source_url: "https://zee.sensehq.com/careers/jobs/{id}"

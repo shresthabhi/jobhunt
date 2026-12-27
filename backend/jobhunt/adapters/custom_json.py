@@ -91,6 +91,18 @@ def as_text(v: Any) -> str | None:
     return clean(v)
 
 
+def as_number(v: Any) -> float | None:
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def _months_to_years(v: Any) -> float | None:
+    months = as_number(v)
+    return None if months is None else round(months / 12, 1)
+
+
 def parse_with(fmt: str | None, value: Any):
     if value in (None, ""):
         return None
@@ -279,10 +291,11 @@ class CustomJsonAdapter:
         list says, per item, whether it was skipped.
 
         With `css` (`{name: selector}`) the job page is HTML: `_detail.<name>` is the inner HTML of
-        every match, in page order. Once the site asks us to slow down, the rest of the pages are
+        every match, in page order. With `json_css` the page carries its data as JSON in that element
+        (e.g. Next.js): `item_path` is read from it. Once the site asks us to slow down, the rest of the pages are
         left for the next run: stopping keeps the job list, a time-out would lose it."""
         failed = 0
-        selectors = det.get("css")
+        selectors, json_css = det.get("css"), det.get("json_css")
         whole_url = re.fullmatch(r"\{([\w.]+)\}", det["url"])  # the item holds the full address
         skipped = [skip(it) for it in items]
         wanted = [it for it, s in zip(items, skipped, strict=True) if not s]
@@ -299,7 +312,7 @@ class CustomJsonAdapter:
                 if whole_url
                 else re.sub(r"\{([\w.]+)\}", lambda m, v=vals: quote(v[m[1]], safe=""), det["url"])
             )
-            if selectors:
+            if selectors or json_css:
                 try:
                     r = await client.get_html(url, detail=True, retry_on_throttle=False)
                 except httpx.TransportError:  # one page that won't load must not end the run
@@ -312,6 +325,15 @@ class CustomJsonAdapter:
                     failed += 1
                     continue
                 page = LexborHTMLParser(r.text)
+                if json_css:
+                    node = page.css_first(json_css)
+                    try:
+                        body = json.loads(node.text()) if node is not None else None
+                    except json.JSONDecodeError:
+                        body = None
+                    it["_detail"] = get_path(body, det.get("item_path")) if body else None
+                    failed += it["_detail"] is None
+                    continue
                 it["_detail"] = {
                     name: "\n".join(n.inner_html for n in page.css(css)) or None
                     for name, css in selectors.items()
@@ -510,9 +532,12 @@ class CustomJsonAdapter:
             loc.country = cfg["default_country"]
         exp_raw, lo, hi = None, None, None
         if f.get("experience_min") or f.get("experience_max"):
-            exp_raw, lo, hi = parse_experience(
-                structured=(g("experience_min"), g("experience_max"))
-            )
+            years = [g("experience_min"), g("experience_max")]
+            if cfg.get("experience_unit") == "months":
+                years = [_months_to_years(m) for m in years]
+            if cfg.get("experience_zero_is_blank") and not any(as_number(y) for y in years):
+                years = [None, None]
+            exp_raw, lo, hi = parse_experience(structured=tuple(years))
         elif exp_text := as_text(g("experience")):
             if re.fullmatch(r"\d+(\.\d+)?", exp_text):
                 exp_raw = exp_text  # bare number: min vs exact is not stated -> raw only

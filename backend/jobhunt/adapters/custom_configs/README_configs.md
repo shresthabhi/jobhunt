@@ -14,6 +14,10 @@ pagination: {kind: page|offset, start: 1, size: 100, total_path: hits}  # option
 detail: {url: "https://x.com/api/jobs/{slug}", item_path: data}  # optional per-job request; map its keys as _detail.<key>
 #   HTML job page instead of an API: detail: {url: '{url}', css: {description: .job-text}} puts the
 #   inner HTML of every match in _detail.description; a url that is only a placeholder is used as is
+#   The page carries its data as JSON (Next.js): detail: {url: ..., json_css: script#__NEXT_DATA__,
+#   item_path: props.pageProps.job}
+experience_unit: months        # optional: experience_min/max are months (Workline)
+experience_zero_is_blank: true # optional: the site sends 0-0 when experience isn't stated (Zee)
 items_path: data.jobs          # dotted path; "$" = top-level list; [0] / [*] supported
 items_are_dict_values: true    # optional: items_path is {group: [jobs]}
 items_as_text: true            # optional: the list at items_path is itself JSON text (Workline)
@@ -138,7 +142,10 @@ paging: {url: "https://x.com/careers?page={page}", start: 2}   # optional: more 
 # also: {css, parent_text: true} reads the text next to an icon (the matched element's parent);
 # detail.description_all: true joins every match of detail.description; detail.fields maps
 # field -> spec (same forms as `fields`) read from the job page.
-# Cards with no job_id/source_url are merged only when every field matches.
+# Cards with no job_id/source_url are merged only when every field matches. Their id comes from
+# title and location; id_fields: [role_title, department, ...] when several jobs share those.
+# detail.link: {css: a, attr: href} opens the job page through a link that changes on every load
+# (ICICI Prudential Life); it is not stored and not used to recognise the job.
 # Text and link appear only after clicking a card (Moglix): with paging.next_click, set
 # paging.open_card: {card, panel, text}. Each card is opened, and its panel's address and `text`
 # HTML can be read as {attr: data-panel-url} and {attr: data-panel-html}.

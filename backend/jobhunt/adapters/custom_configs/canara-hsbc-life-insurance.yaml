@@ -1,5 +1,6 @@
 type: cards
-evidence: The careers page links this public uKnowva job portal. "Posted N hours ago" is kept raw. India
+evidence: The careers page links this public uKnowva job portal. "Posted N days ago" gives the date, "N weeks ago" is
+  kept raw. Most jobs have no text (994 of 3,138 on 2026-12-27 do, and the list shows its start). India
   coverage, found by hand 2026-12-25.
 source_platform: uKnowva
 list_url: https://canarahsbclife.uknowva.com/job-portal/
@@ -9,6 +10,7 @@ fields:
     css: '#job_id'
     regex: (\d+)
   role_title: h3.job-title
+  description_html: {css: p.job-desc, html: true}
   location: .location-det
   posted_date:
     css: .posted_on
@@ -16,6 +18,12 @@ fields:
   source_url:
     css: .detail-box > a[href]
     attr: href
+date_formats: {posted_date: ago}
+detail:
+  when: {field: description_html, regex: '\.\.\.\s*$'}  # the list cuts the text at 200 characters
+  description: .dis-leftsect
+  remove: .dis-leftsect h3
+  remove_repeats: .dis-leftsect .detail-duty  # the duties are often the same text again
 paging:
   url: https://canarahsbclife.uknowva.com/job-portal/index.php?page={page}&s={offset}
   start: 2

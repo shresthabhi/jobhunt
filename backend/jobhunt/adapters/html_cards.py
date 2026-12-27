@@ -10,6 +10,7 @@ a field the config doesn't name stays null, and a relative date ("3 months ago")
 from __future__ import annotations
 
 import re
+from datetime import date, timedelta
 from typing import Any
 from urllib.parse import quote, urljoin
 
@@ -38,6 +39,7 @@ from jobhunt.adapters.generic_browser import GenericBrowserAdapter, link_base, l
 from jobhunt.adapters.schema_org import job_posting
 from jobhunt.crawl import progress
 from jobhunt.crawl.polite import PoliteClient, RobotsDisallowed
+from jobhunt.util import utcnow
 
 _TEXT_FIELDS = ("job_id", "role_title", "department", "location", "workplace_type",
                 "employment_type", "experience", "posted_date")  # fmt: skip
@@ -100,6 +102,16 @@ def _labelled(tree: HTMLParser | LexborNode, label_css: str, label: str) -> str 
                 sib = sib.next
             return _norm(sib.text(separator=" ")) if sib is not None else None
     return None
+
+
+def _days_ago(text: str) -> date | None:
+    """ "54 minutes ago", "3 days ago"; weeks, months and years are too vague to be a date."""
+    m = re.search(r"(\d+)\s*(minute|min|hour|hr|day)s?\s+ago", text, re.I)
+    if not m:
+        return None
+    unit = m[2].lower()
+    span = timedelta(**{{"min": "minutes", "hr": "hours"}.get(unit, unit + "s"): int(m[1])})
+    return (utcnow() - span).date()
 
 
 def _row_id(company: CompanyRef, row: dict, cfg: dict) -> str:
@@ -237,11 +249,21 @@ class HtmlCardsAdapter:
                 page_url = links.get(id(row)) or row.get("source_url")
                 if not page_url or is_known(row):
                     continue
+                if (only := det.get("when")) and not re.search(
+                    only["regex"], row.get(only["field"]) or ""
+                ):
+                    continue  # the list already has all there is
                 progress.stage(f"fetching job pages {i}/{len(rows)}")
                 pr = await client.get_html(page_url, detail=True)
                 if pr.status_code != 200:
                     continue
                 page = HTMLParser(pr.text)
+                for node in page.css(det["remove"]) if det.get("remove") else []:
+                    node.decompose()
+                for node in page.css(det["remove_repeats"]) if det.get("remove_repeats") else []:
+                    words = _norm(node.text())
+                    if not words or (_norm(page.body.text()) or "").count(words) > 1:
+                        node.decompose()
                 if css := det.get("description"):  # every match, in page order
                     nodes = page.css(css) if det.get("description_all") else [page.css_first(css)]
                     parts = [n.inner_html for n in nodes if n is not None]
@@ -325,12 +347,14 @@ class HtmlCardsAdapter:
             exp_raw = exp_raw or exp
         posted_raw = row.get("posted_date")
         fmt = row.get("_posted_date_format") or (cfg.get("date_formats") or {}).get("posted_date")
-        # only absolute dates are parsed; "3 months ago" style values are kept raw
+        # only exact dates are parsed; "3 months ago" style values are kept raw
         posted = None
         if posted_raw and fmt == "human":
             posted = parse_human_date(posted_raw)
         elif posted_raw and fmt == "iso":
             posted = parse_date(posted_raw)
+        elif posted_raw and fmt == "ago":
+            posted = _days_ago(posted_raw)
         elif fmt == "dmy" and (  # "25-12-2026", for a site known to write the day first
             m := re.fullmatch(r"(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})", posted_raw or "")
         ):

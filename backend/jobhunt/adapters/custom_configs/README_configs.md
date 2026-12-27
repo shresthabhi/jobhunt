@@ -135,7 +135,10 @@ detail:                                  # optional: fetch each source_url
   description: .jobContent
   label_css: small                       # elements that hold labels
   labels: {department: Department, posted_date: Job posted on}
-date_formats: {posted_date: human|iso|dmy}   # dmy = 25-12-2026; omitted: kept raw only (e.g. "3 months ago")
+  when: {field: description_html, regex: '\.\.\.$'}   # optional: open only the pages of these cards
+  remove: .share                         # optional: left out before the page is read
+  remove_repeats: .duties                # optional: left out when its text is on the page twice
+date_formats: {posted_date: human|iso|dmy|ago}   # ago = "3 days ago" (days and hours only); dmy = 25-12-2026; omitted: kept raw only (e.g. "3 months ago")
 paging: {url: "https://x.com/careers?page={page}", start: 2}   # optional: more list pages until
 #   one adds no new job ({offset} = (page - 1) * size with `size: N`, e.g. Avature jobOffset)
 # Set paging.next_selector when every nonfinal page has an explicit next-page control.

@@ -56,6 +56,8 @@ A `type: cards` config exists.
 3. If `paging.url` is set and the first page had jobs: GET pages `start` (default 2) up to 1000, with `{page}` and `{offset}` = `(page - 1) * size`; stop at the first page that adds no new jobs. A non-200 page stops paging and sets `partial = True`.
 4. No rows and `min_jobs > 0` -> `AdapterError`. (With `min_jobs` unset, an empty result is returned without error.)
 5. `detail` (optional), for each row with a `source_url` (GET with `detail=True`; failures skipped):
+   - `when`: optional; only cards whose `field` matches `regex` get their page opened (Canara HSBC Life: the list marks cut-off text with "...");
+   - `remove`: optional; elements left out of the page before it is read; `remove_repeats` does so only when their text is on the page twice;
    - `description`: inner HTML of the first match, or of every match joined when `description_all: true`, stored as `_description_html`;
    - `link`: optional; the card's link to its job page when it changes on every load. It opens the page but is not stored and plays no part in the job's id;
    - `fields`: more specs read from the page body, then from the whole page; only fill fields still empty;

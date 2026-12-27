@@ -25,7 +25,7 @@ Vite is the tool that serves the console during development. This file tells it 
 
 | Order | Source |
 |---|---|
-| 1 | `VITE_BACKEND_URL` environment variable (Docker sets `http://backend:8000`). |
+| 1 | `VITE_BACKEND_URL` environment variable. |
 | 2 | `http://localhost:` + `UVICORN_PORT` from the shell environment. |
 | 3 | `http://localhost:` + `UVICORN_PORT` from the repo-root `.env` (read with `loadEnv('development', '..', 'UVICORN_')`). |
 | 4 | `http://localhost:8427`. |

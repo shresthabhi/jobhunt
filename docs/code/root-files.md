@@ -167,7 +167,7 @@ Other variables (not `JOBHUNT_`):
 |---|---|---|
 | `UVICORN_PORT` | `8427` (`.env.example`, Makefile fallback) | uvicorn's own setting for the API port; the Makefile and the frontend proxy read the same value. |
 | `FRONTEND_PORT` | `5180` | Vite dev server port ([vite.config.md](frontend/vite.config.md)). |
-| `VITE_BACKEND_URL` | unset (`http://localhost:$UVICORN_PORT`) | Overrides where the frontend proxy sends `/api` requests (Docker sets `http://backend:8000`). |
+| `VITE_BACKEND_URL` | unset (`http://localhost:$UVICORN_PORT`) | Overrides where the frontend proxy sends `/api` requests. Docker doesn't use it: nginx forwards `/api` there. |
 
 The tests set `JOBHUNT_DATABASE_URL` and `JOBHUNT_DATA_DIR` to a temp folder ([tests/README.md](backend/tests/README.md)).
 
@@ -193,9 +193,12 @@ The tests set `JOBHUNT_DATABASE_URL` and `JOBHUNT_DATA_DIR` to a temp folder ([t
   and `config.yaml` and `scoring.yaml` read-only. Published on `127.0.0.1:8000` only.
 - `shm_size: 1gb`, because Chromium crashes on Docker's default 64 MB of shared memory.
 
-**`frontend`** (built from `frontend/Dockerfile`: `node:22-slim`, `npm ci`, `npm run dev`):
-- `VITE_BACKEND_URL=http://backend:8000`, so the dev proxy reaches the backend by its compose
-  service name. Published on port 5180. Starts after `backend`.
+**`frontend`** (built from `frontend/Dockerfile`: `npm run build` in `node:22-slim`, then the result
+is copied into `nginx:1-alpine`):
+- `frontend/nginx.conf` serves the built console, compressed, and passes `/api/…` to the backend by
+  its compose service name. Published on `127.0.0.1:5180`. Starts after `backend`.
+- It is a production build (about 0.14 MB to download, against 6.9 MB from the Vite dev server), so
+  a code change needs `docker compose up -d --build`.
 
 Both containers restart after a crash or a reboot (`restart: unless-stopped`), run under a small
 init process that cleans up finished child processes, and keep at most 50 MB of logs each.

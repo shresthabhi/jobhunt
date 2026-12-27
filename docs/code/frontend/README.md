@@ -96,4 +96,5 @@ the console does not call them.
 Not documented separately: `src/lib/resume.ts` (resume types mirroring the backend's resume schema,
 the multipart `uploadResume()` call, and date/location formatters; described in
 [Resumes](src/pages/Resumes.md)), `index.html`, `tsconfig*.json`, `.oxlintrc.json`, `Dockerfile`
-(`node:22-slim`, `npm ci`, runs `npm run dev`) and `public/` icons.
+and `nginx.conf` (the production build served by nginx, see [Docker](../root-files.md#docker)) and
+`public/` icons.

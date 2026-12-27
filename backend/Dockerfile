@@ -6,4 +6,4 @@ RUN uv sync --frozen --no-install-project
 RUN uv run playwright install --with-deps chromium
 COPY . .
 RUN uv sync --frozen
-CMD ["sh", "-c", "uv run alembic upgrade head && uv run python -m jobhunt.seed && uv run uvicorn jobhunt.main:app --host 0.0.0.0 --port 8000"]
+CMD ["sh", "-c", "uv run alembic upgrade head && uv run python -m jobhunt.seed && exec uv run uvicorn jobhunt.main:app --host 0.0.0.0 --port 8000"]

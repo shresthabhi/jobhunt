@@ -1,6 +1,15 @@
+# Keep each container's log small (Docker never trims logs by default)
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "10m", max-file: "5" }
+
 services:
   backend:
     build: ./backend
+    restart: unless-stopped   # back up after a crash or a server reboot
+    init: true                # clean up finished scrape and Chromium processes
+    shm_size: 1gb             # Chromium crashes on Docker's default 64 MB
+    logging: *logging
     env_file: .env
     environment:
       JOBHUNT_DATABASE_URL: sqlite:////app/data/jobhunt.db
@@ -13,11 +22,16 @@ services:
       - ./data:/app/data
       - ./config.yaml:/app/config.yaml:ro
       - ./scoring.yaml:/app/scoring.yaml:ro
-    ports: ["8000:8000"]
+    # 127.0.0.1 = this machine only. There is no login yet, and Docker's published ports bypass
+    # ufw, so never drop the prefix on a server. Reach it with: ssh -L 5180:localhost:5180 <server>
+    ports: ["127.0.0.1:8000:8000"]
 
   frontend:
     build: ./frontend
+    restart: unless-stopped
+    init: true
+    logging: *logging
     environment:
       VITE_BACKEND_URL: http://backend:8000
-    ports: ["5180:5180"]
+    ports: ["127.0.0.1:5180:5180"]
     depends_on: [backend]

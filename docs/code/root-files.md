@@ -190,11 +190,18 @@ The tests set `JOBHUNT_DATABASE_URL` and `JOBHUNT_DATA_DIR` to a temp folder ([t
   downloads once, not on every new container). `JOBHUNT_EMBEDDINGS_DB` keeps its default, which
   is `/app/data/embeddings.db` in the container.
 - Mounts `./data` at `/app/data` (database, vectors, job folders, caches persist on the host),
-  and `config.yaml` and `scoring.yaml` read-only. Published on host port 8000.
+  and `config.yaml` and `scoring.yaml` read-only. Published on `127.0.0.1:8000` only.
+- `shm_size: 1gb`, because Chromium crashes on Docker's default 64 MB of shared memory.
 
 **`frontend`** (built from `frontend/Dockerfile`: `node:22-slim`, `npm ci`, `npm run dev`):
 - `VITE_BACKEND_URL=http://backend:8000`, so the dev proxy reaches the backend by its compose
   service name. Published on port 5180. Starts after `backend`.
+
+Both containers restart after a crash or a reboot (`restart: unless-stopped`), run under a small
+init process that cleans up finished child processes, and keep at most 50 MB of logs each.
+
+Both ports are bound to `127.0.0.1`: there is no login yet, and ports published by Docker bypass
+ufw. To open the console on a server, tunnel to it: `ssh -L 5180:localhost:5180 <server>`.
 
 Note the port difference: locally the API is on 8427, in Docker on 8000.
 

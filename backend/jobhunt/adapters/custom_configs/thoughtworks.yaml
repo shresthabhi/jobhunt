@@ -11,3 +11,9 @@ fields:
   location: location
   country: country
   workplace_type: locationType
+  description_html: _detail.description
+templates: {source_url: 'https://www.thoughtworks.com/careers/jobs/{sourceSystemId}'}
+# the list has no text; the job page does (2026-12-27)
+detail:
+  url: https://www.thoughtworks.com/careers/jobs/{sourceSystemId}
+  css: {description: .cmp-job-details__main}

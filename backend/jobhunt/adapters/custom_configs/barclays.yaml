@@ -10,6 +10,10 @@ fields:
   job_id: {css: 'a[data-job-id]', attr: data-job-id}
   role_title: a[data-job-id]
   location: .job-location
-  posted_date: .job-date span
   source_url: {css: 'a[data-job-id]', attr: href}
   apply_url: {css: 'a[data-job-id]', attr: href}
+detail:  # the list has no text (2026-12-27)
+  description: .ats-description
+  fields:  # the list only says "24 Dec", without the year
+    posted_date: {css: 'script[type="application/ld+json"]', regex: '"datePosted":\s*"(\d{4}-\d\d-\d\d)'}
+date_formats: {posted_date: iso}

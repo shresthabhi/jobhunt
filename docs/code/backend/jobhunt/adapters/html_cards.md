@@ -57,7 +57,7 @@ A `type: cards` config exists.
 4. No rows and `min_jobs > 0` -> `AdapterError`. (With `min_jobs` unset, an empty result is returned without error.)
 5. `detail` (optional), for each row with a `source_url` (GET with `detail=True`; failures skipped):
    - `description`: inner HTML of the first match, or of every match joined when `description_all: true`, stored as `_description_html`;
-   - `fields`: more specs read from the page body; only fill fields still empty;
+   - `fields`: more specs read from the page body, then from the whole page; only fill fields still empty;
    - `labels`: field -> label text, read with `_labelled` using `label_css` (default `*`); only fill empty fields.
 6. `RawJob`: `source_id` = `job_id`, `source_url` = row `source_url` or `list_url`, `listing` = the row.
 

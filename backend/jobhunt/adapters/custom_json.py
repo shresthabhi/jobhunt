@@ -110,12 +110,19 @@ def parse_with(fmt: str | None, value: Any):
 
 def _fill_html(item: dict, template: str) -> str | None:
     """HTML such as "<p>Recruiter: {contact.name}</p>" filled with an item's plain-text values;
-    None when one of them is missing."""
-    paths = re.findall(r"\{([\w.]+)\}", template)
-    vals = {p: as_text(get_path(item, p)) for p in paths}
+    None when one of them is missing. A list becomes bullets."""
+
+    def html(value: Any) -> str | None:
+        if isinstance(value, list):
+            points = [escape(t) for t in map(as_text, value) if t]
+            return f"<ul>{''.join(f'<li>{p}</li>' for p in points)}</ul>" if points else None
+        text = as_text(value)
+        return escape(text) if text else None
+
+    vals = {p: html(get_path(item, p)) for p in re.findall(r"\{([\w.]+)\}", template)}
     if any(v is None for v in vals.values()):
         return None
-    return re.sub(r"\{([\w.]+)\}", lambda m: escape(vals[m[1]]), template)
+    return re.sub(r"\{([\w.]+)\}", lambda m: vals[m[1]], template)
 
 
 def _fill(template: Any, values: dict) -> Any:

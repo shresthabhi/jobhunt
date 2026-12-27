@@ -226,7 +226,11 @@ class HtmlCardsAdapter:
                     parts = [n.inner_html for n in nodes if n is not None]
                     row["_description_html"] = "\n".join(parts) or None
                 for field, spec in (det.get("fields") or {}).items():  # read from the job page
-                    row[field] = row.get(field) or _pick(page.body, spec, row["source_url"])
+                    row[field] = (
+                        row.get(field)
+                        or _pick(page.body, spec, row["source_url"])
+                        or _pick(page.root, spec, row["source_url"])  # data in the page's <head>
+                    )
                 for field, label in (det.get("labels") or {}).items():
                     row.setdefault(field, None)
                     row[field] = row[field] or _labelled(page, det.get("label_css", "*"), label)

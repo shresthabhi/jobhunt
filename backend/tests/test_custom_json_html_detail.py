@@ -133,6 +133,22 @@ def test_description_ends_with_the_recruiters_note(monkeypatch):
     assert text({"text": "<p>Sell bikes</p>", "note": None}) == "Sell bikes"
 
 
+def test_a_list_in_a_description_becomes_bullets(monkeypatch):
+    """Fynd sends requirements as lists; an empty one leaves no heading behind."""
+    parts = ["<p>{goal}</p>", "<h3>Must have</h3>{must}", "<h3>Nice to have</h3>{nice}"]
+    monkeypatch.setattr(
+        custom_json, "load_config", lambda *_: {"fields": {"description_html": parts}}
+    )
+    item = {"goal": "Grow", "must": ["2+ years", "R&D <lab>"], "nice": []}
+    job = custom_json.CustomJsonAdapter().normalize(
+        RawJob(source_id="1", source_url=None, listing=item),
+        CompanyRef(name="Example", slug="example"),
+    )
+    assert job.description_html == (
+        "<p>Grow</p>\n<h3>Must have</h3><ul><li>2+ years</li><li>R&amp;D &lt;lab&gt;</li></ul>"
+    )
+
+
 def test_newest_jobs_are_opened_first(monkeypatch):
     dates = {"A": "2026-12-01", "B": "2026-12-20", "C": None, "D": "2026-12-10"}
 

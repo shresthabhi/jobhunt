@@ -32,5 +32,9 @@ fields:
   location: locationNames
   source_url: url
   apply_url: url
+  description_html: [_detail.description.role, _detail.description.company]
+# the search index has no text; the public job board API behind each job page does (2026-12-27)
+detail:
+  url: https://api.rippling.com/platform/api/ats/v1/board/rippling/jobs/{jobId}
 default_country: India
 default_country_reason: The public search is scoped to the three published India location facet values.

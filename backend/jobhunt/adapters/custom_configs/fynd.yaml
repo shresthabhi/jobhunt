@@ -12,3 +12,15 @@ fields:
   location: location
   employment_type: employmentType
   posted_date: publishedAt
+  description_html:
+    - '<p>{_detail.outcome}</p>'
+    - '<h3>Responsibilities</h3>{_detail.responsibilities}'
+    - '<h3>Required qualifications</h3>{_detail.qualifications.required}'
+    - '<h3>Preferred qualifications</h3>{_detail.qualifications.preferred}'
+    - '<h3>Technical skills</h3>{_detail.competencies.technical}'
+    - '<h3>Soft skills</h3>{_detail.competencies.soft}'
+templates: {source_url: 'https://hiring.fynd.com/careers/gofynd/jobs/{publicToken}'}
+# the list has no text; each job's own record does (2026-12-27)
+detail:
+  url: https://hiring.fynd.com/api/public/jobs/{publicToken}
+  item_path: job

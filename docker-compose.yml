@@ -12,6 +12,7 @@ services:
     logging: *logging
     env_file: .env
     environment:
+      TZ: America/New_York   # same as config.yaml schedule.timezone; containers default to UTC
       JOBHUNT_DATABASE_URL: sqlite:////app/data/jobhunt.db
       JOBHUNT_DATA_DIR: /app/data
       JOBHUNT_INPUT_CSV: /app/data/input/companies.csv

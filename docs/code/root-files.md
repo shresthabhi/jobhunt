@@ -189,6 +189,8 @@ The tests set `JOBHUNT_DATABASE_URL` and `JOBHUNT_DATA_DIR` to a temp folder ([t
   `JOBHUNT_FASTEMBED_CACHE=/app/data/fastembed` (the embedding model is kept in `./data`, so it
   downloads once, not on every new container). `JOBHUNT_EMBEDDINGS_DB` keeps its default, which
   is `/app/data/embeddings.db` in the container.
+- `TZ=America/New_York`, as in `config.yaml` (`schedule.timezone`): log times, match days and
+  "posted in the last N days" use the local date. Containers otherwise run on UTC.
 - Mounts `./data` at `/app/data` (database, vectors, job folders, caches persist on the host),
   and `config.yaml` and `scoring.yaml` read-only. Published on `127.0.0.1:8000` only.
 - `shm_size: 1gb`, because Chromium crashes on Docker's default 64 MB of shared memory.

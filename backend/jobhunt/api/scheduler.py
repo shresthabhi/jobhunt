@@ -22,7 +22,7 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass
-from datetime import datetime, time, timedelta
+from datetime import UTC, datetime, time, timedelta
 from zoneinfo import ZoneInfo
 
 from apscheduler.schedulers.background import BackgroundScheduler
@@ -156,10 +156,11 @@ def start(queue: bool = True, recovery: bool = True) -> None:
     _scheduler = BackgroundScheduler(timezone=str(w.tz) if w else "UTC")
     # Checking every minute against the wall clock also copes with macOS sleep, during which
     # the scheduler's monotonic-clock waits stop. The first tick runs right away, so runs that
-    # were interrupted while the API was down are resumed at start-up.
+    # were interrupted while the API was down are resumed at start-up. The time needs its zone:
+    # APScheduler would read a bare one as schedule time, hours off on a server that runs on UTC.
     _scheduler.add_job(
         _make_tick(queue, recovery), "interval", seconds=60, id=JOB_ID, coalesce=True,
-        max_instances=1, misfire_grace_time=None, next_run_time=datetime.now(),
+        max_instances=1, misfire_grace_time=None, next_run_time=datetime.now(UTC),
     )  # fmt: skip
     _scheduler.start()
     if recovery:

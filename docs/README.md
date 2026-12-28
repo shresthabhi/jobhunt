@@ -18,6 +18,7 @@ A separate service (onboarding, suggestions) will consume the jobs through
 | [Missing descriptions](improvement/missing-descriptions.md) | To revisit: companies whose jobs are saved without a description or a country, why, and what to try |
 | [How a job is scored](scoring-flow.md) | The full scoring flow as one diagram, with the real numbers from `scoring.yaml`, where text is cut, tiers, the final score, and a worked example |
 | [Page data map](page-data-map/README.md) | Every page of the admin console with numbered boxes showing which table, folder or settings file each part comes from |
+| [Server setup](server-setup.md) | How the site went live on a server: every command and why, the Docker setup, Cloudflare login, updating, everyday commands, troubleshooting, and where we got stuck |
 | [Cache and storage](cache-and-storage.md) | What `data/cache/http`, `data/cache/pages` and `data/jobs` hold, file formats, TTLs, job IDs per adapter, edge cases, disk use |
 | [Integration](integration.md) | The change-feed contract for the matching service, with a reference sync loop |
 | [Code reference](code/) | One page per source file, mirroring the repository layout, explaining every function in plain terms |
